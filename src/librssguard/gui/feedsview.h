@@ -44,6 +44,9 @@ class RSSGUARD_DLLSPEC FeedsView : public BaseTreeView {
     // Saves/loads expand states of all nodes (feeds/categories) of the list to/from settings.
     void loadAllExpandStates();
 
+    // Selects item which was selected when application was closed last time.
+    void restoreLastSelectedItem();
+
   public slots:
     void revealItem(RootItem* item);
     void copyUrlOfSelectedFeeds() const;
