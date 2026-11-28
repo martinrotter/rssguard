@@ -49,6 +49,9 @@ Fixed:
 * Fixed a startup issue that could leave Standard account menu actions unresponsive.
 * Feed discovery skips repeat requests when several pages advertise the same feed link.
 * Routine redirects and proxy use appear in debug logs, keeping warnings focused on failures.
+* Feed refresh notifications show and count only feeds that have notifications enabled.
+* Intelligent synchronization uses fewer database queries to check which articles are read, unread, or starred.
+* Google Reader accounts spend less time preparing requests when many articles need downloading.
 
 5.3.0
 -----

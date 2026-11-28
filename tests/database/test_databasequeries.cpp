@@ -11,6 +11,7 @@
 #include "services/abstract/label.h"
 #include "services/abstract/serviceroot.h"
 
+#include <algorithm>
 #include <cstdlib>
 #include <memory>
 #include <utility>
@@ -20,6 +21,7 @@
 #include <QElapsedTimer>
 #include <QIcon>
 #include <QLoggingCategory>
+#include <QScopeGuard>
 #include <QSettings>
 #include <QSqlDatabase>
 #include <QSqlQuery>
@@ -124,6 +126,7 @@ class TestDatabaseQueries : public QObject {
     void anonymousMatchesKeepEarliestExactArticle();
     void updatesExistingArticles();
     void matchesCustomIdsAcrossSynchronizedAccount();
+    void messageStateBagsMatchSeparateQueries();
     void loadsFeedCustomDataWithoutReloading();
     void articleWriteErrorsPropagate();
     void init();
@@ -511,6 +514,55 @@ void TestDatabaseQueries::matchesCustomIdsAcrossSynchronizedAccount() {
   QCOMPARE(synchronized_rows, synchronized_article_count);
   QCOMPARE(moved_rows, synchronized_article_count);
   m_account->setSyncable(false);
+}
+
+void TestDatabaseQueries::messageStateBagsMatchSeparateQueries() {
+  using Bag = ServiceRoot::BagOfMessages;
+  using Bags = QHash<Bag, QStringList>;
+  struct Result {
+      Bags empty;
+      Bags combined;
+      Bags separate;
+  };
+
+  const auto result = m_database.worker()->write<Result>([&](const QSqlDatabase& db) {
+    SqlQuery query(db);
+    query.exec(QSL("CREATE TEMP TABLE Messages (feed INTEGER, custom_id TEXT, "
+                   "is_read INTEGER, is_important INTEGER, is_deleted INTEGER, is_pdeleted INTEGER);"));
+    const auto drop_table = qScopeGuard([&query]() { query.exec(QSL("DROP TABLE temp.Messages;"), false); });
+
+    Result bags;
+    bags.empty = DatabaseQueries::messageStateBags(db, m_feed);
+    query.exec(QSL("INSERT INTO Messages VALUES (%1, 'shared', 1, 1, 0, 0), (%1, 'shared', 1, 0, 1, 0), "
+                   "(%1, 'purged', 1, 1, 1, 1), (%1, 'unread', 0, 1, 0, 0), "
+                   "(%1, NULL, 0, 0, 0, 0), (%1, '', 0, 0, 0, 0), "
+                   "(%1, 'nonbinary', 0.5, 0.5, 0, 0), (%2, 'other feed', 1, 1, 0, 0);")
+                 .arg(m_feed->id())
+                 .arg(m_secondFeed->id()));
+
+    bags.combined = DatabaseQueries::messageStateBags(db, m_feed);
+    for (const auto key : {Bag::Read, Bag::Unread, Bag::Starred}) {
+      bags.separate.insert(key, DatabaseQueries::bagOfMessages(db, key, m_feed));
+    }
+    return bags;
+  });
+
+  QCOMPARE(result.empty.size(), 3);
+  QCOMPARE(result.combined.size(), 3);
+  for (const auto key : {Bag::Read, Bag::Unread, Bag::Starred}) {
+    QVERIFY(result.empty.contains(key));
+    QVERIFY(result.empty.value(key).isEmpty());
+    auto combined = result.combined.value(key);
+    auto separate = result.separate.value(key);
+    combined.sort();
+    separate.sort();
+    QCOMPARE(combined, separate);
+  }
+  QCOMPARE(result.combined.value(Bag::Read).count(QSL("shared")), 2);
+  const auto unread = result.combined.value(Bag::Unread);
+  QCOMPARE(std::count_if(unread.cbegin(), unread.cend(), [](const QString& id) { return id.isNull(); }), 1);
+  QCOMPARE(std::count_if(unread.cbegin(), unread.cend(), [](const QString& id) { return !id.isNull() && id.isEmpty(); }),
+           1);
 }
 
 void TestDatabaseQueries::loadsFeedCustomDataWithoutReloading() {

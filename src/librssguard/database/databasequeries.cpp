@@ -873,6 +873,33 @@ QStringList DatabaseQueries::bagOfMessages(const QSqlDatabase& db, ServiceRoot::
   return ids;
 }
 
+QHash<ServiceRoot::BagOfMessages, QStringList> DatabaseQueries::messageStateBags(const QSqlDatabase& db,
+                                                                               const Feed* feed) {
+  using Bag = ServiceRoot::BagOfMessages;
+  QStringList read_ids, unread_ids, starred_ids;
+  SqlQuery query(db);
+  query.prepare(QSL("SELECT custom_id, CASE WHEN is_read = 1 THEN 1 WHEN is_read = 0 THEN 0 ELSE -1 END, "
+                    "is_important = 1 FROM Messages WHERE feed = :feed;"));
+  query.bindValue(QSL(":feed"), feed->id());
+  query.exec();
+
+  while (query.next()) {
+    const QString custom_id = query.value(0).toString();
+    const int read_state = query.value(1).toInt();
+    if (read_state == 1) {
+      read_ids.append(custom_id);
+    }
+    else if (read_state == 0) {
+      unread_ids.append(custom_id);
+    }
+    if (query.value(2).toBool()) {
+      starred_ids.append(custom_id);
+    }
+  }
+
+  return {{Bag::Read, read_ids}, {Bag::Unread, unread_ids}, {Bag::Starred, starred_ids}};
+}
+
 QHash<QString, QStringList> DatabaseQueries::bagsOfMessages(const QSqlDatabase& db, const QList<Label*>& labels) {
   QHash<QString, QStringList> ids;
 

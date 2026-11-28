@@ -136,16 +136,9 @@ void FeedDownloader::updateFeeds(const QList<Feed*>& feeds) {
         // This account has activated intelligent downloading of messages.
         // Prepare bags.
         for (Feed* fd : std::as_const(fds)) {
-          QHash<ServiceRoot::BagOfMessages, QStringList> per_feed_states;
-
-          qApp->database()->worker()->read([&](const QSqlDatabase& db) {
-            per_feed_states.insert(ServiceRoot::BagOfMessages::Read,
-                                   DatabaseQueries::bagOfMessages(db, ServiceRoot::BagOfMessages::Read, fd));
-            per_feed_states.insert(ServiceRoot::BagOfMessages::Unread,
-                                   DatabaseQueries::bagOfMessages(db, ServiceRoot::BagOfMessages::Unread, fd));
-            per_feed_states.insert(ServiceRoot::BagOfMessages::Starred,
-                                   DatabaseQueries::bagOfMessages(db, ServiceRoot::BagOfMessages::Starred, fd));
-          });
+          const auto per_feed_states =
+            qApp->database()->worker()->read<QHash<ServiceRoot::BagOfMessages, QStringList>>(
+              [&](const QSqlDatabase& db) { return DatabaseQueries::messageStateBags(db, fd); });
 
           per_acc_states.insert(fd->customId(), per_feed_states);
 
@@ -789,15 +782,17 @@ QList<Feed*> FeedDownloader::scrambleFeedsWithSameHost(const QList<Feed*>& feeds
 
 QString FeedDownloadResults::overview(int how_many_feeds) const {
   QStringList result;
-  const int number_items_output = qMin(how_many_feeds, m_updatedFeeds.size());
+  int visible_feeds = 0;
 
-  int i = 0;
-
-  for (auto it = m_updatedFeeds.cbegin(); it != m_updatedFeeds.cend() && i < number_items_output; ++it, ++i) {
+  for (auto it = m_updatedFeeds.cbegin(); it != m_updatedFeeds.cend(); ++it) {
     Feed* fd = it.key();
     const QList<Message>& msgs = it.value();
 
     if (fd->isQuiet()) {
+      continue;
+    }
+
+    if (++visible_feeds > how_many_feeds) {
       continue;
     }
 
@@ -810,8 +805,8 @@ QString FeedDownloadResults::overview(int how_many_feeds) const {
 
   QString res_str = result.join(QSL("\n"));
 
-  if (m_updatedFeeds.size() > how_many_feeds) {
-    res_str += QObject::tr("\n\n+ %n other feeds.", nullptr, m_updatedFeeds.size() - how_many_feeds);
+  if (visible_feeds > how_many_feeds) {
+    res_str += QObject::tr("\n\n+ %n other feeds.", nullptr, visible_feeds - how_many_feeds);
   }
 
   return res_str;

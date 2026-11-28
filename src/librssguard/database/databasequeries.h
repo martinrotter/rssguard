@@ -129,6 +129,7 @@ class RSSGUARD_DLLSPEC DatabaseQueries {
     static int highestPrimaryIdFeeds(const QSqlDatabase& db);
     static int highestPrimaryIdLabels(const QSqlDatabase& db);
     static QStringList bagOfMessages(const QSqlDatabase& db, ServiceRoot::BagOfMessages bag, const Feed* feed);
+    static QHash<ServiceRoot::BagOfMessages, QStringList> messageStateBags(const QSqlDatabase& db, const Feed* feed);
     static QHash<QString, QStringList> bagsOfMessages(const QSqlDatabase& db, const QList<Label*>& labels);
 
     static QStringList customIdsOfMessagesFromLabels(const QSqlDatabase& db,

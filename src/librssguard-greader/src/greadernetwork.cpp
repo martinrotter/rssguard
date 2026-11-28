@@ -563,17 +563,14 @@ QList<Message> GreaderNetwork::itemContents(ServiceRoot* root,
   }
 
   QList<Message> msgs;
-  QList<QString> my_stream_ids(stream_ids);
+  const int batch =
+    (m_service == GreaderServiceRoot::Service::TheOldReader || m_service == GreaderServiceRoot::Service::FreshRss)
+      ? TOR_ITEM_CONTENTS_BATCH
+      : (m_service == GreaderServiceRoot::Service::Inoreader ? INO_ITEM_CONTENTS_BATCH
+                                                             : GREADER_API_ITEM_CONTENTS_BATCH);
 
-  while (!my_stream_ids.isEmpty()) {
-    int batch =
-      (m_service == GreaderServiceRoot::Service::TheOldReader || m_service == GreaderServiceRoot::Service::FreshRss)
-        ? TOR_ITEM_CONTENTS_BATCH
-        : (m_service == GreaderServiceRoot::Service::Inoreader ? INO_ITEM_CONTENTS_BATCH
-                                                               : GREADER_API_ITEM_CONTENTS_BATCH);
-    QList<QString> batch_ids = my_stream_ids.mid(0, batch);
-
-    my_stream_ids = my_stream_ids.mid(batch);
+  for (qsizetype offset = 0; offset < stream_ids.size(); offset += batch) {
+    const auto batch_ids = stream_ids.mid(offset, batch);
 
     do {
       QString full_url = generateFullUrl(Operations::ItemContents);
