@@ -188,18 +188,20 @@ void FeedDownloader::updateFeeds(const QList<Feed*>& feeds) {
   }
 }
 
-void FeedDownloader::clearFeedOverload(Feed* feed) {
+bool FeedDownloader::checkIfFeedOverloaded(Feed* feed) {
+  const QString hostname = QUrl(feed->source()).host();
   QMutexLocker lck(&m_mutexOverloadedHosts);
+  const auto retry_after = m_overloadedHosts.find(hostname);
 
-  m_overloadedHosts.remove(QUrl(feed->source()).host());
-}
+  if (retry_after == m_overloadedHosts.end()) {
+    return false;
+  }
+  if (retry_after->isValid() && *retry_after > QDateTime::currentDateTimeUtc()) {
+    return true;
+  }
 
-bool FeedDownloader::checkIfFeedOverloaded(Feed* feed) const {
-  QString hostname = QUrl(feed->source()).host();
-  QMutexLocker lck(&m_mutexOverloadedHosts);
-  QDateTime retry_after = m_overloadedHosts.value(hostname);
-
-  return retry_after.isValid() && retry_after > QDateTime::currentDateTimeUtc();
+  m_overloadedHosts.erase(retry_after);
+  return false;
 }
 
 FeedUpdateResult FeedDownloader::updateThreadedFeed(const FeedUpdateRequest& fd) {
@@ -308,8 +310,6 @@ bool FeedDownloader::updateOneFeed(ServiceRoot* acc,
     qDebugNN << LOGSEC_FEEDDOWNLOADER << "Downloaded" << NONQUOTE_W_SPACE(msgs.size()) << "messages for feed ID"
              << QUOTE_W_SPACE_COMMA(feed->customId()) << "operation took" << NONQUOTE_W_SPACE(tmr.nsecsElapsed() / 1000)
              << "microseconds.";
-
-    clearFeedOverload(feed);
 
     if (m_stopFetching) {
       return false;

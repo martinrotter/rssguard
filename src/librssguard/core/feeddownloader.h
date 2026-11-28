@@ -75,8 +75,7 @@ class FeedDownloader : public QObject {
     void updateProgress(const Feed* feed, int current, int total);
 
   private:
-    void clearFeedOverload(Feed* feed);
-    bool checkIfFeedOverloaded(Feed* feed) const;
+    bool checkIfFeedOverloaded(Feed* feed);
 
     void skipFeedUpdateWithError(ServiceRoot* acc, Feed* feed, const ApplicationException& ex);
     bool updateOneFeed(ServiceRoot* acc,
@@ -96,7 +95,7 @@ class FeedDownloader : public QObject {
     std::atomic<bool> m_stopFetching;
     QMutex m_mutexDb;
     QMutex m_mutexResults;
-    mutable QMutex m_mutexOverloadedHosts;
+    QMutex m_mutexOverloadedHosts;
     QHash<ServiceRoot*, std::exception_ptr> m_erroredAccounts;
     QList<FeedUpdateRequest> m_feeds = {};
     QFutureWatcher<FeedUpdateResult>* m_watcherLookup;

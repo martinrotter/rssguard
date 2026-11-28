@@ -360,17 +360,27 @@ QString AtomParser::feedAuthor() const {
 
 QString AtomParser::xmlMessageAuthor(const QDomElement& msg_element) const {
   QDomNodeList authors = msg_element.elementsByTagNameNS(m_atomNamespace, QSL("author"));
-  QStringList author_str;
+  QStringList entry_authors;
+  QStringList source_authors;
 
   for (int i = 0; i < authors.size(); i++) {
-    QDomNodeList names = authors.at(i).toElement().elementsByTagNameNS(m_atomNamespace, QSL("name"));
+    QDomElement author = authors.at(i).toElement();
+    QDomElement parent = author.parentNode().toElement();
+    bool from_entry = parent == msg_element;
+
+    if (!from_entry && (parent.localName() != QSL("source") || parent.namespaceURI() != m_atomNamespace ||
+                        parent.parentNode() != msg_element)) {
+      continue;
+    }
+
+    QDomNodeList names = author.elementsByTagNameNS(m_atomNamespace, QSL("name"));
 
     if (!names.isEmpty()) {
-      author_str.append(names.at(0).toElement().text());
+      (from_entry ? entry_authors : source_authors).append(names.at(0).toElement().text());
     }
   }
 
-  return author_str.join(QSL(", "));
+  return (entry_authors.isEmpty() ? source_authors : entry_authors).join(QSL(", "));
 }
 
 QString AtomParser::atomNamespace() const {

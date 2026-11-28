@@ -648,7 +648,10 @@ void TextBrowserViewer::displayDownloadedPage(const QUrl& url, const QByteArray&
       QTextDocument markdown_doc;
 
       markdown_doc.setMarkdown(QString::fromUtf8(data));
-      loadStaticHtml(markdown_doc.toHtml(), url);
+
+      if (loadStaticHtml(markdown_doc.toHtml(), url)) {
+        return;
+      }
     }
     // HTML handling - display.
     else if (content_type.contains(QSL("html"))) {

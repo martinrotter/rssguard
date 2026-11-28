@@ -325,6 +325,8 @@ class TestZoom : public QObject {
     void restoresAdjacentTextImageMetadata();
     void discoversTextImagesWithLegacyTagsAndDuplicates_data();
     void discoversTextImagesWithLegacyTagsAndDuplicates();
+    void finishesMarkdownLoadsAfterExternalImages_data();
+    void finishesMarkdownLoadsAfterExternalImages();
     void preservesTextImageZoomDuringDelayedDownloads();
     void preservesTextImageZoomDuringDelayedDownloads_data();
     void respectsHighDpiImageResources();
@@ -816,6 +818,57 @@ void TestZoom::discoversTextImagesWithLegacyTagsAndDuplicates() {
   QCOMPARE(requested.size(), 2);
   QCOMPARE(progressed.size(), 4);
   QCOMPARE(progressed.at(1).constFirst().toInt(), 50);
+}
+
+void TestZoom::finishesMarkdownLoadsAfterExternalImages_data() {
+  QTest::addColumn<bool>("with_image");
+  QTest::newRow("without-image") << false;
+  QTest::newRow("external-image") << true;
+}
+
+void TestZoom::finishesMarkdownLoadsAfterExternalImages() {
+  auto browser = createBrowser();
+  auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+  if (text == nullptr) {
+    QSKIP("Markdown rendering through QTextBrowser is tested in the text variant.");
+  }
+  QFETCH(bool, with_image);
+  text->setLoadExternalResources(true);
+
+  QTcpServer server;
+  QSignalSpy requested(&server, &QTcpServer::newConnection);
+  QByteArray markdown = "# Markdown preview\n";
+  if (with_image) {
+    QImage image(8, 8, QImage::Format_RGB32);
+    image.fill(Qt::green);
+    QByteArray png;
+    QBuffer buffer(&png);
+    QVERIFY(buffer.open(QIODevice::WriteOnly));
+    QVERIFY(image.save(&buffer, "PNG"));
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+    serveDelayedImage(server, png);
+    markdown += "\n![Preview](http://127.0.0.1:" + QByteArray::number(server.serverPort()) + "/image.png)\n";
+  }
+  QTemporaryDir directory;
+  QVERIFY(directory.isValid());
+  QFile page(directory.filePath(QSL("article.md")));
+  QVERIFY(page.open(QIODevice::WriteOnly));
+  QCOMPARE(page.write(markdown), qint64(markdown.size()));
+  page.close();
+
+  QSignalSpy loaded(text, SIGNAL(loadingFinished(bool)));
+  QVERIFY(loaded.isValid());
+  browser->loadUrl(QUrl::fromLocalFile(page.fileName()));
+  const auto immediate_completions = loaded.size();
+
+  QVERIFY(text->plainText().startsWith(QSL("Markdown preview")));
+  if (with_image) {
+    QVERIFY(loaded.wait(10000));
+    QCOMPARE(requested.size(), 1);
+  }
+  QCOMPARE(immediate_completions, with_image ? 0 : 1);
+  QCOMPARE(loaded.size(), 1);
+  QVERIFY(loaded.constFirst().constFirst().toBool());
 }
 
 void TestZoom::preservesTextImageZoomDuringDelayedDownloads_data() {
