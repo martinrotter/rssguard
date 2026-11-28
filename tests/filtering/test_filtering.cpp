@@ -3,6 +3,7 @@
 #include "database/databasefactory.h"
 #include "database/databasequeries.h"
 #include "database/databaseworker.h"
+#include "exceptions/filteringexception.h"
 #include "filtering/filteringsystem.h"
 #include "miscellaneous/applicationpaths.h"
 #include "miscellaneous/localization.h"
@@ -61,6 +62,8 @@ class TestFiltering : public QObject {
     void initTestCase();
     void init();
     void cleanupTestCase();
+    void filterActionRequiresAnExactNumber_data();
+    void filterActionRequiresAnExactNumber();
     void ordinaryWritesDoNotRequestOverwrite();
     void overwriteSurvivesChainAndCanBeCancelled();
     void detachedLookupCannotOverwriteIncomingArticle();
@@ -154,6 +157,37 @@ std::unique_ptr<FilteringSystem> TestFiltering::system(FilteringSystem::Fitering
                                            nullptr,
                                            &m_localization,
                                            nullptr);
+}
+
+void TestFiltering::filterActionRequiresAnExactNumber_data() {
+  using Action = FilterMessage::FilteringAction;
+  QTest::addColumn<QString>("expression");
+  QTest::addColumn<int>("expected");
+  QTest::newRow("accept") << QSL("1") << int(Action::Accept);
+  QTest::newRow("ignore") << QSL("2") << int(Action::Ignore);
+  QTest::newRow("purge") << QSL("4") << int(Action::Purge);
+  QTest::newRow("fraction") << QSL("4.5") << -1;
+  QTest::newRow("positive-wrap") << QSL("4294967300") << -1;
+  QTest::newRow("negative-wrap") << QSL("-4294967292") << -1;
+  QTest::newRow("numeric-string") << QSL("'4'") << -1;
+}
+
+void TestFiltering::filterActionRequiresAnExactNumber() {
+  QFETCH(QString, expression);
+  QFETCH(int, expected);
+  Message incoming = message(QSL("filter-action"));
+  auto filtering = system(FilteringSystem::FiteringUseCase::ExistingArticles);
+  filtering->setMessage(&incoming);
+  MessageFilter filter;
+  filter.setName(QSL("Test action"));
+  filter.setScript(QSL("function filterMessage() { return %1; }").arg(expression));
+
+  if (expected < 0) {
+    QVERIFY_EXCEPTION_THROWN(filtering->filterMessage(filter), FilteringException);
+  }
+  else {
+    QCOMPARE(int(filtering->filterMessage(filter)), expected);
+  }
 }
 
 void TestFiltering::ordinaryWritesDoNotRequestOverwrite() {

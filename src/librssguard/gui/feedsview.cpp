@@ -875,23 +875,25 @@ void FeedsView::searchItems(SearchLineEdit::SearchMode mode,
                             const QString& phrase) {
   qDebugNN << LOGSEC_GUI << "Running search of feeds with pattern" << QUOTE_W_SPACE_DOT(phrase);
 
+  QString pattern;
   switch (mode) {
     case SearchLineEdit::SearchMode::Wildcard:
-      m_proxyModel->setFilterRegularExpression(
-        phrase.isEmpty() ? QString() : QRegularExpression::wildcardToRegularExpression(phrase));
+      pattern = phrase.isEmpty() ? QString() : QRegularExpression::wildcardToRegularExpression(phrase);
       break;
 
     case SearchLineEdit::SearchMode::RegularExpression:
-      m_proxyModel->setFilterRegularExpression(QRegularExpression(phrase));
+      pattern = phrase;
       break;
 
     case SearchLineEdit::SearchMode::FixedString:
     default:
-      m_proxyModel->setFilterRegularExpression(QRegularExpression::escape(phrase));
+      pattern = QRegularExpression::escape(phrase);
       break;
   }
 
-  m_proxyModel->setFilterCaseSensitivity(sensitivity);
+  const auto options = sensitivity == Qt::CaseInsensitive ? QRegularExpression::CaseInsensitiveOption
+                                                          : QRegularExpression::NoPatternOption;
+  m_proxyModel->setFilterRegularExpression(QRegularExpression(pattern, options));
 
   BaseToolBar::SearchFields where_search = BaseToolBar::SearchFields(custom_criteria);
 

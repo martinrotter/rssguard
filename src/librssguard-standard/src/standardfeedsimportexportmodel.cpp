@@ -347,6 +347,9 @@ void FeedsImportExportModel::fillFeedFromFeedLookupData(StandardFeed* feed, cons
     else if (feed_type == QL1S("MEDIAWIKI")) {
       feed->setType(StandardFeed::Type::MediaWiki);
     }
+    else if (feed_type == QL1S("SITEMAP")) {
+      feed->setType(StandardFeed::Type::Sitemap);
+    }
     else if (feed_type == QL1S("ATOM")) {
       feed->setType(StandardFeed::Type::Atom10);
     }

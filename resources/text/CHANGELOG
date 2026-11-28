@@ -58,6 +58,9 @@ Fixed:
 * Fixed a startup issue for saved Feedly, Google Calendar, Gmail, Google Reader, Nextcloud, and Tiny Tiny RSS accounts that could affect menu actions and Google Calendar reminders.
 * Large iCalendar feeds take less time to read event details.
 * The text article viewer skips image checks on text-only pages and handles pages with many images faster.
+* Case-insensitive feed searches do less work and keep matching feeds visible while the list updates.
+* Importing an OPML export keeps sitemap feeds as sitemaps.
+* Article filters reject invalid action numbers that could be mistaken for an action such as permanent deletion.
 
 5.3.0
 -----

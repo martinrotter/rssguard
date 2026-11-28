@@ -100,6 +100,8 @@ class TestFilterMatchMode : public QObject {
     void feedsMatchAnyAndAll();
     void pinnedFeedOrdering();
     void feedTextSearchIntersectsWithBothModes();
+    void feedTextSearchAppliesSensitivityOnce_data();
+    void feedTextSearchAppliesSensitivityOnce();
     void clearingWildcardSearchRestoresMatchingFeeds();
     void everywhereSearchOnlyBuildsTooltipsWhenNeeded();
     void foldersAndSelectedFeedRemainVisible();
@@ -409,6 +411,41 @@ void TestFilterMatchMode::feedTextSearchIntersectsWithBothModes() {
   trigger(toolbar, QSL("feedlist_no_filtering"));
   QVERIFY(visible(m_enabledRead));
   QVERIFY(!visible(m_enabledUnread));
+}
+
+void TestFilterMatchMode::feedTextSearchAppliesSensitivityOnce_data() {
+  QTest::addColumn<int>("search_mode");
+  QTest::addColumn<QString>("phrase");
+  QTest::newRow("fixed") << int(SearchLineEdit::SearchMode::FixedString) << QSL("enabled read");
+  QTest::newRow("wildcard") << int(SearchLineEdit::SearchMode::Wildcard) << QSL("enabled rea?");
+  QTest::newRow("regular-expression") << int(SearchLineEdit::SearchMode::RegularExpression) << QSL("^enabled rea[d]$");
+}
+
+void TestFilterMatchMode::feedTextSearchAppliesSensitivityOnce() {
+  QFETCH(int, search_mode);
+  QFETCH(QString, phrase);
+  auto* feeds = viewer()->feedsView();
+  const auto mode = SearchLineEdit::SearchMode(search_mode);
+  const int criteria = int(BaseToolBar::SearchFields::SearchTitleOnly);
+
+  feeds->searchItems(mode, Qt::CaseSensitive, criteria, phrase);
+  QVERIFY(!visible(m_enabledRead));
+  feeds->searchItems(mode, Qt::CaseInsensitive, criteria, phrase);
+  QVERIFY(visible(m_enabledRead));
+  QVERIFY(!visible(m_enabledUnread));
+
+  QSignalSpy removed(feeds->model(), &QAbstractItemModel::rowsRemoved);
+  QSignalSpy inserted(feeds->model(), &QAbstractItemModel::rowsInserted);
+  QVERIFY(removed.isValid());
+  QVERIFY(inserted.isValid());
+  feeds->searchItems(mode, Qt::CaseInsensitive, criteria, phrase);
+  QCOMPARE(removed.size(), 0);
+  QCOMPARE(inserted.size(), 0);
+  QVERIFY(visible(m_enabledRead));
+
+  feeds->searchItems(mode, Qt::CaseInsensitive, criteria, {});
+  QVERIFY(visible(m_enabledRead));
+  QVERIFY(visible(m_enabledUnread));
 }
 
 void TestFilterMatchMode::clearingWildcardSearchRestoresMatchingFeeds() {

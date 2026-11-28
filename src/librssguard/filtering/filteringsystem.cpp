@@ -119,19 +119,17 @@ FilterMessage::FilteringAction FilteringSystem::filterMessage(const MessageFilte
     throw FilteringException(filter_output);
   }
 
-  const int action = filter_output.toInt();
-
-  if (!filter_output.isNumber() ||
-      (action != int(FilterMessage::FilteringAction::Accept) && action != int(FilterMessage::FilteringAction::Ignore) &&
-       action != int(FilterMessage::FilteringAction::Purge))) {
-    QJSValue error =
-      m_engine.newErrorObject(QJSValue::TypeError,
-                              tr("article filter '%1' must return valid FilteringAction value.").arg(filter.name()));
-
-    throw FilteringException(error);
+  if (filter_output.isNumber()) {
+    const double action = filter_output.toNumber();
+    if (action == int(FilterMessage::FilteringAction::Accept) || action == int(FilterMessage::FilteringAction::Ignore) ||
+        action == int(FilterMessage::FilteringAction::Purge)) {
+      return FilterMessage::FilteringAction(int(action));
+    }
   }
 
-  return FilterMessage::FilteringAction(action);
+  QJSValue error = m_engine.newErrorObject(
+    QJSValue::TypeError, tr("article filter '%1' must return valid FilteringAction value.").arg(filter.name()));
+  throw FilteringException(error);
 }
 
 const QList<FilteringSystem::DuplicateCandidate>& FilteringSystem::duplicateCandidates(FilterMessage::DuplicityCheck
