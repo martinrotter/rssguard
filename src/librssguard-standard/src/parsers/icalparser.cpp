@@ -224,7 +224,7 @@ void Icalendar::processComponentTimezone(const QString& body) {
 }
 
 QVariantMap Icalendar::tokenizeBody(const QString& body) const {
-  static QRegularExpression regex("^(?=[A-Z-]+(?:;[A-Z-]+=[A-Z-\\/]+)?:)",
+  static QRegularExpression regex("^(?=[A-Z-]+(?:;[A-Z-]+=[A-Z0-9_+./-]+)?:)",
                                   QRegularExpression::PatternOption::MultilineOption |
                                     QRegularExpression::PatternOption::CaseInsensitiveOption);
   static const QRegularExpression line_break(QSL("\\r?\\n\\s?"));

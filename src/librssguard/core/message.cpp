@@ -218,8 +218,15 @@ Message Message::fromSqlQuery(const SqlQuery& record, const QHash<QString, Label
   message.m_accountId = record.value(MSG_DB_ACCOUNT_ID_INDEX).toInt();
   message.m_customId = record.value(MSG_DB_CUSTOM_ID_INDEX).toString();
   message.m_customData = record.value(MSG_DB_CUSTOM_DATA_INDEX).toString();
-  message.m_assignedLabels =
-    decodeLabelCustomIds(labels, record.value(MSG_DB_LABELS_IDS).toString().split(',', SPLIT_BEHAVIOR::SkipEmptyParts));
+  if (!labels.isEmpty()) {
+    auto custom_ids = record.value(MSG_DB_LABELS_IDS).toString().split(QL1C(','), SPLIT_BEHAVIOR::SkipEmptyParts);
+    for (auto& custom_id : custom_ids) {
+      if (custom_id.contains(QL1C('%'))) {
+        custom_id.replace(QL1S("%2C"), QL1S(",")).replace(QL1S("%25"), QL1S("%"));
+      }
+    }
+    message.m_assignedLabels = decodeLabelCustomIds(labels, custom_ids);
+  }
 
   return message;
 }

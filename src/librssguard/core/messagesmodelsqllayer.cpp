@@ -30,7 +30,8 @@ MessagesModelSqlLayer::MessagesModelSqlLayer() : m_filter(QSL(DEFAULT_SQL_MESSAG
   m_orderByNames.append(QSL("Messages.account_id"));
   m_orderByNames.append(QSL("Messages.custom_id"));
   m_orderByNames.append(QSL("Messages.custom_data"));
-  m_orderByNames.append(QSL("msg_labels"));
+  // Restore the original label IDs for sorting, including commas inside IDs.
+  m_orderByNames.append(QSL("REPLACE(REPLACE(msg_labels, '%2C', ','), '%25', '%')"));
 }
 
 void MessagesModelSqlLayer::addSortState(int column, Qt::SortOrder order, bool ignore_multicolumn_sorting) {
