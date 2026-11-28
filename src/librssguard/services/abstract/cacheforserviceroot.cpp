@@ -5,6 +5,8 @@
 #include "miscellaneous/application.h"
 #include "services/abstract/label.h"
 
+#include <algorithm>
+
 #include <QDir>
 #include <QSet>
 
@@ -69,20 +71,26 @@ void CacheForServiceRoot::addMessageStatesToCache(const QList<Message>& ids_of_m
   // Store changes, they will be sent to server later.
   list_act.append(ids_of_messages);
 
-#if QT_VERSION >= 0x050E00 // Qt >= 5.14.0
-  QSet<Message> set_act(list_act.begin(), list_act.end());
-  QSet<Message> set_other(list_other.begin(), list_other.end());
-#else
-  QSet<Message> set_act = list_act.toSet();
-  QSet<Message> set_other = list_other.toSet();
-#endif
+  QSet<QPair<int, QPair<QString, int>>> queued_articles;
+  queued_articles.reserve(list_act.size() + list_other.size());
 
-  // Now, we want to remove all IDS from list_other, which are contained in list.
-  set_other -= set_act;
-  list_act.clear();
-  list_act.append(set_act.values());
-  list_other.clear();
-  list_other.append(set_other.values());
+  const auto already_queued = [&queued_articles](const Message& message) {
+    const bool has_remote_id = !message.m_customId.isEmpty();
+    if (!has_remote_id && message.m_id <= 0) {
+      return false;
+    }
+
+    // Articles from a filter can get a local ID after their state is queued.
+    const auto key = qMakePair(message.m_accountId, qMakePair(message.m_customId, has_remote_id ? 0 : message.m_id));
+    if (queued_articles.contains(key)) {
+      return true;
+    }
+    queued_articles.insert(key);
+    return false;
+  };
+
+  list_act.erase(std::remove_if(list_act.begin(), list_act.end(), already_queued), list_act.end());
+  list_other.erase(std::remove_if(list_other.begin(), list_other.end(), already_queued), list_other.end());
 
   saveCacheToFile();
 }

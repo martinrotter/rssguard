@@ -498,8 +498,9 @@ void WebViewer::processContextMenu(QMenu* specific_menu, QContextMenuEvent* even
   }
 
   // Enable/disable.
-  m_actionPrint->setEnabled(!html().simplified().isEmpty());
-  m_actionSaveHtml->setEnabled(!html().simplified().isEmpty());
+  const bool has_html = !html().trimmed().isEmpty();
+  m_actionPrint->setEnabled(has_html);
+  m_actionSaveHtml->setEnabled(has_html);
   m_actionOpenNewTab->setEnabled(m_contextMenuData.m_linkUrl.isValid());
   m_actionOpenExternalBrowser->setEnabled(m_contextMenuData.m_linkUrl.isValid());
   m_actionDownloadLink->setEnabled(m_contextMenuData.m_linkUrl.isValid());

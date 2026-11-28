@@ -79,6 +79,9 @@ Fixed:
 * iCalendar feeds look up event details faster, especially when optional fields are missing.
 * Closing an article link menu frees the placeholder shown when no external tools are set up.
 * Loading more unread articles keeps the full list when a selected article stays visible after being marked read.
+* The article viewer's right-click menu opens faster on long articles.
+* The Updated date option recognizes modification dates in RSS feeds that use Dublin Core metadata.
+* Sync keeps the latest star or unstar change for newly downloaded articles.
 
 5.3.0
 -----

@@ -324,7 +324,20 @@ QDateTime RssParser::xmlMessageDateCreated(const QDomElement& msg_element) {
     published = msg_element.namedItem(QSL("date")).toElement().text();
   }
 
-  QString updated = msg_element.namedItem(QSL("dc:modified")).toElement().text();
+  QString updated;
+
+  if (articleDateMode() == StandardFeed::ArticleDateTimeBehavior::Updated || published.trimmed().isEmpty()) {
+    updated = msg_element.namedItem(QSL("dc:modified")).toElement().text();
+
+    if (updated.trimmed().isEmpty()) {
+      for (QDomElement child = msg_element.firstChildElement(); !child.isNull(); child = child.nextSiblingElement()) {
+        if (child.localName() == QSL("modified") && child.namespaceURI() == QSL("http://purl.org/dc/terms/")) {
+          updated = child.text();
+          break;
+        }
+      }
+    }
+  }
 
   return decideArticleDate(published, updated);
 }
