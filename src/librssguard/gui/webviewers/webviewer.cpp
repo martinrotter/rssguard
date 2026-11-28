@@ -474,11 +474,8 @@ void WebViewer::processContextMenu(QMenu* specific_menu, QContextMenuEvent* even
     }
 
     if (menu_ext_tools->actions().isEmpty()) {
-      QAction* act_not_tools =
-        new QAction(qApp->icons()->fromTheme(QSL("dialog-information")), QObject::tr("No external tools activated"));
-
-      act_not_tools->setEnabled(false);
-      menu_ext_tools->addAction(act_not_tools);
+      menu_ext_tools->addAction(qApp->icons()->fromTheme(QSL("dialog-information")),
+                                QObject::tr("No external tools activated"))->setEnabled(false);
     }
 
     specific_menu->addMenu(menu_ext_tools);

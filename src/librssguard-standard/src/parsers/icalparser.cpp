@@ -10,7 +10,6 @@
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/settings.h>
 #include <librssguard/miscellaneous/textfactory.h>
-#include <qtlinq/qtlinq.h>
 
 IcalParser::IcalParser(const QString& data)
   : FeedParser(data, DataType::Other), m_iCalendar(Icalendar(m_data.toUtf8())) {}
@@ -272,26 +271,23 @@ QVariant IcalendarComponent::getPropertyValue(const QString& property_name) cons
 }
 
 QVariant IcalendarComponent::getPropertyValue(const QString& property_name, QString& property_modifier) const {
-  if (m_properties.contains(property_name)) {
-    return m_properties.value(property_name);
+  const auto exact = m_properties.constFind(property_name);
+
+  if (exact != m_properties.cend()) {
+    return exact.value();
   }
 
-  QStringList keys = m_properties.keys();
-  auto linq = qlinq::from(keys);
-  QString found_key = linq
-                        .firstOrDefault([&](const QString& ky) {
-                          int index_sep = ky.indexOf(';');
-                          bool res = ky.startsWith(property_name) && index_sep == property_name.size();
+  if (!property_name.contains(QL1C(';'))) {
+    const QString prefix = property_name + QL1C(';');
+    const auto modified = m_properties.lowerBound(prefix);
 
-                          if (res) {
-                            property_modifier = ky.mid(index_sep + 1);
-                          }
+    if (modified != m_properties.cend() && modified.key().startsWith(prefix)) {
+      property_modifier = modified.key().mid(prefix.size());
+      return modified.value();
+    }
+  }
 
-                          return res;
-                        })
-                        .value_or(QString());
-
-  return m_properties.value(found_key);
+  return m_properties.value(QString());
 }
 
 QDateTime IcalendarComponent::fixupDate(QDateTime dat,

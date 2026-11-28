@@ -163,6 +163,7 @@ class MessagesModel : public QAbstractTableModel, public MessagesModelSqlLayer {
     QList<QIcon> m_scoreIcons;
     MessageUnreadIcon m_unreadIconType;
     int m_additionalArticleId;
+    int m_pagedAdditionalArticleId = 0;
     bool m_lazyLoading;
     bool m_showFeedIconInFeedColumn;
 };

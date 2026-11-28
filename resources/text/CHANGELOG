@@ -76,6 +76,9 @@ Fixed:
 * The text viewer waits for a Markdown page's images before marking the page as loaded.
 * Feed refreshes honor a site's requested wait even when another request to the same site succeeds.
 * Atom articles use the article's authors when listed, with source and feed authors as fallbacks.
+* iCalendar feeds look up event details faster, especially when optional fields are missing.
+* Closing an article link menu frees the placeholder shown when no external tools are set up.
+* Loading more unread articles keeps the full list when a selected article stays visible after being marked read.
 
 5.3.0
 -----

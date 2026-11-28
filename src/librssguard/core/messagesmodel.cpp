@@ -182,7 +182,7 @@ void MessagesModel::fetchMoreArticles(int batch_size) {
     QElapsedTimer tmr;
     tmr.start();
 
-    auto more_messages = fetchMessages(m_hashedLabels, batch_size, m_messages.size());
+    auto more_messages = fetchMessages(m_hashedLabels, batch_size, m_messages.size(), m_pagedAdditionalArticleId);
 
     m_canFetchMoreArticles = batch_size > 0 && more_messages.size() >= batch_size;
 
@@ -238,12 +238,14 @@ void MessagesModel::fetchInitialArticles(int batch_size) {
 
   beginResetModel();
   m_canFetchMoreArticles = false;
+  m_pagedAdditionalArticleId = 0;
   m_messages.clear();
   time_clear = tmr.elapsed();
   tmr.restart();
 
   try {
-    m_messages = fetchMessages(m_hashedLabels, m_lazyLoading ? batch_size : 0, 0, m_additionalArticleId);
+    const int additional_article_id = m_additionalArticleId;
+    m_messages = fetchMessages(m_hashedLabels, m_lazyLoading ? batch_size : 0, 0, additional_article_id);
     m_canFetchMoreArticles = m_lazyLoading && batch_size > 0 && m_messages.size() >= batch_size;
 
     time_fetch = tmr.elapsed();
@@ -254,6 +256,8 @@ void MessagesModel::fetchInitialArticles(int batch_size) {
       fillComputedMessageData(&msg);
     }
 
+    // Later offsets must count the same selected article even if selection changes.
+    m_pagedAdditionalArticleId = additional_article_id;
     time_fill = tmr.elapsed();
     tmr.restart();
   }

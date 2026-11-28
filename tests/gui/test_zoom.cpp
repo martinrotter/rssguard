@@ -24,6 +24,7 @@
 
 #include <QAbstractTextDocumentLayout>
 #include <QBuffer>
+#include <QContextMenuEvent>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QEventLoop>
@@ -32,9 +33,11 @@
 #include <QHostAddress>
 #include <QImage>
 #include <QKeyEvent>
+#include <QMenu>
 #include <QPageSize>
 #include <QPainter>
 #include <QPdfWriter>
+#include <QPointer>
 #include <QProcess>
 #include <QRegularExpression>
 #include <QScrollBar>
@@ -318,6 +321,7 @@ class TestZoom : public QObject {
     void validatesStoredPreference();
     void observesEngineZoomChanges();
     void preservesImageAttributesInSharedLimiter();
+    void ownsArticleLinkMenuPlaceholder();
     void preservesDistinctImageLimitsForRepeatedResources();
     void zoomsAndCapsTextImages_data();
     void zoomsAndCapsTextImages();
@@ -598,6 +602,34 @@ void TestZoom::preservesImageAttributesInSharedLimiter() {
   QVERIFY(browser->viewer()->imageCssMaxHeight(0).isEmpty());
   qApp->settings()->setValue(GROUP(Messages), Messages::LimitArticleImagesHeight, 0);
   QCOMPARE(browser->viewer()->convertToHtmlWithLimitedImages(html), html);
+}
+
+void TestZoom::ownsArticleLinkMenuPlaceholder() {
+  auto browser = createBrowser();
+  auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+  if (text == nullptr) {
+    QSKIP("QTextBrowser supplies the link position for the shared article context menu.");
+  }
+
+  browser->setHtml(QSL("<p><a href='https://example.test/article'>Article link</a></p>"));
+  QTextCursor link_cursor(text->document());
+  link_cursor.setPosition(1);
+  const QPoint link_position = text->cursorRect(link_cursor).center();
+  QVERIFY(!text->anchorAt(link_position).isEmpty());
+  QContextMenuEvent event(QContextMenuEvent::Mouse, link_position, text->viewport()->mapToGlobal(link_position));
+
+  QPointer<QAction> placeholder;
+  {
+    QMenu menu;
+    browser->viewer()->processContextMenu(&menu, &event);
+    const auto submenus = menu.findChildren<QMenu*>(QString(), Qt::FindDirectChildrenOnly);
+    QCOMPARE(submenus.size(), 1);
+    const auto tools = submenus.constFirst()->actions();
+    QCOMPARE(tools.size(), 1);
+    placeholder = tools.constFirst();
+    QVERIFY(!placeholder->isEnabled());
+  }
+  QVERIFY(placeholder.isNull());
 }
 
 void TestZoom::preservesDistinctImageLimitsForRepeatedResources() {
