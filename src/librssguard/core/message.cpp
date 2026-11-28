@@ -180,7 +180,7 @@ void Message::sanitize(const Feed* feed, bool fix_future_datetimes) {
   if (m_url.startsWith(QL1S("//"))) {
     m_url = QSL(URI_SCHEME_HTTPS) + m_url.mid(2);
   }
-  else if (feed != nullptr && QUrl(m_url).isRelative()) {
+  else if (feed != nullptr && !m_url.isEmpty() && QUrl(m_url).isRelative()) {
     QUrl feed_url(feed->source());
 
     if (feed_url.isValid()) {

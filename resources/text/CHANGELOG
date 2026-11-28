@@ -82,6 +82,9 @@ Fixed:
 * The article viewer's right-click menu opens faster on long articles.
 * The Updated date option recognizes modification dates in RSS feeds that use Dublin Core metadata.
 * Sync keeps the latest star or unstar change for newly downloaded articles.
+* Articles without a link show their saved content when "Open articles directly" is enabled.
+* Links with a full address now open from articles that have no address of their own.
+* Discover Feeds checks for duplicate addresses faster when it finds many feeds.
 
 5.3.0
 -----

@@ -381,11 +381,15 @@ void WebBrowser::onLinkMouseHighlighted(const QUrl& url) {
 }
 
 void WebBrowser::onLinkMouseClicked(const QUrl& url, LinkNavigationHints hints) {
-  QUrl next_url = m_webView->url();
+  QUrl next_url = url;
+  const QUrl base_url = m_webView->url();
 
   // Resolve URL just to be sure.
-  if (next_url.isValid()) {
-    next_url = next_url.resolved(url);
+  if (base_url.isValid()) {
+    next_url = base_url.resolved(url);
+  }
+  else if (url.isRelative()) {
+    return;
   }
 
   if (Globals::hasFlag(hints, WebViewer::LinkNavigationHints::ForceOpenInternal) ||

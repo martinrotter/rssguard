@@ -37,6 +37,8 @@
 #include <QSortFilterProxyModel>
 #include <QtConcurrentMap>
 
+#include <memory>
+
 FormDiscoverFeeds::FormDiscoverFeeds(ServiceRoot* service_root,
                                      RootItem* parent_to_select,
                                      const QString& url,
@@ -612,13 +614,14 @@ void FormDiscoverFeeds::startDiscoveringFeeds(const QHash<QUrl, QList<DocumentWi
   };
 
   std::function<QList<StandardFeed*>(QList<StandardFeed*>&, const QList<StandardFeed*>&)> reducer =
-    [=](QList<StandardFeed*>& res, const QList<StandardFeed*>& interm) -> QList<StandardFeed*> {
+    [seen_source_keys = std::make_shared<QSet<QString>>()](QList<StandardFeed*>& res,
+                                                          const QList<StandardFeed*>& interm) -> QList<StandardFeed*> {
     for (StandardFeed* new_fd : interm) {
       const QString key = FeedParser::discoverySourceKey(new_fd->source(), new_fd->sourceType());
+      const auto previous_count = seen_source_keys->size();
+      seen_source_keys->insert(key);
 
-      if (!std::any_of(res.cbegin(), res.cend(), [=](const StandardFeed* fd) {
-            return FeedParser::discoverySourceKey(fd->source(), fd->sourceType()) == key;
-          })) {
+      if (seen_source_keys->size() != previous_count) {
         res.append(new_fd);
       }
       else {
@@ -629,11 +632,13 @@ void FormDiscoverFeeds::startDiscoveringFeeds(const QHash<QUrl, QList<DocumentWi
     return res;
   };
 
+  const auto reduce_options = QtConcurrent::UnorderedReduce | QtConcurrent::SequentialReduce;
+
 #if QT_VERSION_MAJOR == 5
-  QFuture<QList<StandardFeed*>> fut = QtConcurrent::mappedReduced<QList<StandardFeed*>>(tasks, func, reducer);
+  QFuture<QList<StandardFeed*>> fut = QtConcurrent::mappedReduced<QList<StandardFeed*>>(tasks, func, reducer, reduce_options);
 #else
   QFuture<QList<StandardFeed*>> fut =
-    QtConcurrent::mappedReduced<QList<StandardFeed*>>(qApp->workHorsePool(), tasks, func, reducer);
+    QtConcurrent::mappedReduced<QList<StandardFeed*>>(qApp->workHorsePool(), tasks, func, reducer, reduce_options);
 #endif
 
   m_ui.m_pbDiscovery->setMaximum(tasks.size());

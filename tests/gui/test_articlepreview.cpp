@@ -17,6 +17,7 @@
 #include <QAction>
 #include <QBuffer>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QPointer>
 #include <QSettings>
@@ -112,6 +113,8 @@ class TestArticlePreview : public QObject {
     void delayedTabClosesWhenFeedIsRemoved();
     void textSearchWrapsBackward();
     void linklessArticleUsesMatchingFeedBaseUrl();
+    void followsArticlePreviewLinks_data();
+    void followsArticlePreviewLinks();
     void embeddedPreviewAfterClear_data();
     void embeddedPreviewAfterClear();
     void embeddedPreviewDoesNotRevealBackgroundTab();
@@ -276,6 +279,68 @@ void TestArticlePreview::linklessArticleUsesMatchingFeedBaseUrl() {
   viewer.loadMessage(message, &account, nullptr);
   QVERIFY(viewer.url().isEmpty());
   QVERIFY(viewer.plainText().contains(QSL("Article preview regression test.")));
+}
+
+void TestArticlePreview::followsArticlePreviewLinks_data() {
+  QTest::addColumn<bool>("absolute_link");
+  QTest::addColumn<bool>("has_base");
+
+  QTest::newRow("absolute-no-base") << true << false;
+  QTest::newRow("relative-with-base") << false << true;
+  QTest::newRow("relative-no-base") << false << false;
+}
+
+void TestArticlePreview::followsArticlePreviewLinks() {
+  QFETCH(bool, absolute_link);
+  QFETCH(bool, has_base);
+
+  QTemporaryDir directory;
+  QVERIFY(directory.isValid());
+  QFile destination_file(directory.filePath(QSL("destination.html")));
+  QVERIFY(destination_file.open(QIODevice::WriteOnly));
+  const QByteArray destination_html = "<p>Clicked destination</p>";
+  QCOMPARE(destination_file.write(destination_html), qint64(destination_html.size()));
+  destination_file.close();
+  const QUrl destination = QUrl::fromLocalFile(destination_file.fileName());
+  const QUrl base = has_base ? QUrl::fromLocalFile(directory.filePath(QSL("article.html"))) : QUrl();
+
+  TestServiceRoot account;
+  auto* feed = new Feed(&account);
+  feed->setId(42);
+  feed->setSource(directory.filePath(QSL("feed.xml")));
+  account.appendChild(feed);
+  auto article = m_message;
+  article.m_feedId = feed->id();
+  article.m_url = base.toString();
+  const QString target = absolute_link ? destination.toString(QUrl::FullyEncoded) : QSL("destination.html");
+  article.m_contents = QSL("<p><a href=\"%1\">Preview target</a></p>").arg(target);
+
+  WebBrowser browser;
+  auto* text = dynamic_cast<TextBrowserViewer*>(browser.viewer());
+  if (text == nullptr) {
+    QSKIP("The link click uses the QTextBrowser article viewer.");
+  }
+  browser.resize(600, 400);
+  browser.show();
+  browser.loadMessage(article, &account, feed);
+  QCOMPARE(text->url(), base);
+  auto link = text->document()->find(QSL("Preview target"));
+  QVERIFY(!link.isNull());
+  link.setPosition(link.selectionStart() + 1);
+  const QPoint position = text->cursorRect(link).center();
+  QVERIFY(!text->anchorAt(position).isEmpty());
+
+  QSignalSpy clicked(text, &QTextBrowser::anchorClicked);
+  QTest::mouseClick(text->viewport(), Qt::LeftButton, Qt::NoModifier, position);
+  QCOMPARE(clicked.size(), 1);
+  if (absolute_link || has_base) {
+    QCOMPARE(text->url(), destination);
+    QVERIFY(text->plainText().contains(QSL("Clicked destination")));
+  }
+  else {
+    QCOMPARE(text->url(), base);
+    QVERIFY(text->plainText().contains(QSL("Preview target")));
+  }
 }
 
 void TestArticlePreview::embeddedPreviewAfterClear_data() {
