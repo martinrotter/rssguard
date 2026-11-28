@@ -130,7 +130,7 @@ QList<GuessedFeedWithIcons> AtomParser::discoverFeeds(ServiceRoot* root,
   }
 
   // 3.
-  my_url = url.toString(QUrl::UrlFormattingOption::StripTrailingSlash) + QSL("/feed");
+  my_url = discoveryUrlWithSuffix(url, QSL("/feed"));
   res = NetworkFactory::performNetworkOperation(my_url,
                                                 timeout,
                                                 {},
@@ -157,7 +157,7 @@ QList<GuessedFeedWithIcons> AtomParser::discoverFeeds(ServiceRoot* root,
   }
 
   // 4.
-  my_url = url.toString(QUrl::UrlFormattingOption::StripTrailingSlash) + QSL("/atom");
+  my_url = discoveryUrlWithSuffix(url, QSL("/atom"));
   res = NetworkFactory::performNetworkOperation(my_url,
                                                 timeout,
                                                 {},

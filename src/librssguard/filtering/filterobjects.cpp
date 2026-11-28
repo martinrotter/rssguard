@@ -276,6 +276,10 @@ double jaro_winkler_distance(const QString& first, const QString& second, JaroWi
   ++workspace.m_callCount;
 #endif
 
+  if (first == second) {
+    return 0.0;
+  }
+
   const QString* str1 = &first;
   const QString* str2 = &second;
   qsizetype len1 = str1->size();
