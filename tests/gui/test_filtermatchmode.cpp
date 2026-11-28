@@ -96,6 +96,8 @@ class TestFilterMatchMode : public QObject {
     void init();
     void cleanup();
     void cleanupTestCase();
+    void savedSearchOptionsRecover_data();
+    void savedSearchOptionsRecover();
     void defaultAndInvalidModes();
     void feedsMatchAnyAndAll();
     void pinnedFeedOrdering();
@@ -185,6 +187,8 @@ void TestFilterMatchMode::initTestCase() {
     .throwIfFailed();
   qApp->feedReader()->feedsModel()->rootItem()->appendChild(m_account);
   qApp->feedReader()->feedsModel()->reloadWholeLayout();
+  qApp->settings()->setValue(QSL("feed_list_searcher"), QSL("search_mode"), 99);
+  qApp->settings()->setValue(QSL("article_list_searcher"), QSL("criteria"), 99);
   m_window = std::make_unique<FormMain>();
   QCOMPARE(qApp->feedReader()->feedsProxyModel()->filterMatchMode(), Mode::Any);
   QCOMPARE(qApp->feedReader()->messagesProxyModel()->filterMatchMode(), Mode::Any);
@@ -333,6 +337,31 @@ void TestFilterMatchMode::verifyRestart(Mode feeds,
   QVERIFY(process.waitForFinished(60000));
   const QByteArray output = process.readAllStandardOutput() + process.readAllStandardError();
   QVERIFY2(process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0, output.constData());
+}
+
+void TestFilterMatchMode::savedSearchOptionsRecover_data() {
+  QTest::addColumn<QString>("searcher");
+  QTest::addColumn<QString>("invalid_option");
+
+  QTest::newRow("mode") << QSL("feed_list_searcher") << QSL("search_mode");
+  QTest::newRow("criterion") << QSL("article_list_searcher") << QSL("criteria");
+}
+
+void TestFilterMatchMode::savedSearchOptionsRecover() {
+  QFETCH(QString, searcher);
+  QFETCH(QString, invalid_option);
+
+  auto* search = m_window->findChild<QLineEdit*>(searcher);
+  QVERIFY(search != nullptr);
+  QCOMPARE(qApp->settings()->value(searcher, invalid_option).toInt(), 99);
+
+  search->setText(QSL("Enabled"));
+  QTest::keyClick(search, Qt::Key_Return);
+
+  QCOMPARE(qApp->settings()->value(searcher, QSL("search_mode")).toInt(),
+           int(SearchLineEdit::SearchMode::FixedString));
+  QCOMPARE(qApp->settings()->value(searcher, QSL("criteria")).toInt(), int(BaseToolBar::SearchFields::SearchAll));
+  search->clear();
 }
 
 void TestFilterMatchMode::defaultAndInvalidModes() {

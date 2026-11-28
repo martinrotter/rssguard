@@ -462,13 +462,14 @@ QString AtomParser::xmlMessageId(const QDomElement& msg_element) const {
 }
 
 QString AtomParser::xmlMessageUrl(const QDomElement& msg_element) const {
-  QDomNodeList elem_links = msg_element.toElement().elementsByTagNameNS(m_atomNamespace, QSL("link"));
   QString last_link_other;
 
-  for (int i = 0; i < elem_links.size(); i++) {
-    QDomElement link = elem_links.at(i).toElement();
-    QString attribute = link.attribute(QSL("rel"));
+  for (QDomElement link = msg_element.firstChildElement(); !link.isNull(); link = link.nextSiblingElement()) {
+    if (link.localName() != QSL("link") || link.namespaceURI() != m_atomNamespace) {
+      continue;
+    }
 
+    const QString attribute = link.attribute(QSL("rel"));
     if (attribute.isEmpty() || attribute == QSL("alternate")) {
       return link.attribute(QSL("href"));
     }

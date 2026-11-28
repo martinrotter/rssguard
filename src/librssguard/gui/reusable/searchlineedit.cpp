@@ -6,7 +6,6 @@
 #include "miscellaneous/application.h"
 #include "miscellaneous/iconfactory.h"
 #include "miscellaneous/settings.h"
-#include "qtlinq/qtlinq.h"
 
 #include <QActionGroup>
 #include <QMenu>
@@ -26,7 +25,6 @@ SearchLineEdit::SearchLineEdit(const QString& object_name,
                                                         .toInt());
   SearchMode save_mode =
     SearchMode(qApp->settings()->value(objectName(), QSL("search_mode"), int(SearchMode::FixedString)).toInt());
-  int save_custom_choice = qApp->settings()->value(objectName(), QSL("criteria"), choices.at(0).m_data).toInt();
   bool incremental_search = qApp->settings()->value(objectName(), QSL("incremental_search"), true).toBool();
 
   QWidgetAction* act = new QWidgetAction(this);
@@ -73,9 +71,14 @@ SearchLineEdit::SearchLineEdit(const QString& object_name,
     ac->setChecked(mode == save_mode);
   }
 
-  // m_actionGroupModes->actions().first()->setChecked(true);
+  if (m_actionGroupModes->checkedAction() == nullptr) {
+    m_actionGroupModes->actions().first()->setChecked(true);
+  }
 
   if (!choices.isEmpty()) {
+    bool valid_custom_choice = false;
+    const int save_custom_choice =
+      qApp->settings()->value(objectName(), QSL("criteria"), choices.first().m_data).toInt(&valid_custom_choice);
     m_menu->addSeparator();
 
     // Load custom choices.
@@ -85,10 +88,12 @@ SearchLineEdit::SearchLineEdit(const QString& object_name,
 
       ac->setCheckable(true);
       ac->setData(choice.m_data);
-      ac->setChecked(choice.m_data == save_custom_choice);
+      ac->setChecked(valid_custom_choice && choice.m_data == save_custom_choice);
     }
 
-    // m_actionGroupChoices->actions().first()->setChecked(true);
+    if (m_actionGroupChoices->checkedAction() == nullptr) {
+      m_actionGroupChoices->actions().first()->setChecked(true);
+    }
   }
 
   connect(this, &SearchLineEdit::textChanged, this, &SearchLineEdit::onSearchTextChanged);
@@ -169,19 +174,10 @@ void SearchLineEdit::updateListFilteredVisuals() {
 }
 
 void SearchLineEdit::startSearch() {
-  SearchMode mode = SearchMode(qlinq::from(m_actionGroupModes->actions())
-                                 .first([](const QAction* act) {
-                                   return act->isChecked();
-                                 })
-                                 ->data()
-                                 .toInt());
-
-  int custom_criteria = qlinq::from(m_actionGroupChoices->actions())
-                          .first([](const QAction* act) {
-                            return act->isChecked();
-                          })
-                          ->data()
-                          .toInt();
+  const auto* mode_action = m_actionGroupModes->checkedAction();
+  const auto* choice_action = m_actionGroupChoices->checkedAction();
+  const auto mode = mode_action == nullptr ? SearchMode::FixedString : SearchMode(mode_action->data().toInt());
+  const int custom_criteria = choice_action == nullptr ? 0 : choice_action->data().toInt();
 
   bool case_sensitive = m_actCaseSensitivity->isChecked();
 

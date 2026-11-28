@@ -70,6 +70,9 @@ Fixed:
 * QtLinq keeps the original order of items with equal sort keys.
 * Atom feed discovery preserves query parameters when checking common feed paths.
 * Article filters skip similarity calculations when two values are identical.
+* Atom articles use their own links when the feed also includes source links.
+* Looking up a feed in a large folder tree uses less temporary memory.
+* Feed and article searches use the default option when a saved choice is unavailable.
 
 5.3.0
 -----

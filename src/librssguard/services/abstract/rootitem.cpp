@@ -314,7 +314,6 @@ QList<QIcon> RootItem::getSubTreeIcons() const {
 }
 
 RootItem* RootItem::getItemFromSubTree(std::function<bool(const RootItem*)> tester) const {
-  QList<RootItem*> children;
   QList<RootItem*> traversable_items;
 
   traversable_items.append(const_cast<RootItem* const>(this));
@@ -327,7 +326,6 @@ RootItem* RootItem::getItemFromSubTree(std::function<bool(const RootItem*)> test
       return active_item;
     }
 
-    children.append(active_item);
     traversable_items.append(active_item->childItems());
   }
 
