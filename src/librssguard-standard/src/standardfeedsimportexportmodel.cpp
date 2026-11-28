@@ -397,12 +397,9 @@ void FeedsImportExportModel::importAsOPML20(const QByteArray& data,
 
   while (!elements_to_process.isEmpty()) {
     RootItem* active_model_item = model_items.pop();
-    QDomElement active_element = elements_to_process.pop();
-    int current_count = active_element.childNodes().size();
+    const QDomElement active_element = elements_to_process.pop();
 
-    for (int i = 0; i < current_count; i++) {
-      QDomNode child = active_element.childNodes().at(i);
-
+    for (QDomNode child = active_element.firstChild(); !child.isNull(); child = child.nextSibling()) {
       if (child.isElement()) {
         QDomElement child_element = child.toElement();
 

@@ -14,6 +14,18 @@
 #include <QSqlError>
 #include <QTemporaryDir>
 
+namespace {
+  void writeBackupSnapshot(const QSqlDatabase& db, const QString& snapshot_path) {
+    SqlQuery query(db);
+    if (!query.prepare(QSL("VACUUM INTO ?;"))) {
+      throw ApplicationException(SqliteDriver::tr(
+        "Cannot prepare SQLite backup snapshot (requires SQLite 3.27 or newer): %1").arg(query.lastError().text()));
+    }
+    query.addBindValue(snapshot_path);
+    query.exec();
+  }
+} // namespace
+
 SqliteDriver::SqliteDriver(const QString& database_directory, QObject* parent)
   : DatabaseDriver(parent), m_databaseFilePath(database_directory) {}
 
@@ -149,23 +161,26 @@ void SqliteDriver::updateDatabaseSchema(QSqlDatabase& db, const QString& databas
   if (query_db.exec(QSL("SELECT inf_value FROM Information WHERE inf_key = 'schema_version'"), false)) {
     query_db.next();
     const int installed_db_schema = query_db.value(0).toString().toInt();
+    query_db.finish();
 
     if (installed_db_schema >= QSL(APP_DB_SCHEMA_FIRST_VERSION).toInt() &&
         installed_db_schema < QSL(APP_DB_SCHEMA_VERSION).toInt()) {
-      // Now, it would be good to create backup of SQLite DB file.
       const QString backup_file =
         IOFactory::ensureUniqueFilename(databaseFilePath() + QSL("-v%1.bak").arg(installed_db_schema));
+      QTemporaryDir snapshot_dir(QFileInfo(backup_file).absolutePath() + QSL("/.rssguard-backup-XXXXXX"));
+      if (!snapshot_dir.isValid()) {
+        throw ApplicationException(tr("Cannot create a SQLite database backup before upgrading."));
+      }
 
-      if (QFile::copy(databaseFilePath(), backup_file)) {
-        qDebugNN << LOGSEC_DB << "Creating backup of SQLite DB file.";
+      const QString snapshot_path = snapshot_dir.filePath(QSL("snapshot.sqlite"));
+      writeBackupSnapshot(db, snapshot_path);
+      if (!QFile::setPermissions(snapshot_path, QFile::permissions(databaseFilePath())) ||
+          !QFile::rename(snapshot_path, backup_file)) {
+        throw ApplicationException(tr("Cannot create a SQLite database backup before upgrading."));
       }
-      else {
-        qFatal("Creation of backup SQLite DB file failed.");
-      }
+      qDebugNN << LOGSEC_DB << "Created SQLite backup before upgrading to the next schema version.";
     }
   }
-
-  query_db.finish();
 
   DatabaseDriver::updateDatabaseSchema(db, database_name);
 
@@ -220,13 +235,7 @@ void SqliteDriver::backupDatabase(const QString& backup_folder, const QString& b
   const QString snapshot_path = snapshot_dir.filePath(QSL("snapshot.sqlite"));
   qApp->database()->worker()->write([&](const QSqlDatabase& db) {
     // Include committed WAL data even when another connection still holds an older snapshot.
-    SqlQuery query(db);
-    if (!query.prepare(QSL("VACUUM INTO ?;"))) {
-      throw ApplicationException(
-        tr("Cannot prepare SQLite backup snapshot (requires SQLite 3.27 or newer): %1").arg(query.lastError().text()));
-    }
-    query.addBindValue(snapshot_path);
-    query.exec();
+    writeBackupSnapshot(db, snapshot_path);
   });
 
   QFile snapshot(snapshot_path);

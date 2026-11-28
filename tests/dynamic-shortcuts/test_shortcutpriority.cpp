@@ -125,6 +125,7 @@ class PriorityWindow : public QWidget {
   public:
     PriorityWindow()
       : priority(this, [this]() {
+          ++action_provider_calls;
           QList<QAction*> result;
           for (const auto& action : registered) {
             if (!action.isNull()) {
@@ -160,6 +161,7 @@ class PriorityWindow : public QWidget {
     }
 
     ShortcutPriority priority;
+    int action_provider_calls = 0;
     QList<QPointer<QAction>> registered;
     QVBoxLayout* layout;
     OverrideWidget* target;
@@ -195,6 +197,7 @@ class TestShortcutPriority : public QObject {
     void itemViewEditor();
     void widgetFallback();
     void liveEligibility();
+    void unambiguousActivationDoesNotQueryActions();
     void sequencesAndPlayerDelivery();
     void groupedDefaultSequences();
     void nativeCollision();
@@ -1018,6 +1021,26 @@ void TestShortcutPriority::liveEligibility() {
   QCOMPARE(triggered.count(), 1);
   delete action;
   QVERIFY(!reserved());
+}
+
+void TestShortcutPriority::unambiguousActivationDoesNotQueryActions() {
+  PriorityWindow window;
+  QAction* action = window.bind(QStringLiteral("F6"));
+  const int initial_calls = window.action_provider_calls;
+
+  QKeyEvent shortcut_override(QEvent::ShortcutOverride, Qt::Key_F6, Qt::NoModifier);
+  QVERIFY(window.priority.intercept(window.target, &shortcut_override) == ShortcutPriority::Decision::Consume);
+  QCOMPARE(window.action_provider_calls, initial_calls + 1);
+
+  QShortcutEvent activation(action->shortcut(), 1, false);
+  QVERIFY(window.priority.intercept(action, &activation) == ShortcutPriority::Decision::PassThrough);
+  QCOMPARE(window.action_provider_calls, initial_calls + 1);
+
+  QSignalSpy triggered(action, &QAction::triggered);
+  QShortcutEvent ambiguous(action->shortcut(), 1, true);
+  QVERIFY(window.priority.intercept(action, &ambiguous) == ShortcutPriority::Decision::Consume);
+  QCOMPARE(window.action_provider_calls, initial_calls + 2);
+  QCOMPARE(triggered.count(), 1);
 }
 
 void TestShortcutPriority::sequencesAndPlayerDelivery() {

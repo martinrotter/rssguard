@@ -52,6 +52,9 @@ Fixed:
 * Feed refresh notifications show and count only feeds that have notifications enabled.
 * Intelligent synchronization uses fewer database queries to check which articles are read, unread, or starred.
 * Google Reader accounts spend less time preparing requests when many articles need downloading.
+* SQLite backups made before a database upgrade include the latest saved changes, even while the database is being read.
+* Large OPML files with many feeds in one folder import faster.
+* Keyboard shortcuts do less work once their action has been matched.
 
 5.3.0
 -----

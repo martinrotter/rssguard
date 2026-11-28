@@ -10,6 +10,7 @@
 #include "miscellaneous/iofactory.h"
 
 #include <QDir>
+#include <QFileInfo>
 #include <QRegularExpression>
 #include <QScopeGuard>
 #include <QSqlError>
@@ -112,6 +113,7 @@ class TestDatabaseScripts : public QObject {
     void generatedStatements();
     void schemaMigrations_data();
     void schemaMigrations();
+    void sqliteMigrationBackupIncludesCommittedWal();
     void sqliteConnectionReappliesPragmasAfterClose();
     void mariaDbArticleCountsWithStrictGrouping();
 };
@@ -345,6 +347,69 @@ void TestDatabaseScripts::schemaMigrations() {
                           : QStringList({QSL("feed"), QSL("url")}));
     }
   });
+}
+
+void TestDatabaseScripts::sqliteMigrationBackupIncludesCommittedWal() {
+  QTemporaryDir folder;
+  QVERIFY(folder.isValid());
+  ScriptDriver<SqliteDriver> driver(folder.path());
+  TestConnection writer(false);
+  writer.database.setDatabaseName(driver.databaseName());
+  QVERIFY2(writer.database.open(), qPrintable(writer.database.lastError().text()));
+  QSqlQuery source(writer.database);
+  QVERIFY(source.exec(QSL("PRAGMA journal_mode = WAL;")));
+  QVERIFY(source.next());
+  QCOMPARE(source.value(0).toString(), QSL("wal"));
+  QVERIFY(source.exec(QSL("PRAGMA wal_autocheckpoint = 0;")));
+  for (const QString& statement : driver.prepareScript(APP_SQL_PATH, QSL("db_init.sql"), driver.databaseName())) {
+    if (!statement.contains(QSL("idx_Messages6"))) {
+      QVERIFY2(source.exec(historicalStatement(statement, 105)), qPrintable(source.lastError().text()));
+    }
+  }
+  QVERIFY(source.exec(QSL("INSERT INTO Information VALUES ('schema_version', '105');")));
+  QVERIFY(source.exec(QSL("CREATE TABLE BackupTest (contents TEXT);")));
+  QVERIFY(source.exec(QSL("PRAGMA wal_checkpoint(TRUNCATE);")));
+  QVERIFY(source.next());
+  QCOMPARE(source.value(0).toInt(), 0);
+  source.finish();
+
+  TestConnection reader(false);
+  reader.database.setDatabaseName(driver.databaseName());
+  QVERIFY(reader.database.open());
+  QVERIFY(reader.database.transaction());
+  QSqlQuery pinned(reader.database);
+  QVERIFY(pinned.exec(QSL("SELECT COUNT(*) FROM BackupTest;")));
+  QVERIFY(pinned.next());
+  QCOMPARE(pinned.value(0).toInt(), 0);
+  pinned.finish();
+  QVERIFY(source.exec(QSL("INSERT INTO BackupTest VALUES ('committed in WAL');")));
+  QVERIFY(QFileInfo(driver.databaseName() + QSL("-wal")).size() > 0);
+
+  const auto connection_name = QUuid::createUuid().toString(QUuid::Id128);
+  auto migrated = driver.connection(connection_name);
+  const auto close_migrated = qScopeGuard([&]() {
+    migrated = QSqlDatabase();
+    driver.removeConnection(connection_name);
+  });
+  QSqlQuery live(migrated);
+  QVERIFY(live.exec(QSL("SELECT inf_value FROM Information WHERE inf_key='schema_version';")));
+  QVERIFY(live.next());
+  QCOMPARE(live.value(0).toString(), QSL(APP_DB_SCHEMA_VERSION));
+
+  TestConnection backup(false);
+  backup.database.setDatabaseName(driver.databaseName() + QSL("-v105.bak"));
+  backup.database.setConnectOptions(QSL("QSQLITE_OPEN_READONLY"));
+  QVERIFY2(backup.database.open(), qPrintable(backup.database.lastError().text()));
+  QSqlQuery copied(backup.database);
+  QVERIFY(copied.exec(QSL("SELECT inf_value FROM Information WHERE inf_key='schema_version';")));
+  QVERIFY(copied.next());
+  QCOMPARE(copied.value(0).toString(), QSL("105"));
+  QVERIFY(copied.exec(QSL("SELECT contents FROM BackupTest;")));
+  QVERIFY(copied.next());
+  QCOMPARE(copied.value(0).toString(), QSL("committed in WAL"));
+  QVERIFY(copied.exec(QSL("PRAGMA integrity_check;")));
+  QVERIFY(copied.next());
+  QCOMPARE(copied.value(0).toString(), QSL("ok"));
 }
 
 void TestDatabaseScripts::sqliteConnectionReappliesPragmasAfterClose() {

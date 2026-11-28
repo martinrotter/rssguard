@@ -389,9 +389,8 @@ ShortcutPriority::Decision ShortcutPriority::intercept(QObject* receiver, QEvent
     return Decision::Consume;
   }
 
-  const auto actions = liveActions();
-
   if (event->type() == QEvent::ShortcutOverride) {
+    const auto actions = liveActions();
     const auto candidates = keyCandidates(*static_cast<QKeyEvent*>(event));
 
     for (const auto& action : actions) {
@@ -420,6 +419,7 @@ ShortcutPriority::Decision ShortcutPriority::intercept(QObject* receiver, QEvent
     return Decision::PassThrough;
   }
 
+  const auto actions = liveActions();
   QList<QPointer<QAction>> winners;
 
   for (const auto& action : actions) {
