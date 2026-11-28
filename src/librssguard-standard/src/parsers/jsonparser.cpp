@@ -18,6 +18,22 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
+namespace {
+  QString authorName(const QJsonObject& object) {
+    const QJsonArray authors = object.value(QSL("authors")).toArray();
+
+    for (const auto& author : authors) {
+      const QString name = author.toObject().value(QSL("name")).toString();
+
+      if (!name.trimmed().isEmpty()) {
+        return name;
+      }
+    }
+
+    return object.value(QSL("author")).toObject().value(QSL("name")).toString();
+  }
+} // namespace
+
 JsonParser::JsonParser(const QString& data) : FeedParser(data, DataType::Json) {}
 
 JsonParser::~JsonParser() {}
@@ -163,17 +179,7 @@ GuessedFeedWithIcons JsonParser::guessFeed(const QByteArray& content, const Netw
 }
 
 QString JsonParser::feedAuthor() const {
-  QString global_author = m_json.object()[QSL("author")].toObject()[QSL("name")].toString();
-
-  if (global_author.isEmpty()) {
-    const QJsonArray authors = m_json.object()[QSL("authors")].toArray();
-
-    if (!authors.isEmpty()) {
-      global_author = authors.at(0).toObject()[QSL("name")].toString();
-    }
-  }
-
-  return global_author;
+  return authorName(m_json.object());
 }
 
 QJsonArray JsonParser::jsonMessageElements() {
@@ -199,17 +205,7 @@ QString JsonParser::jsonMessageDescription(const QJsonObject& msg_element) const
 }
 
 QString JsonParser::jsonMessageAuthor(const QJsonObject& msg_element) const {
-  if (msg_element.contains(QSL("author"))) {
-    return msg_element[QSL("author")].toObject()[QSL("name")].toString();
-  }
-  else if (msg_element.contains(QSL("authors"))) {
-    const QJsonArray authors = msg_element[QSL("authors")].toArray();
-
-    return authors.isEmpty() ? QString() : authors.at(0).toObject()[QSL("name")].toString();
-  }
-  else {
-    return {};
-  }
+  return authorName(msg_element);
 }
 
 QDateTime JsonParser::jsonMessageDateCreated(const QJsonObject& msg_element) {

@@ -475,7 +475,9 @@ void MessagesModel::editFeedOfMessage(const Message& msg) {
       fillComputedMessageData(&msg);
     }
 
-    reloadChangedLayout({index(0, MSG_MDL_FEED_TITLE_INDEX), index(rowCount() - 1, MSG_MDL_FEED_TITLE_INDEX)});
+    if (!m_messages.isEmpty()) {
+      emit dataChanged(index(0, MSG_MDL_FEED_TITLE_INDEX), index(rowCount() - 1, MSG_MDL_FEED_TITLE_INDEX));
+    }
   }
 }
 

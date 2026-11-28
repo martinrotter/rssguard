@@ -41,6 +41,7 @@
 #include <QProcess>
 #include <QRegularExpression>
 #include <QSet>
+#include <QStringView>
 #include <QTcpSocket>
 #include <QTemporaryFile>
 #include <QUrl>
@@ -1191,7 +1192,8 @@ QString WebFactory::unescapeHtml(const QString& html, char32_t minimum_numeric_c
 QString WebFactory::unescapeHtml(const QString& html,
                                  char32_t minimum_numeric_code_point,
                                  bool unescape_named_entities) {
-  if (html.isEmpty()) {
+  const int first_ampersand = html.indexOf(QL1C('&'));
+  if (first_ampersand < 0) {
     return html;
   }
 
@@ -1199,9 +1201,10 @@ QString WebFactory::unescapeHtml(const QString& html,
 
   QString output;
   output.reserve(html.size());
+  output.append(QStringView(html).left(first_ampersand));
 
   // Traverse input HTML string and replace named/number entities.
-  for (int pos = 0; pos < html.size();) {
+  for (int pos = first_ampersand; pos < html.size();) {
     const QChar first = html.at(pos);
 
     if (first == QChar('&')) {

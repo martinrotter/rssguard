@@ -50,6 +50,12 @@ namespace {
                                        const QHash<QString, QStringList>&) override {
         return {};
       }
+
+      void editItems(const QList<RootItem*>& items) override {
+        for (auto* item : items) {
+          item->setTitle(item->title() + QSL(" renamed"));
+        }
+      }
   };
 
   QMetaMethod filterSignal(QObject* toolbar) {
@@ -108,6 +114,7 @@ class TestFilterMatchMode : public QObject {
     void feedTextSearchRestoresOnlyLatestExpansionState();
     void everywhereSearchOnlyBuildsTooltipsWhenNeeded();
     void foldersAndSelectedFeedRemainVisible();
+    void editingFeedRefreshesEveryArticleFeedTitle();
     void articlesRefreshWhenOnlyModeChanges();
     void textSearchIntersectsWithBothModes();
     void selectedArticleRetainsItsException();
@@ -594,6 +601,36 @@ void TestFilterMatchMode::everywhereSearchOnlyBuildsTooltipsWhenNeeded() {
   proxy->setFilterRegularExpression(QRegularExpression(QSL("tooltip-only phrase")));
   QVERIFY(proxy->mapFromSource(feed_index).isValid());
   QVERIFY(feed->m_tooltipReads > 0);
+}
+
+void TestFilterMatchMode::editingFeedRefreshesEveryArticleFeedTitle() {
+  selectArticles();
+  auto* view = viewer()->messagesView();
+  auto* model = view->sourceModel();
+  const QString original_title = m_enabledUnread->title();
+  const QString renamed_title = original_title + QSL(" renamed");
+  const auto restore = qScopeGuard([&]() {
+    m_enabledUnread->setTitle(original_title);
+  });
+  const auto middle_title = model->index(1, MSG_MDL_FEED_TITLE_INDEX);
+  QCOMPARE(middle_title.data().toString(), original_title);
+  view->selectionModel()->setCurrentIndex(view->model()->index(1, MSG_MDL_TITLE_INDEX),
+                                           QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+
+  auto* edit = m_window->findChild<QAction*>(QSL("m_actionEditFeedOfSelectedArticle"));
+  QVERIFY(edit != nullptr && edit->isEnabled());
+  QSignalSpy changed(model, &QAbstractItemModel::dataChanged);
+  edit->trigger();
+
+  QCOMPARE(middle_title.data().toString(), renamed_title);
+  const auto first_title = model->index(0, MSG_MDL_FEED_TITLE_INDEX);
+  const auto last_title = model->index(model->rowCount() - 1, MSG_MDL_FEED_TITLE_INDEX);
+  bool notified_full_column = false;
+  for (const auto& range : std::as_const(changed)) {
+    notified_full_column |= range.at(0).value<QModelIndex>() == first_title &&
+                            range.at(1).value<QModelIndex>() == last_title;
+  }
+  QVERIFY(notified_full_column);
 }
 
 void TestFilterMatchMode::articlesRefreshWhenOnlyModeChanges() {

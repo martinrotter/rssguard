@@ -85,6 +85,9 @@ Fixed:
 * Articles without a link show their saved content when "Open articles directly" is enabled.
 * Links with a full address now open from articles that have no address of their own.
 * Discover Feeds checks for duplicate addresses faster when it finds many feeds.
+* JSON feeds use the newer author list when both old and new author information are available.
+* Plain titles and author names take less time to process during refresh.
+* Renaming a feed from the article list refreshes all rows in the Feed column.
 
 5.3.0
 -----
