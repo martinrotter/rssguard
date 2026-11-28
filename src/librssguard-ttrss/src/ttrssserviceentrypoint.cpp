@@ -47,7 +47,5 @@ ServiceRoot* TtRssServiceEntryPoint::createNewRoot() const {
 }
 
 QList<ServiceRoot*> TtRssServiceEntryPoint::initializeSubtree() const {
-  return qApp->database()->worker()->read<QList<ServiceRoot*>>([&](const QSqlDatabase& db) {
-    return DatabaseQueries::getAccounts<TtRssServiceRoot>(db, code());
-  });
+  return DatabaseQueries::getAccounts<TtRssServiceRoot>(code());
 }

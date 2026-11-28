@@ -21,6 +21,7 @@
 #include <QJsonObject>
 #include <QMultiMap>
 #include <QSqlError>
+#include <QSqlRecord>
 
 class IconFactory;
 class Settings;
@@ -156,6 +157,10 @@ class RSSGUARD_DLLSPEC DatabaseQueries {
                                                     RootItem::ReadStatus target_read);
 
     // Common account methods.
+    // Read persisted rows on the database worker and construct accounts on the calling thread.
+    template <typename T>
+    static QList<ServiceRoot*> getAccounts(const QString& code);
+
     template <typename T>
     static QList<ServiceRoot*> getAccounts(const QSqlDatabase& db, const QString& code);
 
@@ -253,31 +258,46 @@ class RSSGUARD_DLLSPEC DatabaseQueries {
     static void purgeMessagesByCondition(const QSqlDatabase& db, const QString& where_clause);
     static void cleanMessagesByCondition(const QSqlDatabase& db, const QString& where_clause, bool clean_read_only);
 
+    static QList<QSqlRecord> getAccountRows(const QSqlDatabase& db, const QString& code);
+    template <typename T>
+    static QList<ServiceRoot*> createAccounts(const QList<QSqlRecord>& rows);
+
     explicit DatabaseQueries() = default;
 };
 
 template <typename T>
+QList<ServiceRoot*> DatabaseQueries::getAccounts(const QString& code) {
+  const auto rows = qApp->database()->worker()->read<QList<QSqlRecord>>([&](const QSqlDatabase& db) {
+    return getAccountRows(db, code);
+  });
+  return createAccounts<T>(rows);
+}
+
+template <typename T>
 QList<ServiceRoot*> DatabaseQueries::getAccounts(const QSqlDatabase& db, const QString& code) {
-  SqlQuery query(db);
+  return createAccounts<T>(getAccountRows(db, code));
+}
+
+template <typename T>
+QList<ServiceRoot*> DatabaseQueries::createAccounts(const QList<QSqlRecord>& rows) {
   QList<ServiceRoot*> roots;
+  roots.reserve(rows.size());
 
-  query.exec(QSL("SELECT * FROM Accounts WHERE type = '%1';").arg(code));
-
-  while (query.next()) {
+  for (const auto& row : rows) {
     ServiceRoot* root = new T();
 
     // Load common data.
-    root->setAccountId(query.value(QSL("id")).toInt());
-    root->setSortOrder(query.value(QSL("ordr")).toInt());
+    root->setAccountId(row.value(QSL("id")).toInt());
+    root->setSortOrder(row.value(QSL("ordr")).toInt());
 
-    QNetworkProxy proxy(QNetworkProxy::ProxyType(query.value(QSL("proxy_type")).toInt()),
-                        query.value(QSL("proxy_host")).toString(),
-                        query.value(QSL("proxy_port")).toInt(),
-                        query.value(QSL("proxy_username")).toString(),
-                        TextFactory::decrypt(query.value(QSL("proxy_password")).toString()));
+    QNetworkProxy proxy(QNetworkProxy::ProxyType(row.value(QSL("proxy_type")).toInt()),
+                        row.value(QSL("proxy_host")).toString(),
+                        row.value(QSL("proxy_port")).toInt(),
+                        row.value(QSL("proxy_username")).toString(),
+                        TextFactory::decrypt(row.value(QSL("proxy_password")).toString()));
 
     root->setNetworkProxy(proxy);
-    root->setCustomDatabaseData(deserializeCustomData(query.value(QSL("custom_data")).toString()));
+    root->setCustomDatabaseData(deserializeCustomData(row.value(QSL("custom_data")).toString()));
 
     roots.append(root);
   }

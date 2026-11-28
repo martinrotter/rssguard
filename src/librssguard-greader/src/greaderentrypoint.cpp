@@ -23,9 +23,7 @@ ServiceRoot* GreaderEntryPoint::createNewRoot() const {
 }
 
 QList<ServiceRoot*> GreaderEntryPoint::initializeSubtree() const {
-  return qApp->database()->worker()->read<QList<ServiceRoot*>>([&](const QSqlDatabase& db) {
-    return DatabaseQueries::getAccounts<GreaderServiceRoot>(db, code());
-  });
+  return DatabaseQueries::getAccounts<GreaderServiceRoot>(code());
 }
 
 QString GreaderEntryPoint::name() const {

@@ -17,9 +17,7 @@ ServiceRoot* GCalendarEntryPoint::createNewRoot() const {
 }
 
 QList<ServiceRoot*> GCalendarEntryPoint::initializeSubtree() const {
-  return qApp->database()->worker()->read<QList<ServiceRoot*>>([this](const QSqlDatabase& db) {
-    return DatabaseQueries::getAccounts<GCalendarServiceRoot>(db, code());
-  });
+  return DatabaseQueries::getAccounts<GCalendarServiceRoot>(code());
 }
 
 QString GCalendarEntryPoint::name() const {

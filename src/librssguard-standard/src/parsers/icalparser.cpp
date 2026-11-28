@@ -228,6 +228,7 @@ QVariantMap Icalendar::tokenizeBody(const QString& body) const {
   static QRegularExpression regex("^(?=[A-Z-]+(?:;[A-Z-]+=[A-Z-\\/]+)?:)",
                                   QRegularExpression::PatternOption::MultilineOption |
                                     QRegularExpression::PatternOption::CaseInsensitiveOption);
+  static const QRegularExpression line_break(QSL("\\r?\\n\\s?"));
   auto all_matches = body.split(regex);
   QVariantMap res;
 
@@ -241,7 +242,7 @@ QVariantMap Icalendar::tokenizeBody(const QString& body) const {
 
     QString value = match.mid(sep + 1);
 
-    value = value.replace(QRegularExpression("\\r?\\n\\s?"), QString());
+    value = value.replace(line_break, QString());
     value = value.replace(QSL("\\n"), QSL("<br/>"));
     value = value.replace(QSL("\\,"), QSL(","));
     value = value.replace(QSL("\\;"), QSL(";"));

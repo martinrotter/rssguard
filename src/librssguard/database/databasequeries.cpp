@@ -2427,6 +2427,19 @@ void DatabaseQueries::storeCustomData(const QSqlDatabase& db,
   q.exec();
 }
 
+QList<QSqlRecord> DatabaseQueries::getAccountRows(const QSqlDatabase& db, const QString& code) {
+  SqlQuery query(db);
+  query.prepare(QSL("SELECT * FROM Accounts WHERE type = :type;"));
+  query.bindValue(QSL(":type"), code);
+  query.exec();
+
+  QList<QSqlRecord> rows;
+  while (query.next()) {
+    rows.append(query.record());
+  }
+  return rows;
+}
+
 void DatabaseQueries::createOverwriteAccount(const QSqlDatabase& db, ServiceRoot* account) {
   SqlQuery q(db);
 

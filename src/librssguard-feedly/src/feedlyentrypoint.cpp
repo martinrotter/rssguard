@@ -23,11 +23,7 @@ ServiceRoot* FeedlyEntryPoint::createNewRoot() const {
 }
 
 QList<ServiceRoot*> FeedlyEntryPoint::initializeSubtree() const {
-  auto acc = qApp->database()->worker()->read<QList<ServiceRoot*>>([&](const QSqlDatabase& db) {
-    return DatabaseQueries::getAccounts<FeedlyServiceRoot>(db, code());
-  });
-
-  return acc;
+  return DatabaseQueries::getAccounts<FeedlyServiceRoot>(code());
 }
 
 QString FeedlyEntryPoint::name() const {

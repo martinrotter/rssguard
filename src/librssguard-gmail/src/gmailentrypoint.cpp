@@ -25,9 +25,7 @@ ServiceRoot* GmailEntryPoint::createNewRoot() const {
 }
 
 QList<ServiceRoot*> GmailEntryPoint::initializeSubtree() const {
-  return qApp->database()->worker()->read<QList<ServiceRoot*>>([&](const QSqlDatabase& db) {
-    return DatabaseQueries::getAccounts<GmailServiceRoot>(db, code());
-  });
+  return DatabaseQueries::getAccounts<GmailServiceRoot>(code());
 }
 
 QString GmailEntryPoint::name() const {

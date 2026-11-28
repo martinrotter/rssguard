@@ -55,6 +55,9 @@ Fixed:
 * SQLite backups made before a database upgrade include the latest saved changes, even while the database is being read.
 * Large OPML files with many feeds in one folder import faster.
 * Keyboard shortcuts do less work once their action has been matched.
+* Fixed a startup issue for saved Feedly, Google Calendar, Gmail, Google Reader, Nextcloud, and Tiny Tiny RSS accounts that could affect menu actions and Google Calendar reminders.
+* Large iCalendar feeds take less time to read event details.
+* The text article viewer skips image checks on text-only pages and handles pages with many images faster.
 
 5.3.0
 -----

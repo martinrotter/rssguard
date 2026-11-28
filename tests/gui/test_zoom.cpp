@@ -323,6 +323,8 @@ class TestZoom : public QObject {
     void zoomsAndCapsTextImages();
     void preservesTextImageMetadataAndPrinterState();
     void restoresAdjacentTextImageMetadata();
+    void discoversTextImagesWithLegacyTagsAndDuplicates_data();
+    void discoversTextImagesWithLegacyTagsAndDuplicates();
     void preservesTextImageZoomDuringDelayedDownloads();
     void preservesTextImageZoomDuringDelayedDownloads_data();
     void respectsHighDpiImageResources();
@@ -773,6 +775,47 @@ void TestZoom::restoresAdjacentTextImageMetadata() {
   }
   QVERIFY(text->plainText().contains(QSL("Příliš žluťoučký kůň")));
   QVERIFY(!text->html().contains(QSL("rssguard-image-cap")));
+}
+
+void TestZoom::discoversTextImagesWithLegacyTagsAndDuplicates_data() {
+  QTest::addColumn<QString>("tag");
+  QTest::newRow("uppercase-img") << QSL("IMG");
+  QTest::newRow("legacy-image") << QSL("ImAgE");
+}
+
+void TestZoom::discoversTextImagesWithLegacyTagsAndDuplicates() {
+  auto browser = createBrowser();
+  auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+  if (text == nullptr) {
+    QSKIP("Gumbo's QTextBrowser image discovery is tested in the text variant.");
+  }
+  QFETCH(QString, tag);
+  QImage image(8, 8, QImage::Format_RGB32);
+  image.fill(Qt::green);
+  QByteArray png;
+  QBuffer buffer(&png);
+  QVERIFY(buffer.open(QIODevice::WriteOnly));
+  QVERIFY(image.save(&buffer, "PNG"));
+  QTcpServer server;
+  QVERIFY(server.listen(QHostAddress::LocalHost));
+  serveDelayedImage(server, png);
+  text->setLoadExternalResources(true);
+
+  QSignalSpy requested(&server, &QTcpServer::newConnection);
+  QSignalSpy loaded(text, SIGNAL(loadingFinished(bool)));
+  QSignalSpy progressed(text, SIGNAL(loadingProgress(int)));
+  QVERIFY(loaded.isValid());
+  QVERIFY(progressed.isValid());
+  const QUrl base(QSL("http://127.0.0.1:%1/%2-gallery/").arg(server.serverPort()).arg(tag));
+  browser->setHtml(QSL("<%1 src='first.png'><%1 src='%2'><%1 src='second.png'>")
+                     .arg(tag, base.resolved(QUrl(QSL("first.png"))).toString()),
+                   base);
+
+  QVERIFY(waitForLoad(loaded));
+  QVERIFY(loaded.constLast().constFirst().toBool());
+  QCOMPARE(requested.size(), 2);
+  QCOMPARE(progressed.size(), 4);
+  QCOMPARE(progressed.at(1).constFirst().toInt(), 50);
 }
 
 void TestZoom::preservesTextImageZoomDuringDelayedDownloads_data() {

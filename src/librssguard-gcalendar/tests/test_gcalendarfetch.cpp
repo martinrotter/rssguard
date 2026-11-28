@@ -1,5 +1,6 @@
 // For license of this file, see <project-root-folder>/LICENSE.md.
 
+#include "gcalendarentrypoint.h"
 #include "gcalendarfeed.h"
 #include "gcalendarserviceroot.h"
 
@@ -7,6 +8,7 @@
 #include <librssguard/core/messagesmodel.h>
 #include <librssguard/core/messagesproxymodel.h>
 #include <librssguard/database/databasequeries.h>
+#include <librssguard/database/sqlquery.h>
 #include <librssguard/gui/dialogs/formmain.h>
 #include <librssguard/gui/feedmessageviewer.h>
 #include <librssguard/gui/messagesview.h>
@@ -17,6 +19,7 @@
 #include <librssguard/miscellaneous/settingskeys.h>
 #include <librssguard/network-web/oauth2service.h>
 
+#include <QAction>
 #include <QDir>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -25,6 +28,7 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTimer>
 
 namespace {
   QJsonObject testEvent(const QString& id) {
@@ -53,12 +57,53 @@ class TestGCalendarFetch : public QObject {
     Q_OBJECT
 
   private slots:
+    void persistedAccountUsesGuiThread();
     void discoveryAndBatchFetch_data();
     void discoveryAndBatchFetch();
 
   public:
     MessagesView* m_view = nullptr;
 };
+
+void TestGCalendarFetch::persistedAccountUsesGuiThread() {
+  GCalendarServiceRoot stored;
+  stored.applySettings(QSL("Persisted Calendar"), QSL("fixture-client"), {}, 30, 365, {});
+  const auto remove_stored = qScopeGuard([&]() {
+    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+      SqlQuery query(db);
+      query.prepare(QSL("DELETE FROM Accounts WHERE id = :id;"));
+      query.bindValue(QSL(":id"), stored.accountId());
+      query.exec();
+    });
+  });
+
+  GCalendarEntryPoint entry_point;
+  const auto accounts = entry_point.initializeSubtree();
+  const auto delete_loaded = qScopeGuard([&]() { qDeleteAll(accounts); });
+  QCOMPARE(accounts.size(), 1);
+  auto* account = accounts.first();
+  QCOMPARE(account->accountId(), stored.accountId());
+  QCOMPARE(account->title(), stored.title());
+  QCOMPARE(account->thread(), qApp->thread());
+  for (const auto* item : account->childItems()) {
+    QCOMPARE(item->thread(), qApp->thread());
+  }
+
+  const auto actions = account->serviceMenu();
+  QVERIFY(!actions.isEmpty());
+  for (const auto* action : actions) {
+    QCOMPARE(action->parent(), static_cast<QObject*>(account));
+    QCOMPARE(action->thread(), qApp->thread());
+  }
+
+  account->start(false);
+  const auto* timer = account->findChild<QTimer*>(QString(), Qt::FindDirectChildrenOnly);
+  QVERIFY(timer != nullptr);
+  QCOMPARE(timer->thread(), qApp->thread());
+  bool callback_delivered = false;
+  QVERIFY(QMetaObject::invokeMethod(account, [&]() { callback_delivered = true; }, Qt::QueuedConnection));
+  QTRY_VERIFY(callback_delivered);
+}
 
 void TestGCalendarFetch::discoveryAndBatchFetch_data() {
   QTest::addColumn<bool>("update_counts_during_fetch");

@@ -28,6 +28,7 @@
 #include <QMenu>
 #include <QRegularExpression>
 #include <QScrollBar>
+#include <QSet>
 #include <QTextBlock>
 #include <QTextImageFormat>
 #include <QTimer>
@@ -857,6 +858,11 @@ void TextBrowserViewer::reloadHtmlWithCachedImages() {
 }
 
 QList<QUrl> TextBrowserViewer::imageUrlsForHtml(const QString& html, const QUrl& base_url) const {
+  // Gumbo recognizes both <img> and the legacy <image> spelling.
+  if (!html.contains(QL1S("<im"), Qt::CaseInsensitive)) {
+    return {};
+  }
+
   QList<QString> raw_image_urls;
   QByteArray utf8 = html.toUtf8();
   GumboOutput* output = gumbo_parse(utf8.constData());
@@ -865,6 +871,7 @@ QList<QUrl> TextBrowserViewer::imageUrlsForHtml(const QString& html, const QUrl&
   gumbo_destroy_output(&kGumboDefaultOptions, output);
 
   QList<QUrl> image_urls;
+  QSet<QUrl> seen_urls;
 
   for (const QString& raw_image_url : std::as_const(raw_image_urls)) {
     const QUrl image_url(raw_image_url);
@@ -880,7 +887,8 @@ QList<QUrl> TextBrowserViewer::imageUrlsForHtml(const QString& html, const QUrl&
       continue;
     }
 
-    if (!image_urls.contains(resolved_image_url)) {
+    if (!seen_urls.contains(resolved_image_url)) {
+      seen_urls.insert(resolved_image_url);
       image_urls.append(resolved_image_url);
     }
   }

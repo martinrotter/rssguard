@@ -24,9 +24,7 @@ ServiceRoot* NextcloudServiceEntryPoint::createNewRoot() const {
 }
 
 QList<ServiceRoot*> NextcloudServiceEntryPoint::initializeSubtree() const {
-  return qApp->database()->worker()->read<QList<ServiceRoot*>>([&](const QSqlDatabase& db) {
-    return DatabaseQueries::getAccounts<NextcloudServiceRoot>(db, code());
-  });
+  return DatabaseQueries::getAccounts<NextcloudServiceRoot>(code());
 }
 
 QString NextcloudServiceEntryPoint::name() const {

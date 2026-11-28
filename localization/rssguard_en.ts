@@ -812,7 +812,7 @@ Item custom ID: %5</source>
 <context>
     <name>FeedDownloader</name>
     <message>
-        <location filename="../src/librssguard/core/feeddownloader.cpp" line="276"/>
+        <location filename="../src/librssguard/core/feeddownloader.cpp" line="269"/>
         <source>feed is in network cooldown mode due to making too many network requests</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1143,7 +1143,7 @@ Item custom ID: %5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="469"/>
+        <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="466"/>
         <source>Folder </source>
         <translation type="unfinished"></translation>
     </message>
@@ -5224,7 +5224,7 @@ You can install it now.</source>
 <context>
     <name>GCalendarEntryPoint</name>
     <message>
-        <location filename="../src/librssguard-gcalendar/src/gcalendarentrypoint.cpp" line="34"/>
+        <location filename="../src/librssguard-gcalendar/src/gcalendarentrypoint.cpp" line="32"/>
         <source>Google Calendar events, editing and local reminders via the Calendar REST API.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6209,54 +6209,54 @@ Login tokens expiration: %2</source>
         <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="465"/>
         <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="498"/>
         <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="562"/>
-        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="633"/>
-        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="699"/>
+        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="630"/>
+        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="696"/>
         <source>login failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="753"/>
+        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="750"/>
         <source>Cannot parse GReader labels JSON response: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="759"/>
+        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="756"/>
         <source>GReader labels response does not contain a JSON array of labels.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="767"/>
+        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="764"/>
         <source>Cannot parse GReader subscriptions JSON response: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="773"/>
+        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="770"/>
         <source>GReader subscriptions response does not contain a JSON array of subscriptions.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1298"/>
+        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1295"/>
         <source>Inoreader: authentication error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1299"/>
+        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1296"/>
         <source>Click this to login again. Error is: &apos;%1&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1311"/>
+        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1308"/>
         <source>Inoreader: authorization denied</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1312"/>
+        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1309"/>
         <source>Click this to login again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1302"/>
-        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1315"/>
+        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1299"/>
+        <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1312"/>
         <source>Login</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8281,7 +8281,7 @@ Prediction against the current database. Later changes, script side effects and 
 <context>
     <name>QObject</name>
     <message numerus="yes">
-        <location filename="../src/librssguard/core/feeddownloader.cpp" line="814"/>
+        <location filename="../src/librssguard/core/feeddownloader.cpp" line="809"/>
         <source>
 
 + %n other feeds.</source>
@@ -8304,7 +8304,7 @@ Tiny Tiny RSS is an open source web-based news feed (RSS/Atom) reader and aggreg
 At least API level %1 is required.</translation>
     </message>
     <message>
-        <location filename="../src/librssguard-nextcloud/src/nextcloudserviceentrypoint.cpp" line="41"/>
+        <location filename="../src/librssguard-nextcloud/src/nextcloudserviceentrypoint.cpp" line="39"/>
         <source>The News app is an RSS/Atom feed aggregator. It is part of Nextcloud suite. This plugin implements %1 API.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8319,12 +8319,12 @@ At least API level %1 is required.</translation>
         <translation type="unfinished">Click the bubble for more information.</translation>
     </message>
     <message>
-        <location filename="../src/librssguard-gmail/src/gmailentrypoint.cpp" line="42"/>
+        <location filename="../src/librssguard-gmail/src/gmailentrypoint.cpp" line="40"/>
         <source>Simple Gmail integration via JSON API. Allows sending e-mails too.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-feedly/src/feedlyentrypoint.cpp" line="42"/>
+        <location filename="../src/librssguard-feedly/src/feedlyentrypoint.cpp" line="38"/>
         <source>Keep up with the topics and trends you care about, without the overwhelm.
 
 Feedly is a secure space where you can privately organize and research the topics and trends that matter to you.</source>
@@ -8336,19 +8336,19 @@ Feedly is a secure space where you can privately organize and research the topic
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/database/databasequeries.cpp" line="1060"/>
-        <location filename="../src/librssguard/database/databasequeries.cpp" line="1068"/>
-        <location filename="../src/librssguard/database/databasequeries.cpp" line="1833"/>
+        <location filename="../src/librssguard/database/databasequeries.cpp" line="1087"/>
+        <location filename="../src/librssguard/database/databasequeries.cpp" line="1095"/>
+        <location filename="../src/librssguard/database/databasequeries.cpp" line="1860"/>
         <source>Could not obtain the inserted article ID.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/database/databasequeries.cpp" line="2528"/>
+        <location filename="../src/librssguard/database/databasequeries.cpp" line="2568"/>
         <source>cannot move item of kind %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/database/databasequeries.cpp" line="2669"/>
+        <location filename="../src/librssguard/database/databasequeries.cpp" line="2709"/>
         <source>Cannot insert article filter, because current database cannot return last inserted row ID.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8411,14 +8411,14 @@ Feedly is a secure space where you can privately organize and research the topic
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-greader/src/greaderentrypoint.cpp" line="40"/>
+        <location filename="../src/librssguard-greader/src/greaderentrypoint.cpp" line="38"/>
         <source>Google Reader API is used by many online RSS readers.
 
 List of supported readers:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard-greader/src/greaderentrypoint.cpp" line="41"/>
+        <location filename="../src/librssguard-greader/src/greaderentrypoint.cpp" line="39"/>
         <source>and possibly others.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11165,27 +11165,33 @@ Description: %3</source>
 <context>
     <name>SqliteDriver</name>
     <message>
-        <location filename="../src/librssguard/database/sqlitedriver.cpp" line="87"/>
+        <location filename="../src/librssguard/database/sqlitedriver.cpp" line="99"/>
         <source>Database checkpoint failed or was blocked by another connection.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/database/sqlitedriver.cpp" line="99"/>
+        <location filename="../src/librssguard/database/sqlitedriver.cpp" line="111"/>
         <source>cannot copy backup SQLite file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/database/sqlitedriver.cpp" line="211"/>
+        <location filename="../src/librssguard/database/sqlitedriver.cpp" line="172"/>
+        <location filename="../src/librssguard/database/sqlitedriver.cpp" line="179"/>
+        <source>Cannot create a SQLite database backup before upgrading.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/database/sqlitedriver.cpp" line="226"/>
         <source>The backup destination is a symbolic link. Choose another backup name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/database/sqlitedriver.cpp" line="214"/>
+        <location filename="../src/librssguard/database/sqlitedriver.cpp" line="229"/>
         <source>Database file not copied to output directory successfully.</source>
         <translation type="unfinished">Database file not copied to output directory successfully.</translation>
     </message>
     <message>
-        <location filename="../src/librssguard/database/sqlitedriver.cpp" line="226"/>
+        <location filename="../src/librssguard/database/sqlitedriver.cpp" line="21"/>
         <source>Cannot prepare SQLite backup snapshot (requires SQLite 3.27 or newer): %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12016,7 +12022,7 @@ Load default feeds: Will load small set of various interesting feeds.</source>
 <context>
     <name>TextBrowserViewer</name>
     <message>
-        <location filename="../src/librssguard/gui/webviewers/qtextbrowser/textbrowserviewer.cpp" line="670"/>
+        <location filename="../src/librssguard/gui/webviewers/qtextbrowser/textbrowserviewer.cpp" line="671"/>
         <source>The page cannot be loaded with HTTP/%1 error.</source>
         <translation type="unfinished"></translation>
     </message>
