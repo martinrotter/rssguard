@@ -1,6 +1,7 @@
 // For license of this file, see <project-root-folder>/LICENSE.md.
 
 #include "core/message.h"
+#include "services/abstract/label.h"
 
 #include <QDataStream>
 #include <QTest>
@@ -12,6 +13,7 @@ class TestMessage : public QObject {
     void serializesEnclosures();
     void rejectsInvalidEnclosureData();
     void comparesStableIdentifiers();
+    void decodesLabelsInFirstOccurrenceOrder();
     void overwriteIsTransientButCopied();
 };
 
@@ -52,6 +54,31 @@ void TestMessage::comparesStableIdentifiers() {
   first.m_id = second.m_id = 0;
   first.m_customId = second.m_customId = QStringLiteral("remote-id");
   QVERIFY(first == second);
+}
+
+void TestMessage::decodesLabelsInFirstOccurrenceOrder() {
+  Label first;
+  Label second;
+  const QHash<QString, Label*> labels{{QStringLiteral("first"), &first},
+                                     {QStringLiteral("alias"), &first},
+                                     {QStringLiteral("second"), &second},
+                                     {QStringLiteral("unloaded"), nullptr}};
+  const QList<Label*> expected{&second, &first};
+  const QList<Label*> single{&first};
+
+  QCOMPARE(Message::decodeLabelCustomIds(labels,
+                                         {QStringLiteral("missing"),
+                                          QStringLiteral("second"),
+                                          QStringLiteral("unloaded"),
+                                          QStringLiteral("alias"),
+                                          QStringLiteral("first"),
+                                          QStringLiteral("second")}),
+           expected);
+  QCOMPARE(Message::decodeLabelCustomIds(labels, {QStringLiteral("alias")}), single);
+  QVERIFY(Message::decodeLabelCustomIds(labels, {QStringLiteral("unloaded")}).isEmpty());
+  QVERIFY(Message::decodeLabelCustomIds(labels, {QStringLiteral("missing")}).isEmpty());
+  QVERIFY(Message::decodeLabelCustomIds(labels, {}).isEmpty());
+  QVERIFY(Message::decodeLabelCustomIds({}, {QStringLiteral("first")}).isEmpty());
 }
 
 void TestMessage::overwriteIsTransientButCopied() {

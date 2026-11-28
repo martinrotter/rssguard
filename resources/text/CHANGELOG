@@ -64,6 +64,9 @@ Fixed:
 * Clearing a feed search restores the saved folder layout without briefly opening unrelated folders.
 * JSON feeds show the article text when the HTML version is blank.
 * Article filters update their duplicate-match list faster when they permanently delete many articles.
+* Fixed QtLinq queries that could use the wrong result type or reject grouping and duplicate keys returned by reference.
+* QtLinq removes duplicates with fewer lookups while keeping the first match.
+* Article lists now look up labels in one pass.
 
 5.3.0
 -----

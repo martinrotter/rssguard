@@ -5,15 +5,17 @@
 #include "miscellaneous/application.h"
 #include "miscellaneous/textfactory.h"
 #include "network-web/webfactory.h"
-#include "qtlinq/qtlinq.h"
 #include "services/abstract/feed.h"
 #include "services/abstract/label.h"
+
+#include <utility>
 
 #include <QDebug>
 #include <QFlags>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QRegularExpression>
+#include <QSet>
 #include <QUrl>
 #include <QVariant>
 #include <QVector>
@@ -227,17 +229,28 @@ QList<Label*> Message::decodeLabelCustomIds(const QHash<QString, Label*>& labels
     return {};
   }
 
-  auto labels_list = qlinq::from(custom_ids)
-                       .select([&](const QString& custom_id) {
-                         return labels.value(custom_id);
-                       })
-                       .where([](Label* lbl) {
-                         return lbl != nullptr;
-                       })
-                       .distinct()
-                       .toList();
+  if (custom_ids.size() == 1) {
+    auto* label = labels.value(custom_ids.constFirst());
+    return label == nullptr ? QList<Label*>{} : QList<Label*>{label};
+  }
 
-  return labels_list;
+  const auto capacity = qMin(labels.size(), custom_ids.size());
+  QList<Label*> decoded;
+  QSet<Label*> seen;
+  decoded.reserve(capacity);
+  seen.reserve(capacity);
+
+  for (const QString& custom_id : custom_ids) {
+    auto* label = labels.value(custom_id);
+    if (label == nullptr || seen.contains(label)) {
+      continue;
+    }
+
+    seen.insert(label);
+    decoded.append(label);
+  }
+
+  return decoded;
 }
 
 QDataStream& operator<<(QDataStream& out, const Message& my_obj) {
