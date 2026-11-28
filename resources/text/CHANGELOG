@@ -61,6 +61,9 @@ Fixed:
 * Case-insensitive feed searches do less work and keep matching feeds visible while the list updates.
 * Importing an OPML export keeps sitemap feeds as sitemaps.
 * Article filters reject invalid action numbers that could be mistaken for an action such as permanent deletion.
+* Clearing a feed search restores the saved folder layout without briefly opening unrelated folders.
+* JSON feeds show the article text when the HTML version is blank.
+* Article filters update their duplicate-match list faster when they permanently delete many articles.
 
 5.3.0
 -----

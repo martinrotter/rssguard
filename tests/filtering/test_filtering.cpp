@@ -70,6 +70,7 @@ class TestFiltering : public QObject {
     void exactDuplicateCheckReportsMatches();
     void winklerDuplicateCheckUsesCommonPrefix_data();
     void winklerDuplicateCheckUsesCommonPrefix();
+    void winklerDuplicateCacheDropsPurgedArticles();
     void overwriteReachesDatabase_data();
     void overwriteReachesDatabase();
     void workflowsShareSavePolicy_data();
@@ -301,6 +302,47 @@ void TestFiltering::winklerDuplicateCheckUsesCommonPrefix() {
   setScript(filter, QSL("msg.isRead = msg.isAlreadyInDatabaseWinkler(Msg.SameTitle, %1)").arg(threshold));
   QCOMPARE(filtering->filterMessage(filter), FilterMessage::FilteringAction::Accept);
   QCOMPARE(incoming.m_isRead, expected_match);
+}
+
+void TestFiltering::winklerDuplicateCacheDropsPurgedArticles() {
+  QList<Message> seed{message(QSL("purge-cache-oldest")),
+                      message(QSL("purge-cache-middle")),
+                      message(QSL("purge-cache-newest"))};
+  for (auto& article : seed) {
+    article.m_title = QSL("Candidate for the purge cache test");
+  }
+  DatabaseQueries::updateMessages(&m_database, &m_settings, seed, m_feed, false, true).throwIfFailed();
+
+  Message incoming = message(QSL("purge-cache-incoming"));
+  incoming.m_title = seed.first().m_title;
+  auto filtering = system(FilteringSystem::FiteringUseCase::ExistingArticles);
+  filtering->setMessage(&incoming);
+  MessageFilter filter;
+  setScript(filter,
+            QSL("const feed = msg.getArticleFromDatabaseWinkler(Msg.SameTitle, 0);"
+                "const account = msg.getArticleFromDatabaseWinkler(Msg.SameTitle | Msg.AllFeedsSameAccount, 0);"
+                "msg.customId = feed === null ? '' : feed.customId;"
+                "msg.author = account === null ? '' : account.customId"));
+
+  const auto matches = [&]() {
+    filtering->filterMessage(filter);
+    return qMakePair(incoming.m_customId, incoming.m_author);
+  };
+  const auto purge = [&](const Message& article) {
+    m_database.worker()->write([&](const QSqlDatabase& db) { DatabaseQueries::purgeMessage(db, article.m_id); });
+    filtering->removeDuplicateCandidate(article.m_id);
+  };
+
+  const auto newest = qMakePair(seed.last().m_customId, seed.last().m_customId);
+  QCOMPARE(matches(), newest);
+  filtering->removeDuplicateCandidate(-1);
+  purge(seed.at(1));
+  QCOMPARE(matches(), newest);
+  purge(seed.last());
+  QCOMPARE(matches(), qMakePair(seed.first().m_customId, seed.first().m_customId));
+  purge(seed.first());
+  filtering->removeDuplicateCandidate(seed.first().m_id);
+  QCOMPARE(matches(), qMakePair(QString(), QString()));
 }
 
 void TestFiltering::overwriteReachesDatabase_data() {

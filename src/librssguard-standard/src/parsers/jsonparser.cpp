@@ -189,15 +189,13 @@ QString JsonParser::jsonMessageUrl(const QJsonObject& msg_element) const {
 }
 
 QString JsonParser::jsonMessageDescription(const QJsonObject& msg_element) const {
-  QString content = msg_element.contains(QSL("content_html")) ? msg_element[QSL("content_html")].toString()
-                                                              : msg_element[QSL("content_text")].toString();
+  const QString html = msg_element.value(QSL("content_html")).toString();
+  if (!html.simplified().isEmpty()) {
+    return html;
+  }
 
-  if (content.simplified().isEmpty()) {
-    return msg_element[QSL("summary")].toString();
-  }
-  else {
-    return content;
-  }
+  const QString text = msg_element.value(QSL("content_text")).toString();
+  return text.simplified().isEmpty() ? msg_element.value(QSL("summary")).toString() : text;
 }
 
 QString JsonParser::jsonMessageAuthor(const QJsonObject& msg_element) const {

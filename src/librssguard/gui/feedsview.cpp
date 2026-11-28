@@ -56,6 +56,27 @@ FeedsView::FeedsView(QWidget* parent)
   connect(this, &FeedsView::expanded, this, &FeedsView::onIndexExpanded);
   connect(this, &FeedsView::collapsed, this, &FeedsView::onIndexCollapsed);
 
+  m_searchExpansionDelayer.setSingleShot(true);
+  m_searchExpansionDelayer.setInterval(200);
+  connect(&m_searchExpansionDelayer, &QTimer::timeout, this, [this]() {
+    if (m_proxyModel->filterRegularExpression().pattern().isEmpty()) {
+      loadAllExpandStates();
+    }
+    else {
+      m_dontSaveExpandState = true;
+      expandAll();
+      m_dontSaveExpandState = false;
+    }
+
+    const auto selected_rows = selectionModel()->selectedRows();
+    if (!selected_rows.isEmpty()) {
+      scrollTo(selected_rows.constFirst(),
+               qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::KeepCursorInCenter)).toBool()
+                 ? QAbstractItemView::ScrollHint::PositionAtCenter
+                 : QAbstractItemView::ScrollHint::EnsureVisible);
+    }
+  });
+
   setModel(m_proxyModel);
   setupAppearance();
 }
@@ -900,23 +921,7 @@ void FeedsView::searchItems(SearchLineEdit::SearchMode mode,
   m_proxyModel->setFilterKeyColumn(where_search == BaseToolBar::SearchFields::SearchTitleOnly ? FDS_MODEL_TITLE_INDEX
                                                                                               : -1);
 
-  QTimer::singleShot(200, this, [=]() {
-    if (phrase.isEmpty()) {
-      loadAllExpandStates();
-    }
-    else {
-      m_dontSaveExpandState = true;
-      expandAll();
-      m_dontSaveExpandState = false;
-    }
-
-    if (!selectionModel()->selectedRows().isEmpty()) {
-      scrollTo(selectionModel()->selectedRows().at(0),
-               qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::KeepCursorInCenter)).toBool()
-                 ? QAbstractItemView::ScrollHint::PositionAtCenter
-                 : QAbstractItemView::ScrollHint::EnsureVisible);
-    }
-  });
+  m_searchExpansionDelayer.start();
 }
 
 void FeedsView::toggleFeedSortingMode(bool sort_alphabetically) {

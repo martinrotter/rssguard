@@ -133,6 +133,7 @@ class RSSGUARD_DLLSPEC FeedsView : public BaseTreeView {
     bool m_dontSaveExpandState;
     QSet<QPersistentModelIndex> m_delayedItemExpansions;
     QTimer m_expansionDelayer;
+    QTimer m_searchExpansionDelayer;
     StyledItemDelegate* m_delegate;
     bool m_columnsAdjusted;
     bool m_ignoreItemSelectionChange;

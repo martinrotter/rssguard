@@ -103,6 +103,7 @@ class TestFilterMatchMode : public QObject {
     void feedTextSearchAppliesSensitivityOnce_data();
     void feedTextSearchAppliesSensitivityOnce();
     void clearingWildcardSearchRestoresMatchingFeeds();
+    void feedTextSearchRestoresOnlyLatestExpansionState();
     void everywhereSearchOnlyBuildsTooltipsWhenNeeded();
     void foldersAndSelectedFeedRemainVisible();
     void articlesRefreshWhenOnlyModeChanges();
@@ -463,6 +464,69 @@ void TestFilterMatchMode::clearingWildcardSearchRestoresMatchingFeeds() {
   QVERIFY(visible(m_enabledRead));
   QVERIFY(visible(m_enabledUnread));
   QVERIFY(!visible(m_disabledUnread));
+}
+
+void TestFilterMatchMode::feedTextSearchRestoresOnlyLatestExpansionState() {
+  // Use a fresh view so expansion work from earlier searches cannot affect the observation.
+  FeedsView feeds;
+  const auto proxy_index = [&feeds](const RootItem* item) {
+    return feeds.model()->mapFromSource(feeds.sourceModel()->indexForItem(item));
+  };
+  const auto mode = SearchLineEdit::SearchMode::FixedString;
+  const int criteria = int(BaseToolBar::SearchFields::SearchTitleOnly);
+  const QString phrase = m_enabledUnread->title();
+
+  feeds.searchItems(mode, Qt::CaseInsensitive, criteria, phrase);
+  QVERIFY(!proxy_index(m_enabledRead).isValid());
+  feeds.searchItems(mode, Qt::CaseInsensitive, criteria, {});
+  QVERIFY(proxy_index(m_enabledRead).isValid());
+
+  const QPersistentModelIndex account = proxy_index(m_account);
+  const QPersistentModelIndex folder = proxy_index(m_folder);
+  QVERIFY(account.isValid());
+  QVERIFY(folder.isValid());
+  const QString group = GROUP(CategoriesExpandStates);
+  const QString account_key = m_account->hashCode();
+  const QString folder_key = m_folder->hashCode();
+  auto* settings = qApp->settings();
+  const auto previous_account = settings->value(group, account_key, QVariant());
+  const auto previous_folder = settings->value(group, folder_key, QVariant());
+  const auto restore = qScopeGuard([&]() {
+    for (const auto& entry : {qMakePair(account_key, previous_account), qMakePair(folder_key, previous_folder)}) {
+      if (entry.second.isValid()) {
+        settings->setValue(group, entry.first, entry.second);
+      }
+      else {
+        settings->remove(group, entry.first);
+      }
+    }
+  });
+  feeds.setExpanded(account, false);
+  feeds.setExpanded(folder, false);
+  settings->setValue(group, account_key, true);
+  settings->setValue(group, folder_key, false);
+
+  int folder_expansions = 0;
+  QObject observer;
+  connect(&feeds, &QTreeView::expanded, &observer, [&](const QModelIndex& index) {
+    if (index == folder) {
+      ++folder_expansions;
+    }
+  });
+
+  // Both delayed callbacks in the old implementation can expire in either order.
+  bool settled = false;
+  QTimer::singleShot(400, &observer, [&]() { settled = true; });
+  QTRY_VERIFY(settled);
+  QVERIFY(feeds.isExpanded(account));
+  QCOMPARE(folder_expansions, 0);
+  QVERIFY(!feeds.isExpanded(folder));
+
+  feeds.searchItems(mode, Qt::CaseInsensitive, criteria, phrase);
+  QTRY_VERIFY(feeds.isExpanded(folder));
+  QCOMPARE(settings->value(group, folder_key).toBool(), false);
+  feeds.searchItems(mode, Qt::CaseInsensitive, criteria, {});
+  QTRY_VERIFY(!feeds.isExpanded(folder));
 }
 
 void TestFilterMatchMode::everywhereSearchOnlyBuildsTooltipsWhenNeeded() {

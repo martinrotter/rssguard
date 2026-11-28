@@ -13,6 +13,8 @@
 #include "services/abstract/labelsnode.h"
 #include "services/abstract/serviceroot.h"
 
+#include <algorithm>
+
 #include <QElapsedTimer>
 
 FilteringSystem::FilteringSystem(FiteringUseCase mode,
@@ -198,10 +200,13 @@ const QList<FilteringSystem::DuplicateCandidate>& FilteringSystem::duplicateCand
 
 void FilteringSystem::removeDuplicateCandidate(int message_id) {
   const auto remove_candidate = [message_id](QList<DuplicateCandidate>& candidates) {
-    for (int i = candidates.size() - 1; i >= 0; --i) {
-      if (candidates.at(i).m_id == message_id) {
-        candidates.removeAt(i);
-      }
+    // Both candidate queries sort by descending article ID.
+    const auto candidate = std::lower_bound(candidates.cbegin(),
+                                            candidates.cend(),
+                                            message_id,
+                                            [](const DuplicateCandidate& entry, int id) { return entry.m_id > id; });
+    if (candidate != candidates.cend() && candidate->m_id == message_id) {
+      candidates.removeAt(candidate - candidates.cbegin());
     }
   };
 
