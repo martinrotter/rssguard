@@ -4668,12 +4668,12 @@ You have to restart manually.</source>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardimportexport.cpp" line="425"/>
       <source>Already in the selected destination</source>
-      <translation type="unfinished">Already in the selected destination</translation>
+      <translation>已经在选定的目标中</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardimportexport.cpp" line="438"/>
       <source>All feeds in this folder are already in the selected destination</source>
-      <translation type="unfinished">All feeds in this folder are already in the selected destination</translation>
+      <translation>此文件夹中的所有源已经在选定的目标中</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardimportexport.cpp" line="155"/>
@@ -11191,12 +11191,12 @@ Description: %3</source>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="172"/>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="179"/>
       <source>Cannot create a SQLite database backup before upgrading.</source>
-      <translation type="unfinished">Cannot create a SQLite database backup before upgrading.</translation>
+      <translation>升级前无法创建 SQLite 数据库备份。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="226"/>
       <source>The backup destination is a symbolic link. Choose another backup name.</source>
-      <translation type="unfinished">The backup destination is a symbolic link. Choose another backup name.</translation>
+      <translation>备份目标是一个符号链接。选择另一个备份名称。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="229"/>
@@ -11206,7 +11206,7 @@ Description: %3</source>
     <message>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="21"/>
       <source>Cannot prepare SQLite backup snapshot (requires SQLite 3.27 or newer): %1</source>
-      <translation type="unfinished">Cannot prepare SQLite backup snapshot (requires SQLite 3.27 or newer): %1</translation>
+      <translation>无法准备SQLite 备份快照 (需要 SQLite 3.27 或更高版本)： %1</translation>
     </message>
   </context>
   <context>
