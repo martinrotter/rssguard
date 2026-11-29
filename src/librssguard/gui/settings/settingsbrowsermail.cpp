@@ -108,6 +108,10 @@ SettingsBrowserMail::~SettingsBrowserMail() {
   }
 }
 
+void SettingsBrowserMail::showExternalTools() {
+  m_ui->m_tabBrowserProxy->setCurrentWidget(m_ui->m_tabExternalTools);
+}
+
 QIcon SettingsBrowserMail::icon() const {
   return qApp->icons()->fromTheme(QSL("tools"), QSL("application-x-executable"));
 }

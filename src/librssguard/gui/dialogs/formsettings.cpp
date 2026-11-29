@@ -190,6 +190,16 @@ FormSettings::~FormSettings() {
   qDebugNN << LOGSEC_GUI << "Destroying FormSettings distance.";
 }
 
+void FormSettings::showExternalTools() {
+  for (int row = 0; row < m_panels.size(); ++row) {
+    if (auto* panel = qobject_cast<SettingsBrowserMail*>(m_panels.at(row)); panel != nullptr) {
+      m_ui.m_listSettings->setCurrentRow(row);
+      panel->showExternalTools();
+      return;
+    }
+  }
+}
+
 void FormSettings::reject() {
   m_ui.m_buttonBox->button(QDialogButtonBox::StandardButton::Cancel)->click();
 }

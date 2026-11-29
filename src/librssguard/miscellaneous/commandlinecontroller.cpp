@@ -110,11 +110,21 @@ void CommandLineController::parseOtherInstanceArguments(const QString& message) 
       service_root.value()->addNewFeed(nullptr, processed_url);
     }
     else {
+      QList<GuiAction> actions;
+      if (auto* main_form = m_application->mainForm(); main_form != nullptr) {
+        actions.append(GuiAction(QObject::tr("Add account…"), main_form, [main_form]() {
+          main_form->display();
+          main_form->showAddAccountDialog();
+        }));
+      }
+
       m_application
         ->showGuiMessage(Notification::Event::GeneralEvent,
                          {QObject::tr("Cannot add feed"),
                           QObject::tr("Feed cannot be added because there is no active account which can add feeds."),
-                          QSystemTrayIcon::MessageIcon::Warning});
+                          QSystemTrayIcon::MessageIcon::Warning},
+                         GuiMessageDestination::configuredNotification(),
+                         actions);
     }
   }
 }

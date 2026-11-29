@@ -10,6 +10,7 @@
 #include "database/databasequeries.h"
 #include "exceptions/applicationexception.h"
 #include "filtering/messagefilter.h"
+#include "gui/dialogs/formmain.h"
 #include "gui/dialogs/formmessagefiltersmanager.h"
 #include "miscellaneous/application.h"
 #include "miscellaneous/iofactory.h"
@@ -582,10 +583,19 @@ void FeedReader::onFeedUpdatesFinished(FeedDownloadResults updated_feeds) {
   m_feedsModel->notifyWithCounts();
 
   if (!updated_feeds.erroredFeeds().isEmpty()) {
+    QList<GuiAction> actions;
+    if (auto* form = m_application->mainForm(); form != nullptr) {
+      actions.append(GuiAction(tr("Show feeds with errors"), form, [form]() {
+        form->showFeedsWithErrors();
+      }));
+    }
+
     m_application->showGuiMessage(Notification::Event::ArticlesFetchingError,
                                   {tr("Some feeds have errors"),
                                    tr("Some feeds threw an error when fetching articles."),
-                                   QSystemTrayIcon::MessageIcon::Warning});
+                                   QSystemTrayIcon::MessageIcon::Warning},
+                                  GuiMessageDestination::configuredNotification(),
+                                  actions);
   }
 
   emit feedUpdatesFinished(updated_feeds);

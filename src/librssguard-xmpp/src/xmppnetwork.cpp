@@ -17,6 +17,7 @@
 
 #include <QFileDevice>
 #include <QNetworkReply>
+#include <QPointer>
 #include <QXmppAuthenticationError.h>
 #include <QXmppDiscoveryManager.h>
 #include <QXmppMamManager.h>
@@ -134,7 +135,7 @@ void XmppNetwork::disconnectFromServer() {
   m_xmppClient->disconnectFromServer();
 }
 
-void XmppNetwork::reportSyncInFinish(const ServiceRoot::SyncInResult& result, bool timed_out) {
+void XmppNetwork::reportSyncInFinish(const ServiceRoot::SyncInResult& result) {
   const bool first_report = !m_syncInSent;
   const bool connected = m_xmppClient->isConnected();
   const bool should_send_tree = first_report && connected;
@@ -169,11 +170,30 @@ void XmppNetwork::reportSyncInFinish(const ServiceRoot::SyncInResult& result, bo
   }
 }
 
-void XmppNetwork::finalizeSyncInFinish(const QString& jid_to_remove, RootItem* new_tree) {
-  m_syncInPendingServices.removeAll(jid_to_remove);
+void XmppNetwork::finalizeSyncInFinish(const QString& completed_request, const QString& failed_service) {
+  m_syncInPendingServices.removeAll(completed_request);
 
-  if (m_syncInPendingServices.isEmpty() && !m_syncInSchedulingServices) {
-    reportSyncInFinish(new_tree);
+  if (!failed_service.isEmpty() && m_syncInFailedService.isEmpty()) {
+    const auto* existing_feed = m_root->getItemFromSubTree([&failed_service](const RootItem* item) {
+      if (auto* feed = qobject_cast<const XmppFeed*>(item); feed != nullptr) {
+        const QString service = feed->service();
+        return (service.isEmpty() ? feed->customId() : service) == failed_service;
+      }
+      return false;
+    });
+
+    if (existing_feed != nullptr) {
+      m_syncInFailedService = failed_service;
+    }
+  }
+
+  if (m_syncInPendingServices.isEmpty() && !m_syncInSchedulingServices && !m_syncInSent) {
+    if (m_syncInFailedService.isEmpty()) {
+      reportSyncInFinish(m_syncInTree.data());
+    }
+    else {
+      reportSyncInFinish(ApplicationException(tr("Could not verify XMPP feeds from '%1'").arg(m_syncInFailedService)));
+    }
   }
 }
 
@@ -207,6 +227,7 @@ QString XmppNetwork::nickName() const {
 
 void XmppNetwork::obtainServicesNodesTree() {
   m_syncInPendingServices.clear();
+  m_syncInFailedService.clear();
   m_syncInTimer.disconnect(this);
   m_syncInTimer.stop();
   m_syncInTimer.setInterval(12000);
@@ -224,15 +245,16 @@ void XmppNetwork::obtainServicesNodesTree() {
     &m_syncInTimer,
     &QTimer::timeout,
     this,
-    [=, this]() {
-      reportSyncInFinish(root, true);
+    [this]() {
+      reportSyncInFinish(ApplicationException(tr("XMPP service discovery timed out")));
     },
     Qt::ConnectionType::SingleShotConnection);
 
+  m_syncInTimer.start();
   auto task = m_discoveryManager->items(m_xmppClient->configuration().domain());
 
-  task.then(this, [=, this](auto result) {
-    if (m_syncInSent) {
+  task.then(this, [=, this, tree = QPointer<RootItem>(root)](auto result) {
+    if (m_syncInSent || tree != m_syncInTree.data()) {
       return;
     }
 
@@ -260,10 +282,7 @@ void XmppNetwork::obtainServicesNodesTree() {
       }
 
       m_syncInSchedulingServices = false;
-
-      if (m_syncInPendingServices.isEmpty() && !m_syncInSent) {
-        reportSyncInFinish(root);
-      }
+      finalizeSyncInFinish();
     }
     else if (QXmppError* error = std::get_if<QXmppError>(&result)) {
       QString desc = XmppSimpleError::fromQXmppError(*error).m_description;
@@ -282,14 +301,15 @@ void XmppNetwork::discoverService(const QString& jid, RootItem* new_tree) {
 
   auto task = m_discoveryManager->info(jid);
 
-  task.then(this, [=, this](auto result) {
-    if (m_syncInSent) {
+  task.then(this, [=, this, tree = QPointer<RootItem>(new_tree)](auto result) {
+    if (m_syncInSent || tree != m_syncInTree.data()) {
       return;
     }
 
     m_syncInTimer.start();
 
-    if (QXmppDiscoInfo* info = std::get_if<QXmppDiscoInfo>(&result)) {
+    const auto* info = std::get_if<QXmppDiscoInfo>(&result);
+    if (info != nullptr) {
       auto info_linq = qlinq::from(info->identities());
 
       bool is_pubsub_service = info_linq.any([](const QXmppDiscoIdentity& identity) {
@@ -332,7 +352,7 @@ void XmppNetwork::discoverService(const QString& jid, RootItem* new_tree) {
         }
 
         if (!is_chatroom && !is_chat) {
-          finalizeSyncInFinish(jid, new_tree);
+          finalizeSyncInFinish(jid);
         }
 
         return;
@@ -344,7 +364,7 @@ void XmppNetwork::discoverService(const QString& jid, RootItem* new_tree) {
       qWarningNN << LOGSEC_XMPP << "Service checking failed:" << NONQUOTE_W_SPACE_DOT(desc);
     }
 
-    finalizeSyncInFinish(jid, new_tree);
+    finalizeSyncInFinish(jid, info == nullptr ? jid : QString());
   });
 }
 
@@ -354,14 +374,15 @@ void XmppNetwork::fetchPubSubSubscriptions(const QString& service, XmppCategory:
 
   auto task = m_pubSubManager->requestSubscriptions(service);
 
-  task.then(this, [=, this](auto result) {
-    if (m_syncInSent) {
+  task.then(this, [=, this, tree = QPointer<RootItem>(new_tree)](auto result) {
+    if (m_syncInSent || tree != m_syncInTree.data()) {
       return;
     }
 
     m_syncInTimer.start();
 
-    if (auto subs = std::get_if<QList<QXmppPubSubSubscription>>(&result)) {
+    const auto* subs = std::get_if<QList<QXmppPubSubSubscription>>(&result);
+    if (subs != nullptr) {
       if (!subs->isEmpty()) {
         QList<RootItem*> childs;
 
@@ -415,7 +436,7 @@ void XmppNetwork::fetchPubSubSubscriptions(const QString& service, XmppCategory:
       qDebugNN << LOGSEC_XMPP << "Subscription checking failed with unspecified error.";
     }
 
-    finalizeSyncInFinish(pending_id, new_tree);
+    finalizeSyncInFinish(pending_id, subs == nullptr ? service : QString());
   });
 }
 
@@ -439,7 +460,7 @@ void XmppNetwork::fetchChatroom(const QString& chatroom,
 
   service_folder->appendChild(feed);
 
-  finalizeSyncInFinish(chatroom, new_tree);
+  finalizeSyncInFinish(chatroom);
 }
 
 QStringList XmppNetwork::defaultExtraServices() {

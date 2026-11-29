@@ -127,8 +127,12 @@ void XmppServiceRoot::onRealTimeArticleObtained(const QString& service,
     qApp->showGuiMessage(Notification::Event::ArticlesFetchingError,
                          GuiMessage(tr("Cannot store article"),
                                     tr("Cannot save article obtained via push notification because its feed does not "
-                                       "exist. Tray to refresh list of feeds."),
-                                    QSystemTrayIcon::MessageIcon::Critical));
+                                       "exist. Try refreshing the feed list."),
+                                    QSystemTrayIcon::MessageIcon::Critical),
+                         {},
+                         {GuiAction(tr("Refresh feed list"), this, [this]() {
+                           requestSyncIn();
+                         })});
   }
   else {
     feed->storeRealTimeArticle(message);

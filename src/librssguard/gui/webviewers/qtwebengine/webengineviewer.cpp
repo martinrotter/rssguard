@@ -488,6 +488,7 @@ void WebEngineViewer::notifyZoomFactorChanged() {
 }
 
 void WebEngineViewer::printToPdf() {
+  const quint64 content_generation = m_contentGeneration;
   QString the_file = QSL("%1.pdf").arg(title());
   QString selected_file = FileDialog::saveFileName(nullptr,
                                                    tr("Save page to PDF file"),
@@ -497,12 +498,12 @@ void WebEngineViewer::printToPdf() {
                                                    nullptr,
                                                    GENERAL_REMEMBERED_PATH);
 
-  if (selected_file.isEmpty()) {
+  if (selected_file.isEmpty() || m_contentGeneration != content_generation) {
     return;
   }
 
   applyImageSizeLimits([this, selected_file]() {
-    page()->printToPdf(selected_file);
+    page()->printToPdfFile(selected_file, m_contentGeneration);
   });
 }
 

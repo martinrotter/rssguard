@@ -6,6 +6,7 @@
 #include "core/messagesproxymodel.h"
 #include "gui/dialogs/formmain.h"
 #include "gui/feedsview.h"
+#include "gui/guiutilities.h"
 #include "gui/messagepreviewer.h"
 #include "gui/messagesview.h"
 #include "gui/reusable/labelsmenu.h"
@@ -327,7 +328,8 @@ void FeedMessageViewer::loadMessageToFeedAndArticleList(Feed* feed, const Messag
                                     tr("Cannot select article in article list as your feed is filtered out from feed "
                                        "list."),
                                     QSystemTrayIcon::MessageIcon::Warning),
-                         GuiMessageDestination(true, true));
+                         GuiMessageDestination(true, true),
+                         {GuiUtilities::openArticleInBrowserAction(message.m_url)});
     return;
   }
 
@@ -346,7 +348,8 @@ void FeedMessageViewer::loadMessageToFeedAndArticleList(Feed* feed, const Messag
                                     tr("Cannot select article as it seems your article list is filtered or the article "
                                        "was deleted."),
                                     QSystemTrayIcon::MessageIcon::Warning),
-                         GuiMessageDestination(true, true));
+                         GuiMessageDestination(true, true),
+                         {GuiUtilities::openArticleInBrowserAction(message.m_url)});
     return;
   }
 

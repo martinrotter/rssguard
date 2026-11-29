@@ -66,7 +66,7 @@ void ApplicationLogManager::initializeFileBasedLogging() {
   }
 }
 
-void ApplicationLogManager::displayLog() {
+void ApplicationLogManager::displayLog(const QString& message) {
   if (m_logForm == nullptr) {
     m_logForm = new FormLog(m_application->mainForm());
 
@@ -82,6 +82,9 @@ void ApplicationLogManager::displayLog() {
   }
 
   m_logForm->show();
+  if (!message.isEmpty()) {
+    m_logForm->appendLogMessage(message);
+  }
 }
 
 void ApplicationLogManager::shutdown() {

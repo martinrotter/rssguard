@@ -20,6 +20,7 @@ class SettingsBrowserMail : public SettingsPanel {
     virtual void loadSettings();
     virtual void saveSettings();
     virtual void loadUi();
+    void showExternalTools();
 
   private slots:
     void addExternalTool();

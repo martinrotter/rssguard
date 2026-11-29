@@ -127,10 +127,10 @@ class WebViewer {
     virtual void setZoomFactor(qreal zoom_factor) = 0;
 
     QString convertToHtmlWithoutImages(const QString& html) const;
-    QString convertToHtmlWithLimitedImages(const QString& html, int fit_width = 0) const;
+    RSSGUARD_DLLSPEC QString convertToHtmlWithLimitedImages(const QString& html, int fit_width = 0) const;
 
     // Returns the per-image height limit consumed by the viewer's renderer.
-    QString imageCssMaxHeight(int height) const;
+    RSSGUARD_DLLSPEC QString imageCssMaxHeight(int height) const;
 
   signals:
     virtual void viewerZoomFactorChanged(qreal zoom_factor) = 0;

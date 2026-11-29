@@ -7,8 +7,11 @@
 #include <QLabel>
 #include <QWidget>
 
+struct GuiAction;
+
 class RSSGUARD_DLLSPEC GuiUtilities {
   public:
+    static GuiAction openArticleInBrowserAction(const QString& article_url);
     static void setLabelAsNotice(QLabel& label, bool is_warning, bool set_margins = true);
     static void applyDialogProperties(QWidget& widget, const QIcon& icon = QIcon(), const QString& title = QString());
     static void fixTooBigDialog(QWidget& widget, bool move_to_center = true);

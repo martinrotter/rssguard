@@ -1353,34 +1353,45 @@ void MessagesView::highlightMessages(MessagesModel::MessageHighlighter highlight
 }
 
 void MessagesView::openSelectedMessagesWithExternalTool() {
-  auto* sndr = qobject_cast<QAction*>(sender());
+  auto* action = qobject_cast<QAction*>(sender());
+  if (action == nullptr) {
+    return;
+  }
 
-  if (sndr != nullptr) {
-    auto tool = sndr->data().value<ExternalTool>();
-    auto rws = selectionModel()->selectedRows();
-    auto tool_runs = true;
+  auto tool = action->data().value<ExternalTool>();
+  const auto rows = selectionModel()->selectedRows();
+  bool tool_runs = true;
 
-    for (const QModelIndex& index : std::as_const(rws)) {
-      const QString link =
-        m_sourceModel->data(m_proxyModel->mapToSource(index).row(), MSG_MDL_URL_INDEX, Qt::ItemDataRole::EditRole)
-          .toString()
-          .replace(QRegularExpression(QSL("[\\t\\n]")), QString());
+  for (const QModelIndex& index : rows) {
+    const QString link =
+      m_sourceModel->data(m_proxyModel->mapToSource(index).row(), MSG_MDL_URL_INDEX, Qt::ItemDataRole::EditRole)
+        .toString()
+        .replace(QRegularExpression(QSL("[\\t\\n]")), QString());
 
-      if (!link.isEmpty()) {
-        if (!tool.run(link)) {
-          tool_runs = false;
-          qApp->showGuiMessage(Notification::Event::GeneralEvent,
-                               {tr("Cannot run external tool"),
-                                tr("External tool '%1' could not be started.").arg(tool.executable()),
-                                QSystemTrayIcon::MessageIcon::Critical});
-        }
-      }
+    if (!link.isEmpty() && !tool.run(link)) {
+      tool_runs = false;
+    }
+  }
+
+  if (!tool_runs) {
+    QList<GuiAction> actions;
+    if (auto* form = qApp->mainForm(); form != nullptr) {
+      actions.append(GuiAction(tr("Open external tools settings…"), form, [form]() {
+        form->display();
+        form->showSettings(/*external_tools=*/true);
+      }));
     }
 
-    if (!rws.isEmpty() && tool_runs &&
-        qApp->settings()->value(GROUP(Messages), SETTING(Messages::MarkReadAfterOpenedExtInt)).toBool()) {
-      QTimer::singleShot(0, this, &MessagesView::markSelectedMessagesRead);
-    }
+    qApp->showGuiMessage(Notification::Event::GeneralEvent,
+                         {tr("Cannot run external tool"),
+                          tr("External tool '%1' could not be started.").arg(tool.executable()),
+                          QSystemTrayIcon::MessageIcon::Critical},
+                         {},
+                         actions);
+  }
+  else if (!rows.isEmpty() &&
+           qApp->settings()->value(GROUP(Messages), SETTING(Messages::MarkReadAfterOpenedExtInt)).toBool()) {
+    QTimer::singleShot(0, this, &MessagesView::markSelectedMessagesRead);
   }
 }
 

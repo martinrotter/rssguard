@@ -43,7 +43,11 @@ bool StandardCategory::performDragDropChange(RootItem* target_item) {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,
                          {tr("Cannot save folder data"),
                           tr("Cannot save data for folder, detailed information was logged via debug log."),
-                          QSystemTrayIcon::MessageIcon::Critical});
+                          QSystemTrayIcon::MessageIcon::Critical},
+                         {},
+                         {{tr("Open application log"), qApp, [error = ex.message()]() {
+                             qApp->displayLogMessage(tr("Cannot save folder data: %1").arg(error));
+                           }}});
     return false;
   }
 }

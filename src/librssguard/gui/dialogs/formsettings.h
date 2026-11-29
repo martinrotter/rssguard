@@ -19,6 +19,7 @@ class FormSettings : public QDialog {
     // Constructors and destructors.
     explicit FormSettings(QWidget& parent);
     virtual ~FormSettings();
+    void showExternalTools();
 
   public slots:
     void reject();

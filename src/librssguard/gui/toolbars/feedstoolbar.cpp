@@ -118,6 +118,15 @@ inline FeedsProxyModel::FeedListFilter operator|(FeedsProxyModel::FeedListFilter
   return static_cast<FeedsProxyModel::FeedListFilter>(static_cast<int>(a) | static_cast<int>(b));
 }
 
+void FeedsToolBar::showFeedsWithErrors() {
+  for (auto* action : m_filterActions) {
+    action->setChecked(action->data().value<FeedsProxyModel::FeedListFilter>() ==
+                       FeedsProxyModel::FeedListFilter::ShowWithError);
+  }
+
+  handleMessageFilterChange(nullptr);
+}
+
 void FeedsToolBar::handleMessageFilterChange(QAction* action) {
   if (m_restoringFilter) {
     return;

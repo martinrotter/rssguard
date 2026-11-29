@@ -38,6 +38,7 @@
 #include <QClipboard>
 #include <QCloseEvent>
 #include <QMenu>
+#include <QPointer>
 #include <QRect>
 #include <QScopedPointer>
 #include <QTimer>
@@ -619,6 +620,38 @@ void FormMain::display() {
   QApplication::alert(this);
 }
 
+void FormMain::showFeedsWithErrors() {
+  display();
+  m_ui->m_actionSwitchFeedsList->setChecked(true);
+  m_ui->m_actionFocusFeedList->trigger();
+  tabWidget()->feedMessageViewer()->feedsToolBar()->showFeedsWithErrors();
+}
+
+void FormMain::editQuery(RootItem* query) {
+  const QPointer<RootItem> guarded_query(query);
+  display();
+
+  auto* feeds = tabWidget()->feedMessageViewer()->feedsView();
+  auto* attached_query = feeds->sourceModel()->rootItem()->getItemFromSubTree(
+    [&guarded_query](const RootItem* item) {
+      return item == guarded_query.data();
+    });
+
+  if (attached_query != nullptr) {
+    feeds->editItems({attached_query});
+  }
+}
+
+void FormMain::showSettings(bool external_tools) {
+  FormSettings settings(*this);
+
+  if (external_tools) {
+    settings.showExternalTools();
+  }
+
+  settings.exec();
+}
+
 void FormMain::setupIcons() {
   IconFactory* icon_theme_factory = qApp->icons();
 
@@ -890,7 +923,7 @@ void FormMain::createConnections() {
 
   // Menu "Tools" connections.
   connect(m_ui->m_actionSettings, &QAction::triggered, this, [this]() {
-    FormSettings(*this).exec();
+    showSettings();
   });
   connect(m_ui->m_actionCleanupDatabase, &QAction::triggered, this, &FormMain::showDbCleanupAssistant);
   connect(m_ui->m_actionDeleteStoredCookies, &QAction::triggered, this, []() {

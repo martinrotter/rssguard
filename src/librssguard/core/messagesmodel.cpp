@@ -6,6 +6,7 @@
 #include "database/databasequeries.h"
 #include "definitions/definitions.h"
 #include "definitions/globals.h"
+#include "gui/dialogs/formmain.h"
 #include "gui/dialogs/formprogressworker.h"
 #include "gui/messagesview.h"
 #include "miscellaneous/application.h"
@@ -175,6 +176,23 @@ void MessagesModel::setView(MessagesView* new_view) {
   });
 }
 
+void MessagesModel::showQueryError(const QString& error) {
+  if (m_selectedItem == nullptr || m_selectedItem->kind() != RootItem::Kind::Probe) {
+    return;
+  }
+
+  qApp->showGuiMessage(Notification::Event::GeneralEvent,
+                       GuiMessage(tr("Error in query"),
+                                  tr("There is something wrong with your query: %1").arg(error),
+                                  QSystemTrayIcon::MessageIcon::Critical),
+                       GuiMessageDestination(true, true),
+                       {GuiAction(tr("Edit query…"), m_selectedItem, [query = m_selectedItem]() {
+                         if (auto* form = qApp->mainForm(); form != nullptr) {
+                           form->editQuery(query);
+                         }
+                       })});
+}
+
 void MessagesModel::fetchMoreArticles(int batch_size) {
   qDebugNN << LOGSEC_MESSAGEMODEL << "We need to fetch more articles!";
 
@@ -211,13 +229,7 @@ void MessagesModel::fetchMoreArticles(int batch_size) {
     }
   }
   catch (const ApplicationException& ex) {
-    if (m_selectedItem != nullptr && m_selectedItem->kind() == RootItem::Kind::Probe) {
-      qApp->showGuiMessage(Notification::Event::GeneralEvent,
-                           GuiMessage(tr("Error in query"),
-                                      tr("There is something wrong with your query: %1").arg(ex.message()),
-                                      QSystemTrayIcon::MessageIcon::Critical),
-                           GuiMessageDestination(true, true));
-    }
+    showQueryError(ex.message());
 
     qCriticalNN << LOGSEC_MESSAGEMODEL << "Error when querying for more articles:" << QUOTE_W_SPACE_DOT(ex.message());
     m_canFetchMoreArticles = false;
@@ -262,13 +274,7 @@ void MessagesModel::fetchInitialArticles(int batch_size) {
     tmr.restart();
   }
   catch (const ApplicationException& ex) {
-    if (m_selectedItem != nullptr && m_selectedItem->kind() == RootItem::Kind::Probe) {
-      qApp->showGuiMessage(Notification::Event::GeneralEvent,
-                           GuiMessage(tr("Error in query"),
-                                      tr("There is something wrong with your query: %1").arg(ex.message()),
-                                      QSystemTrayIcon::MessageIcon::Critical),
-                           GuiMessageDestination(true, true));
-    }
+    showQueryError(ex.message());
 
     qCriticalNN << LOGSEC_MESSAGEMODEL << "Error when setting new msg view query:" << QUOTE_W_SPACE_DOT(ex.message());
     m_canFetchMoreArticles = false;

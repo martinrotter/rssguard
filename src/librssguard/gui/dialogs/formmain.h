@@ -9,6 +9,7 @@
 
 #include <QMainWindow>
 
+class RootItem;
 class StatusBar;
 class TrayIconMenu;
 class QWidgetAction;
@@ -50,6 +51,9 @@ class RSSGUARD_DLLSPEC FormMain : public QMainWindow {
 
     // Hides all GUI elements so that only tab widget contents are visible.
     void hideShowObtrusiveGuiElements(bool show);
+    void showFeedsWithErrors();
+    void editQuery(RootItem* query);
+    void showSettings(bool external_tools = false);
 
   public slots:
     void display();

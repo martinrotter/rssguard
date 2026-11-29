@@ -137,6 +137,7 @@ class MessagesModel : public QAbstractTableModel, public MessagesModelSqlLayer {
 
     void fillComputedMessageData(Message* msg);
     void setupHeaderData();
+    void showQueryError(const QString& error);
 
   private:
     QList<Message> m_messages;

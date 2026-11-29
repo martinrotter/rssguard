@@ -4,6 +4,7 @@
 
 #include "database/databasefactory.h"
 #include "database/databasequeries.h"
+#include "gui/guiutilities.h"
 #include "gui/itemdetails.h"
 #include "gui/reusable/labelsmenu.h"
 #include "gui/reusable/scrollablemenu.h"
@@ -305,7 +306,8 @@ void MessagePreviewer::fetchFullMessageContents() {
                          GuiMessage(tr("Fetching failed"),
                                     tr("Article cannot be fetched: %1.").arg(ex.message()),
                                     QSystemTrayIcon::MessageIcon::Critical),
-                         GuiMessageDestination(true, true));
+                         GuiMessageDestination(true, true),
+                         {GuiUtilities::openArticleInBrowserAction(msg_new.m_url)});
   }
 }
 

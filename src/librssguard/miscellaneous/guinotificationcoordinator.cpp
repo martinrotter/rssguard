@@ -220,7 +220,7 @@ void GuiNotificationCoordinator::showGuiMessageCore(Notification::Event event,
                                                     const GuiMessageDestination& destination,
                                                     const QList<GuiAction>& actions,
                                                     QWidget* parent) {
-  bool show_dialog = true;
+  bool show_dialog = destination.m_dialogWhenNotificationsDisabled;
 
   if (m_application->notifications()->areNotificationsEnabled()) {
     auto notification = m_application->notifications()->notificationForEvent(event);
@@ -239,8 +239,10 @@ void GuiNotificationCoordinator::showGuiMessageCore(Notification::Event event,
 
       if (auto* toasts = m_application->toastNotifications(); toasts != nullptr) {
         toasts->showNotification(event, message, actions);
+        return;
       }
-      else if (TrayIcon::isSystemTrayDesired() && m_trayIcon != nullptr && m_trayIcon->isAvailable()) {
+
+      if (TrayIcon::isSystemTrayDesired() && m_trayIcon != nullptr && m_trayIcon->isAvailable()) {
         std::function<void()> on_click;
         const auto first_action = std::find_if(actions.cbegin(), actions.cend(), [](const GuiAction& action) {
           return action.isCallable();
@@ -258,9 +260,8 @@ void GuiNotificationCoordinator::showGuiMessageCore(Notification::Event event,
                                 QtTrayIcon::convertIcon(message.m_type),
                                 TRAY_ICON_BUBBLE_TIMEOUT,
                                 on_click);
+        return;
       }
-
-      return;
     }
   }
 

@@ -787,6 +787,10 @@ void Application::displayLog() {
   m_logManager->displayLog();
 }
 
+void Application::displayLogMessage(const QString& message) {
+  m_logManager->displayLog(message);
+}
+
 QString Application::customDataFolder() const {
   return m_paths->customDataFolder();
 }

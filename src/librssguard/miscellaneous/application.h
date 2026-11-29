@@ -74,9 +74,16 @@ struct GuiMessageDestination {
     GuiMessageDestination(bool tray = true, bool message_box = false, bool status_bar = false)
       : m_tray(tray), m_messageBox(message_box), m_statusBar(status_bar) {}
 
+    static GuiMessageDestination configuredNotification() {
+      GuiMessageDestination destination(true, true);
+      destination.m_dialogWhenNotificationsDisabled = false;
+      return destination;
+    }
+
     bool m_tray;
     bool m_messageBox;
     bool m_statusBar;
+    bool m_dialogWhenNotificationsDisabled = true;
 };
 
 Q_DECLARE_METATYPE(GuiMessageDestination)
@@ -206,6 +213,7 @@ class RSSGUARD_DLLSPEC Application : public SingleApplication {
     void parseCmdArgumentsFromMyInstance(const QStringList& raw_cli_args, QString& custom_ua);
 
     void displayLog();
+    void displayLogMessage(const QString& message);
 
   private slots:
     void loadMessageToFeedAndArticleList(Feed* feed, const Message& message);

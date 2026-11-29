@@ -25,6 +25,7 @@ class FeedsToolBar : public BaseToolBar {
     virtual QList<QAction*> extraActions() const;
 
     SearchLineEdit* searchBox() const;
+    void showFeedsWithErrors();
 
   signals:
     void feedFilterChanged(FeedsProxyModel::FeedListFilter filter, FilteringProxyModel::FilterMatchMode mode);

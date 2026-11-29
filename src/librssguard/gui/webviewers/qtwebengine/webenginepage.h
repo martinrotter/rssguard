@@ -16,6 +16,7 @@ class WebEnginePage : public QWebEnginePage {
 
     WebEngineViewer* view() const;
     QList<QAction*> allPageActions() const;
+    void printToPdfFile(const QString& file_path, quint64 content_generation);
 
   signals:
     void linkMouseClicked(const QUrl& url);
@@ -24,8 +25,6 @@ class WebEnginePage : public QWebEnginePage {
     void onProxyAuthenticationRequired(const QUrl& request_url,
                                        QAuthenticator* authenticator,
                                        const QString& proxy_host);
-    void onPdfPrintingFinished(const QString& file_path, bool success);
-
   protected:
     virtual QWebEnginePage* createWindow(WebWindowType type);
     virtual void javaScriptAlert(const QUrl& security_origin, const QString& msg);
@@ -39,6 +38,8 @@ class WebEnginePage : public QWebEnginePage {
                                     const QStringList& accepted_mime_types);
 
   private:
+    void onPdfPrintingFinished(const QString& file_path, bool success, quint64 content_generation);
+
     bool m_isDummyPage;
     quint64 m_memoryDiagnosticId = 0;
 };

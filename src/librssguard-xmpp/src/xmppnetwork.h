@@ -82,8 +82,8 @@ class XmppNetwork : public QObject {
                        const QXmppDiscoInfo& info,
                        XmppCategory::Type chatroom_type,
                        RootItem* new_tree);
-    void reportSyncInFinish(const ServiceRoot::SyncInResult& result, bool timed_out = false);
-    void finalizeSyncInFinish(const QString& jid_to_remove, RootItem* new_tree);
+    void reportSyncInFinish(const ServiceRoot::SyncInResult& result);
+    void finalizeSyncInFinish(const QString& completed_request = {}, const QString& failed_service = {});
 
   private:
     XmppServiceRoot* m_root;
@@ -102,6 +102,7 @@ class XmppNetwork : public QObject {
     QScopedPointer<RootItem> m_syncInTree;
 
     QList<QString> m_syncInPendingServices;
+    QString m_syncInFailedService;
     bool m_syncInSchedulingServices;
     bool m_syncInSent;
 };

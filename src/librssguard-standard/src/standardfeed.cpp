@@ -594,7 +594,11 @@ bool StandardFeed::performDragDropChange(RootItem* target_item) {
                           tr("Cannot move feed, detailed "
                              "information was logged via "
                              "debug log."),
-                          QSystemTrayIcon::MessageIcon::Critical});
+                          QSystemTrayIcon::MessageIcon::Critical},
+                         {},
+                         {{tr("Open application log"), qApp, [error = ex.message()]() {
+                             qApp->displayLogMessage(tr("Cannot move feed: %1").arg(error));
+                           }}});
     return false;
   }
 }

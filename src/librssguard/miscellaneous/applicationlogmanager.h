@@ -20,7 +20,7 @@ class ApplicationLogManager : public QObject {
 
     void updateCliDebugStatus();
     void initializeFileBasedLogging();
-    void displayLog();
+    void displayLog(const QString& message = {});
     void shutdown();
 
     static void performLogging(QtMsgType type, const QMessageLogContext& context, const QString& message);

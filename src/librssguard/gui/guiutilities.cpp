@@ -6,11 +6,24 @@
 #include "miscellaneous/application.h"
 #include "miscellaneous/settings.h"
 #include "miscellaneous/settingskeys.h"
+#include "network-web/webfactory.h"
 
 #include <QDialog>
 #include <QMainWindow>
 #include <QScreen>
 #include <QSettings>
+
+GuiAction GuiUtilities::openArticleInBrowserAction(const QString& article_url) {
+  const QUrl url(article_url.trimmed());
+  if (!url.isValid() || url.host().isEmpty() || (url.scheme() != QSL("http") && url.scheme() != QSL("https"))) {
+    return {};
+  }
+
+  auto* web = qApp->web();
+  return {QCoreApplication::translate("GuiUtilities", "Open article in browser"), web, [web, url]() {
+            web->openUrlInExternalBrowser(url);
+          }};
+}
 
 void GuiUtilities::setLabelAsNotice(QLabel& label, bool is_warning, bool set_margins) {
   if (set_margins) {

@@ -8,11 +8,13 @@
 #include "miscellaneous/application.h"
 #include "miscellaneous/iconfactory.h"
 #include "miscellaneous/iofactory.h"
+#include "miscellaneous/systemfactory.h"
 #include "network-web/downloader.h"
 #include "network-web/networkfactory.h"
 #include "network-web/webfactory.h"
 
 #include <QDir>
+#include <QFileInfo>
 #include <QNetworkReply>
 
 #if defined(Q_OS_WIN)
@@ -246,13 +248,25 @@ void FormUpdate::startUpdate() {
 
     if (exec_result <= HINSTANCE(32)) {
       qDebugNN << LOGSEC_GUI << "External updater was not launched due to error.";
+      const auto open_website = []() {
+        qApp->web()->openUrlInExternalBrowser(QSL(APP_URL));
+      };
+      QList<GuiAction> actions;
+      if (QFileInfo(m_updateFilePath).isFile()) {
+        actions.append(GuiAction(tr("Show downloaded installer"), qApp, [file_path = m_updateFilePath, open_website]() {
+          if (!QFileInfo(file_path).isFile() || !SystemFactory::openFolderFile(file_path)) {
+            open_website();
+          }
+        }));
+      }
+      actions.append(GuiAction(tr("Go to application website"), qApp, open_website));
+
       qApp->showGuiMessage(Notification::Event::GeneralEvent,
                            {tr("Cannot update application"),
                             tr("Cannot launch external updater. Update application manually."),
                             QSystemTrayIcon::MessageIcon::Warning},
-                           {},
-                           {},
-                           this);
+                           GuiMessageDestination::configuredNotification(),
+                           actions);
     }
     else {
       qApp->quit();

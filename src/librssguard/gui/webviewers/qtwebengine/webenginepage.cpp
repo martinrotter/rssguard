@@ -13,14 +13,22 @@
 
 #include <QAuthenticator>
 #include <QClipboard>
+#include <QFutureWatcher>
 #include <QGuiApplication>
 #include <QInputDialog>
+#include <QPointer>
+#include <QSaveFile>
 #include <QString>
 #include <QStringList>
 #include <QTimer>
 #include <QUrl>
 #include <QUrlQuery>
 #include <QWebEngineScript>
+#include <QtConcurrentRun>
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+#include <QWebEngineFrame>
+#endif
 
 WebEnginePage::WebEnginePage(bool is_dummy_page, QObject* parent)
   : QWebEnginePage(qApp->web()->webEngineProfile(), parent), m_isDummyPage(is_dummy_page) {
@@ -38,7 +46,6 @@ WebEnginePage::WebEnginePage(bool is_dummy_page, QObject* parent)
     });
   }
 
-  connect(this, &WebEnginePage::pdfPrintingFinished, this, &WebEnginePage::onPdfPrintingFinished);
   connect(this, &WebEnginePage::proxyAuthenticationRequired, this, &WebEnginePage::onProxyAuthenticationRequired);
 }
 
@@ -105,27 +112,75 @@ void WebEnginePage::onProxyAuthenticationRequired(const QUrl& request_url,
   }
 }
 
-void WebEnginePage::onPdfPrintingFinished(const QString& file_path, bool success) {
+void WebEnginePage::printToPdfFile(const QString& file_path, quint64 content_generation) {
+  const QPointer<WebEnginePage> page(this);
+  const auto save_pdf = [page, file_path, content_generation](const QByteArray& pdf) {
+    // The page callback can run during destruction. Defer work to the live page's event loop.
+    QMetaObject::invokeMethod(
+      page.data(),
+      [page, file_path, content_generation, pdf]() {
+        if (pdf.isEmpty()) {
+          page->onPdfPrintingFinished(file_path, false, content_generation);
+          return;
+        }
+
+        auto* watcher = new QFutureWatcher<bool>(page.data());
+        connect(watcher, &QFutureWatcher<bool>::finished, page.data(), [page, watcher, file_path, content_generation]() {
+          watcher->deleteLater();
+          page->onPdfPrintingFinished(file_path, watcher->result(), content_generation);
+        });
+        watcher->setFuture(QtConcurrent::run([file_path, pdf]() {
+          QSaveFile file(file_path);
+          file.setDirectWriteFallback(true);
+          return file.open(QIODevice::WriteOnly) && file.write(pdf) == pdf.size() && file.commit();
+        }));
+      },
+      Qt::QueuedConnection);
+  };
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+  // The frame overload reports an empty result even when Qt drops the page overload's callback.
+  if (auto frame = mainFrame(); frame.isValid()) {
+    frame.printToPdf(save_pdf);
+    return;
+  }
+#endif
+  printToPdf(save_pdf);
+}
+
+void WebEnginePage::onPdfPrintingFinished(const QString& file_path, bool success, quint64 content_generation) {
   if (success) {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,
                          GuiMessage(tr("PDF printing done"),
                                     tr("PDF printing to file '%1' has finished.").arg(file_path)),
                          GuiMessageDestination(true, true, false),
                          {GuiAction(tr("Open destination folder"),
-                                    this,
+                                    qApp,
                                     [file_path]() {
                                       SystemFactory::openFolderFile(file_path);
                                     }),
-                          GuiAction(tr("Copy file path"), this, [file_path]() {
+                          GuiAction(tr("Copy file path"), qApp, [file_path]() {
                             QGuiApplication::clipboard()->setText(file_path);
                           })});
   }
   else {
+    QList<GuiAction> actions;
+    if (auto* viewer = view(); viewer != nullptr && content_generation == viewer->m_contentGeneration) {
+      actions.append(GuiAction(tr("Choose another save location…"),
+                               viewer,
+                               [viewer, content_generation]() {
+                                 if (viewer->m_contentGeneration == content_generation) {
+                                   viewer->printToPdf();
+                                 }
+                               }));
+    }
+
     qApp->showGuiMessage(Notification::Event::GeneralEvent,
                          GuiMessage(tr("PDF printing failed"),
                                     tr("PDF printing to file '%1' failed.").arg(file_path),
                                     QSystemTrayIcon::MessageIcon::Critical),
-                         GuiMessageDestination(true, true, false));
+                         GuiMessageDestination(true, true, false),
+                         actions);
   }
 }
 
