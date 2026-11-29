@@ -171,7 +171,9 @@ void Message::sanitize(const Feed* feed, bool fix_future_datetimes) {
   m_author = qApp->web()->stripTags(WebFactory::unescapeHtml(m_author)).trimmed();
 
   // Remove NUL (0) bytes.
-  m_contents = m_contents.remove(reg_nul);
+  if (m_contents.contains(QL1C('\0'))) {
+    m_contents.remove(reg_nul);
+  }
 
   // Sanitize URL.
   m_url = m_url.trimmed();

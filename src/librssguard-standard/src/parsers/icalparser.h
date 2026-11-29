@@ -18,11 +18,10 @@ class IcalendarComponent {
     QVariant getPropertyValue(const QString& property_name) const;
     QVariant getPropertyValue(const QString& property_name, QString& property_modifier) const;
 
-    QDateTime fixupDate(QDateTime dat,
-                        const QString& dt_format,
-                        const QMap<QString, QTimeZone>& time_zones,
-                        const QString& modifiers,
-                        bool* has_dt = nullptr) const;
+    QDateTime dateTimeProperty(const QString& property_name,
+                               const QMap<QString, QTimeZone>& time_zones,
+                               bool* has_dt,
+                               QString* dt_format) const;
 
     QVariantMap m_properties;
 };

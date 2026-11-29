@@ -290,30 +290,49 @@ QVariant IcalendarComponent::getPropertyValue(const QString& property_name, QStr
   return m_properties.value(QString());
 }
 
-QDateTime IcalendarComponent::fixupDate(QDateTime dat,
-                                        const QString& dt_format,
-                                        const QMap<QString, QTimeZone>& time_zones,
-                                        const QString& modifiers,
-                                        bool* has_dt) const {
-  // dat.setTimeSpec(Qt::TimeSpec::LocalTime);
+QDateTime IcalendarComponent::dateTimeProperty(const QString& property_name,
+                                               const QMap<QString, QTimeZone>& time_zones,
+                                               bool* has_dt,
+                                               QString* dt_format) const {
+  QString modifiers;
+  const QString value = getPropertyValue(property_name, modifiers).toString();
+  const QStringList parts = modifiers.split(QL1C('='));
+  const auto zone = parts.size() == 2 ? time_zones.constFind(parts.at(1)) : time_zones.cend();
+  QString unused_format;
 
-  // auto xx = dat.toUTC().toString();
+  if (dt_format == nullptr) {
+    dt_format = &unused_format;
+  }
 
-  bool time_initialized = dt_format.contains('T');
-  QStringList spl = modifiers.split('=');
+  // Interpret the calendar's clock time directly in its declared zone.
+  if (zone != time_zones.cend() && zone.value().isValid() &&
+      parts.first().compare(QSL("TZID"), Qt::CaseInsensitive) == 0 && value.size() == 15 && value.at(8) == QL1C('T')) {
+    const QDate date = QDate::fromString(value.left(8), QSL("yyyyMMdd"));
+    const QTime time = QTime::fromString(value.mid(9), QSL("HHmmss"));
+
+    if (date.isValid() && time.isValid()) {
+      if (has_dt != nullptr) {
+        *has_dt = true;
+      }
+
+      *dt_format = QSL("yyyyMMddThhmmss");
+      return QDateTime(date, time, zone.value()).toUTC();
+    }
+  }
+
+  QDateTime dat = TextFactory::parseDateTime(value, dt_format);
+  const bool time_initialized = dt_format->contains(QL1C('T'));
 
   if (has_dt != nullptr) {
     *has_dt = time_initialized;
   }
 
-  if (time_initialized && spl.size() == 2 && time_zones.contains(spl.at(1))) {
-    QTimeZone tz = time_zones.value(spl.at(1));
-
+  if (time_initialized && zone != time_zones.cend()) {
 #if QT_VERSION < 0x060700 // Qt < 6.7.0
     dat.setTimeSpec(Qt::TimeSpec::TimeZone);
 #endif
 
-    dat.setTimeZone(tz);
+    dat.setTimeZone(zone.value());
 
     return dat.toUTC();
   }
@@ -323,31 +342,11 @@ QDateTime IcalendarComponent::fixupDate(QDateTime dat,
 }
 
 QDateTime EventComponent::startsOn(const QMap<QString, QTimeZone>& time_zones, bool* had_dt, QString* dt_format) const {
-  QString modifiers;
-  bool has_dt;
-  QDateTime dat = TextFactory::parseDateTime(getPropertyValue(QSL("DTSTART"), modifiers).toString(), dt_format);
-
-  dat = fixupDate(dat, *dt_format, time_zones, modifiers, &has_dt);
-
-  if (had_dt != nullptr) {
-    *had_dt = has_dt;
-  }
-
-  return dat;
+  return dateTimeProperty(QSL("DTSTART"), time_zones, had_dt, dt_format);
 }
 
 QDateTime EventComponent::endsOn(const QMap<QString, QTimeZone>& time_zones, bool* had_dt, QString* dt_format) const {
-  QString modifiers;
-  bool has_dt;
-  QDateTime dat = TextFactory::parseDateTime(getPropertyValue(QSL("DTEND"), modifiers).toString(), dt_format);
-
-  dat = fixupDate(dat, *dt_format, time_zones, modifiers, &has_dt);
-
-  if (had_dt != nullptr) {
-    *had_dt = has_dt;
-  }
-
-  return dat;
+  return dateTimeProperty(QSL("DTEND"), time_zones, had_dt, dt_format);
 }
 
 QString EventComponent::title() const {
