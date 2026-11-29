@@ -11194,7 +11194,7 @@ Description: %3</source>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="172"/>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="179"/>
       <source>Cannot create a SQLite database backup before upgrading.</source>
-      <translation type="unfinished">Cannot create a SQLite database backup before upgrading.</translation>
+      <translation>アップグレード前に SQLite データベースのバックアップを作成できませんでした。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="226"/>
