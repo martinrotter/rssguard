@@ -88,7 +88,6 @@ Fixed:
 * JSON feeds use the newer author list when both old and new author information are available.
 * Plain titles and author names take less time to process during refresh.
 * Renaming a feed from the article list refreshes all rows in the Feed column.
-* Article labels stay visible when their IDs contain commas.
 * iCalendar recognizes event date fields with time-zone names such as America/New_York.
 * Calendar feeds use the event's time zone when reading its start and end times.
 * Large refreshes spend less time cleaning up article text.

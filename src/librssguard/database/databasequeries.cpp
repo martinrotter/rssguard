@@ -44,7 +44,7 @@ QStringList initMessageTableAttributes() {
   field_names.append(QSL("Messages.custom_id"));
   field_names.append(QSL("Messages.custom_data"));
   field_names.append(QSL("("
-                         "SELECT GROUP_CONCAT(REPLACE(REPLACE(Labels.custom_id, '%', '%25'), ',', '%2C')) "
+                         "SELECT GROUP_CONCAT(Labels.custom_id) "
                          "FROM LabelsInMessages lim "
                          "JOIN Labels ON lim.label = Labels.id "
                          "WHERE lim.message = Messages.id"

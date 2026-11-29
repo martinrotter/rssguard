@@ -1,5 +1,7 @@
 // For license of this file, see <project-root-folder>/LICENSE.md.
 
+#include <librssguard/miscellaneous/mutex.h>
+
 #include "gcalendarentrypoint.h"
 #include "gcalendarfeed.h"
 #include "gcalendarserviceroot.h"
@@ -152,9 +154,17 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
   });
   account->applySettings(QSL("Calendar fixture"), QSL("fixture-client"), {}, 30, 365, {});
   auto* reader = qApp->feedReader();
+  auto* update_lock = qApp->feedUpdateLock();
+  constexpr int refresh_timeout = 15000;
   QVERIFY(reader->feedsModel()->addServiceAccount(account, false));
   const auto cleanup = qScopeGuard([&] {
-    disconnect(reader, nullptr, this, nullptr);
+    if (update_lock->isLocked()) {
+      QSignalSpy unlocked(update_lock, &Mutex::unlocked);
+      reader->stopRunningFeedUpdate();
+      if (unlocked.isEmpty() && !unlocked.wait(refresh_timeout)) {
+        qFatal("Calendar fixture timed out waiting for the feed operation to release the update lock.");
+      }
+    }
     QMetaObject::invokeMethod(m_view, "loadItem", Qt::DirectConnection, Q_ARG(RootItem*, nullptr));
     account->stop();
     qApp->database()->worker()->write([&](const QSqlDatabase& db) { DatabaseQueries::deleteAccount(db, account); });
@@ -169,10 +179,14 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
   QCOMPARE(feeds.size(), 2);
   QVERIFY(feeds.value(QSL("first"))->id() > 0);
 
-  int completions = 0;
-  connect(reader, &FeedReader::feedUpdatesFinished, this, [&](const auto&) { ++completions; });
-  reader->updateFeeds(feeds.values());
-  QTRY_COMPARE(completions, 1);
+  const auto refresh = [&](const QList<Feed*>& batch) {
+    QSignalSpy finished(reader, &FeedReader::feedUpdatesFinished);
+    QSignalSpy unlocked(update_lock, &Mutex::unlocked);
+    reader->updateFeeds(batch);
+    return (!finished.isEmpty() || finished.wait(refresh_timeout)) &&
+           (!unlocked.isEmpty() || unlocked.wait(refresh_timeout)) && finished.size() == 1;
+  };
+  QVERIFY2(refresh(feeds.values()), "Initial calendar fetch did not finish.");
   QCOMPARE(feeds.value(QSL("first"))->countOfAllMessages(), 1);
   QCOMPARE(feeds.value(QSL("second"))->countOfAllMessages(), 1);
   const auto stored = [&]() {
@@ -200,8 +214,7 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
   QVERIFY(m_view->currentIndex().isValid());
   QSignalSpy resets(m_view->sourceModel(), &QAbstractItemModel::modelReset);
   update = true;
-  reader->updateFeeds(feeds.values());
-  QTRY_COMPARE(completions, 2);
+  QVERIFY2(refresh(feeds.values()), "Calendar update did not finish.");
   QCOMPARE(resets.count(), 1);
   const auto selected = m_view->currentIndex();
   QVERIFY(selected.isValid());
@@ -225,8 +238,7 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
 
     // Fetch the same event with only the reminder removed.
     update = false;
-    reader->updateFeeds({feeds.value(QSL("first"))});
-    QTRY_COMPARE(completions, 3);
+    QVERIFY2(refresh({feeds.value(QSL("first"))}), "Calendar update of a trashed event did not finish.");
     const auto trashed = account->cachedMessage(event_id);
     QCOMPARE(trashed.m_id, event_id);
     QCOMPARE(CalendarEvent::fromMessage(trashed).m_resource, first);
@@ -273,11 +285,14 @@ int main(int argc, char* argv[]) {
                               QSL("--force-text-browser")};
   Application application(QSL("rssguard-calendar-fetch-test"), argc, argv, arguments);
   application.setQuitOnLastWindowClosed(false);
-  application.setFeedReader(new FeedReader(&application));
+  auto* reader = new FeedReader(&application);
+  application.setFeedReader(reader);
   FormMain window;
   TestGCalendarFetch tests;
   tests.m_view = window.tabWidget()->feedMessageViewer()->messagesView();
-  return QTest::qExec(&tests, argc, argv);
+  const int result = QTest::qExec(&tests, argc, argv);
+  reader->quit();
+  return result;
 }
 
 #include "test_gcalendarfetch.moc"

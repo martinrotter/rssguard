@@ -261,19 +261,21 @@ void TestArticlePreview::textSearchWrapsBackward() {
 }
 
 void TestArticlePreview::linklessArticleUsesMatchingFeedBaseUrl() {
+  const QString unicode_path_segment = QString::fromUtf8("\xF0\x9F\x93\xB0");
   TestServiceRoot account;
   auto* feed = new Feed(&account);
   feed->setId(42);
-  feed->setSource(QSL("https://reader:secret@example.invalid:8443/feeds/\U0001F4F0/news.xml?token=secret#section"));
+  feed->setSource(QSL("https://reader:secret@example.invalid:8443/feeds/%1/news.xml?token=secret#section")
+                    .arg(unicode_path_segment));
   account.appendChild(feed);
 
   auto message = m_message;
   message.m_feedId = feed->id();
   TextBrowserViewer viewer;
   viewer.loadMessage(message, &account, feed);
-  QCOMPARE(viewer.url(), QUrl(QSL("https://example.invalid:8443/feeds/\U0001F4F0/news.xml")));
+  QCOMPARE(viewer.url(), QUrl(QSL("https://example.invalid:8443/feeds/%1/news.xml").arg(unicode_path_segment)));
   QCOMPARE(viewer.document()->baseUrl().resolved(QUrl(QSL("images/photo.png"))),
-           QUrl(QSL("https://example.invalid:8443/feeds/\U0001F4F0/images/photo.png")));
+           QUrl(QSL("https://example.invalid:8443/feeds/%1/images/photo.png").arg(unicode_path_segment)));
 
   message.m_feedId = 43;
   viewer.loadMessage(message, &account, nullptr);
