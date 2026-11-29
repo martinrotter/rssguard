@@ -593,12 +593,12 @@ Maybe change used database name in settings and try again. Falling back to SQLit
   <context>
     <name>DiscoveredFeedsModel</name>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="772"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="777"/>
       <source>Title</source>
       <translation>Başlık</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="772"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="777"/>
       <source>Type</source>
       <translation>Tip</translation>
     </message>
@@ -824,7 +824,7 @@ Item custom ID: %5</translation>
   <context>
     <name>FeedDownloader</name>
     <message>
-      <location filename="../src/librssguard/core/feeddownloader.cpp" line="276"/>
+      <location filename="../src/librssguard/core/feeddownloader.cpp" line="271"/>
       <source>feed is in network cooldown mode due to making too many network requests</source>
       <translation>Ağ soğuma modunda, çok fazla ağ isteği yapıldığı için besleme sınırlanıyor.</translation>
     </message>
@@ -1145,12 +1145,12 @@ Item custom ID: %5</translation>
   <context>
     <name>FeedsImportExportModel</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="372"/>
+      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="375"/>
       <source>OPML document contains errors</source>
       <translation>OPML belgesinde hatalar var</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="377"/>
+      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="380"/>
       <source>this is likely not OPML document</source>
       <translation>bu muhtemelen OPML belgesi değil</translation>
     </message>
@@ -1317,201 +1317,201 @@ Item custom ID: %5</translation>
   <context>
     <name>FeedsView</name>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="356"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="377"/>
       <source>Cannot edit item</source>
       <translation/>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="477"/>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="659"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="498"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="680"/>
       <source>Cannot delete item</source>
       <translation>Öğe silinemiyor</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="357"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="378"/>
       <source>Selected item cannot be edited because another critical operation is ongoing.</source>
       <translation>Başka bir kritik işlem devam ettiği için seçilen öğe düzenlenemiyor.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="185"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="206"/>
       <source>Selected account does not support adding of new folders.</source>
       <translation type="unfinished">Selected account does not support adding of new folders.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="269"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="290"/>
       <source>Do you really want to purge all non-important articles from selected feeds?</source>
       <translation type="unfinished">Do you really want to purge all non-important articles from selected feeds?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="478"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="499"/>
       <source>Selected item cannot be deleted because another critical operation is ongoing.</source>
       <translation/>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="240"/>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="268"/>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="327"/>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="606"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="261"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="289"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="348"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="627"/>
       <source>Are you sure?</source>
       <translation>Emin misiniz?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="167"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="188"/>
       <source>Selected account does not support adding of new feeds.</source>
       <translation>Seçilen hesap yeni akışların eklenmesini desteklemiyor.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="241"/>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="328"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="262"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="349"/>
       <source>Do you really want to clean all articles from selected items?</source>
       <translation>Seçilen ögelerdeki tüm makaleleri gerçekten temizlemek istiyor musunuz?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="258"/>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="343"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="279"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="364"/>
       <source>Cannot clear items</source>
       <translation type="unfinished">Cannot clear items</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="259"/>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="344"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="280"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="365"/>
       <source>Failed to clear items: %1.</source>
       <translation type="unfinished">Failed to clear items: %1.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="284"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="305"/>
       <source>Cannot purge feeds</source>
       <translation type="unfinished">Cannot purge feeds</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="285"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="306"/>
       <source>Failed to purge feeds: %1.</source>
       <translation type="unfinished">Failed to purge feeds: %1.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="301"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="322"/>
       <source>Enable or disable feeds</source>
       <translation type="unfinished">Enable or disable feeds</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="302"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="323"/>
       <source>You selected multiple feeds to enable/disable them.</source>
       <translation type="unfinished">You selected multiple feeds to enable/disable them.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="303"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="324"/>
       <source>Do you really want to enable or disable selected feeds?</source>
       <translation type="unfinished">Do you really want to enable or disable selected feeds?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="377"/>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="394"/>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="410"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="398"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="415"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="431"/>
       <source>Cannot edit items</source>
       <translation>Bazı elemanlar düzenlenemiyor</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="378"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="399"/>
       <source>Selected items cannot be edited. This is not supported (yet).</source>
       <translation>Seçili öğeler düzenlenemez. Bu henüz desteklenmiyor.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="395"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="416"/>
       <source>%1 does not support batch editing of items from multiple accounts.</source>
       <translation>%1, birden fazla hesaptan gelen öğelerin toplu düzenlemesini desteklenmiyor.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="411"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="432"/>
       <source>%1 does not support batch editing of items of varying types.</source>
       <translation>%1 farklı türdeki öğelerin toplu düzenlenmesini desteklemez.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="421"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="442"/>
       <source>Cannot edit some items</source>
       <translation>Bazı şeyler düzenlenemiyor</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="422"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="443"/>
       <source>Some of selected items cannot be edited. Proceeding to edit the rest.</source>
       <translation>Seçilen öğelerin bazıları düzenlenemez. Geri kalanları düzenlemeye devam edin.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="506"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="527"/>
       <source>Some items won&apos;t be deleted</source>
       <translation>Bazı öğeler&apos;t silinmeyecek.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="507"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="528"/>
       <source>Some selected items will not be deleted, because they cannot be deleted.</source>
       <translation>Seçilen bazı şeyler mümkün olmadığından silinmeyecek.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="514"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="535"/>
       <source>feed</source>
       <translation type="unfinished">feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="516"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="537"/>
       <source>category</source>
       <translation type="unfinished">category</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="518"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="539"/>
       <source>account</source>
       <translation type="unfinished">account</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="520"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="541"/>
       <source>label</source>
       <translation type="unfinished">label</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="522"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="543"/>
       <source>probe</source>
       <translation type="unfinished">probe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="524"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="545"/>
       <source>item</source>
       <translation type="unfinished">item</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="568"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="589"/>
       <source>&lt;li&gt;&lt;b&gt;Item:&lt;/b&gt; %1&lt;/li&gt;</source>
       <translation type="unfinished">&lt;li&gt;&lt;b&gt;Item:&lt;/b&gt; %1&lt;/li&gt;</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="569"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="590"/>
       <source>&lt;li&gt;&lt;b&gt;Type:&lt;/b&gt; %1&lt;/li&gt;</source>
       <translation type="unfinished">&lt;li&gt;&lt;b&gt;Type:&lt;/b&gt; %1&lt;/li&gt;</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="591"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="612"/>
       <source>&lt;li&gt;&lt;b&gt;Selected items:&lt;/b&gt; %1&lt;/li&gt;</source>
       <translation type="unfinished">&lt;li&gt;&lt;b&gt;Selected items:&lt;/b&gt; %1&lt;/li&gt;</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="592"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="613"/>
       <source>&lt;li&gt;&lt;b&gt;Types:&lt;/b&gt; %1&lt;/li&gt;</source>
       <translation type="unfinished">&lt;li&gt;&lt;b&gt;Types:&lt;/b&gt; %1&lt;/li&gt;</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="595"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="616"/>
       <source>&lt;li&gt;&lt;b&gt;Child feeds:&lt;/b&gt; %1&lt;/li&gt;</source>
       <translation type="unfinished">&lt;li&gt;&lt;b&gt;Child feeds:&lt;/b&gt; %1&lt;/li&gt;</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="596"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="617"/>
       <source>&lt;li&gt;&lt;b&gt;Child categories:&lt;/b&gt; %1&lt;/li&gt;</source>
       <translation type="unfinished">&lt;li&gt;&lt;b&gt;Child categories:&lt;/b&gt; %1&lt;/li&gt;</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="598"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="619"/>
       <source>&lt;p&gt;You are about to completely delete the selected item(s).&lt;/p&gt;&lt;ul&gt;%1&lt;/ul&gt;</source>
       <translation type="unfinished">&lt;p&gt;You are about to completely delete the selected item(s).&lt;/p&gt;&lt;ul&gt;%1&lt;/ul&gt;</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="604"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="625"/>
       <source>Deleting %n items</source>
       <translation>
         <numerusform>%n öğe siliniyor</numerusform>
@@ -1519,80 +1519,80 @@ Item custom ID: %5</translation>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="660"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="681"/>
       <source>Failed to delete selected item: %1.</source>
       <translation type="unfinished">Failed to delete selected item: %1.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="712"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="733"/>
       <source>Rearrange subfolders alphabetically</source>
       <translation type="unfinished">Rearrange subfolders alphabetically</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="713"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="734"/>
       <source>Do you really want to rearrange the subfolders of selected items alphabetically? This action cannot be undone.</source>
       <translation type="unfinished">Do you really want to rearrange the subfolders of selected items alphabetically? This action cannot be undone.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="732"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="753"/>
       <source>Rearrange feeds alphabetically</source>
       <translation type="unfinished">Rearrange feeds alphabetically</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="733"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="754"/>
       <source>Do you really want to rearrange the feeds of selected items alphabetically? This action cannot be undone.</source>
       <translation type="unfinished">Do you really want to rearrange the feeds of selected items alphabetically? This action cannot be undone.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="758"/>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="780"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="779"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="801"/>
       <source>Cannot mark item read unread</source>
       <translation type="unfinished">Cannot mark item read unread</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="759"/>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="781"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="780"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="802"/>
       <source>Failed to mark item read or unread: %1.</source>
       <translation type="unfinished">Failed to mark item read or unread: %1.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="790"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="811"/>
       <source>Mark everything as read</source>
       <translation>Her şeyi okundu olarak işaretle</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="791"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="812"/>
       <source>Do you really want to mark everything as read?</source>
       <translation>Her şeyi okundu olarak işaretlemek istediğinizden emin misiniz?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="1142"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="1149"/>
       <source>Not supported</source>
       <translation type="unfinished">Not supported</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="1143"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="1150"/>
       <source>Context menus with items from more than one account are not supported.</source>
       <translation type="unfinished">Context menus with items from more than one account are not supported.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="1168"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="1175"/>
       <source>Menu for feed list</source>
       <translation type="unfinished">Menu for feed list</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="1053"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="1060"/>
       <source>Feed filtered out</source>
       <translation type="unfinished">Feed filtered out</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="1054"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="1061"/>
       <source>Your feed is probably filtered out and cannot be revealed.</source>
       <translation type="unfinished">Your feed is probably filtered out and cannot be revealed.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="166"/>
-      <location filename="../src/librssguard/gui/feedsview.cpp" line="184"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="187"/>
+      <location filename="../src/librssguard/gui/feedsview.cpp" line="205"/>
       <source>Not supported by account</source>
       <translation>Hesap tarafından desteklenmiyor</translation>
     </message>
@@ -1600,12 +1600,12 @@ Item custom ID: %5</translation>
   <context>
     <name>FilteringSystem</name>
     <message>
-      <location filename="../src/librssguard/filtering/filteringsystem.cpp" line="129"/>
+      <location filename="../src/librssguard/filtering/filteringsystem.cpp" line="133"/>
       <source>article filter &apos;%1&apos; must return valid FilteringAction value.</source>
       <translation type="unfinished">article filter &apos;%1&apos; must return valid FilteringAction value.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/filtering/filteringsystem.cpp" line="239"/>
+      <location filename="../src/librssguard/filtering/filteringsystem.cpp" line="242"/>
       <source>Article filter &apos;%1&apos; does not define a callable filterMessage() function.</source>
       <translation type="unfinished">Article filter &apos;%1&apos; does not define a callable filterMessage() function.</translation>
     </message>
@@ -2829,7 +2829,7 @@ Kaynak kodunu %5 internet sitesi üzeriden edinebilirsiniz.&lt;br&gt;&lt;br&gt;&
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.ui" line="244"/>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="184"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="186"/>
       <source>Cancel</source>
       <translation type="unfinished">Cancel</translation>
     </message>
@@ -2839,61 +2839,61 @@ Kaynak kodunu %5 internet sitesi üzeriden edinebilirsiniz.&lt;br&gt;&lt;br&gt;&
       <translation type="unfinished">Deep discovery (scrapes all hyperlinks and can take some time for bigger websites)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="60"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="62"/>
       <source>Switch to advanced &amp;mode</source>
       <translation type="unfinished">Switch to advanced &amp;mode</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="62"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="64"/>
       <source>Close this dialog and display dialog for adding individual feeds with advanced options.</source>
       <translation>Bu pencereyi kapatın ve gelişmiş seçeneklerle tek tek akış ekleme penceresini açın.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="121"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="123"/>
       <source>Enter feed URLs, one URL per line</source>
       <translation type="unfinished">Enter feed URLs, one URL per line</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="196"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="198"/>
       <source>Cancelling...</source>
       <translation type="unfinished">Cancelling...</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="218"/>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="497"/>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="579"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="220"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="499"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="581"/>
       <source>Cannot discover feeds</source>
       <translation>Akış bulunamıyor</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="219"/>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="498"/>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="580"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="221"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="500"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="582"/>
       <source>Error: %1</source>
       <translation>Hata: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="662"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="667"/>
       <source>All URLs are valid.</source>
       <translation type="unfinished">All URLs are valid.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="665"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="670"/>
       <source>One or more URLs are invalid.</source>
       <translation type="unfinished">One or more URLs are invalid.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="714"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="719"/>
       <source>Cannot import feed</source>
       <translation type="unfinished">Cannot import feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="715"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="720"/>
       <source>Cannot save feed: %1</source>
       <translation type="unfinished">Cannot save feed: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="739"/>
+      <location filename="../src/librssguard-standard/src/gui/formdiscoverfeeds.cpp" line="744"/>
       <source>No title</source>
       <translation>Başlıksız</translation>
     </message>
@@ -5246,7 +5246,7 @@ You can install it now.</source>
   <context>
     <name>GCalendarEntryPoint</name>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarentrypoint.cpp" line="34"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarentrypoint.cpp" line="32"/>
       <source>Google Calendar events, editing and local reminders via the Calendar REST API.</source>
       <translation type="unfinished">Google Calendar events, editing and local reminders via the Calendar REST API.</translation>
     </message>
@@ -6232,54 +6232,54 @@ Giriş jetonları geçerlilik sonu: %2</translation>
       <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="465"/>
       <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="498"/>
       <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="562"/>
-      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="633"/>
-      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="699"/>
+      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="630"/>
+      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="696"/>
       <source>login failed</source>
       <translation>Oturum açma başarısız</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="753"/>
+      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="750"/>
       <source>Cannot parse GReader labels JSON response: %1</source>
       <translation type="unfinished">Cannot parse GReader labels JSON response: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="759"/>
+      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="756"/>
       <source>GReader labels response does not contain a JSON array of labels.</source>
       <translation type="unfinished">GReader labels response does not contain a JSON array of labels.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="767"/>
+      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="764"/>
       <source>Cannot parse GReader subscriptions JSON response: %1</source>
       <translation type="unfinished">Cannot parse GReader subscriptions JSON response: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="773"/>
+      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="770"/>
       <source>GReader subscriptions response does not contain a JSON array of subscriptions.</source>
       <translation type="unfinished">GReader subscriptions response does not contain a JSON array of subscriptions.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1298"/>
+      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1295"/>
       <source>Inoreader: authentication error</source>
       <translation>Inoreader: Kimlik doğrulama hatası</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1299"/>
+      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1296"/>
       <source>Click this to login again. Error is: &apos;%1&apos;</source>
       <translation>Tekrar giriş yapmak için buna tıklayın. Hata: &apos;%1&apos;</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1311"/>
+      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1308"/>
       <source>Inoreader: authorization denied</source>
       <translation>Inoreader: Kimlik doğrulama reddedildi</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1312"/>
+      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1309"/>
       <source>Click this to login again.</source>
       <translation>Tekrar giriş yapmak için tıklayın.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1302"/>
-      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1315"/>
+      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1299"/>
+      <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="1312"/>
       <source>Login</source>
       <translation>Giriş</translation>
     </message>
@@ -6935,12 +6935,12 @@ Giriş jetonları geçerlilik sonu: %2</translation>
   <context>
     <name>MessageEnclosure</name>
     <message>
-      <location filename="../src/librssguard/core/message.cpp" line="49"/>
+      <location filename="../src/librssguard/core/message.cpp" line="51"/>
       <source>Attachment %1</source>
       <translation type="unfinished">Attachment %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/message.cpp" line="56"/>
+      <location filename="../src/librssguard/core/message.cpp" line="58"/>
       <source>%1 (%2)</source>
       <translation type="unfinished">%1 (%2)</translation>
     </message>
@@ -7270,67 +7270,67 @@ Prediction against the current database. Later changes, script side effects and 
   <context>
     <name>MessagesModel</name>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="623"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="627"/>
       <source>Id</source>
       <translation>Kimlik</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="623"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="627"/>
       <source>Read</source>
       <translation>Okundu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="623"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="627"/>
       <source>Deleted</source>
       <translation>Silindi</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="623"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="627"/>
       <source>Important</source>
       <translation>Önemli</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="626"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
       <source>Feed</source>
       <translation>Akış</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="624"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="628"/>
       <source>Title</source>
       <translation>Başlık</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="624"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="628"/>
       <source>Author</source>
       <translation>Yazar</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="625"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="629"/>
       <source>Contents</source>
       <translation>İçerikler</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="623"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="627"/>
       <source>Permanently deleted</source>
       <translation>Kalıcı olarak silindi</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="625"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="629"/>
       <source>Account ID</source>
       <translation>Hesap Kimliği</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="625"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="629"/>
       <source>Custom ID</source>
       <translation>Özel Kimlik</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="624"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="628"/>
       <source>Feed ID</source>
       <translation>Akış Kimliği</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="625"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="629"/>
       <source>Score</source>
       <translation>Puan</translation>
     </message>
@@ -7356,195 +7356,195 @@ Prediction against the current database. Later changes, script side effects and 
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="216"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="263"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="267"/>
       <source>Error in query</source>
       <translation type="unfinished">Error in query</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="217"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="264"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="268"/>
       <source>There is something wrong with your query: %1</source>
       <translation type="unfinished">There is something wrong with your query: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="279"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="283"/>
       <source>Loaded %1 articles in %2 ms (%3 ms to clear cache, %4 ms for DB data transfer, %5 ms to fill dynamic data)</source>
       <translation type="unfinished">Loaded %1 articles in %2 ms (%3 ms to clear cache, %4 ms for DB data transfer, %5 ms to fill dynamic data)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="332"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="336"/>
       <source>cannot set model data for column %1</source>
       <translation type="unfinished">cannot set model data for column %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="400"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="404"/>
       <source>Loading of articles failed, maybe articles could not be downloaded.</source>
       <translation type="unfinished">Loading of articles failed, maybe articles could not be downloaded.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="445"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="449"/>
       <source>Feed not found</source>
       <translation type="unfinished">Feed not found</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="446"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="450"/>
       <source>Feed cannot be edited because it was not found, this is weird.</source>
       <translation type="unfinished">Feed cannot be edited because it was not found, this is weird.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="452"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="461"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="456"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="465"/>
       <source>Cannot edit feed</source>
       <translation type="unfinished">Cannot edit feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="453"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="457"/>
       <source>The feed cannot be edited because this particular feed (or account) does not support it.</source>
       <translation type="unfinished">The feed cannot be edited because this particular feed (or account) does not support it.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="462"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="466"/>
       <source>The feed cannot be edited because another critical operation is ongoing.</source>
       <translation type="unfinished">The feed cannot be edited because another critical operation is ongoing.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="585"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="618"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="589"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="622"/>
       <source>article with row %1 not found</source>
       <translation type="unfinished">article with row %1 not found</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="624"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="628"/>
       <source>URL</source>
       <translation>URL</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="624"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="628"/>
       <source>Published</source>
       <translation type="unfinished">Published</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="624"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="628"/>
       <source>Received</source>
       <translation type="unfinished">Received</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="625"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="629"/>
       <source>Custom data</source>
       <translation type="unfinished">Custom data</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="626"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
       <source>Assigned labels</source>
       <translation>Atanan Etiketler</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="626"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
       <source>Has attachments</source>
       <translation type="unfinished">Has attachments</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="628"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="632"/>
       <source>ID of the article.</source>
       <translation>Yazının Kimliği</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="628"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="632"/>
       <source>Is article read?</source>
       <translation>Makale okunmuş mu?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="628"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="632"/>
       <source>Is article important?</source>
       <translation>Makale önemli mi?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="629"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="633"/>
       <source>Is article deleted?</source>
       <translation>Makale silinmiş mi?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="629"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="633"/>
       <source>Is article permanently deleted from recycle bin?</source>
       <translation>Yazı geri dönüşüm kutusundan kalıcı olarak silindi mi?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="634"/>
       <source>ID of feed which this article belongs to.</source>
       <translation>Bu yazının ait olduğu akışın kimliği</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="634"/>
       <source>Title of the article.</source>
       <translation>Yazının Başlığı</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="631"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
       <source>Url of the article.</source>
       <translation>Yazının URL'si</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="631"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
       <source>Author of the article.</source>
       <translation>Makalenin yazarı.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="631"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
       <source>Creation date of the article.</source>
       <translation>Makalenin oluşturulma tarihi.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="632"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
       <source>Contents of the article.</source>
       <translation>Makalenin içerikleri.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="632"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
       <source>Date and time when the article was received.</source>
       <translation type="unfinished">Date and time when the article was received.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="633"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
       <source>Score of the article.</source>
       <translation>Yazının Puanı</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="633"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
       <source>Account ID of the article.</source>
       <translation>Yazının Hesap Kimliği</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="633"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
       <source>Custom ID of the article.</source>
       <translation>Yazının Özel Kimliği</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="634"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Custom account-specific data of the article.</source>
       <translation type="unfinished">Custom account-specific data of the article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="634"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Name of feed of the article.</source>
       <translation>Yazının ait olduğu akışın adı</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Indication of attachments presence within the article.</source>
       <translation type="unfinished">Indication of attachments presence within the article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Labels assigned to the article.</source>
       <translation>Yazıya atanan etiketler</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="784"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="788"/>
       <source>article model column %1 is out of range</source>
       <translation type="unfinished">article model column %1 is out of range</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="808"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="812"/>
       <source>%n months ago</source>
       <translation>
         <numerusform>%n ay önce</numerusform>
@@ -7552,7 +7552,7 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="812"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="816"/>
       <source>%n weeks ago</source>
       <translation>
         <numerusform>%n hafta önce</numerusform>
@@ -7560,7 +7560,7 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="816"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="820"/>
       <source>%n days ago</source>
       <translation>
         <numerusform>%n gün önce</numerusform>
@@ -7568,12 +7568,12 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="820"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="824"/>
       <source>yesterday</source>
       <translation>dün</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="824"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="828"/>
       <source>%n hours ago</source>
       <translation>
         <numerusform>%n saat önce</numerusform>
@@ -7581,7 +7581,7 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="828"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="832"/>
       <source>%n minutes ago</source>
       <translation>
         <numerusform>%n dakika önce</numerusform>
@@ -7589,17 +7589,17 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="831"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="835"/>
       <source>just now</source>
       <translation>hemen şimdi</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1295"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1299"/>
       <source>Fetch full article contents</source>
       <translation type="unfinished">Fetch full article contents</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1308"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1312"/>
       <source>Fetched %n article(s)...</source>
       <translation type="unfinished">
         <numerusform>Fetched %n article(s)...</numerusform>
@@ -7607,7 +7607,7 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="399"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="403"/>
       <source>Loading of articles from item &apos;%1&apos; failed</source>
       <translation>&apos;%1&apos; öğesinden yazı yüklemesi başarısız oldu.</translation>
     </message>
@@ -8308,7 +8308,7 @@ Prediction against the current database. Later changes, script side effects and 
   <context>
     <name>QObject</name>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/feeddownloader.cpp" line="814"/>
+      <location filename="../src/librssguard/core/feeddownloader.cpp" line="809"/>
       <source>
 
 + %n other feeds.</source>
@@ -8331,7 +8331,7 @@ Tiny Tiny RSS; her yerden haber okumanıza olanak tanıyan, açık kaynaklı ve 
 En az %1 API seviyesi gereklidir.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-nextcloud/src/nextcloudserviceentrypoint.cpp" line="41"/>
+      <location filename="../src/librssguard-nextcloud/src/nextcloudserviceentrypoint.cpp" line="39"/>
       <source>The News app is an RSS/Atom feed aggregator. It is part of Nextcloud suite. This plugin implements %1 API.</source>
       <translation>News uygulaması bir RSS/Atom akış toplayıcısıdır. Nextcloud paketinin bir parçasıdır. Bu eklenti, %1 API'ını kullanır.</translation>
     </message>
@@ -8346,12 +8346,12 @@ En az %1 API seviyesi gereklidir.</translation>
       <translation>Daha fazla bilgi için baloncuğa tıklayın.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gmail/src/gmailentrypoint.cpp" line="42"/>
+      <location filename="../src/librssguard-gmail/src/gmailentrypoint.cpp" line="40"/>
       <source>Simple Gmail integration via JSON API. Allows sending e-mails too.</source>
       <translation>JSON API aracılığıyla basit Gmail entegrasyonu. E-posta göndermeye de olanak tanır.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-feedly/src/feedlyentrypoint.cpp" line="42"/>
+      <location filename="../src/librssguard-feedly/src/feedlyentrypoint.cpp" line="38"/>
       <source>Keep up with the topics and trends you care about, without the overwhelm.
 
 Feedly is a secure space where you can privately organize and research the topics and trends that matter to you.</source>
@@ -8365,19 +8365,19 @@ Feedly, sizin için önemli olan konuları ve trendleri özel bir şekilde düze
       <translation type="unfinished">Feed no longer exists in the database.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1060"/>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1068"/>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1833"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1087"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1095"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1860"/>
       <source>Could not obtain the inserted article ID.</source>
       <translation type="unfinished">Could not obtain the inserted article ID.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="2528"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="2568"/>
       <source>cannot move item of kind %1</source>
       <translation type="unfinished">cannot move item of kind %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="2669"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="2709"/>
       <source>Cannot insert article filter, because current database cannot return last inserted row ID.</source>
       <translation>Yazı filtresi eklenemiyor, çünkü mevcut veritabanı son eklenen satırın kimliğini döndüremiyor.</translation>
     </message>
@@ -8440,7 +8440,7 @@ Feedly, sizin için önemli olan konuları ve trendleri özel bir şekilde düze
       <translation>Yorumlar</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-greader/src/greaderentrypoint.cpp" line="40"/>
+      <location filename="../src/librssguard-greader/src/greaderentrypoint.cpp" line="38"/>
       <source>Google Reader API is used by many online RSS readers.
 
 List of supported readers:</source>
@@ -8449,7 +8449,7 @@ List of supported readers:</source>
 Desteklenen okuyucular listesi:</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-greader/src/greaderentrypoint.cpp" line="41"/>
+      <location filename="../src/librssguard-greader/src/greaderentrypoint.cpp" line="39"/>
       <source>and possibly others.</source>
       <translation>ve muhtemelen diğerleri.</translation>
     </message>
@@ -8624,22 +8624,22 @@ Desteklenen okuyucular listesi:</translation>
       <translation>Bir Sitemap değil</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="613"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="611"/>
       <source>Copy text</source>
       <translation type="unfinished">Copy text</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="614"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="612"/>
       <source>Copy link</source>
       <translation type="unfinished">Copy link</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="619"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="617"/>
       <source>Copy image link</source>
       <translation type="unfinished">Copy image link</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="617"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="615"/>
       <source>Copy image</source>
       <translation type="unfinished">Copy image</translation>
     </message>
@@ -8649,7 +8649,7 @@ Desteklenen okuyucular listesi:</translation>
       <translation type="unfinished">Context menu for article viewer</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="621"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="619"/>
       <source>Save image</source>
       <translation type="unfinished">Save image</translation>
     </message>
@@ -8674,52 +8674,52 @@ Desteklenen okuyucular listesi:</translation>
       <translation type="unfinished">Failed to download image &apos;%1&apos; with error &apos;%2&apos;.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="603"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="601"/>
       <source>Print...</source>
       <translation type="unfinished">Print...</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="605"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="603"/>
       <source>Load external images</source>
       <translation type="unfinished">Load external images</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="606"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="604"/>
       <source>Save as...</source>
       <translation type="unfinished">Save as...</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="608"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="606"/>
       <source>Open in new tab</source>
       <translation type="unfinished">Open in new tab</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="612"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="610"/>
       <source>Play link in media player</source>
       <translation type="unfinished">Play link in media player</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="615"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="613"/>
       <source>Download</source>
       <translation>İndir</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="688"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="686"/>
       <source>Done</source>
       <translation>Tamamlandı</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="689"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="687"/>
       <source>Printing is finished on printer %1.</source>
       <translation type="unfinished">Printing is finished on printer %1.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="695"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="693"/>
       <source>Error</source>
       <translation>Hata</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="696"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="694"/>
       <source>Printing failed.</source>
       <translation type="unfinished">Printing failed.</translation>
     </message>
@@ -8734,42 +8734,42 @@ Desteklenen okuyucular listesi:</translation>
       <translation>Etkinleştirilmiş harici araç yok.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="523"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="521"/>
       <source>HTML files (*.htm *.html)</source>
       <translation>HTML dosyaları (*.htm *.html)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="524"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="522"/>
       <source>Plain text files (*.txt)</source>
       <translation type="unfinished">Plain text files (*.txt)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="533"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="531"/>
       <source>Save contents in HTML or TXT format</source>
       <translation type="unfinished">Save contents in HTML or TXT format</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="610"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="608"/>
       <source>Open in external browser</source>
       <translation>Dış tarayıcıda aç</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="624"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="622"/>
       <source>(not supported)</source>
       <translation>(desteklenmiyor)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/parsers/icalparser.cpp" line="61"/>
+      <location filename="../src/librssguard-standard/src/parsers/icalparser.cpp" line="60"/>
       <source>iCalendar error &apos;%1&apos;</source>
       <translation>iCalendar hatası &apos;%1&apos;</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/parsers/icalparser.cpp" line="75"/>
+      <location filename="../src/librssguard-standard/src/parsers/icalparser.cpp" line="74"/>
       <source>not an iCalendar</source>
       <translation>iCalendar değil</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/parsers/icalparser.cpp" line="177"/>
+      <location filename="../src/librssguard-standard/src/parsers/icalparser.cpp" line="176"/>
       <source>required iCal data are missing</source>
       <translation>Gerekli iCal verileri eksik.</translation>
     </message>
@@ -9556,32 +9556,32 @@ stack: %3</translation>
   <context>
     <name>SearchLineEdit</name>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="46"/>
+      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="44"/>
       <source>Case-sensitive</source>
       <translation>Büyük/küçük harf duyarlı</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="50"/>
+      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="48"/>
       <source>Search while typing</source>
       <translation type="unfinished">Search while typing</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="100"/>
+      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="105"/>
       <source>Some items are hidden by current search or filtering.</source>
       <translation type="unfinished">Some items are hidden by current search or filtering.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="208"/>
+      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="204"/>
       <source>Fixed text</source>
       <translation>Düz metin</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="211"/>
+      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="207"/>
       <source>Wildcard</source>
       <translation>Wildcard</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="214"/>
+      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="210"/>
       <source>Regular expression</source>
       <translation>Düzenli ifade (regex)</translation>
     </message>
@@ -11207,27 +11207,33 @@ Açıklama: %3</translation>
   <context>
     <name>SqliteDriver</name>
     <message>
-      <location filename="../src/librssguard/database/sqlitedriver.cpp" line="87"/>
+      <location filename="../src/librssguard/database/sqlitedriver.cpp" line="99"/>
       <source>Database checkpoint failed or was blocked by another connection.</source>
       <translation type="unfinished">Database checkpoint failed or was blocked by another connection.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/sqlitedriver.cpp" line="99"/>
+      <location filename="../src/librssguard/database/sqlitedriver.cpp" line="111"/>
       <source>cannot copy backup SQLite file</source>
       <translation type="unfinished">cannot copy backup SQLite file</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/sqlitedriver.cpp" line="211"/>
+      <location filename="../src/librssguard/database/sqlitedriver.cpp" line="172"/>
+      <location filename="../src/librssguard/database/sqlitedriver.cpp" line="179"/>
+      <source>Cannot create a SQLite database backup before upgrading.</source>
+      <translation type="unfinished">Cannot create a SQLite database backup before upgrading.</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/database/sqlitedriver.cpp" line="226"/>
       <source>The backup destination is a symbolic link. Choose another backup name.</source>
       <translation type="unfinished">The backup destination is a symbolic link. Choose another backup name.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/sqlitedriver.cpp" line="214"/>
+      <location filename="../src/librssguard/database/sqlitedriver.cpp" line="229"/>
       <source>Database file not copied to output directory successfully.</source>
       <translation>Veri tabanı dosyası, çıktı dizinine kopyalanamaz.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/sqlitedriver.cpp" line="226"/>
+      <location filename="../src/librssguard/database/sqlitedriver.cpp" line="21"/>
       <source>Cannot prepare SQLite backup snapshot (requires SQLite 3.27 or newer): %1</source>
       <translation type="unfinished">Cannot prepare SQLite backup snapshot (requires SQLite 3.27 or newer): %1</translation>
     </message>
@@ -12081,7 +12087,7 @@ Load default feeds: Will load small set of various interesting feeds.</translati
   <context>
     <name>TextBrowserViewer</name>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtextbrowser/textbrowserviewer.cpp" line="670"/>
+      <location filename="../src/librssguard/gui/webviewers/qtextbrowser/textbrowserviewer.cpp" line="674"/>
       <source>The page cannot be loaded with HTTP/%1 error.</source>
       <translation type="unfinished">The page cannot be loaded with HTTP/%1 error.</translation>
     </message>
@@ -12646,7 +12652,7 @@ Son Oturum Açma: %4</translation>
       <translation>Başlıksız</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webbrowser.cpp" line="422"/>
+      <location filename="../src/librssguard/gui/webbrowser.cpp" line="426"/>
       <source>Enter URL or search phrase here</source>
       <translation type="unfinished">Enter URL or search phrase here</translation>
     </message>
