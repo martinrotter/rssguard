@@ -79,7 +79,7 @@ QMessageBox::StandardButton MsgBox::show(QWidget* parent,
                                          QMessageBox::StandardButtons buttons,
                                          QMessageBox::StandardButton default_button,
                                          const QString& dont_show_again_id,
-                                         const QList<CustomBoxAction>& custom_actions) {
+                                         const QList<GuiAction>& custom_actions) {
   if (MsgBox::isDontShowAgain(dont_show_again_id)) {
     return default_button;
   }
@@ -106,11 +106,14 @@ QMessageBox::StandardButton MsgBox::show(QWidget* parent,
     msg_box.setCheckBox(tr("Do not show again"), &dont_show_again);
   }
 
-  for (const CustomBoxAction& act : custom_actions) {
-    connect(msg_box.addButton(act.m_title, QMessageBox::ButtonRole::HelpRole),
-            &QPushButton::clicked,
-            &msg_box,
-            act.m_function);
+  for (const GuiAction& action : custom_actions) {
+    if (action.m_action) {
+      connect(msg_box.addButton(action.m_title, QMessageBox::ButtonRole::HelpRole),
+              &QPushButton::clicked,
+              &msg_box,
+              action.m_action,
+              Qt::ConnectionType::DirectConnection);
+    }
   }
 
   QMessageBox::StandardButton dialog_res = QMessageBox::StandardButton(msg_box.exec());

@@ -119,21 +119,24 @@ void StandardServiceRoot::start(bool freshly_activated) {
            QMessageBox::StandardButton::Ignore,
            QMessageBox::StandardButton::Ignore,
            {},
-           {MsgBox::CustomBoxAction{tr("Import from &RSS Guard 4.x"),
-                                    [this]() {
-                                      importFromRssGuard4();
-                                    }},
-            MsgBox::CustomBoxAction{tr("Import from &QuiteRSS"),
-                                    [this]() {
-                                      importFromQuiteRss();
-                                    }},
-            MsgBox::CustomBoxAction{tr("Load from &OPML file"),
-                                    [this]() {
-                                      importFeeds();
-                                    }},
-            MsgBox::CustomBoxAction{tr("Load &default feeds"), [this]() {
-                                      loadDefaultFeeds();
-                                    }}});
+           {GuiAction(tr("Import from &RSS Guard 4.x"),
+                      this,
+                      [this]() {
+                        importFromRssGuard4();
+                      }),
+            GuiAction(tr("Import from &QuiteRSS"),
+                      this,
+                      [this]() {
+                        importFromQuiteRss();
+                      }),
+            GuiAction(tr("Load from &OPML file"),
+                      this,
+                      [this]() {
+                        importFeeds();
+                      }),
+            GuiAction(tr("Load &default feeds"), this, [this]() {
+              loadDefaultFeeds();
+            })});
 
     requestItemExpand({this}, true);
   }

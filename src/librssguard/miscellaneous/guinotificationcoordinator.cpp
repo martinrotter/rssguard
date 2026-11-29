@@ -262,7 +262,7 @@ void GuiNotificationCoordinator::showGuiMessageCore(Notification::Event event,
                  QMessageBox::StandardButton::Ok,
                  QMessageBox::StandardButton::Ok,
                  {},
-                 {MsgBox::CustomBoxAction{action.m_title, action.m_action}});
+                 {action});
   }
   else if (destination.m_statusBar && m_application->mainForm()->statusBar() != nullptr &&
            m_application->mainForm()->statusBar()->isVisible()) {

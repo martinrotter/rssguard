@@ -4,10 +4,11 @@
 #define APPLICATION_H
 
 #include "core/feeddownloader.h"
+#include "gui/guiaction.h"
 #include "miscellaneous/notification.h"
 #include "miscellaneous/singleapplication.h"
 
-#include <functional>
+#include <utility>
 
 #include <QIcon>
 #include <QList>
@@ -79,18 +80,6 @@ struct GuiMessageDestination {
 };
 
 Q_DECLARE_METATYPE(GuiMessageDestination)
-
-struct GuiAction {
-  public:
-    GuiAction(QString title = {}, QObject* target = nullptr, const std::function<void()>& action = nullptr)
-      : m_title(std::move(title)), m_target(target), m_action(action) {}
-
-    QString m_title;
-    QObject* m_target;
-    std::function<void()> m_action;
-};
-
-Q_DECLARE_METATYPE(GuiAction)
 
 class RSSGUARD_DLLSPEC Application : public SingleApplication {
     Q_OBJECT

@@ -76,9 +76,6 @@ class WebViewer {
     virtual void goForward() = 0;
     virtual void clearNavigationHistory() = 0;
 
-    // Returns the per-image height limit consumed by the viewer's renderer.
-    RSSGUARD_DLLSPEC QString imageCssMaxHeight(int height) const;
-
     // Returns current URL.
     virtual QUrl url() const = 0;
 
@@ -98,9 +95,6 @@ class WebViewer {
 
     // Returns final HTML generated for the articles.
     virtual QString htmlForMessage(const Message& message, RootItem* root, Feed* feed) const;
-
-    QString convertToHtmlWithoutImages(const QString& html) const;
-    RSSGUARD_DLLSPEC QString convertToHtmlWithLimitedImages(const QString& html, int fit_width = 0) const;
 
     // Enables/disables loading of remote resources like images etc.
     virtual bool loadExternalResources() const;
@@ -131,6 +125,12 @@ class WebViewer {
     virtual void zoomOut();
     virtual qreal zoomFactor() const = 0;
     virtual void setZoomFactor(qreal zoom_factor) = 0;
+
+    QString convertToHtmlWithoutImages(const QString& html) const;
+    QString convertToHtmlWithLimitedImages(const QString& html, int fit_width = 0) const;
+
+    // Returns the per-image height limit consumed by the viewer's renderer.
+    QString imageCssMaxHeight(int height) const;
 
   signals:
     virtual void viewerZoomFactorChanged(qreal zoom_factor) = 0;

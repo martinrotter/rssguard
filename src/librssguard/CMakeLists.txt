@@ -107,6 +107,7 @@ set(SOURCES
   gui/feedmessageviewer.h
   gui/feedsview.cpp
   gui/feedsview.h
+  gui/guiaction.h
   gui/guiutilities.cpp
   gui/guiutilities.h
   gui/itemdetails.cpp
