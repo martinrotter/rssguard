@@ -14,11 +14,12 @@ class ToastNotification : public BaseToastNotification {
   public:
     explicit ToastNotification(Notification::Event event,
                                const GuiMessage& msg,
-                               const GuiAction& action,
+                               const QList<GuiAction>& actions,
                                QWidget* parent = nullptr);
+    QSize sizeHint() const override;
 
   private:
-    void loadNotification(Notification::Event event, const GuiMessage& msg, const GuiAction& action);
+    void loadNotification(Notification::Event event, const GuiMessage& msg, const QList<GuiAction>& actions);
     QIcon iconForType(QSystemTrayIcon::MessageIcon icon) const;
 
   private:

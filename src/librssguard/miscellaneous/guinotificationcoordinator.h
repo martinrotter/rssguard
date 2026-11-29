@@ -5,6 +5,7 @@
 
 #include "miscellaneous/notification.h"
 
+#include <QList>
 #include <QObject>
 #include <QPointer>
 
@@ -31,7 +32,7 @@ class GuiNotificationCoordinator : public QObject {
     void showGuiMessage(Notification::Event event,
                         const GuiMessage& message,
                         const GuiMessageDestination& destination,
-                        const GuiAction& action,
+                        const QList<GuiAction>& actions,
                         QWidget* parent);
     void showMessagesNumber(int unread_messages, bool any_feed_has_new_unread_messages);
     void onFeedUpdatesStarted();
@@ -42,7 +43,7 @@ class GuiNotificationCoordinator : public QObject {
     void showGuiMessageCore(Notification::Event event,
                             const GuiMessage& message,
                             const GuiMessageDestination& destination,
-                            const GuiAction& action,
+                            const QList<GuiAction>& actions,
                             QWidget* parent);
 
   private:

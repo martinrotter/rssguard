@@ -12,6 +12,8 @@
 #include "qtlinq/qtlinq.h"
 
 #include <QAuthenticator>
+#include <QClipboard>
+#include <QGuiApplication>
 #include <QInputDialog>
 #include <QString>
 #include <QStringList>
@@ -109,9 +111,14 @@ void WebEnginePage::onPdfPrintingFinished(const QString& file_path, bool success
                          GuiMessage(tr("PDF printing done"),
                                     tr("PDF printing to file '%1' has finished.").arg(file_path)),
                          GuiMessageDestination(true, true, false),
-                         GuiAction(tr("Open destination folder"), this, [file_path]() {
-                           SystemFactory::openFolderFile(file_path);
-                         }));
+                         {GuiAction(tr("Open destination folder"),
+                                    this,
+                                    [file_path]() {
+                                      SystemFactory::openFolderFile(file_path);
+                                    }),
+                          GuiAction(tr("Copy file path"), this, [file_path]() {
+                            QGuiApplication::clipboard()->setText(file_path);
+                          })});
   }
   else {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,

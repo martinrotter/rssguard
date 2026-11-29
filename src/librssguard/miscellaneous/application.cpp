@@ -679,9 +679,9 @@ void Application::loadMessageToFeedAndArticleList(Feed* feed, const Message& mes
 void Application::showGuiMessage(Notification::Event event,
                                  const GuiMessage& msg,
                                  GuiMessageDestination dest,
-                                 const GuiAction& action,
+                                 const QList<GuiAction>& actions,
                                  QWidget* parent) {
-  m_guiNotifications->showGuiMessage(event, msg, dest, action, parent);
+  m_guiNotifications->showGuiMessage(event, msg, dest, actions, parent);
 }
 
 WebViewer* Application::createWebView() {

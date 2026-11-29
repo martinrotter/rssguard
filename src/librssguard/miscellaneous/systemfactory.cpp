@@ -467,9 +467,9 @@ void SystemFactory::checkForUpdatesOnStartup() {
                             QObject::tr("Click the bubble for more information."),
                             QSystemTrayIcon::Information},
                            {},
-                           {tr("See new version info"), m_application->mainForm(), [this] {
+                           {{tr("See new version info"), m_application->mainForm(), [this] {
                               FormUpdate(m_application->mainForm()).exec();
-                            }});
+                            }}});
                        }
                      });
     checkForUpdates();

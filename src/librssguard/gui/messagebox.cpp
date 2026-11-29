@@ -107,11 +107,13 @@ QMessageBox::StandardButton MsgBox::show(QWidget* parent,
   }
 
   for (const GuiAction& action : custom_actions) {
-    if (action.m_action) {
+    if (action.isCallable()) {
       connect(msg_box.addButton(action.m_title, QMessageBox::ButtonRole::HelpRole),
               &QPushButton::clicked,
               &msg_box,
-              action.m_action,
+              [action]() {
+                action.invoke();
+              },
               Qt::ConnectionType::DirectConnection);
     }
   }

@@ -474,11 +474,11 @@ void GCalendarServiceRoot::reportAuthenticationFailure(const QString& error) {
                           tr("Account '%1': %2").arg(title(), error),
                           QSystemTrayIcon::Critical},
                          {},
-                         {tr("Authorize"), qApp, [account]() {
+                         {{tr("Authorize"), qApp, [account]() {
                             if (account != nullptr) {
                               account->authorize();
                             }
-                          }});
+                          }}});
   }
 }
 
@@ -1419,11 +1419,11 @@ void GCalendarServiceRoot::deliverReminder(const CalendarReminder& reminder) {
   qApp->showGuiMessage(Notification::Event::GeneralEvent,
                        {reminder.m_title, reminder.m_body, QSystemTrayIcon::Information, icon()},
                        {},
-                       {tr("Open"), qApp, [account, id]() {
+                       {{tr("Open"), qApp, [account, id]() {
                           if (account != nullptr && account->m_started) {
                             account->openCachedEvent(id);
                           }
-                        }});
+                        }}});
 }
 
 void GCalendarServiceRoot::openCachedEvent(int message_id) {

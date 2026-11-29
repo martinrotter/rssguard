@@ -563,9 +563,9 @@ void WebFactory::onDownloadRequested(QWebEngineDownloadRequest* download) {
                          GuiMessage(tr("File download"),
                                     tr("Download of file '%1' was offered.").arg(download->downloadFileName())),
                          GuiMessageDestination(true, true, false),
-                         GuiAction(tr("Copy file URL"), m_webEngineProfile, [url]() {
+                         {GuiAction(tr("Copy file URL"), m_webEngineProfile, [url]() {
                            QGuiApplication::clipboard()->setText(url);
-                         }));
+                         })});
 
     download->cancel();
   }

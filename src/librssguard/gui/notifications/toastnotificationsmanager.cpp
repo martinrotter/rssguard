@@ -110,7 +110,7 @@ void ToastNotificationsManager::processNotification(BaseToastNotification* notif
 
 void ToastNotificationsManager::showNotification(Notification::Event event,
                                                  const GuiMessage& msg,
-                                                 const GuiAction& action) {
+                                                 const QList<GuiAction>& actions) {
   BaseToastNotification* notif;
 
   if (!msg.m_feedFetchResults.updatedFeeds().isEmpty()) {
@@ -127,7 +127,7 @@ void ToastNotificationsManager::showNotification(Notification::Event event,
     notif = m_articleListNotification;
   }
   else {
-    notif = new ToastNotification(event, msg, action, qApp->mainFormWidget());
+    notif = new ToastNotification(event, msg, actions, qApp->mainFormWidget());
     hookNotification(notif);
   }
 

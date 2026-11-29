@@ -22,6 +22,8 @@
 #include "qtlinq/qtlinq.h"
 #include "services/abstract/feed.h"
 
+#include <algorithm>
+
 #if defined(Q_OS_WIN)
 #include "miscellaneous/windowstaskbar.h"
 #endif
@@ -187,11 +189,11 @@ void GuiNotificationCoordinator::offerChanges() {
                       .arg(QSL(APP_LONG_NAME)),
                     QSystemTrayIcon::MessageIcon::Information},
                    {},
-                   GuiAction(Application::tr("Go to changelog"),
-                             m_application->mainForm(),
-                             [this]() {
-                               FormAbout(true, m_application->mainForm()).exec();
-                             }),
+                   {GuiAction(Application::tr("Go to changelog"),
+                              m_application->mainForm(),
+                              [this]() {
+                                FormAbout(true, m_application->mainForm()).exec();
+                              })},
                    nullptr);
   }
 }
@@ -203,12 +205,12 @@ void GuiNotificationCoordinator::offerPolls() const {
 void GuiNotificationCoordinator::showGuiMessage(Notification::Event event,
                                                 const GuiMessage& message,
                                                 const GuiMessageDestination& destination,
-                                                const GuiAction& action,
+                                                const QList<GuiAction>& actions,
                                                 QWidget* parent) {
   QMetaObject::invokeMethod(
     this,
-    [this, event, message, destination, action, parent]() {
-      showGuiMessageCore(event, message, destination, action, parent);
+    [this, event, message, destination, actions, parent]() {
+      showGuiMessageCore(event, message, destination, actions, parent);
     },
     Qt::ConnectionType::QueuedConnection);
 }
@@ -216,7 +218,7 @@ void GuiNotificationCoordinator::showGuiMessage(Notification::Event event,
 void GuiNotificationCoordinator::showGuiMessageCore(Notification::Event event,
                                                     const GuiMessage& message,
                                                     const GuiMessageDestination& destination,
-                                                    const GuiAction& action,
+                                                    const QList<GuiAction>& actions,
                                                     QWidget* parent) {
   bool show_dialog = true;
 
@@ -236,16 +238,26 @@ void GuiNotificationCoordinator::showGuiMessageCore(Notification::Event event,
       }
 
       if (auto* toasts = m_application->toastNotifications(); toasts != nullptr) {
-        toasts->showNotification(event, message, action);
+        toasts->showNotification(event, message, actions);
       }
       else if (TrayIcon::isSystemTrayDesired() && m_trayIcon != nullptr && m_trayIcon->isAvailable()) {
+        std::function<void()> on_click;
+        const auto first_action = std::find_if(actions.cbegin(), actions.cend(), [](const GuiAction& action) {
+          return action.isCallable();
+        });
+        if (first_action != actions.cend()) {
+          on_click = [action = *first_action]() {
+            action.invoke();
+          };
+        }
+
         m_trayIcon->showMessage(message.m_title.simplified().isEmpty()
                                   ? Notification::nameForEvent(notification.event())
                                   : message.m_title,
                                 message.m_message,
                                 QtTrayIcon::convertIcon(message.m_type),
                                 TRAY_ICON_BUBBLE_TIMEOUT,
-                                action.m_action);
+                                on_click);
       }
 
       return;
@@ -262,7 +274,7 @@ void GuiNotificationCoordinator::showGuiMessageCore(Notification::Event event,
                  QMessageBox::StandardButton::Ok,
                  QMessageBox::StandardButton::Ok,
                  {},
-                 {action});
+                 actions);
   }
   else if (destination.m_statusBar && m_application->mainForm()->statusBar() != nullptr &&
            m_application->mainForm()->statusBar()->isVisible()) {

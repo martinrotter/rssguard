@@ -44,7 +44,7 @@ class ToastNotificationsManager : public QObject {
 
   public slots:
     void clear();
-    void showNotification(Notification::Event event, const GuiMessage& msg, const GuiAction& action = {});
+    void showNotification(Notification::Event event, const GuiMessage& msg, const QList<GuiAction>& actions = {});
 
   private slots:
     void closeNotification(BaseToastNotification* notif, bool free_from_memory);

@@ -20,7 +20,7 @@ void allowNextArticlesFetchingErrorNotification(bool allow) {
 void GuiNotificationCoordinator::showGuiMessage(Notification::Event event,
                                                 const GuiMessage&,
                                                 const GuiMessageDestination&,
-                                                const GuiAction&,
+                                                const QList<GuiAction>&,
                                                 QWidget*) {
   if (event == Notification::Event::ArticlesFetchingError && allow_fetch_error.exchange(false)) {
     return;

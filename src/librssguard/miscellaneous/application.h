@@ -185,7 +185,7 @@ class RSSGUARD_DLLSPEC Application : public SingleApplication {
     void showGuiMessage(Notification::Event event,
                         const GuiMessage& msg,
                         GuiMessageDestination dest = {},
-                        const GuiAction& action = {},
+                        const QList<GuiAction>& actions = {},
                         QWidget* parent = nullptr);
 
     WebViewer* createWebView();
