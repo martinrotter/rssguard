@@ -2323,27 +2323,27 @@ Icoon thema folder -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="14"/>
       <source>Calendar event</source>
-      <translation type="unfinished">Calendar event</translation>
+      <translation>Kalender afspraak</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="28"/>
       <source>Calendar</source>
-      <translation type="unfinished">Calendar</translation>
+      <translation>Kalender</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="41"/>
       <source>Edit</source>
-      <translation type="unfinished">Edit</translation>
+      <translation>Bewerken</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="52"/>
       <source>This occurrence</source>
-      <translation type="unfinished">This occurrence</translation>
+      <translation>Deze afspraak</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="57"/>
       <source>The whole series</source>
-      <translation type="unfinished">The whole series</translation>
+      <translation>De hele reeks</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="65"/>
@@ -2353,83 +2353,83 @@ Icoon thema folder -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="78"/>
       <source>Location</source>
-      <translation type="unfinished">Location</translation>
+      <translation>Locatie</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="91"/>
       <source>All-day event</source>
-      <translation type="unfinished">All-day event</translation>
+      <translation>Gedurende de hele dag</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="98"/>
       <source>Starts</source>
-      <translation type="unfinished">Starts</translation>
+      <translation>Begint</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="127"/>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="165"/>
       <source>This local time occurs twice. Choose which occurrence to use.</source>
-      <translation type="unfinished">This local time occurs twice. Choose which occurrence to use.</translation>
+      <translation>Deze lokale tijd komt twee keer voor. Kies welke versie gebruikt moet worden.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="136"/>
       <source>Ends</source>
-      <translation type="unfinished">Ends</translation>
+      <translation>Eindigt</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="174"/>
       <source>Time zone</source>
-      <translation type="unfinished">Time zone</translation>
+      <translation>Tijdzone</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="194"/>
       <source>Repeat</source>
-      <translation type="unfinished">Repeat</translation>
+      <translation>Herhalen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="205"/>
       <source>Do not repeat</source>
-      <translation type="unfinished">Do not repeat</translation>
+      <translation>Niet herhalen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="210"/>
       <source>Daily</source>
-      <translation type="unfinished">Daily</translation>
+      <translation>Dagelijks</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="215"/>
       <source>Weekly</source>
-      <translation type="unfinished">Weekly</translation>
+      <translation>Wekelijks</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="220"/>
       <source>Monthly</source>
-      <translation type="unfinished">Monthly</translation>
+      <translation>Maandelijks</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="225"/>
       <source>Yearly</source>
-      <translation type="unfinished">Yearly</translation>
+      <translation>Jaarlijks</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="230"/>
       <source>Keep existing recurrence</source>
-      <translation type="unfinished">Keep existing recurrence</translation>
+      <translation>Behoud bestaande herhaling</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="238"/>
       <source>Number of occurrences</source>
-      <translation type="unfinished">Number of occurrences</translation>
+      <translation>Aantal herhalingen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="251"/>
       <source>No end date</source>
-      <translation type="unfinished">No end date</translation>
+      <translation>Geen einddatum</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="258"/>
       <source>Custom recurrence is retained until you explicitly replace it. To change recurrence for an occurrence, edit the whole series.</source>
-      <translation type="unfinished">Custom recurrence is retained until you explicitly replace it. To change recurrence for an occurrence, edit the whole series.</translation>
+      <translation>Aangepaste herhalingsregels wordt behouden totdat u het uitdrukkelijk vervangt. Bewerk de hele reeks om herhalingen voor een optreden te wijzigen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="268"/>
@@ -2439,17 +2439,17 @@ Icoon thema folder -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="290"/>
       <source>Notify attendees about changes</source>
-      <translation type="unfinished">Notify attendees about changes</translation>
+      <translation>Deelnemers op de hoogte brengen van de wijzigingen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="302"/>
       <source>Reload (discard draft)</source>
-      <translation type="unfinished">Reload (discard draft)</translation>
+      <translation>Herladen (concept verwijderen)</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="312"/>
       <source>Reapply my edits to the latest version</source>
-      <translation type="unfinished">Reapply my edits to the latest version</translation>
+      <translation>Mijn bewerkingen opnieuw toepassen op de laatste versie</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="36"/>
@@ -2464,7 +2464,7 @@ Icoon thema folder -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="52"/>
       <source>No writable calendar is available. Refresh the calendar list first.</source>
-      <translation type="unfinished">No writable calendar is available. Refresh the calendar list first.</translation>
+      <translation>Er is geen schrijfbare kalender beschikbaar. Ververs eerst de kalenderlijst.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="69"/>
@@ -2474,42 +2474,42 @@ Icoon thema folder -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="217"/>
       <source>Choose occurrence</source>
-      <translation type="unfinished">Choose occurrence</translation>
+      <translation>Kies gebeurtenis</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="220"/>
       <source>%1 (%2 UTC)</source>
-      <translation type="unfinished">%1 (%2 UTC)</translation>
+      <translation>%1 (%2 UTC)</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="285"/>
       <source>Saving event...</source>
-      <translation type="unfinished">Saving event...</translation>
+      <translation>Afspraak opslaan...</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="310"/>
       <source>Loading the whole series...</source>
-      <translation type="unfinished">Loading the whole series...</translation>
+      <translation>De hele reeks wordt geladen...</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="369"/>
       <source>The earlier creation succeeded. Your later edits are retained. Review them, then save.</source>
-      <translation type="unfinished">The earlier creation succeeded. Your later edits are retained. Review them, then save.</translation>
+      <translation>De eerdere creatie is gelukt. Uw latere bewerkingen blijven behouden. Controleer ze, en dan opslaan.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="374"/>
       <source>Event saved</source>
-      <translation type="unfinished">Event saved</translation>
+      <translation>Gebeurtenis opgeslagen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="381"/>
       <source>This event changed in Google Calendar. Your draft is retained. Reload it or reapply your edits to the latest version.</source>
-      <translation type="unfinished">This event changed in Google Calendar. Your draft is retained. Reload it or reapply your edits to the latest version.</translation>
+      <translation>Dit evenement is gewijzigd in Google kalender. Uw ontwerp blijft behouden. Herlaad het of pas uw bewerkingen opnieuw toe op de nieuwste versie.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="411"/>
       <source>Your edits have been reapplied. Review them, then save.</source>
-      <translation type="unfinished">Your edits have been reapplied. Review them, then save.</translation>
+      <translation>Uw bewerkingen zijn opnieuw toegepast. Controleer ze en sla ze dan op.</translation>
     </message>
   </context>
   <context>
@@ -2517,7 +2517,7 @@ Icoon thema folder -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendareventdetails.ui" line="14"/>
       <source>Event details</source>
-      <translation type="unfinished">Event details</translation>
+      <translation>Gebeurtenis details</translation>
     </message>
   </context>
   <context>
@@ -2909,17 +2909,17 @@ Icoon thema folder -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formeditgcalendaraccount.cpp" line="18"/>
       <source>Calendar setup</source>
-      <translation type="unfinished">Calendar setup</translation>
+      <translation>Kalenderconfiguratie</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formeditgcalendaraccount.cpp" line="25"/>
       <source>Reminders</source>
-      <translation type="unfinished">Reminders</translation>
+      <translation>Herinneringen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formeditgcalendaraccount.cpp" line="55"/>
       <source>Wait for the setup test to finish before saving.</source>
-      <translation type="unfinished">Wait for the setup test to finish before saving.</translation>
+      <translation>Wacht tot de installatietest klaar is voordat u opslaat.</translation>
     </message>
   </context>
   <context>
@@ -3101,12 +3101,12 @@ bijlagen afkomstig van de feed zijn gescheiden van de webpagina en kunnen mogeli
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formgcalendarfeeddetails.cpp" line="16"/>
       <source>Reminders</source>
-      <translation type="unfinished">Reminders</translation>
+      <translation>Herinneringen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formgcalendarfeeddetails.cpp" line="26"/>
       <source>Select calendars belonging to this account.</source>
-      <translation type="unfinished">Select calendars belonging to this account.</translation>
+      <translation>Selecteer kalenders die bij dit account horen.</translation>
     </message>
   </context>
   <context>
@@ -4681,12 +4681,12 @@ Je moet handmatig herstarten.</translation>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardimportexport.cpp" line="425"/>
       <source>Already in the selected destination</source>
-      <translation type="unfinished">Already in the selected destination</translation>
+      <translation>Reeds in de geselecteerde bestemming aanwezig</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardimportexport.cpp" line="438"/>
       <source>All feeds in this folder are already in the selected destination</source>
-      <translation type="unfinished">All feeds in this folder are already in the selected destination</translation>
+      <translation>Alle feeds in deze map bevinden zich al in de geselecteerde bestemming</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardimportexport.cpp" line="155"/>
@@ -5090,7 +5090,7 @@ Installeer het nu.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.ui" line="23"/>
       <source>Account name</source>
-      <translation type="unfinished">Account name</translation>
+      <translation>Accountnaam</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.ui" line="36"/>
@@ -5110,38 +5110,38 @@ Installeer het nu.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.ui" line="80"/>
       <source>Event cache</source>
-      <translation type="unfinished">Event cache</translation>
+      <translation>Gebeurtenis cache</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.ui" line="86"/>
       <source>Keep past events</source>
-      <translation type="unfinished">Keep past events</translation>
+      <translation>Behoud verlopen evenementen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.ui" line="96"/>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.ui" line="119"/>
       <source> days</source>
-      <translation type="unfinished"> days</translation>
+      <translation> dagen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.ui" line="109"/>
       <source>Fetch future events</source>
-      <translation type="unfinished">Fetch future events</translation>
+      <translation>Haal toekomstige gebeurtenissen op</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.ui" line="135"/>
       <source>Cached events remain available offline. Removing an event locally does not cancel it in Google Calendar.</source>
-      <translation type="unfinished">Cached events remain available offline. Removing an event locally does not cancel it in Google Calendar.</translation>
+      <translation>Cached events blijven offline beschikbaar. Het verwijderen van een event zal niet annuleren in Google Agenda.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.ui" line="148"/>
       <source>Refresh calendar list on startup</source>
-      <translation type="unfinished">Refresh calendar list on startup</translation>
+      <translation>Agenda-lijst vernieuwen bij opstarten</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.ui" line="151"/>
       <source>Calendars are always discovered when none are cached. Event fetching uses the normal feed update settings.</source>
-      <translation type="unfinished">Calendars are always discovered when none are cached. Event fetching uses the normal feed update settings.</translation>
+      <translation>Kalenders worden altijd ontdekt wanneer geen van alle worden gecached. Event ophalen maakt gebruik van de normale feed update instellingen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.ui" line="160"/>
@@ -5151,44 +5151,44 @@ Installeer het nu.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="19"/>
       <source>Use OAuth credentials for a Google desktop application with the Calendar API enabled. Test setup authorizes and verifies Calendar access. Save the account to keep the tested authorization. Calendar authorization is separate from Gmail.</source>
-      <translation type="unfinished">Use OAuth credentials for a Google desktop application with the Calendar API enabled. Test setup authorizes and verifies Calendar access. Save the account to keep the tested authorization. Calendar authorization is separate from Gmail.</translation>
+      <translation>Gebruik OAuth inloggegevens voor een Google desktop applicatie met de Agenda API ingeschakeld. Test setup machtigt en toegang tot de kalender verifieert. Sla het account op om de geteste autorisatie te behouden. Agenda-autorisatie is gescheiden van Gmail.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="61"/>
       <source>Enter an account name.</source>
-      <translation type="unfinished">Enter an account name.</translation>
+      <translation>Voer een accountnaam in.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="61"/>
       <source>Account name is set.</source>
-      <translation type="unfinished">Account name is set.</translation>
+      <translation>Accountnaam is ingesteld.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="65"/>
       <source>Preconfigured client ID will be used.</source>
-      <translation type="unfinished">Preconfigured client ID will be used.</translation>
+      <translation>Vooraf geconfigureerde client-ID zal worden gebruikt.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="65"/>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="69"/>
       <source>Client ID is set.</source>
-      <translation type="unfinished">Client ID is set.</translation>
+      <translation>Client-ID is ingesteld.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="68"/>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="110"/>
       <source>Enter your Google desktop application&apos;s client ID.</source>
-      <translation type="unfinished">Enter your Google desktop application&apos;s client ID.</translation>
+      <translation>Voer uw Google desktop applicatie&apos;s client-ID in.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="73"/>
       <source>No client secret entered.</source>
-      <translation type="unfinished">No client secret entered.</translation>
+      <translation>Geen cliëntgeheim ingevoerd.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="73"/>
       <source>Client secret is set.</source>
-      <translation type="unfinished">Client secret is set.</translation>
+      <translation>Clientgeheim is ingesteld.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="96"/>
@@ -5204,44 +5204,44 @@ Installeer het nu.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="137"/>
       <source>Waiting for authorization...</source>
-      <translation type="unfinished">Waiting for authorization...</translation>
+      <translation>Wachten op autorisatie...</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="138"/>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="160"/>
       <source>Testing setup.</source>
-      <translation type="unfinished">Testing setup.</translation>
+      <translation>Instellingen testen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="145"/>
       <source>Authorization returned no access token.</source>
-      <translation type="unfinished">Authorization returned no access token.</translation>
+      <translation>Autorisatie gaf geen toegangstoken terug.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="149"/>
       <source>Authorization returned no refresh token. Test setup again to grant offline access.</source>
-      <translation type="unfinished">Authorization returned no refresh token. Test setup again to grant offline access.</translation>
+      <translation>Autorisatie heeft geen vernieuwingstoken teruggegeven. Test setup opnieuw om offline toegang te verlenen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="159"/>
       <source>Testing Calendar access...</source>
-      <translation type="unfinished">Testing Calendar access...</translation>
+      <translation>Agenda-toegang testen...</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="174"/>
       <source>Tested successfully.</source>
-      <translation type="unfinished">Tested successfully.</translation>
+      <translation>Test Succesvol.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="180"/>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="203"/>
       <source>An unexpected error occurred while testing Calendar access.</source>
-      <translation type="unfinished">An unexpected error occurred while testing Calendar access.</translation>
+      <translation>Er is een onverwachte fout opgetreden bij het testen van toegang tot de agenda.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendaraccountdetails.cpp" line="194"/>
       <source>No calendar with readable event details was found.</source>
-      <translation type="unfinished">No calendar with readable event details was found.</translation>
+      <translation>Geen agenda met leesbare afspraakgegevens gevonden.</translation>
     </message>
   </context>
   <context>
@@ -5249,7 +5249,7 @@ Installeer het nu.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarentrypoint.cpp" line="32"/>
       <source>Google Calendar events, editing and local reminders via the Calendar REST API.</source>
-      <translation type="unfinished">Google Calendar events, editing and local reminders via the Calendar REST API.</translation>
+      <translation>Google Agenda afspraken, bewerken en lokale herinneringen via de Agenda REST API.</translation>
     </message>
   </context>
   <context>
@@ -5257,47 +5257,47 @@ Installeer het nu.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="57"/>
       <source>Multiple values</source>
-      <translation type="unfinished">Multiple values</translation>
+      <translation>Meerdere waarden</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="59"/>
       <source>Reminder timing</source>
-      <translation type="unfinished">Reminder timing</translation>
+      <translation>Herinneringstiming</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="61"/>
       <source>Reminders use cached events while RSS Guard is running. The default check interval is 30 minutes, so delivery can be one interval late. Missed reminders are caught up for one interval. Repeats stop when the event ends. Reading an event does not dismiss reminders.</source>
-      <translation type="unfinished">Reminders use cached events while RSS Guard is running. The default check interval is 30 minutes, so delivery can be one interval late. Missed reminders are caught up for one interval. Repeats stop when the event ends. Reading an event does not dismiss reminders.</translation>
+      <translation>Herinneringen gebruiken gecachte afspraken terwijl RSS Guard actief is. Het standaardinterval is 30 minuten, dus levertijd kan één interval te laat zijn. Gemiste herinneringen worden ingehaald voor één interval. Herhalingen stoppen wanneer de gebeurtenis eindigt. Een afspraak lezen sluit herinneringen niet.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="66"/>
       <source>The account must have reminders enabled. Check interval, all-day time and notification text come from account settings. Local offsets are minutes before start, separated by commas; 0 means at start.</source>
-      <translation type="unfinished">The account must have reminders enabled. Check interval, all-day time and notification text come from account settings. Local offsets are minutes before start, separated by commas; 0 means at start.</translation>
+      <translation>Het account moet herinneringen hebben ingeschakeld. Controleer het interval, de hele dag en notificatietekst komen uit de accountinstellingen. Lokale compensaties zijn minuten voor start, gescheiden door komma's; 0 betekent bij start.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="121"/>
       <source>Enter distinct nonnegative reminder offsets in minutes.</source>
-      <translation type="unfinished">Enter distinct nonnegative reminder offsets in minutes.</translation>
+      <translation>Voer duidelijke niet-negatieve herinneringsverschuivingen in hele minuten in.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="142"/>
       <source>Add at least one local reminder offset or select Google&apos;s popup offsets.</source>
-      <translation type="unfinished">Add at least one local reminder offset or select Google&apos;s popup offsets.</translation>
+      <translation>Voeg ten minste één lokale herinneringsverschuiving toe of selecteer Google&apos;s pop-upoffsets.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="150"/>
       <source>Select at least one calendar.</source>
-      <translation type="unfinished">Select at least one calendar.</translation>
+      <translation>Selecteer ten minste één kalender.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="183"/>
       <source>Choose reminder rules for the selected calendars.</source>
-      <translation type="unfinished">Choose reminder rules for the selected calendars.</translation>
+      <translation>Kies herinneringsregels voor de geselecteerde kalenders.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="190"/>
       <source>Enter at least one local reminder offset.</source>
-      <translation type="unfinished">Enter at least one local reminder offset.</translation>
+      <translation>Voer ten minste één lokale herinnering offset in.</translation>
     </message>
   </context>
   <context>
@@ -5305,98 +5305,98 @@ Installeer het nu.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="17"/>
       <source>Enable local reminders</source>
-      <translation type="unfinished">Enable local reminders</translation>
+      <translation>Lokale herinneringen inschakelen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="27"/>
       <source>Selected calendars use different reminder settings.</source>
-      <translation type="unfinished">Selected calendars use different reminder settings.</translation>
+      <translation>De geselecteerde kalenders gebruiken verschillende herinneringsinstellingen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="55"/>
       <source>Apply reminder settings to all selected calendars</source>
-      <translation type="unfinished">Apply reminder settings to all selected calendars</translation>
+      <translation>Pas herinneringsinstellingen toe op alle geselecteerde kalenders</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="98"/>
       <source>Rules</source>
-      <translation type="unfinished">Rules</translation>
+      <translation>Regels</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="109"/>
       <source>Inherit account rules</source>
-      <translation type="unfinished">Inherit account rules</translation>
+      <translation>Account regels overnemen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="114"/>
       <source>Disable for this calendar</source>
-      <translation type="unfinished">Disable for this calendar</translation>
+      <translation>Uitschakelen voor deze agenda</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="119"/>
       <source>Use local offsets</source>
-      <translation type="unfinished">Use local offsets</translation>
+      <translation>Lokale offsets gebruiken</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="124"/>
       <source>Use Google&apos;s popup offsets</source>
-      <translation type="unfinished">Use Google&apos;s popup offsets</translation>
+      <translation>Gebruik Google&apos;s pop-up-offsets</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="159"/>
       <source>Check every</source>
-      <translation type="unfinished">Check every</translation>
+      <translation>Controleer elke</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="169"/>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="225"/>
       <source> minutes</source>
-      <translation type="unfinished"> minutes</translation>
+      <translation> minuten</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="185"/>
       <source>Use Google&apos;s popup reminder offsets</source>
-      <translation type="unfinished">Use Google&apos;s popup reminder offsets</translation>
+      <translation>Gebruik Google&apos;s popup herinneringsoffsets</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="192"/>
       <source>Local offsets</source>
-      <translation type="unfinished">Local offsets</translation>
+      <translation>Lokale offsets gebruiken</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="205"/>
       <source>Minutes before start, separated by commas; 0 means at start</source>
-      <translation type="unfinished">Minutes before start, separated by commas; 0 means at start</translation>
+      <translation>Minuten voor start, gescheiden door komma's; 0 betekent aan het begin</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="212"/>
       <source>Repeat every</source>
-      <translation type="unfinished">Repeat every</translation>
+      <translation>Herhaal elke</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="222"/>
       <source>Do not repeat</source>
-      <translation type="unfinished">Do not repeat</translation>
+      <translation>Niet herhalen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="235"/>
       <source>All-day time</source>
-      <translation type="unfinished">All-day time</translation>
+      <translation>Volledige dag</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="259"/>
       <source>Notification title</source>
-      <translation type="unfinished">Notification title</translation>
+      <translation>Meldingstitel</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="272"/>
       <source>Notification text</source>
-      <translation type="unfinished">Notification text</translation>
+      <translation>Meldingstekst</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="304"/>
       <source>Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}. The all-day time uses the calendar&apos;s time zone and applies to local rules.</source>
-      <translation type="unfinished">Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}. The all-day time uses the calendar&apos;s time zone and applies to local rules.</translation>
+      <translation>Tekst aanduidingen: {title}, {start}, {end}, {calendar}, {location}, {url}. De volledige dag gebruikt de kalendertijdzone&apos;en is van toepassing op lokale regels.</translation>
     </message>
   </context>
   <context>
@@ -5404,29 +5404,29 @@ Installeer het nu.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="56"/>
       <source>Events starting before 1970 cannot be cached by RSS Guard. Manage these events in Google Calendar.</source>
-      <translation type="unfinished">Events starting before 1970 cannot be cached by RSS Guard. Manage these events in Google Calendar.</translation>
+      <translation>Gebeurtenissen die voor 1970 starten kunnen niet gecached worden door RSS Guard. Beheer deze afspraken in Google Agenda.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="122"/>
       <source>Enter at least one local reminder offset.</source>
-      <translation type="unfinished">Enter at least one local reminder offset.</translation>
+      <translation>Voer ten minste één lokale herinnering offset in.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="136"/>
       <source>Enter distinct nonnegative reminder offsets in minutes.</source>
-      <translation type="unfinished">Enter distinct nonnegative reminder offsets in minutes.</translation>
+      <translation>Voer duidelijke niet-negatieve herinneringsverschuivingen in hele minuten in.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="162"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="275"/>
       <source>Google Calendar</source>
-      <translation type="unfinished">Google Calendar</translation>
+      <translation>Google Kalender</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="222"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="225"/>
       <source>Cannot edit calendar</source>
-      <translation type="unfinished">Cannot edit calendar</translation>
+      <translation>Kan kalender niet bewerken</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="225"/>
@@ -5434,118 +5434,118 @@ Installeer het nu.</translation>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1194"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1452"/>
       <source>An unexpected error occurred.</source>
-      <translation type="unfinished">An unexpected error occurred.</translation>
+      <translation>Er deed zich een onverwachte fout voor.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="241"/>
       <source>Unsupported Calendar account data version.</source>
-      <translation type="unfinished">Unsupported Calendar account data version.</translation>
+      <translation>Niet-ondersteunde data versie van agenda account.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="246"/>
       <source>Invalid Calendar account settings or reminder history.</source>
-      <translation type="unfinished">Invalid Calendar account settings or reminder history.</translation>
+      <translation>Ongeldige agenda-account instellingen of herinneringsgeschiedenis.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="369"/>
       <source>Wait for the current calendar update before changing account settings.</source>
-      <translation type="unfinished">Wait for the current calendar update before changing account settings.</translation>
+      <translation>Wacht op de huidige kalender update voordat u uw account instellingen wijzigt.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="372"/>
       <source>Enter an account name and a valid calendar cache window.</source>
-      <translation type="unfinished">Enter an account name and a valid calendar cache window.</translation>
+      <translation>Voer een accountnaam en een geldig kalendercachevenster in.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="376"/>
       <source>Enter your Google desktop application&apos;s client ID.</source>
-      <translation type="unfinished">Enter your Google desktop application&apos;s client ID.</translation>
+      <translation>Voer uw Google desktop applicatie&apos;s client-ID in.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="442"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="689"/>
       <source>Authorize this account to refresh calendars. Cached events remain available.</source>
-      <translation type="unfinished">Authorize this account to refresh calendars. Cached events remain available.</translation>
+      <translation>Autoriseer deze account om kalenders te vernieuwen. Gecachete afspraken blijven beschikbaar.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="467"/>
       <source>Authorization failed: %1</source>
-      <translation type="unfinished">Authorization failed: %1</translation>
+      <translation>Autorisatie mislukt: %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="468"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="473"/>
       <source>Google Calendar authorization failed</source>
-      <translation type="unfinished">Google Calendar authorization failed</translation>
+      <translation>Google Agenda autorisatie mislukt</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="474"/>
       <source>Account &apos;%1&apos;: %2</source>
-      <translation type="unfinished">Account &apos;%1&apos;: %2</translation>
+      <translation>Account &apos;%1&apos;: %2</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="477"/>
       <source>Authorize</source>
-      <translation type="unfinished">Authorize</translation>
+      <translation>Autoriseren</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="518"/>
       <source>Authorized</source>
-      <translation type="unfinished">Authorized</translation>
+      <translation>Geautoriseerd</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="526"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="650"/>
       <source>Calendar authorization failed.</source>
-      <translation type="unfinished">Calendar authorization failed.</translation>
+      <translation>Google Agenda autorisatie mislukt.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="531"/>
       <source>Authorization was declined.</source>
-      <translation type="unfinished">Authorization was declined.</translation>
+      <translation>Autorisatie werd geweigerd.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="556"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="617"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="729"/>
       <source>Authorize the Calendar account before refreshing events.</source>
-      <translation type="unfinished">Authorize the Calendar account before refreshing events.</translation>
+      <translation>Autoriseer de Kalender account voor het vernieuwen van gebeurtenissen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="642"/>
       <source>Timed out waiting for Calendar authorization.</source>
-      <translation type="unfinished">Timed out waiting for Calendar authorization.</translation>
+      <translation>Time-out in afwachting van autorisatie voor Agenda.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="797"/>
       <source>Invalid or duplicate calendar ID; cached calendars were preserved.</source>
-      <translation type="unfinished">Invalid or duplicate calendar ID; cached calendars were preserved.</translation>
+      <translation>Ongeldige of dubbele kalender ID; gecachte kalenders werden bewaard.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="844"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1686"/>
       <source>This calendar is disabled.</source>
-      <translation type="unfinished">This calendar is disabled.</translation>
+      <translation>Deze kalender is uitgeschakeld.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="854"/>
       <source>Calendar details are unavailable or access is limited to free/busy information.</source>
-      <translation type="unfinished">Calendar details are unavailable or access is limited to free/busy information.</translation>
+      <translation>Kalender details zijn niet beschikbaar of toegang is beperkt tot beschikbaar/bezet status.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="880"/>
       <source>Invalid cached event; calendar data was preserved.</source>
-      <translation type="unfinished">Invalid cached event; calendar data was preserved.</translation>
+      <translation>Ongeldige gecachte gebeurtenis; agendagegevens werden bewaard.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="893"/>
       <source>Duplicate event occurrence in calendar response.</source>
-      <translation type="unfinished">Duplicate event occurrence in calendar response.</translation>
+      <translation>Dubbele gebeurtenis in kalenderreactie.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="962"/>
       <source>Invalid cached event; destructive reconciliation was cancelled.</source>
-      <translation type="unfinished">Invalid cached event; destructive reconciliation was cancelled.</translation>
+      <translation>Ongeldige gecachte gebeurtenis; destructieve verzoening werd geannuleerd.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1094"/>
@@ -5556,17 +5556,17 @@ Installeer het nu.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1110"/>
       <source>Authorize Google Calendar</source>
-      <translation type="unfinished">Authorize Google Calendar</translation>
+      <translation>Autoriseer Google Agenda</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1113"/>
       <source>Refresh calendar list</source>
-      <translation type="unfinished">Refresh calendar list</translation>
+      <translation>Kalender lijst vernieuwen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1141"/>
       <source>Event details</source>
-      <translation type="unfinished">Event details</translation>
+      <translation>Gebeurtenis details</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1145"/>
@@ -5577,107 +5577,107 @@ Installeer het nu.</translation>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1174"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1177"/>
       <source>Cannot create event</source>
-      <translation type="unfinished">Cannot create event</translation>
+      <translation>Kan afspraak niet aanmaken</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1191"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1194"/>
       <source>Cannot edit event</source>
-      <translation type="unfinished">Cannot edit event</translation>
+      <translation>Kan afspraak niet bewerken</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1361"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1364"/>
       <source>Reminder check failed</source>
-      <translation type="unfinished">Reminder check failed</translation>
+      <translation>Herinneringscontrole mislukt</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1365"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1382"/>
       <source>An unexpected error occurred while checking reminders.</source>
-      <translation type="unfinished">An unexpected error occurred while checking reminders.</translation>
+      <translation>Er is een onverwachte fout opgetreden bij het controleren van herinneringen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1422"/>
       <source>Open</source>
-      <translation type="unfinished">Open</translation>
+      <translation>Openen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1449"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1452"/>
       <source>Cannot open event details</source>
-      <translation type="unfinished">Cannot open event details</translation>
+      <translation>Kan geen agendadetails openen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1516"/>
       <source>The saved event cannot be stored as an individual occurrence.</source>
-      <translation type="unfinished">The saved event cannot be stored as an individual occurrence.</translation>
+      <translation>De opgeslagen afspraak kan niet worden opgeslagen als een individueel object.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1530"/>
       <source>Cached event metadata is invalid; the saved remote event was not applied locally.</source>
-      <translation type="unfinished">Cached event metadata is invalid; the saved remote event was not applied locally.</translation>
+      <translation>Cached event metadata is ongeldig; de opgeslagen externe gebeurtenis werd niet lokaal toegepast.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1590"/>
       <source>This Calendar account is stopped.</source>
-      <translation type="unfinished">This Calendar account is stopped.</translation>
+      <translation>Dit kalender-account is gestopt.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1593"/>
       <source>Wait for the calendar list to finish refreshing.</source>
-      <translation type="unfinished">Wait for the calendar list to finish refreshing.</translation>
+      <translation>Wacht tot de kalenderlijst klaar is met verversen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1597"/>
       <source>Select an available calendar.</source>
-      <translation type="unfinished">Select an available calendar.</translation>
+      <translation>Selecteer een beschikbare kalender.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1625"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1782"/>
       <source>An unexpected error occurred while processing the event.</source>
-      <translation type="unfinished">An unexpected error occurred while processing the event.</translation>
+      <translation>Er is een onverwachte fout opgetreden tijdens het verwerken van de afspraak.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1642"/>
       <source>Saved in Google Calendar, but the local cache could not be refreshed: %1</source>
-      <translation type="unfinished">Saved in Google Calendar, but the local cache could not be refreshed: %1</translation>
+      <translation>Opgeslagen in Google Calendar, maar de lokale cache kon niet worden vernieuwd: %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1648"/>
       <source>Calendar event operation failed</source>
-      <translation type="unfinished">Calendar event operation failed</translation>
+      <translation>Agenda-gebeurtenis actie mislukt</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1665"/>
       <source>Calendar operation cancelled or account settings changed. The draft was preserved.</source>
-      <translation type="unfinished">Calendar operation cancelled or account settings changed. The draft was preserved.</translation>
+      <translation>Agenda-bewerking geannuleerd of accountinstellingen gewijzigd. Het concept werd bewaard.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1680"/>
       <source>The remote event response is invalid.</source>
-      <translation type="unfinished">The remote event response is invalid.</translation>
+      <translation>Het externe gebeurtenisantwoord is ongeldig.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1697"/>
       <source>Unsupported field in event changes.</source>
-      <translation type="unfinished">Unsupported field in event changes.</translation>
+      <translation>Niet-ondersteund veld in gebeurteniswijzigingen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1703"/>
       <source>This event or calendar is read-only.</source>
-      <translation type="unfinished">This event or calendar is read-only.</translation>
+      <translation>Deze afspraak of kalender is alleen-lezen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1721"/>
       <source>Google accepted the write but returned an invalid event resource. Refresh this calendar.</source>
-      <translation type="unfinished">Google accepted the write but returned an invalid event resource. Refresh this calendar.</translation>
+      <translation>Google heeft de schrijven geaccepteerd, maar heeft een ongeldige gebeurtenis bron geretourneerd. Vernieuw deze kalender.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1748"/>
       <source>Invalid recurring-event occurrence returned after saving.</source>
-      <translation type="unfinished">Invalid recurring-event occurrence returned after saving.</translation>
+      <translation>Ongeldige terugkerende gebeurtenis teruggekomen na opslaan.</translation>
     </message>
   </context>
   <context>
@@ -9100,186 +9100,186 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="73"/>
       <source>Invalid recurring event identity.</source>
-      <translation type="unfinished">Invalid recurring event identity.</translation>
+      <translation>Ongeldige terugkerende gebeurtenis identiteit.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="81"/>
       <source>Missing calendar or event ID.</source>
-      <translation type="unfinished">Missing calendar or event ID.</translation>
+      <translation>Ontbrekende kalender of evenement ID.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="108"/>
       <source>Invalid calendar event time range or time zone.</source>
-      <translation type="unfinished">Invalid calendar event time range or time zone.</translation>
+      <translation>Ongeldige tijdsperiode voor agenda-afspraken of tijdzone.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="119"/>
       <source>Invalid or unsupported calendar event metadata.</source>
-      <translation type="unfinished">Invalid or unsupported calendar event metadata.</translation>
+      <translation>Ongeldige of niet-ondersteunde metagegevens van kalender.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="168"/>
       <location filename="../src/librssguard-gcalendar/src/calendarreminders.cpp" line="36"/>
       <source>Untitled event</source>
-      <translation type="unfinished">Untitled event</translation>
+      <translation>Afspraak zonder titel</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="196"/>
       <source>Time zone: %1</source>
-      <translation type="unfinished">Time zone: %1</translation>
+      <translation>Tijdzone: %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="200"/>
       <source>Organizer: %1</source>
-      <translation type="unfinished">Organizer: %1</translation>
+      <translation>Organisator: %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="204"/>
       <source>Participants</source>
-      <translation type="unfinished">Participants</translation>
+      <translation>Deelnemer(s)</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="225"/>
       <source>Meeting link</source>
-      <translation type="unfinished">Meeting link</translation>
+      <translation>Link naar vergadering</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="16"/>
       <source>This local time does not exist in the selected time zone.</source>
-      <translation type="unfinished">This local time does not exist in the selected time zone.</translation>
+      <translation>Deze lokale tijd bestaat niet in de geselecteerde tijdzone.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="19"/>
       <source>Choose which occurrence of the ambiguous local time to use.</source>
-      <translation type="unfinished">Choose which occurrence of the ambiguous local time to use.</translation>
+      <translation>Kies welke gebeurtenis van de dubbelzinnige lokale tijd te gebruiken is.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="57"/>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="122"/>
       <source>Choose a valid event time zone.</source>
-      <translation type="unfinished">Choose a valid event time zone.</translation>
+      <translation>Kies een geldige tijdzone voor de gebeurtenis.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="77"/>
       <source>This event cannot be edited.</source>
-      <translation type="unfinished">This event cannot be edited.</translation>
+      <translation>Deze afspraak kan niet worden bewerkt.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="129"/>
       <source>The event&apos;s final date must not precede its start date.</source>
-      <translation type="unfinished">The event&apos;s final date must not precede its start date.</translation>
+      <translation>De einddatum van de gebeurtenis&apos;mag niet voorafgaan aan de begindatum.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="139"/>
       <source>The event must end after it starts.</source>
-      <translation type="unfinished">The event must end after it starts.</translation>
+      <translation>Het event moet eindigen nadat het begint.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="151"/>
       <source>Edit the whole series to change its recurrence.</source>
-      <translation type="unfinished">Edit the whole series to change its recurrence.</translation>
+      <translation>Bewerk de hele serie om de herhaling te wijzigen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="172"/>
       <source>The reloaded event does not match this draft.</source>
-      <translation type="unfinished">The reloaded event does not match this draft.</translation>
+      <translation>De herladen afspraak komt niet overeen met dit concept.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarreminders.cpp" line="18"/>
       <source>Invalid calendar reminder settings or trigger state.</source>
-      <translation type="unfinished">Invalid calendar reminder settings or trigger state.</translation>
+      <translation>Ongeldige instellingen voor herinnering aan de kalender of trigger status.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarreminders.cpp" line="89"/>
       <source>The future cache window must cover all reminder offsets (at least 28 days for Google&apos;s popup reminders).</source>
-      <translation type="unfinished">The future cache window must cover all reminder offsets (at least 28 days for Google&apos;s popup reminders).</translation>
+      <translation>Het toekomstige cache venster moet alle herinneringsverschuivingen omvatten (ten minste 28 dagen voor Google&apos;popup herinneringen).</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarfeed.cpp" line="31"/>
       <source>Invalid or unsupported calendar metadata.</source>
-      <translation type="unfinished">Invalid or unsupported calendar metadata.</translation>
+      <translation>Ongeldige of niet-ondersteunde metagegevens van kalender.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="81"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="120"/>
       <source>Calendar operation cancelled.</source>
-      <translation type="unfinished">Calendar operation cancelled.</translation>
+      <translation>Kalender bewerking geannuleerd.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="117"/>
       <source>Google Calendar request timed out.</source>
-      <translation type="unfinished">Google Calendar request timed out.</translation>
+      <translation>Google Agenda verzoek timed out.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="136"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="165"/>
       <source>Authorize the Calendar account first.</source>
-      <translation type="unfinished">Authorize the Calendar account first.</translation>
+      <translation>Autoriseer eerst het Kalender account.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="175"/>
       <source>Invalid JSON response from Google Calendar.</source>
-      <translation type="unfinished">Invalid JSON response from Google Calendar.</translation>
+      <translation>Ongeldige JSON-reactie van Google kalender.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="195"/>
       <source>Google Calendar request failed (HTTP %1).</source>
-      <translation type="unfinished">Google Calendar request failed (HTTP %1).</translation>
+      <translation>Google kalenderverzoek is mislukt (HTTP %1).</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="215"/>
       <source>Invalid Google Calendar collection response.</source>
-      <translation type="unfinished">Invalid Google Calendar collection response.</translation>
+      <translation>Ongeldig Google Agenda verzamel antwoord.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="221"/>
       <source>Invalid item in Google Calendar response.</source>
-      <translation type="unfinished">Invalid item in Google Calendar response.</translation>
+      <translation>Ongeldig item in Google Agenda antwoord.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="227"/>
       <source>Invalid Google Calendar page token.</source>
-      <translation type="unfinished">Invalid Google Calendar page token.</translation>
+      <translation>Ongeldig Google Agenda pagina token.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="240"/>
       <source>Google Calendar pagination did not complete.</source>
-      <translation type="unfinished">Google Calendar pagination did not complete.</translation>
+      <translation>Google Agenda paginering is niet voltooid.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="261"/>
       <source>Invalid calendar cache window.</source>
-      <translation type="unfinished">Invalid calendar cache window.</translation>
+      <translation>Ongeldig kalender cache venster.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="281"/>
       <source>Invalid recurring-event instance window.</source>
-      <translation type="unfinished">Invalid recurring-event instance window.</translation>
+      <translation>Ongeldig venster voor periodieke gebeurtenissen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="299"/>
       <source>Missing client event ID.</source>
-      <translation type="unfinished">Missing client event ID.</translation>
+      <translation>Client-gebeurtenis-ID ontbreekt.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarnetworkfactory.cpp" line="325"/>
       <source>Reload the event before editing it.</source>
-      <translation type="unfinished">Reload the event before editing it.</translation>
+      <translation>Herlaad de afspraak voordat u deze wijzigt.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="64"/>
       <source>Invalid calendar custom data; existing data was preserved.</source>
-      <translation type="unfinished">Invalid calendar custom data; existing data was preserved.</translation>
+      <translation>Ongeldige aangepaste gegevens voor kalender; bestaande gegevens zijn bewaard.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="75"/>
       <source>This Calendar account no longer exists.</source>
-      <translation type="unfinished">This Calendar account no longer exists.</translation>
+      <translation>Deze Agenda account bestaat niet meer.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="96"/>
       <source>This calendar no longer exists.</source>
-      <translation type="unfinished">This calendar no longer exists.</translation>
+      <translation>Deze agenda bestaat niet meer.</translation>
     </message>
   </context>
   <context>
@@ -11225,12 +11225,12 @@ Omschrijving: %3</translation>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="172"/>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="179"/>
       <source>Cannot create a SQLite database backup before upgrading.</source>
-      <translation type="unfinished">Cannot create a SQLite database backup before upgrading.</translation>
+      <translation>Kan geen SQLite database backup maken voor het upgraden.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="226"/>
       <source>The backup destination is a symbolic link. Choose another backup name.</source>
-      <translation type="unfinished">The backup destination is a symbolic link. Choose another backup name.</translation>
+      <translation>De backup bestemming is een symbolische link. Kies een andere backup naam.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="229"/>
@@ -11240,7 +11240,7 @@ Omschrijving: %3</translation>
     <message>
       <location filename="../src/librssguard/database/sqlitedriver.cpp" line="21"/>
       <source>Cannot prepare SQLite backup snapshot (requires SQLite 3.27 or newer): %1</source>
-      <translation type="unfinished">Cannot prepare SQLite backup snapshot (requires SQLite 3.27 or newer): %1</translation>
+      <translation>SQLite backup snapshot kan niet worden voorbereid (vereist SQLite 3.27 of nieuwer): %1</translation>
     </message>
   </context>
   <context>
@@ -11906,23 +11906,23 @@ Laad standaardfeeds: Zal kleine set van verschillende interessante feeds laden.<
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="589"/>
       <source>Clone this</source>
-      <translation type="unfinished">Clone this</translation>
+      <translation>Kopieer deze</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="640"/>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="682"/>
       <source>Cannot clone feed</source>
-      <translation type="unfinished">Cannot clone feed</translation>
+      <translation>Kan feed niet kopiëren</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="641"/>
       <source>Cannot clone feed because another critical operation is ongoing.</source>
-      <translation type="unfinished">Cannot clone feed because another critical operation is ongoing.</translation>
+      <translation>Kan feed niet kopiëren omdat er een andere kritieke bewerking bezig is.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="650"/>
       <source>%1 (copy)</source>
-      <translation type="unfinished">%1 (copy)</translation>
+      <translation>%1 (kopiëer)</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="683"/>
