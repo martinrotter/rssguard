@@ -36,6 +36,7 @@ GCalendarReminderDetails::GCalendarReminderDetails(Scope scope, QWidget* parent)
   m_ui.m_panelSelection->hide();
   m_ui.m_lblMixed->hide();
   m_ui.m_lblPlaceholders->setVisible(account);
+  m_ui.m_lblLocalTiming->setVisible(account);
   for (auto* widget : QList<QWidget*>{m_ui.m_lblCheckInterval,
                                       m_ui.m_spinCheckInterval,
                                       m_ui.m_cbGoogleReminders,
@@ -67,7 +68,16 @@ GCalendarReminderDetails::GCalendarReminderDetails(Scope scope, QWidget* parent)
                          "come from account "
                          "settings. Local offsets are minutes before start, separated by commas; 0 means at start."),
                   false);
-  if (!account) {
+  if (account) {
+    m_ui.m_lblLocalTiming->setHelpText(tr("Local offsets and all-day time"),
+                                       tr("Enter comma-separated offsets in minutes. For timed events, offsets count "
+                                          "back from the event start. An offset of 0 means at the start.\n\n"
+                                          "For all-day events, offsets count back from the all-day time on the first "
+                                          "day, in the calendar's time zone. For example, with an all-day time of "
+                                          "09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00."),
+                                       false);
+  }
+  else {
     m_ui.m_mcbReminders->addActionWidget(m_ui.m_panelEditor);
   }
   connect(m_ui.m_cbEnabled, &QCheckBox::toggled, this, &GCalendarReminderDetails::updateControls);

@@ -6,10 +6,8 @@
 #include <QWidget>
 
 class QTextBrowser;
-class QGridLayout;
 class QToolButton;
-class QParallelAnimationGroup;
-class QScrollArea;
+class QVariantAnimation;
 class PlainToolButton;
 
 class RSSGUARD_DLLSPEC HelpSpoiler : public QWidget {
@@ -25,10 +23,10 @@ class RSSGUARD_DLLSPEC HelpSpoiler : public QWidget {
     void onAnchorClicked(const QUrl& url);
 
   private:
+    void updateContentHeight();
+
     QToolButton* m_btnToggle;
-    QScrollArea* m_content;
-    QParallelAnimationGroup* m_animation;
-    QGridLayout* m_layout;
+    QVariantAnimation* m_animation;
     QTextBrowser* m_text;
     PlainToolButton* m_btnHelp;
 };
