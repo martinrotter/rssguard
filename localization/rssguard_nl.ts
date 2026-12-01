@@ -4978,7 +4978,7 @@ de geïnstalleerde.</translation>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="256"/>
       <source>Show downloaded installer</source>
-      <translation type="unfinished">Show downloaded installer</translation>
+      <translation>Gedownloade installatieprogramma tonen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="265"/>
@@ -5288,16 +5288,16 @@ Installeer het nu.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="72"/>
       <source>Local offsets and all-day time</source>
-      <translation type="unfinished">Local offsets and all-day time</translation>
+      <translation>Lokale compensaties en hele dag tijd</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="73"/>
       <source>Enter comma-separated offsets in minutes. For timed events, offsets count back from the event start. An offset of 0 means at the start.
 
 For all-day events, offsets count back from the all-day time on the first day, in the calendar&apos;s time zone. For example, with an all-day time of 09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00.</source>
-      <translation type="unfinished">Enter comma-separated offsets in minutes. For timed events, offsets count back from the event start. An offset of 0 means at the start.
+      <translation>Voer komma-gescheiden compensaties in in minuten. Voor getimede afspraken, telt u de compensaties terug vanaf het begin van de gebeurtenis. Een offset van 0 betekent aan het begin.
 
-For all-day events, offsets count back from the all-day time on the first day, in the calendar&apos;s time zone. For example, with an all-day time of 09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00.</translation>
+Voor afspraken van alledaagse duur tellen compensaties terug vanaf de hele dag op de eerste dag, in de tijdzone van de kalender&apos;s. Bijvoorbeeld, met een alledaagse tijd van 09:00 uur, offsets van 30, 0 schedule herinneringen om 08:30 en 09:00.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="131"/>
@@ -5421,7 +5421,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="307"/>
       <source>Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}.</source>
-      <translation type="unfinished">Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}.</translation>
+      <translation>Tekst aanduidingen: {title}, {start}, {end}, {calendar}, {location}, {url}.</translation>
     </message>
   </context>
   <context>
@@ -6391,7 +6391,7 @@ Logintoken verloopt: %2</translation>
     <message>
       <location filename="../src/librssguard/gui/guiutilities.cpp" line="23"/>
       <source>Open article in browser</source>
-      <translation type="unfinished">Open article in browser</translation>
+      <translation>Open artikel in webbrowser</translation>
     </message>
   </context>
   <context>
@@ -7401,7 +7401,7 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="189"/>
       <source>Edit query…</source>
-      <translation type="unfinished">Edit query…</translation>
+      <translation>Query bewerken…</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="289"/>
@@ -7847,7 +7847,7 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
     <message>
       <location filename="../src/librssguard/gui/messagesview.cpp" line="1379"/>
       <source>Open external tools settings…</source>
-      <translation type="unfinished">Open external tools settings…</translation>
+      <translation>Externe tools instellingen openen...</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagesview.cpp" line="1386"/>
@@ -8983,7 +8983,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard/miscellaneous/commandlinecontroller.cpp" line="115"/>
       <source>Add account…</source>
-      <translation type="unfinished">Add account…</translation>
+      <translation>Account toevoegen...</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/commandlinecontroller.cpp" line="123"/>
@@ -11379,12 +11379,12 @@ Als dat het geval is, dan moet je een tijdslimiet instellen voor het ophalen van
     <message>
       <location filename="../src/librssguard-standard/src/standardcategory.cpp" line="48"/>
       <source>Open application log</source>
-      <translation type="unfinished">Open application log</translation>
+      <translation>Toon applicatie&amp;log</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardcategory.cpp" line="49"/>
       <source>Cannot save folder data: %1</source>
-      <translation type="unfinished">Cannot save folder data: %1</translation>
+      <translation>Kan mapgegevens niet opslaan: %1</translation>
     </message>
   </context>
   <context>
@@ -11437,12 +11437,12 @@ Als dat het geval is, dan moet je een tijdslimiet instellen voor het ophalen van
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="599"/>
       <source>Open application log</source>
-      <translation type="unfinished">Open application log</translation>
+      <translation>Toon applicatie&amp;log</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="600"/>
       <source>Cannot move feed: %1</source>
-      <translation type="unfinished">Cannot move feed: %1</translation>
+      <translation>Kan feed niet verplaatsen: %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="650"/>
@@ -12753,12 +12753,12 @@ Laatste login: %4</translation>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="162"/>
       <source>Copy file path</source>
-      <translation type="unfinished">Copy file path</translation>
+      <translation>Bestandspad kopiëren</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="169"/>
       <source>Choose another save location…</source>
-      <translation type="unfinished">Choose another save location…</translation>
+      <translation>Kies een andere opslaglocatie…</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="179"/>
@@ -13257,7 +13257,7 @@ Service: %2</translation>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="195"/>
       <source>Could not verify XMPP feeds from &apos;%1&apos;</source>
-      <translation type="unfinished">Could not verify XMPP feeds from &apos;%1&apos;</translation>
+      <translation>XMPP-feeds konden niet worden geverifieerd uit &apos;%1&apos;</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="211"/>
@@ -13282,7 +13282,7 @@ Service: %2</translation>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="249"/>
       <source>XMPP service discovery timed out</source>
-      <translation type="unfinished">XMPP service discovery timed out</translation>
+      <translation>XMPP service ontdekking time-out</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="290"/>
@@ -13335,12 +13335,12 @@ Service: %2</translation>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="129"/>
       <source>Cannot save article obtained via push notification because its feed does not exist. Try refreshing the feed list.</source>
-      <translation type="unfinished">Cannot save article obtained via push notification because its feed does not exist. Try refreshing the feed list.</translation>
+      <translation>Kan artikel verkregen via push-melding niet opslaan omdat de feed niet bestaat. Probeer de feeds te verversen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="133"/>
       <source>Refresh feed list</source>
-      <translation type="unfinished">Refresh feed list</translation>
+      <translation>Ververs feedlijst</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="204"/>
