@@ -1,4 +1,4 @@
-if(BUILD_WITH_QT6 AND (UPDATE_TRANSLATIONS OR ENABLE_TESTING))
+if(BUILD_WITH_QT6 AND UPDATE_TRANSLATIONS)
   include(TranslationSources.cmake)
   rssguard_translation_sources(translation_sources translation_includes)
   set(translation_input "")
@@ -9,18 +9,15 @@ if(BUILD_WITH_QT6 AND (UPDATE_TRANSLATIONS OR ENABLE_TESTING))
     string(APPEND translation_input "${source}\n")
   endforeach()
   set(RSSGUARD_LUPDATE_INPUT "${CMAKE_CURRENT_BINARY_DIR}/lupdate-input.txt")
-  set(RSSGUARD_LUPDATE_INPUT "${RSSGUARD_LUPDATE_INPUT}" PARENT_SCOPE)
   file(GENERATE OUTPUT "${RSSGUARD_LUPDATE_INPUT}" CONTENT "${translation_input}")
 
-  if(UPDATE_TRANSLATIONS)
-    # The English catalog is the source for translators, not a selectable localization.
-    # Invoke the tool directly to avoid a duplicate target-source scan and support Qt 6.5.
-    add_custom_target(rssguard_lupdate
-      COMMAND ${CMAKE_COMMAND} "-DLUPDATE=$<TARGET_FILE:Qt6::lupdate>" "-DINPUT=${RSSGUARD_LUPDATE_INPUT}"
-        "-DOUTPUT=${CMAKE_CURRENT_SOURCE_DIR}/rssguard_en.ts" -P "${CMAKE_CURRENT_SOURCE_DIR}/RunLupdate.cmake"
-      VERBATIM)
-    add_custom_target(update_translations DEPENDS rssguard_lupdate)
-  endif()
+  # The English catalog is the source for translators, not a selectable localization.
+  # Invoke the tool directly to avoid a duplicate target-source scan and support Qt 6.5.
+  add_custom_target(rssguard_lupdate
+    COMMAND ${CMAKE_COMMAND} "-DLUPDATE=$<TARGET_FILE:Qt6::lupdate>" "-DINPUT=${RSSGUARD_LUPDATE_INPUT}"
+      "-DOUTPUT=${CMAKE_CURRENT_SOURCE_DIR}/rssguard_en.ts" -P "${CMAKE_CURRENT_SOURCE_DIR}/RunLupdate.cmake"
+    VERBATIM)
+  add_custom_target(update_translations DEPENDS rssguard_lupdate)
 endif()
 
 # Collect application and Qt catalogs without translation-update staging files.

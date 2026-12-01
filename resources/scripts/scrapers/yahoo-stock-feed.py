@@ -420,7 +420,7 @@ def create_feed_item(requested_symbol, result):
         "date_published": article_time,
         "date_modified": article_time,
         "authors": [{"name": "Yahoo Finance"}],
-        "_rssguard": {
+i        "_rssguard": {
             "custom_data": json.dumps(
                 {
                     "schema": 1,
