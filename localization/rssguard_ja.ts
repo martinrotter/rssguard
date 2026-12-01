@@ -4964,7 +4964,7 @@ currently installed one.</source>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="256"/>
       <source>Show downloaded installer</source>
-      <translation type="unfinished">Show downloaded installer</translation>
+      <translation>ダウンロードしたインストーラを表示</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="265"/>
@@ -5275,16 +5275,16 @@ You can install it now.</source>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="72"/>
       <source>Local offsets and all-day time</source>
-      <translation type="unfinished">Local offsets and all-day time</translation>
+      <translation>ローカルオフセットと終日の時刻</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="73"/>
       <source>Enter comma-separated offsets in minutes. For timed events, offsets count back from the event start. An offset of 0 means at the start.
 
 For all-day events, offsets count back from the all-day time on the first day, in the calendar&apos;s time zone. For example, with an all-day time of 09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00.</source>
-      <translation type="unfinished">Enter comma-separated offsets in minutes. For timed events, offsets count back from the event start. An offset of 0 means at the start.
+      <translation>オフセットを分単位で入力してください（複数指定する場合はカンマで区切ります）。時刻指定のある予定の場合、オフセットは予定の開始時刻から遡った時間となります。オフセットが 0 の場合は、開始時刻を指します。
 
-For all-day events, offsets count back from the all-day time on the first day, in the calendar&apos;s time zone. For example, with an all-day time of 09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00.</translation>
+終日の予定の場合は、カレンダーのタイムゾーンにおける初日の「終日の時刻」からさかのぼって計算されます。たとえば、終日の時刻が 09:00 でオフセットが 30, 0 の場合、08:30 と 09:00 にリマインダーがスケジュールされます。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="131"/>
@@ -5408,7 +5408,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="307"/>
       <source>Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}.</source>
-      <translation type="unfinished">Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}.</translation>
+      <translation>テキストプレースホルダー: {title}, {start}, {end}, {calendar}, {location}, {url}。</translation>
     </message>
   </context>
   <context>
@@ -6378,7 +6378,7 @@ Login tokens expiration: %2</source>
     <message>
       <location filename="../src/librssguard/gui/guiutilities.cpp" line="23"/>
       <source>Open article in browser</source>
-      <translation type="unfinished">Open article in browser</translation>
+      <translation>記事をブラウザで開く</translation>
     </message>
   </context>
   <context>
@@ -7384,7 +7384,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="189"/>
       <source>Edit query…</source>
-      <translation type="unfinished">Edit query…</translation>
+      <translation>クエリを編集…</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="289"/>
@@ -7822,7 +7822,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/gui/messagesview.cpp" line="1379"/>
       <source>Open external tools settings…</source>
-      <translation type="unfinished">Open external tools settings…</translation>
+      <translation>外部ツール設定を開く…</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagesview.cpp" line="1386"/>
@@ -8955,7 +8955,7 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard/miscellaneous/commandlinecontroller.cpp" line="115"/>
       <source>Add account…</source>
-      <translation type="unfinished">Add account…</translation>
+      <translation>アカウントを追加…</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/commandlinecontroller.cpp" line="123"/>
@@ -11347,12 +11347,12 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardcategory.cpp" line="48"/>
       <source>Open application log</source>
-      <translation type="unfinished">Open application log</translation>
+      <translation>アプリケーションログを開く</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardcategory.cpp" line="49"/>
       <source>Cannot save folder data: %1</source>
-      <translation type="unfinished">Cannot save folder data: %1</translation>
+      <translation>フォルダーデータを保存できません: %1</translation>
     </message>
   </context>
   <context>
@@ -11405,12 +11405,12 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="599"/>
       <source>Open application log</source>
-      <translation type="unfinished">Open application log</translation>
+      <translation>アプリケーションログを開く</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="600"/>
       <source>Cannot move feed: %1</source>
-      <translation type="unfinished">Cannot move feed: %1</translation>
+      <translation>フィードを移動できません: %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="650"/>
@@ -12715,12 +12715,12 @@ Last login on: %4</source>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="162"/>
       <source>Copy file path</source>
-      <translation type="unfinished">Copy file path</translation>
+      <translation>ファイルパスをコピー</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="169"/>
       <source>Choose another save location…</source>
-      <translation type="unfinished">Choose another save location…</translation>
+      <translation>別の保存先を選択…</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="179"/>
@@ -13219,7 +13219,7 @@ Service: %2</source>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="195"/>
       <source>Could not verify XMPP feeds from &apos;%1&apos;</source>
-      <translation type="unfinished">Could not verify XMPP feeds from &apos;%1&apos;</translation>
+      <translation>&apos;%1&apos; からのXMPPフィードを検証できませんでした</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="211"/>
@@ -13244,7 +13244,7 @@ Service: %2</source>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="249"/>
       <source>XMPP service discovery timed out</source>
-      <translation type="unfinished">XMPP service discovery timed out</translation>
+      <translation>XMPP サービス検出がタイムアウトしました</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="290"/>
@@ -13297,12 +13297,12 @@ Service: %2</source>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="129"/>
       <source>Cannot save article obtained via push notification because its feed does not exist. Try refreshing the feed list.</source>
-      <translation type="unfinished">Cannot save article obtained via push notification because its feed does not exist. Try refreshing the feed list.</translation>
+      <translation>プッシュ通知経由で取得した記事を保存できません。該当するフィードが存在しないためです。フィードリストを更新してみてください。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="133"/>
       <source>Refresh feed list</source>
-      <translation type="unfinished">Refresh feed list</translation>
+      <translation>フィードリストを更新</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="204"/>
