@@ -85,12 +85,12 @@
       <translation>Herstel van de instellingen is niet gestart. Zorg ervoor dat de uitvoermap beschrijfbaar is.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="184"/>
+      <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="186"/>
       <source>Welcome</source>
       <translation>Welkom</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="185"/>
+      <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="187"/>
       <source>Welcome to %1.
 
 Please, check NEW stuff included in this
@@ -100,12 +100,12 @@ version by clicking this popup notification.</source>
 Om te zien wat er NIEUW is in deze versie: klik op deze melding.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="190"/>
+      <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="192"/>
       <source>Go to changelog</source>
       <translation>Ga naar changelog</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="370"/>
+      <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="383"/>
       <source>Unread articles fetched</source>
       <translation>Ongelezen artikelen opgehaald</translation>
     </message>
@@ -831,52 +831,52 @@ Item ID: %5</translation>
   <context>
     <name>FeedMessageViewer</name>
     <message>
-      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="49"/>
+      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="50"/>
       <source>Cannot open feed homepage</source>
       <translation>Kan feed homepagina niet openen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="50"/>
+      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="51"/>
       <source>The feed does not have a valid homepage URL.</source>
       <translation>De feed beschikt niet over een geldige homepagina URL.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="68"/>
+      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="69"/>
       <source>Toolbar for feeds</source>
       <translation>Feedwerkbalk</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="69"/>
+      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="70"/>
       <source>Toolbar for articles</source>
       <translation>Werkbalk voor artikelen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="326"/>
+      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="327"/>
       <source>Filtered feed list</source>
       <translation>Gefilterde feedlijst</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="327"/>
+      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="328"/>
       <source>Cannot select article in article list as your feed is filtered out from feed list.</source>
       <translation>Kan het artikel niet selecteren in de artikellijst omdat de feed uit de feedlijst is gefilterd.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="345"/>
+      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="347"/>
       <source>Filtered article list</source>
       <translation>Gefilterde artikellijst</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="346"/>
+      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="348"/>
       <source>Cannot select article as it seems your article list is filtered or the article was deleted.</source>
       <translation>Kan het artikel niet selecteren omdat de artikellijst is gefilterd of het artikel is verwijderd.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="370"/>
+      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="373"/>
       <source>Some feeds are hidden by current search or filtering.</source>
       <translation>Sommige feeds zijn verborgen door de huidige zoekopdracht of filtering.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="372"/>
+      <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="375"/>
       <source>Some articles are hidden by current search or filtering.</source>
       <translation>Sommige artikelen zijn verborgen door de huidige zoekopdracht of filtering.</translation>
     </message>
@@ -884,37 +884,37 @@ Item ID: %5</translation>
   <context>
     <name>FeedReader</name>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="224"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="225"/>
       <source>file contains invalid JSON: %1</source>
       <translation>bestand bevat ongeldige JSON opmaak: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="228"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="229"/>
       <source>file does not contain a filter list</source>
       <translation>bestand bevat geen filterlijst</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="266"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="267"/>
       <source>full article content is empty, likely due to required cookies or other problem</source>
       <translation>volledige artikelinhoud is leeg, waarschijnlijk als gevolg van vereiste cookies of andere problemen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="366"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="367"/>
       <source>Cannot start database transaction when removing article filter.</source>
       <translation>Kan de database transactie niet starten tijdens het verwijderen van het artikelfilter.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="374"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="375"/>
       <source>Cannot commit database transaction when removing article filter.</source>
       <translation>Kan database transactie niet uitvoeren tijdens het verwijderen van artikel filter.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="564"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="565"/>
       <source>Starting auto-download of some feeds&apos; articles</source>
       <translation>Automatisch downloaden van sommige feeds-artikelen starten</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="565"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="566"/>
       <source>I will auto-download new articles for %n feed(s).</source>
       <translation>
         <numerusform>automatisch nieuwe artikelen downloaden voor %n feed.</numerusform>
@@ -922,32 +922,37 @@ Item ID: %5</translation>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="586"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="588"/>
+      <source>Show feeds with errors</source>
+      <translation>Toon feeds met fout(en)</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="594"/>
       <source>Some feeds have errors</source>
       <translation>Sommige feeds bevatten een fout</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="587"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="595"/>
       <source>Some feeds threw an error when fetching articles.</source>
       <translation>Bij het ophalen van sommige feeds ging iets mis.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="136"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="137"/>
       <source>Cannot fetch articles at this point</source>
       <translation>Kan op dit moment geen artikelen ophalen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="82"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="83"/>
       <source>Not fetched on startup</source>
       <translation>Niet opgehaald tijdens opstarten</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="83"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="84"/>
       <source>Fetching of feeds on app startup was skipped because auto-fetching is paused.</source>
       <translation>Ophalen van feeds bij het opstarten van de app is overgeslagen omdat automatisch ophalen is gepauzeerd.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="137"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="138"/>
       <source>You cannot fetch new articles now because another critical operation is ongoing.</source>
       <translation>U kunt nu geen nieuwe artikelen ophalen omdat er een andere kritieke bewerking aan de gang is.</translation>
     </message>
@@ -1218,97 +1223,97 @@ Item ID: %5</translation>
       <translation>Werkbalkruimte</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="190"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="199"/>
       <source>Everywhere</source>
       <translation>Overal</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="191"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="200"/>
       <source>Titles only</source>
       <translation>Alleen titels</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="195"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="204"/>
       <source>Search feeds</source>
       <translation>Feeds doorzoeken</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="203"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="212"/>
       <source>Feeds search box</source>
       <translation>Feeds zoekveld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="213"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="222"/>
       <source>Menu for filtering feeds</source>
       <translation>Menu voor artikel filtering</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="215"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="224"/>
       <source>(feed list)</source>
       <translation>(feed lijst)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="219"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="228"/>
       <source>No extra filtering</source>
       <translation>Geen extra filtering</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="225"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="234"/>
       <source>Show feeds</source>
       <translation>Feeds tonen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="231"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="240"/>
       <source>Show folders</source>
       <translation>Mappen tonen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="237"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="246"/>
       <source>Show unread items</source>
       <translation>Ongelezen artikelen weergeven</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="243"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="252"/>
       <source>Show non-empty items</source>
       <translation>Niet-lege items weergeven</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="249"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="258"/>
       <source>Show feeds with new articles</source>
       <translation>Feeds met nieuwe artikelen weergeven</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="255"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="264"/>
       <source>Show feeds with errors</source>
       <translation>Toon feeds met fout(en)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="261"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="270"/>
       <source>Show disabled feeds</source>
       <translation>Toon uitgeschakelde feeds</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="267"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="276"/>
       <source>Show enabled feeds</source>
       <translation>Toon actieve feeds</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="273"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="282"/>
       <source>Show feeds with ignored notifications</source>
       <translation>Toon feeds met genegeerde meldingen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="279"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="288"/>
       <source>Show feeds with article filters</source>
       <translation>Feeds met artikel filters weergeven</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="295"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="304"/>
       <source>Display all feeds</source>
       <translation>Alle feeds weergeven</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="305"/>
+      <location filename="../src/librssguard/gui/toolbars/feedstoolbar.cpp" line="314"/>
       <source>Feed list filter</source>
       <translation>Filteren op Feed</translation>
     </message>
@@ -3148,27 +3153,27 @@ bijlagen afkomstig van de feed zijn gescheiden van de webpagina en kunnen mogeli
   <context>
     <name>FormMain</name>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="430"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="431"/>
       <source>No possible actions</source>
       <translation>Geen mogelijke acties</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="391"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="392"/>
       <source>No recycle bin</source>
       <translation>Geen prullenbak</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="81"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="82"/>
       <source>Main menu</source>
       <translation>Hoofdmenu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="98"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="99"/>
       <source>Open main menu</source>
       <translation>Hoofdmenu openen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="106"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="107"/>
       <source>Open &amp;main menu</source>
       <translation>Hoofd&amp;menu openen</translation>
     </message>
@@ -3514,7 +3519,7 @@ bijlagen afkomstig van de feed zijn gescheiden van de webpagina en kunnen mogeli
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="764"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="339"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="340"/>
       <source>Add new folder</source>
       <translation>Nieuwe map toevoegen</translation>
     </message>
@@ -3895,72 +3900,72 @@ bijlagen afkomstig van de feed zijn gescheiden van de webpagina en kunnen mogeli
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="756"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="348"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="349"/>
       <source>Add new feed</source>
       <translation>Nieuwe feed toevoegen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="397"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="398"/>
       <source>No actions possible</source>
       <translation>Acties niet mogelijk</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="194"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="195"/>
       <source>Cannot cleanup database</source>
       <translation>Kan databank niet opschonen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="195"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="196"/>
       <source>Cannot cleanup database, because another critical action is running.</source>
       <translation>De database kan nu niet opgeschoond worden omdat er een kritieke handeling uitgevoerd wordt.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="481"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="482"/>
       <source>Stopping feed fetching</source>
       <translation>Stop ophalen van feeds</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="511"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="512"/>
       <source>Play in media player</source>
       <translation>Afspelen in mediaspeler</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="512"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="513"/>
       <source>(not supported)</source>
       <translation>(Niet ondersteund)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="588"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="589"/>
       <source>Close opened modal dialogs first.</source>
       <translation>Sluit geopende modaalvensters eerst.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="899"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="932"/>
       <source>Cookies deleted</source>
       <translation>Cookies verwijderd</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="899"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="932"/>
       <source>Stored cookies were deleted.</source>
       <translation>Opgeslagen cookies zijn verwijderd.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="905"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="938"/>
       <source>Skin reloaded</source>
       <translation>Thema herladen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="906"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="939"/>
       <source>Note that this feature is only for skin debugging. Restart the application to have everything loaded correctly.</source>
       <translation>Let op! deze functie is alleen voor thema debugging. Start de applicatie opnieuw om alles correct geladen te krijgen.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="476"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="477"/>
       <source>Fetching common data</source>
       <translation>Algemene gegevens ophalen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="587"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="588"/>
       <source>Close dialogs</source>
       <translation>Dialogen sluiten</translation>
     </message>
@@ -4493,35 +4498,35 @@ Misschien is de filter titel niet uniek. Als dat het geval is &apos;verander het
   <context>
     <name>FormSettings</name>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="303"/>
+      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="313"/>
       <source>Critical settings were changed</source>
       <translation>Kritieke instellingen zijn veranderd</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="307"/>
-      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="334"/>
+      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="317"/>
+      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="344"/>
       <source>Changed categories of settings:
 %1.</source>
       <translation>Verander de instellingen categorie:
 %1.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="331"/>
+      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="341"/>
       <source>Some settings are changed and will be lost</source>
       <translation>Sommige instellingen zijn veranderd en worden niet opgeslagen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="332"/>
+      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="342"/>
       <source>Some settings were changed and by cancelling this dialog, you would lose these changes.</source>
       <translation>Sommige instellingen zijn veranderd. Door te annuleren zullen deze instellingen verloren gaan.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="333"/>
+      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="343"/>
       <source>Do you really want to close this dialog without saving any settings?</source>
       <translation>Wil je echt deze dialoog sluiten zonder de instellingen op te slaan?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="304"/>
+      <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="314"/>
       <source>Some critical settings were changed and will be applied after the application gets restarted. 
 
 You have to restart manually.</source>
@@ -4905,150 +4910,156 @@ Je moet handmatig herstarten.</translation>
   <context>
     <name>FormUpdate</name>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="71"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="73"/>
       <source>unknown</source>
       <extracomment>Unknown release.</extracomment>
       <translation>onbekend</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="75"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="77"/>
       <source>List with updates was not
 downloaded successfully.</source>
       <translation>Lijst met updates is niet
 succesvol gedownload.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="100"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="102"/>
       <source>New release available.</source>
       <translation>Nieuwe versie beschikbaar.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="74"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="76"/>
       <source>Error: &apos;%1&apos;.</source>
       <translation>Fout: %1&apos;.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="109"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="111"/>
       <source>No new release available.</source>
       <translation>Geen nieuwe versie beschikbaar.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="110"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="112"/>
       <source>This release is not newer than
 currently installed one.</source>
       <translation>Deze versie is niet nieuwer dan
 de geïnstalleerde.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="36"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="38"/>
       <source>Download new installation files.</source>
       <translation>Download nieuwe installatie bestanden.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="200"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="202"/>
       <source>Cannot save update file: &apos;%1&apos;</source>
       <translation>Kan updatebestand niet opslaan: &apos;%1&apos;</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="201"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="203"/>
       <source>Update file could not be saved. Try again or update manually.</source>
       <translation>Updatebestand kon niet worden opgeslagen. Probeer het opnieuw of werk het handmatig bij.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="202"/>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="214"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="204"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="216"/>
       <source>Retry download</source>
       <translation>Opnieuw downloaden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="212"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="214"/>
       <source>Error occurred</source>
       <translation>Er is iets fout gegaan</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="213"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="215"/>
       <source>Error occurred while downloading the package.</source>
       <translation>Fout bij downloaden gegevens.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="250"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="256"/>
+      <source>Show downloaded installer</source>
+      <translation type="unfinished">Show downloaded installer</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="265"/>
       <source>Cannot update application</source>
       <translation>Kan RSS Guard niet bijwerken</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="122"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="124"/>
       <source>Downloaded %1% (update size is %2 kB).</source>
       <translation>Downloaded %1% (update grootte is %2 kB).</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="127"/>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="267"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="129"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="281"/>
       <source>Downloading update...</source>
       <translation>Update downloaden ...</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="191"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="193"/>
       <source>Downloaded successfully</source>
       <translation>Download succesvol voltooid</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="40"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="42"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="262"/>
       <source>Go to application website</source>
       <translation>Ga naar de RSS Guard-website</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="193"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="195"/>
       <source>Install</source>
       <translation>Installeer</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="251"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="266"/>
       <source>Cannot launch external updater. Update application manually.</source>
       <translation>Kan externe updater niet starten. Voer de update handmatig uit.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="35"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="37"/>
       <source>Download selected update</source>
       <translation>Download geselecteerde update</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="41"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="43"/>
       <source>Go to application website to get update packages manually.</source>
       <translation>Ga naar de website van RSS Guard om de update handmatig te verkrijgen.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="87"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="89"/>
       <source>No releases available.</source>
       <translation>Geen releases beschikbaar.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="88"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="90"/>
       <source>There are no available releases.</source>
       <translation>Er zijn geen beschikbare releases.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="101"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="103"/>
       <source>This is a new version which can be
 downloaded.</source>
       <translation>Dit is een nieuwe versie die kan worden gedownload.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="138"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="140"/>
       <source>No temporary directory is available for the update file.</source>
       <translation>Er is geen tijdelijke map beschikbaar voor het updatebestand.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="158"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="160"/>
       <source> (size </source>
       <translation> (grootte </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="173"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="175"/>
       <source>Available update files</source>
       <translation>Beschikbare update bestanden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="192"/>
+      <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="194"/>
       <source>Package was downloaded successfully.
 You can install it now.</source>
       <translation>Pakket was succesvol gedownload.
@@ -5255,47 +5266,61 @@ Installeer het nu.</translation>
   <context>
     <name>GCalendarReminderDetails</name>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="57"/>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="58"/>
       <source>Multiple values</source>
       <translation>Meerdere waarden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="59"/>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="60"/>
       <source>Reminder timing</source>
       <translation>Herinneringstiming</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="61"/>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="62"/>
       <source>Reminders use cached events while RSS Guard is running. The default check interval is 30 minutes, so delivery can be one interval late. Missed reminders are caught up for one interval. Repeats stop when the event ends. Reading an event does not dismiss reminders.</source>
       <translation>Herinneringen gebruiken gecachte afspraken terwijl RSS Guard actief is. Het standaardinterval is 30 minuten, dus levertijd kan één interval te laat zijn. Gemiste herinneringen worden ingehaald voor één interval. Herhalingen stoppen wanneer de gebeurtenis eindigt. Een afspraak lezen sluit herinneringen niet.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="66"/>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="67"/>
       <source>The account must have reminders enabled. Check interval, all-day time and notification text come from account settings. Local offsets are minutes before start, separated by commas; 0 means at start.</source>
       <translation>Het account moet herinneringen hebben ingeschakeld. Controleer het interval, de hele dag en notificatietekst komen uit de accountinstellingen. Lokale compensaties zijn minuten voor start, gescheiden door komma's; 0 betekent bij start.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="121"/>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="72"/>
+      <source>Local offsets and all-day time</source>
+      <translation type="unfinished">Local offsets and all-day time</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="73"/>
+      <source>Enter comma-separated offsets in minutes. For timed events, offsets count back from the event start. An offset of 0 means at the start.
+
+For all-day events, offsets count back from the all-day time on the first day, in the calendar&apos;s time zone. For example, with an all-day time of 09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00.</source>
+      <translation type="unfinished">Enter comma-separated offsets in minutes. For timed events, offsets count back from the event start. An offset of 0 means at the start.
+
+For all-day events, offsets count back from the all-day time on the first day, in the calendar&apos;s time zone. For example, with an all-day time of 09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00.</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="131"/>
       <source>Enter distinct nonnegative reminder offsets in minutes.</source>
       <translation>Voer duidelijke niet-negatieve herinneringsverschuivingen in hele minuten in.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="142"/>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="152"/>
       <source>Add at least one local reminder offset or select Google&apos;s popup offsets.</source>
       <translation>Voeg ten minste één lokale herinneringsverschuiving toe of selecteer Google&apos;s pop-upoffsets.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="150"/>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="160"/>
       <source>Select at least one calendar.</source>
       <translation>Selecteer ten minste één kalender.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="183"/>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="193"/>
       <source>Choose reminder rules for the selected calendars.</source>
       <translation>Kies herinneringsregels voor de geselecteerde kalenders.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="190"/>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="200"/>
       <source>Enter at least one local reminder offset.</source>
       <translation>Voer ten minste één lokale herinnering offset in.</translation>
     </message>
@@ -5384,19 +5409,19 @@ Installeer het nu.</translation>
       <translation>Volledige dag</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="259"/>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="262"/>
       <source>Notification title</source>
       <translation>Meldingstitel</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="272"/>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="275"/>
       <source>Notification text</source>
       <translation>Meldingstekst</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="304"/>
-      <source>Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}. The all-day time uses the calendar&apos;s time zone and applies to local rules.</source>
-      <translation>Tekst aanduidingen: {title}, {start}, {end}, {calendar}, {location}, {url}. De volledige dag gebruikt de kalendertijdzone&apos;en is van toepassing op lokale regels.</translation>
+      <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="307"/>
+      <source>Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}.</source>
+      <translation type="unfinished">Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}.</translation>
     </message>
   </context>
   <context>
@@ -6362,9 +6387,17 @@ Logintoken verloopt: %2</translation>
     </message>
   </context>
   <context>
+    <name>GuiUtilities</name>
+    <message>
+      <location filename="../src/librssguard/gui/guiutilities.cpp" line="23"/>
+      <source>Open article in browser</source>
+      <translation type="unfinished">Open article in browser</translation>
+    </message>
+  </context>
+  <context>
     <name>HelpSpoiler</name>
     <message>
-      <location filename="../src/librssguard/gui/reusable/helpspoiler.cpp" line="25"/>
+      <location filename="../src/librssguard/gui/reusable/helpspoiler.cpp" line="26"/>
       <source>View more information on this</source>
       <translation>Meer informatie bekijken</translation>
     </message>
@@ -6949,42 +6982,42 @@ Logintoken verloopt: %2</translation>
   <context>
     <name>MessagePreviewer</name>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="35"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="36"/>
       <source>Reveal feed</source>
       <translation>Onthul feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="43"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="44"/>
       <source>Mark article read</source>
       <translation>Markeer artikelen als gelezen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="48"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="49"/>
       <source>Mark article unread</source>
       <translation>Markeer artikelen als ongelezen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="53"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="54"/>
       <source>Switch article importance</source>
       <translation>Artikelprioriteit wijzigen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="60"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="61"/>
       <source>Fetch full contents</source>
       <translation>Volledige inhoud ophalen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="68"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="69"/>
       <source>Show all labels</source>
       <translation>Alle labels tonen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="305"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="306"/>
       <source>Fetching failed</source>
       <translation>Ophalen mislukt</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="306"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="307"/>
       <source>Article cannot be fetched: %1.</source>
       <translation>Artikel kan niet worden opgehaald: %1.</translation>
     </message>
@@ -7271,281 +7304,284 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
   <context>
     <name>MessagesModel</name>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="629"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
       <source>Id</source>
       <translation>ld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="629"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
       <source>Read</source>
       <translation>Gelezen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="629"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
       <source>Deleted</source>
       <translation>Verwijderd</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="629"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
       <source>Important</source>
       <translation>Belangrijk</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="632"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Feed</source>
       <translation>Feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
       <source>Title</source>
       <translation>Titel</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
       <source>Author</source>
       <translation>Auteur</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="631"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
       <source>Contents</source>
       <translation>Inhoud</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="629"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
       <source>Permanently deleted</source>
       <translation>Definitief verwijderd</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="631"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
       <source>Account ID</source>
       <translation>Account-ID</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="631"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
       <source>Custom ID</source>
       <translation>Aangepaste ID</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
       <source>Feed ID</source>
       <translation>Feed-ID</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="631"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
       <source>Score</source>
       <translation>Score</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="149"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="150"/>
       <source>dot</source>
       <translation>stip</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="152"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="153"/>
       <source>envelope</source>
       <translation>envelope</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="155"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="156"/>
       <source>feed icon</source>
       <translation>feed icoon</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="208"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="226"/>
       <source>Loaded extra %1 articles in %2 miliseconds</source>
       <translation>Extra %1 artikelen geladen in %2 miliseconden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="216"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="267"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="185"/>
       <source>Error in query</source>
       <translation>Fout in zoekopdracht</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="217"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="268"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="186"/>
       <source>There is something wrong with your query: %1</source>
       <translation>Er is iets mis met uw zoekopdracht: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="283"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="189"/>
+      <source>Edit query…</source>
+      <translation type="unfinished">Edit query…</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="289"/>
       <source>Loaded %1 articles in %2 ms (%3 ms to clear cache, %4 ms for DB data transfer, %5 ms to fill dynamic data)</source>
       <translation>%1 artikelen in %2 ms (%3 ms voor wissen cache, %4 ms voor DB gegevensoverdracht, %5 ms om dynamische gegevens in te vullen)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="336"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="342"/>
       <source>cannot set model data for column %1</source>
       <translation>kan geen modelgegevens instellen voor kolom %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="404"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="410"/>
       <source>Loading of articles failed, maybe articles could not be downloaded.</source>
       <translation>Het laden van artikelen is mislukt, mogelijk konden berichten niet worden gedownload.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="449"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="455"/>
       <source>Feed not found</source>
       <translation>Feed niet gevonden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="450"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="456"/>
       <source>Feed cannot be edited because it was not found, this is weird.</source>
       <translation>Feed kan niet worden bewerkt omdat het niet is gevonden, dit is raar.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="456"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="465"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="462"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="471"/>
       <source>Cannot edit feed</source>
       <translation>Kan feed niet bewerken</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="457"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="463"/>
       <source>The feed cannot be edited because this particular feed (or account) does not support it.</source>
       <translation>De feed kan niet worden bewerkt omdat deze specifieke feed (of account) deze niet ondersteunt.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="466"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="472"/>
       <source>The feed cannot be edited because another critical operation is ongoing.</source>
       <translation>Het geselecteerde item kan niet worden bewerkt omdat er een andere kritieke operatie wordt uitgevoerd.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="591"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="624"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="597"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
       <source>article with row %1 not found</source>
       <translation>artikel met rij %1 niet gevonden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
       <source>URL</source>
       <translation>URL</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
       <source>Published</source>
       <translation>Gepubliceerd</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
       <source>Received</source>
       <translation>Ontvangen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="631"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
       <source>Custom data</source>
       <translation>Aangepaste data</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="632"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Assigned labels</source>
       <translation>Toegewezen labels</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="632"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Has attachments</source>
       <translation>Heeft bijlagen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="634"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>ID of the article.</source>
       <translation>ID van het artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="634"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Is article read?</source>
       <translation>Is artikel gelezen?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="634"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Is article important?</source>
       <translation>Is artikel belangrijk?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Is article deleted?</source>
       <translation>Is artikel verwijderd?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Is article permanently deleted from recycle bin?</source>
       <translation>Wordt het artikel permanent uit de prullenbak verwijderd?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
       <source>ID of feed which this article belongs to.</source>
       <translation>ID van de feed waartoe dit artikel behoort.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
       <source>Title of the article.</source>
       <translation>Titel van artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
       <source>Url of the article.</source>
       <translation>URL van het artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
       <source>Author of the article.</source>
       <translation>Schrijver van het artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
       <source>Creation date of the article.</source>
       <translation>Aanmaakdatum van het artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
       <source>Contents of the article.</source>
       <translation>Inhoud van het artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
       <source>Date and time when the article was received.</source>
       <translation>Datum en tijd waarop het artikel werd ontvangen.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
       <source>Score of the article.</source>
       <translation>Score van het artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
       <source>Account ID of the article.</source>
       <translation>Account-ID van het artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
       <source>Custom ID of the article.</source>
       <translation>Aangepaste ID van het artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
       <source>Custom account-specific data of the article.</source>
       <translation>Aangepaste account-specifieke gegevens van dit artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
       <source>Name of feed of the article.</source>
       <translation>Feed naam van het artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
       <source>Indication of attachments presence within the article.</source>
       <translation>Indicatie van de aanwezigheid van bijlage(n) in het artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
       <source>Labels assigned to the article.</source>
       <translation>Labels toegewezen aan het artikel.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="790"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="796"/>
       <source>article model column %1 is out of range</source>
       <translation>artikelmodelkolom %1 is buiten bereik</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="814"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="820"/>
       <source>%n months ago</source>
       <translation>
         <numerusform>%n months ago</numerusform>
@@ -7553,7 +7589,7 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="818"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="824"/>
       <source>%n weeks ago</source>
       <translation>
         <numerusform>%n weken geleden</numerusform>
@@ -7561,7 +7597,7 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="822"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="828"/>
       <source>%n days ago</source>
       <translation>
         <numerusform>%n dagen geleden</numerusform>
@@ -7569,12 +7605,12 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="826"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="832"/>
       <source>yesterday</source>
       <translation>gisteren</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="830"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="836"/>
       <source>%n hours ago</source>
       <translation>
         <numerusform>%n dagen geleden</numerusform>
@@ -7582,7 +7618,7 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="834"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="840"/>
       <source>%n minutes ago</source>
       <translation>
         <numerusform>  </numerusform>
@@ -7590,17 +7626,17 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="837"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="843"/>
       <source>just now</source>
       <translation>zojuist</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1301"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1307"/>
       <source>Fetch full article contents</source>
       <translation>Volledige artikelen ophalen</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1314"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1320"/>
       <source>Fetched %n article(s)...</source>
       <translation>
         <numerusform>%n artikel(en) opgehaald...</numerusform>
@@ -7608,7 +7644,7 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="403"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="409"/>
       <source>Loading of articles from item &apos;%1&apos; failed</source>
       <translation>Laden van artikelen van item &apos;%1&apos; is mislukt</translation>
     </message>
@@ -7809,12 +7845,17 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
       <translation>Artikel kan niet worden afgespeeld in mediaspeler omdat het geen URL heeft</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1373"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1379"/>
+      <source>Open external tools settings…</source>
+      <translation type="unfinished">Open external tools settings…</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1386"/>
       <source>Cannot run external tool</source>
       <translation>Kan externe applicatie niet starten</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1374"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1387"/>
       <source>External tool &apos;%1&apos; could not be started.</source>
       <translation>Extern programma &apos;%1&apos; kan niet gestart worden.</translation>
     </message>
@@ -8818,27 +8859,27 @@ stack: %3</translation>
       <translation>Plugin voor XMPP die in staat is om artikelen te krijgen via PubSub real-time push notificaties.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="690"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="711"/>
       <source>network error: &apos;%1&apos;.</source>
       <translation>netwerkfout: &apos;%1&apos;.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="694"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="715"/>
       <source>file error: &apos;%1&apos;.</source>
       <translation>bestandsfout: &apos;%1&apos;.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="699"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="720"/>
       <source>client error: &apos;%1 - %2&apos;.</source>
       <translation>clientfout: &apos;%1 - %2&apos;.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="706"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="727"/>
       <source>auth error: &apos;%1 - %2&apos;.</source>
       <translation>authenticatie fout: &apos;%1 - %2&apos;.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="709"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="730"/>
       <source>error: &apos;%1&apos;.</source>
       <translation>fout: &apos;%1&apos;.</translation>
     </message>
@@ -8874,48 +8915,48 @@ stack: %3</translation>
       <translation>Kan gedownloade bestandsgegevens niet wegschrijven.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="927"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="931"/>
       <source>Cannot create temporary file for download.</source>
       <translation>Kan tijdelijk bestand voor download niet aanmaken.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="931"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="935"/>
       <source>Download file</source>
       <translation>Bestand downloaden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="967"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="971"/>
       <source>Downloaded %1 kB...</source>
       <translation>%1 kB Gedownload...</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="971"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="975"/>
       <source>Failed to download file &apos;%1&apos;.</source>
       <translation>Downloaden van bestand &apos;%1&apos; mislukt.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="990"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="994"/>
       <source>Select file destination</source>
       <translation>Bestandsbestemming selecteren</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1004"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1008"/>
       <source>Cannot open file &apos;%1&apos; for writing.</source>
       <translation>Kan bestand &apos;%1&apos; niet openen om te schrijven.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1013"/>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1021"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1017"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1025"/>
       <source>Cannot download file</source>
       <translation>Kan bestand niet downloaden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1014"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1018"/>
       <source>File cannot be downloaded because some network error happened.</source>
       <translation>Bestand kan niet worden gedownload omdat er een netwerkfout is opgetreden.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1022"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1026"/>
       <source>File cannot be downloaded because some general error happened.</source>
       <translation>Bestand kan niet worden gedownload omdat er een algemene fout is opgetreden.</translation>
     </message>
@@ -8941,11 +8982,16 @@ stack: %3</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/commandlinecontroller.cpp" line="115"/>
+      <source>Add account…</source>
+      <translation type="unfinished">Add account…</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/miscellaneous/commandlinecontroller.cpp" line="123"/>
       <source>Cannot add feed</source>
       <translation>Kan feed niet toevoegen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/commandlinecontroller.cpp" line="116"/>
+      <location filename="../src/librssguard/miscellaneous/commandlinecontroller.cpp" line="124"/>
       <source>Feed cannot be added because there is no active account which can add feeds.</source>
       <translation>Feed kan niet worden toegevoegd omdat er geen actief account is om feeds aan toe te voegen.</translation>
     </message>
@@ -9766,14 +9812,14 @@ Aantal uitgeschakelde feeds: %3</translation>
       <translation>Domein</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="123"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="127"/>
       <source>Select web browser executable</source>
       <translation>Uitvoerbaar bestand voor browser selecteren</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="128"/>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="188"/>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="280"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="132"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="192"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="284"/>
       <source>Executables (*)</source>
       <extracomment>File filter for external browser selection dialog.
 ----------
@@ -9781,39 +9827,39 @@ File filter for external e-mail selection dialog.</extracomment>
       <translation>Uitvoerbare bestanden (*.*)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="130"/>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="190"/>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="278"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="134"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="194"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="282"/>
       <source>Executables (*.*)</source>
       <translation>Uitvoerbare bestanden (*.*)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="183"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="187"/>
       <source>Select e-mail executable</source>
       <translation>Selecteer uitvoerbaar bestand voor e-mail</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="202"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="206"/>
       <source>Opera 12 or older</source>
       <translation>Opera 12 of ouder</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="325"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="329"/>
       <source>Select external tool icon</source>
       <translation>Externe tool icoon gebruiken</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="328"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="332"/>
       <source>Images (%1)</source>
       <translation>Afbeeldingen (%1)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="342"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="346"/>
       <source>Invalid icon</source>
       <translation>Ongeldig icoon</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="343"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="347"/>
       <source>The selected file could not be loaded as an image.</source>
       <translation>Het geselecteerde bestand kon niet worden geladen als afbeelding.</translation>
     </message>
@@ -9943,12 +9989,12 @@ File filter for external e-mail selection dialog.</extracomment>
       <translation>Naam</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="274"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.cpp" line="278"/>
       <source>Select external tool</source>
       <translation>Selecteer externe applicatie</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.h" line="48"/>
+      <location filename="../src/librssguard/gui/settings/settingsbrowsermail.h" line="49"/>
       <source>External apps &amp; tools</source>
       <translation>Externe apps &amp; tools</translation>
     </message>
@@ -11330,6 +11376,16 @@ Als dat het geval is, dan moet je een tijdslimiet instellen voor het ophalen van
       <source>Cannot save data for folder, detailed information was logged via debug log.</source>
       <translation>Kan mapgegevens niet opslaan, gedetailleerde informatie is gelogd via debug log.</translation>
     </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardcategory.cpp" line="48"/>
+      <source>Open application log</source>
+      <translation type="unfinished">Open application log</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardcategory.cpp" line="49"/>
+      <source>Cannot save folder data: %1</source>
+      <translation type="unfinished">Cannot save folder data: %1</translation>
+    </message>
   </context>
   <context>
     <name>StandardFeed</name>
@@ -11379,22 +11435,32 @@ Als dat het geval is, dan moet je een tijdslimiet instellen voor het ophalen van
       <translation>Lokaal bestand</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="646"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="599"/>
+      <source>Open application log</source>
+      <translation type="unfinished">Open application log</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="600"/>
+      <source>Cannot move feed: %1</source>
+      <translation type="unfinished">Cannot move feed: %1</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="650"/>
       <source>uses application setting</source>
       <translation>gebruikt applicatie-instellingen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="649"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="653"/>
       <source>enabled</source>
       <translation>ingeschakeld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="652"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="656"/>
       <source>disabled</source>
       <translation>uitgeschakeld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="655"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="659"/>
       <source>unknown state</source>
       <translation>onbekende status</translation>
     </message>
@@ -11832,12 +11898,12 @@ Deze functie werkt alleen op &quot;web&quot; versie van de app, omdat op &quot;t
   <context>
     <name>StandardServiceRoot</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="888"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="891"/>
       <source>Error when loading initial feeds</source>
       <translation>Fout bij het laden van de eerste feeds</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="614"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="617"/>
       <source>Fetch metadata</source>
       <translation>Metadata ophalen</translation>
     </message>
@@ -11874,84 +11940,84 @@ Laad standaardfeeds: Zal kleine set van verschillende interessante feeds laden.<
       <translation>Importeer van &amp;RSS Guard 4.x</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="126"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="127"/>
       <source>Import from &amp;QuiteRSS</source>
       <translation>Importeer van QuiteRSS</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="130"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="132"/>
       <source>Load from &amp;OPML file</source>
       <translation>Laden uit &amp;OPML-bestand</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="134"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="137"/>
       <source>Load &amp;default feeds</source>
       <translation>&amp;Standaard feeds laden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="385"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="388"/>
       <source>MediaWiki API returned HTTP 304 without the required JSON catalog.</source>
       <translation>MediaWiki API gaf HTTP 304 terug zonder de vereiste JSON-catalogus.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="497"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="500"/>
       <source>Unsupported feed type.</source>
       <translation>Niet ondersteund feedtype.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="545"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="548"/>
       <source>feed is working, but is empty</source>
       <translation>feed werkt maar is leeg</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="589"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="592"/>
       <source>Clone this</source>
       <translation>Kopieer deze</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="640"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="682"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="643"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="685"/>
       <source>Cannot clone feed</source>
       <translation>Kan feed niet kopiëren</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="641"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="644"/>
       <source>Cannot clone feed because another critical operation is ongoing.</source>
       <translation>Kan feed niet kopiëren omdat er een andere kritieke bewerking bezig is.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="650"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="653"/>
       <source>%1 (copy)</source>
       <translation>%1 (kopiëer)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="683"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="686"/>
       <source>Cannot save feed: %1</source>
       <translation>Kan de feed niet opslaan: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="825"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="828"/>
       <source>Some feeds/folders were not imported due to error, check debug log for more details.</source>
       <translation>Sommige feed/mappen zijn niet geïmporteerd vanwege een fout, controleer het applicatielog voor meer details.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="848"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="851"/>
       <source>Cannot add folder</source>
       <translation>Kan map niet toevoegen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="849"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="852"/>
       <source>Cannot add folder because another critical operation is ongoing.</source>
       <translation>Kan geen map toevoegen omdat er een andere kritieke bewerking bezig is.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="904"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="913"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="907"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="916"/>
       <source>Error during file import</source>
       <translation>Fout tijdens importeren bestand</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="928"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="931"/>
       <source>Fetching metadata for %n feeds</source>
       <translation>
         <numerusform>Ophalen metadata voor %n feeds</numerusform>
@@ -11959,7 +12025,7 @@ Laad standaardfeeds: Zal kleine set van verschillende interessante feeds laden.<
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="937"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="940"/>
       <source>Fetched %n feeds...</source>
       <translation>
         <numerusform>%n feeds opgehaald...</numerusform>
@@ -11967,22 +12033,22 @@ Laad standaardfeeds: Zal kleine set van verschillende interessante feeds laden.<
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="947"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="950"/>
       <source>Export feeds</source>
       <translation>Feeds exporteren</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="948"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="951"/>
       <source>Import feeds</source>
       <translation>Feeds importeren</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="950"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="953"/>
       <source>Import from QuiteRSS</source>
       <translation>Importeer van QuiteRSS</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="952"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="955"/>
       <source>Import from RSS Guard 4.x</source>
       <translation>Importeer van &amp;RSS Guard 4.x</translation>
     </message>
@@ -11992,17 +12058,17 @@ Laad standaardfeeds: Zal kleine set van verschillende interessante feeds laden.<
       <translation>Dit is het verplichte service account voor standaard RSS/RDF/ATOM feeds.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="212"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="215"/>
       <source>Cannot add item</source>
       <translation>Kan item niet toevoegen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="213"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="216"/>
       <source>Cannot add feed because another critical operation is ongoing.</source>
       <translation>Kan geen feed toevoegen omdat een andere kritieke operatie aan de gang is.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="828"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="831"/>
       <source>Import was completely successful.</source>
       <translation>Importeren is helemaal geslaagd.</translation>
     </message>
@@ -12144,7 +12210,7 @@ Laad standaardfeeds: Zal kleine set van verschillende interessante feeds laden.<
   <context>
     <name>ToastNotification</name>
     <message>
-      <location filename="../src/librssguard/gui/notifications/toastnotification.cpp" line="41"/>
+      <location filename="../src/librssguard/gui/notifications/toastnotification.cpp" line="146"/>
       <source>Do it!</source>
       <translation>Nu uitvoeren!</translation>
     </message>
@@ -12665,42 +12731,52 @@ Laatste login: %4</translation>
   <context>
     <name>WebEnginePage</name>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="95"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="104"/>
       <source>Proxy &apos;%1&apos; authentication</source>
       <translation>Proxy &apos;%1&apos; authenticatie</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="109"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="154"/>
       <source>PDF printing done</source>
       <translation>PDF afdrukken klaar</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="110"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="155"/>
       <source>PDF printing to file &apos;%1&apos; has finished.</source>
       <translation>PDF printen naar bestand &apos;%1&apos; is klaar.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="112"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="157"/>
       <source>Open destination folder</source>
       <translation>Open doelmap</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="118"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="162"/>
+      <source>Copy file path</source>
+      <translation type="unfinished">Copy file path</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="169"/>
+      <source>Choose another save location…</source>
+      <translation type="unfinished">Choose another save location…</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="179"/>
       <source>PDF printing failed</source>
       <translation>PDF printen mislukt</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="119"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="180"/>
       <source>PDF printing to file &apos;%1&apos; failed.</source>
       <translation>PDF printen naar bestand &apos;%1&apos; mislukt.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="128"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="190"/>
       <source>Website alert</source>
       <translation>Website melding</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="129"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="191"/>
       <source>URL %1 reports this important message: %2</source>
       <translation>URL %1 meldt dit belangrijke bericht: %2</translation>
     </message>
@@ -12733,47 +12809,47 @@ Laatste login: %4</translation>
       <translation>Bron weergeven</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="493"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="494"/>
       <source>Save page to PDF file</source>
       <translation>Pagina opslaan als PDF-bestand</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="496"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="497"/>
       <source>PDF files (*.pdf)</source>
       <translation>PDF bestanden (*.pdf)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="512"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="513"/>
       <source>Save complete page to file</source>
       <translation>Volledige pagina opslaan in bestand</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="515"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="516"/>
       <source>Mime HTML files (*.mhtml)</source>
       <translation>Mime HTML bestanden (*.mhtml)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="568"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="569"/>
       <source>Advanced</source>
       <translation>Geavanceerd</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="571"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="572"/>
       <source>Extra actions</source>
       <translation>Extra acties</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="574"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="575"/>
       <source>Page actions</source>
       <translation>Pagina acties</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="581"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="582"/>
       <source>Web attributes</source>
       <translation>Web attributen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="585"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="586"/>
       <source>Diagnostics</source>
       <translation>Diagnostische gegevens</translation>
     </message>
@@ -12781,177 +12857,177 @@ Laatste login: %4</translation>
   <context>
     <name>WebFactory</name>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="396"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="400"/>
       <source>JS enabled</source>
       <translation>JavaScript aan</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="399"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="403"/>
       <source>JS can open popup windows</source>
       <translation>JavaScript kan pop-upvensters openen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="403"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="407"/>
       <source>JS can access clipboard</source>
       <translation>JavaScript heeft toegang tot klembord</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="407"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="411"/>
       <source>Hyperlinks can get focus</source>
       <translation>Hyperlinks kunnen focus krijgen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="410"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="414"/>
       <source>Local storage enabled</source>
       <translation>Lokale opslag ingeschakeld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="414"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="418"/>
       <source>Local content can access remote URLs</source>
       <translation>Lokale inhoud heeft toegang tot externe URL's</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="417"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="421"/>
       <source>XSS auditing enabled</source>
       <translation>XSS logging ingeschakeld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="420"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="424"/>
       <source>Spatial navigation enabled</source>
       <translation>Ruimtelijke navigatie ingeschakeld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="424"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="428"/>
       <source>Local content can access local files</source>
       <translation>Lokale inhoud heeft toegang tot lokale bestanden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="427"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="431"/>
       <source>Hyperlink auditing enabled</source>
       <translation>Hyperlink logging ingeschakeld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="430"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="434"/>
       <source>Animate scrolling</source>
       <translation>Geanimeerd scrollen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="433"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="437"/>
       <source>Error pages enabled</source>
       <translation>Foutpagina's ingeschakeld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="436"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="440"/>
       <source>Plugins enabled</source>
       <translation>Plug-ins geactiveerd</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="441"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="445"/>
       <source>Screen capture enabled</source>
       <translation>Schermopname ingeschakeld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="444"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="448"/>
       <source>WebGL enabled</source>
       <translation>WebGL ingeschakeld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="448"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="452"/>
       <source>Accelerate 2D canvas</source>
       <translation>Versnel 2D canvas</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="451"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="455"/>
       <source>Print element backgrounds</source>
       <translation>Afdrukken element achtergronden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="455"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="459"/>
       <source>Allow running insecure content</source>
       <translation>Onveilige inhoud toestaan</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="459"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="463"/>
       <source>Allow geolocation on insecure origins</source>
       <translation>Sta geolocatie toe van onveilige oorsprong</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="465"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="469"/>
       <source>JS can activate windows</source>
       <translation>JavaScript kan vensters activeren</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="468"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="472"/>
       <source>Show scrollbars</source>
       <translation>Schuifbalken weergeven</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="472"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="476"/>
       <source>Media playback with gestures</source>
       <translation>Media afspelen met gebaren</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="476"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="480"/>
       <source>WebRTC uses only public interfaces</source>
       <translation>WebRTC gebruikt alleen publieke netwerkinterfaces</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="479"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="483"/>
       <source>JS can paste from clipboard</source>
       <translation>JavaScript van plakken vanaf klembord</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="482"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="486"/>
       <source>DNS prefetch enabled</source>
       <translation>DNS prefetch ingeschakeld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="487"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="491"/>
       <source>PDF viewer enabled</source>
       <translation>PDF-viewer ingeschakeld</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="493"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="497"/>
       <source>Force dark mode</source>
       <translation>Donkere modus forceren</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="499"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="503"/>
       <source>Printing - print headers/footers.</source>
       <translation>Afdrukken - koptekst/voettekst.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="541"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="545"/>
       <source>Web cache cleared</source>
       <translation>Webcache gewist</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="542"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="546"/>
       <source>Web cache was cleared. List of visited links was cleared too.</source>
       <translation>Webcache is gewist. De lijst met bezochte sites is ook gewist.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="559"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="563"/>
       <source>File download</source>
       <translation>Bestand downloaden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="560"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="564"/>
       <source>Download of file &apos;%1&apos; was offered.</source>
       <translation>Download van bestand &apos;%1&apos; werd aangeboden.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="562"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="566"/>
       <source>Copy file URL</source>
       <translation>Bestands-URL kopiëren</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1116"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1120"/>
       <source>Navigate to website(s) manually</source>
       <translation>Navigeer handmatig naar de website(s)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1117"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1121"/>
       <source>%1 was unable to launch your web browser with the given URL, you need to open the below website URLs in your web browser manually.</source>
       <translation>%1 kon uw webbrowser niet starten met de opgegeven URL, u moet de onderstaande website-URL handmatig in uw webbrowser openen.</translation>
     </message>
@@ -13173,68 +13249,78 @@ Service: %2</translation>
   <context>
     <name>XmppNetwork</name>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="164"/>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="605"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="165"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="626"/>
       <source>XMPP connection was closed during services discovery</source>
       <translation>XMPP verbinding is afgesloten tijdens services verkenning</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="191"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="195"/>
+      <source>Could not verify XMPP feeds from &apos;%1&apos;</source>
+      <translation type="unfinished">Could not verify XMPP feeds from &apos;%1&apos;</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="211"/>
       <source>disconnected</source>
       <translation>verbinding verbroken</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="194"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="214"/>
       <source>connecting</source>
       <translation>verbinden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="197"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="217"/>
       <source>connected</source>
       <translation>verbonden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="200"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="220"/>
       <source>unknown</source>
       <translation>onbekend</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="271"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="249"/>
+      <source>XMPP service discovery timed out</source>
+      <translation type="unfinished">XMPP service discovery timed out</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="290"/>
       <source>error during services discovery, %1</source>
       <translation>fout tijdens het ontdekken van diensten, %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="275"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="294"/>
       <source>unspecified error during services discovery</source>
       <translation>onbekende fout tijdens services detectie</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="563"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="584"/>
       <source>XMPP server connected</source>
       <translation>XMPP server verbonden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="564"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="585"/>
       <source>XMPP connection to server %1 is alive.</source>
       <translation>XMPP verbinding met server %1 is actief.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="609"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="630"/>
       <source>XMPP server disconnected</source>
       <translation>XMPP server verbinding verbroken</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="610"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="631"/>
       <source>XMPP connection to server %1 is down.</source>
       <translation>XMPP verbinding met server %1 is niet beschikbaar.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="616"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="637"/>
       <source>XMPP error</source>
       <translation>XMPP fout</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="617"/>
+      <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="638"/>
       <source>XMPP connection to server %1 has error: %2</source>
       <translation>XMPP verbinding met server %1 meld fout: %2</translation>
     </message>
@@ -13248,21 +13334,26 @@ Service: %2</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="129"/>
-      <source>Cannot save article obtained via push notification because its feed does not exist. Tray to refresh list of feeds.</source>
-      <translation>Kan artikel verkregen via push-melding niet opslaan omdat de feed niet bestaat. Tray voor verversen van feeds.</translation>
+      <source>Cannot save article obtained via push notification because its feed does not exist. Try refreshing the feed list.</source>
+      <translation type="unfinished">Cannot save article obtained via push notification because its feed does not exist. Try refreshing the feed list.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="200"/>
+      <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="133"/>
+      <source>Refresh feed list</source>
+      <translation type="unfinished">Refresh feed list</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="204"/>
       <source>&amp;Reconnect</source>
       <translation>Opnieuw &amp;verbinden</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="220"/>
+      <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="224"/>
       <source>Trigger async fetch</source>
       <translation>Async fetch initiëren</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="240"/>
+      <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="244"/>
       <source>User: %1
 Status: %2
 Supported XEPs: %3</source>
