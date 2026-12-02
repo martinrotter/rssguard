@@ -253,11 +253,7 @@ QString FeedReader::getFullArticle(Feed* feed, const QUrl& url, bool plain_text_
   static QString article_extractor =
     QCoreApplication::applicationDirPath() + QDir::separator() + QSL(ARTICLE_EXTRACTOR_NAME);
 
-  QStringList params = {url.toString()};
-
-  if (plain_text_only) {
-    params.prepend(QSL("-t"));
-  }
+  const QStringList params = {plain_text_only ? QSL("--format=text") : QSL("--format=html"), url.toString()};
 
   const QString config =
     feed == nullptr ? QString() : QString::fromUtf8(QJsonDocument(feed->articleExtractorSettings()).toJson());

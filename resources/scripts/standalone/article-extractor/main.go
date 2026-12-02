@@ -18,10 +18,13 @@ import (
 	"os"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"codeberg.org/readeck/go-readability/v2"
+	"github.com/go-shiori/dom"
 	"github.com/gocolly/colly/v2"
 	"golang.org/x/net/html"
+	"golang.org/x/net/html/charset"
 	"golang.org/x/net/idna"
 	"golang.org/x/net/proxy"
 	"golang.org/x/net/publicsuffix"
@@ -274,6 +277,16 @@ func fetchPage(ctx context.Context, pageURL *url.URL, cfg InputConfig, client *h
 		}
 		return nil, nil, fmt.Errorf("fetching page: %w", err)
 	}
+	// Colly handles HTTP-declared charsets. Sniff remaining non-UTF-8 downloads.
+	if !utf8.Valid(pageHTML) {
+		encoding, _, _ := charset.DetermineEncoding(pageHTML, "")
+		reader := encoding.NewDecoder().Reader(bytes.NewReader(pageHTML))
+		decoded, err := io.ReadAll(io.LimitReader(reader, maxHTMLBytes+1))
+		if err != nil {
+			return nil, nil, fmt.Errorf("decoding page: %w", err)
+		}
+		pageHTML = decoded
+	}
 	if len(pageHTML) > maxHTMLBytes {
 		return nil, nil, fmt.Errorf("downloaded HTML exceeds %d bytes", maxHTMLBytes)
 	}
@@ -405,13 +418,116 @@ func embedImages(ctx context.Context, content string, client *http.Client, cfg I
 	return output.String(), nil
 }
 
+func documentBase(head *html.Node, pageURL *url.URL) (*url.URL, *html.Attribute) {
+	if head == nil {
+		return pageURL, nil
+	}
+	for node := range head.ChildNodes() {
+		if node.Type != html.ElementNode || node.Data != "base" {
+			continue
+		}
+		for i := range node.Attr {
+			attr := &node.Attr[i]
+			if attr.Key != "href" {
+				continue
+			}
+			ref, err := url.Parse(strings.TrimSpace(attr.Val))
+			if err == nil {
+				resolved := pageURL.ResolveReference(ref)
+				if (resolved.Scheme == "http" || resolved.Scheme == "https") && resolved.Hostname() != "" {
+					pageURL = resolved
+				}
+			}
+			return pageURL, attr
+		}
+	}
+	return pageURL, nil
+}
+
+func renderFullPage(page []byte, pageURL *url.URL) (string, error) {
+	if len(bytes.TrimSpace(page)) == 0 {
+		return "", errors.New("page HTML is empty")
+	}
+	doc, err := html.Parse(bytes.NewReader(page))
+	if err != nil {
+		return "", fmt.Errorf("parsing page: %w", err)
+	}
+
+	head := dom.QuerySelector(doc, "head")
+	baseURL, baseHref := documentBase(head, pageURL)
+	if head != nil {
+		if baseHref == nil {
+			head.InsertBefore(&html.Node{Type: html.ElementNode, Data: "base",
+				Attr: []html.Attribute{{Key: "href", Val: baseURL.String()}}}, head.FirstChild)
+		} else {
+			baseHref.Val = baseURL.String()
+		}
+		head.InsertBefore(&html.Node{Type: html.ElementNode, Data: "meta",
+			Attr: []html.Attribute{{Key: "charset", Val: "utf-8"}}}, head.FirstChild)
+	}
+
+	for node := range doc.Descendants() {
+		for i := range node.Attr {
+			attr := &node.Attr[i]
+			switch attr.Key {
+			case "href", "src", "poster", "action", "formaction", "cite", "background", "longdesc":
+			case "data":
+				if node.Data != "object" {
+					continue
+				}
+			default:
+				continue
+			}
+			value := strings.TrimSpace(attr.Val)
+			if value == "" || strings.HasPrefix(value, "#") {
+				continue
+			}
+			ref, err := url.Parse(value)
+			if err == nil && !ref.IsAbs() {
+				attr.Val = baseURL.ResolveReference(ref).String()
+			}
+		}
+	}
+
+	var content strings.Builder
+	writer := &limitedWriter{Writer: &content, remaining: maxOutputBytes}
+	if err := html.Render(writer, doc); err != nil {
+		return "", fmt.Errorf("rendering page: %w", err)
+	}
+	return content.String(), nil
+}
+
+func renderReadablePage(page []byte, pageURL *url.URL, plainText bool) (string, error) {
+	doc, err := dom.Parse(bytes.NewReader(page))
+	if err != nil {
+		return "", fmt.Errorf("extracting article: failed to parse input: %w", err)
+	}
+
+	baseURL, _ := documentBase(dom.QuerySelector(doc, "head"), pageURL)
+	parser := readability.NewParser()
+	article, err := parser.ParseAndMutate(doc, baseURL)
+	if err != nil {
+		return "", fmt.Errorf("extracting article: %w", err)
+	}
+	return renderArticle(article, plainText)
+}
+
 func run(ctx context.Context, args []string, input io.Reader, output, stderr io.Writer) error {
 	flags := flag.NewFlagSet("rssguard-article-extractor", flag.ContinueOnError)
 	flags.SetOutput(stderr)
-	plainText := flags.Bool("t", false, "Output plain text instead of HTML")
-	embedImgs := flags.Bool("b", false, "Embed images as base64 (HTML output only)")
+	format := flags.String("format", "html", "Output format: html, text, or raw")
+	embedImgs := flags.Bool("b", false, "Embed images as base64 in readable HTML")
 	if err := flags.Parse(args); err != nil {
 		return err
+	}
+	switch *format {
+	case "html", "text":
+	case "raw":
+		if *embedImgs {
+			return errors.New("image embedding is unavailable in raw format")
+		}
+	default:
+		return fmt.Errorf("invalid output format %q: expected html, text, or raw", *format)
 	}
 	if flags.NArg() != 1 {
 		return errors.New("usage: rssguard-article-extractor [options] <url>")
@@ -438,15 +554,16 @@ func run(ctx context.Context, args []string, input io.Reader, output, stderr io.
 			return err
 		}
 	}
-	article, err := readability.FromReader(bytes.NewReader(pageHTML), pageURL)
-	if err != nil {
-		return fmt.Errorf("extracting article: %w", err)
+	var content string
+	if *format == "raw" {
+		content, err = renderFullPage(pageHTML, pageURL)
+	} else {
+		content, err = renderReadablePage(pageHTML, pageURL, *format == "text")
 	}
-	content, err := renderArticle(article, *plainText)
 	if err != nil {
 		return err
 	}
-	if *embedImgs && !*plainText {
+	if *embedImgs && *format == "html" {
 		// Configured credentials remain scoped to the supplied URL, even after a redirect.
 		origin, _ := url.Parse(flags.Arg(0))
 		content, err = embedImages(ctx, content, client, cfg, origin)

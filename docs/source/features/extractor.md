@@ -21,11 +21,12 @@ The URL is required. If you do not pass HTML through standard input, the extract
 ## Options
 | Option | Description |
 | :---   | :--- |
-| `-t`   | Output plain text instead of HTML. |
+| `--format=html` | Output readable article HTML (default). |
+| `--format=text` | Output readable article content as plain text. |
+| `--format=raw` | Output the complete HTML document. |
 | `-b`   | Embed remote images as `data:` URLs in the HTML output. |
 
-Without `-t`, the extractor writes extracted HTML.
-When `-t` and `-b` are combined, the output remains plain text and images are not downloaded.
+Plain-text output ignores `-b`. This option is an error with `--format=raw`.
 
 ## Optional JSON Input
 You can pass extra settings as JSON through standard input. If you do not pass JSON, the extractor uses its defaults.
@@ -71,7 +72,7 @@ Supported proxy types:
 Usernames and passwords may contain special characters; pass them as JSON strings without URL-encoding them.
 
 ## Redirects and Images
-Relative links and images are resolved against the final page URL after redirects. With supplied `html`, they use the URL argument instead.
+Both HTML formats resolve relative links and images against the page's `<base href>` when present. The default base is the final URL after redirects, or the URL argument when you supply `html`.
 
 With `-b`, each image URL is downloaded at most once per invocation. Successfully embedded images have their `srcset` alternatives and associated `<picture>` sources removed so a browser uses the embedded image. Failed or oversized images keep their original URLs and responsive alternatives. Image embedding is best effort; the result may still require a network connection for images that could not be embedded or other resources.
 
@@ -96,7 +97,12 @@ rssguard-article-extractor "https://example.com/article"
 
 ### Extract Plain Text
 ```bash
-rssguard-article-extractor -t "https://example.com/article"
+rssguard-article-extractor --format=text "https://example.com/article"
+```
+
+### Fetch the Complete Page HTML
+```bash
+rssguard-article-extractor --format=raw "https://example.com/article"
 ```
 
 ### Extract HTML and Embed Images
@@ -179,12 +185,12 @@ function filterMessage() {
 }
 ```
 
-For plain-text output, pass `-t` before the URL:
+For plain-text output, pass `--format=text` before the URL.
 
 ```js
 const extracted = fs.runExecutableGetOutput(
   extractor,
-  ["-t", msg.url],
+  ["--format=text", msg.url],
   config
 );
 ```

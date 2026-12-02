@@ -215,7 +215,7 @@ def smoke_test(app, probe, probe_dependencies, variant, directory):
     paragraph = f"{marker}. This local article exercises extraction without an HTTP request. "
     html = "<html><head><title>Package test</title></head><body><article><h1>Package test</h1>"
     html += "".join(f"<p>{paragraph * 5}</p>" for _ in range(8)) + "</article></body></html>"
-    extracted = run([str(app / "Contents/MacOS/rssguard-article-extractor"), "-t",
+    extracted = run([str(app / "Contents/MacOS/rssguard-article-extractor"), "--format=text",
                      "https://rssguard.invalid/package-test"], input=json.dumps({"html": html}), env=environment)
     if marker not in extracted:
         raise RuntimeError("The packaged article extractor failed its local article test.")

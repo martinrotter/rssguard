@@ -254,8 +254,8 @@ func TestEmbeddingCachesImagesAndPreservesFailedAlternatives(t *testing.T) {
 
 func TestPlainTextIgnoresImageEmbedding(t *testing.T) {
 	cfg := configJSON(t, InputConfig{HTML: articleHTML(`<img src="http://invalid.example/image">`)})
-	plain := runMain(t, []string{"extractor", "-t", "https://example.com/article"}, cfg)
-	combined := runMain(t, []string{"extractor", "-t", "-b", "https://example.com/article"}, cfg)
+	plain := runMain(t, []string{"extractor", "--format=text", "https://example.com/article"}, cfg)
+	combined := runMain(t, []string{"extractor", "--format=text", "-b", "https://example.com/article"}, cfg)
 	if plain != combined || strings.Contains(combined, "<html>") {
 		t.Fatal("-b changed plain-text output")
 	}
@@ -307,6 +307,9 @@ func TestInvalidInputDoesNotFetchOrWriteOutput(t *testing.T) {
 		{"unsupported-scheme", "", []string{"file:///article"}},
 		{"missing-url", "", nil},
 		{"extra-url", "", []string{server.URL, server.URL}},
+		{"unknown-format", "", []string{"--format=unknown", server.URL}},
+		{"raw-with-embedding", "", []string{"--format=raw", "-b", server.URL}},
+		{"removed-text-flag", "", []string{"-t", server.URL}},
 		{"invalid-proxy", `{"proxy":{"type":"http","address":"bad","password":"never-log-me"}}`, []string{server.URL}},
 		{"unknown-proxy", `{"proxy":{"type":"unknown","address":"localhost:1234"}}`, []string{server.URL}},
 	}
@@ -349,7 +352,7 @@ func TestProxyEscapesCredentials(t *testing.T) {
 	defer server.Close()
 	proxyURL, _ := url.Parse(server.URL)
 	cfg := InputConfig{Proxy: &ProxyConfig{Type: "http", Address: proxyURL.Host, Username: "audit@user", Password: "a#b:/@%"}}
-	output := runMain(t, []string{"extractor", "-t", "http://article.invalid/story"}, configJSON(t, cfg))
+	output := runMain(t, []string{"extractor", "--format=text", "http://article.invalid/story"}, configJSON(t, cfg))
 	assertContains(t, output, "Readable article contents")
 	if requests.Load() != 1 {
 		t.Fatal("HTTP proxy was not used")
@@ -453,7 +456,7 @@ func TestSOCKS5Authentication(t *testing.T) {
 		result <- e
 	}()
 	cfg := InputConfig{Proxy: &ProxyConfig{Type: "socks5", Address: listener.Addr().String(), Username: "audit", Password: "a#b"}}
-	output := runMain(t, []string{"extractor", "-t", "http://article.invalid/story"}, configJSON(t, cfg))
+	output := runMain(t, []string{"extractor", "--format=text", "http://article.invalid/story"}, configJSON(t, cfg))
 	assertContains(t, output, "Readable article contents")
 	if err := <-result; err != nil {
 		t.Fatal(err)
@@ -525,6 +528,7 @@ func TestDownloadedPageLimit(t *testing.T) {
 		{"utf16", "text/html; charset=utf-16le", strings.Repeat("x\x00", maxHTMLBytes/2+1)},
 		// This fits before conversion, but expands beyond the limit in UTF-8.
 		{"charset-expansion", "text/html; charset=windows-1250", strings.Repeat("\xe1", maxHTMLBytes/2+1)},
+		{"meta-charset-expansion", "text/html", `<meta charset="windows-1250">` + strings.Repeat("\xe1", maxHTMLBytes/2+1)},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -599,7 +603,7 @@ func TestCompressedAndUTF16Pages(t *testing.T) {
 			defer server.Close()
 			// Explicit encoding disables net/http's automatic gzip decompression.
 			cfg := InputConfig{Headers: map[string]string{"Accept-Encoding": "gzip"}}
-			output := runMain(t, []string{"extractor", "-t", server.URL + tc.path}, configJSON(t, cfg))
+			output := runMain(t, []string{"extractor", "--format=text", server.URL + tc.path}, configJSON(t, cfg))
 			assertContains(t, output, "Complete article ending.")
 		})
 	}
@@ -645,10 +649,34 @@ func TestImageSizeAndEmbeddingBudget(t *testing.T) {
 	}
 }
 
+func TestPageCharsetDeclaredInHTML(t *testing.T) {
+	markup := articleHTML(`<p><a href="/příliš">Příliš žluťoučký kůň.</a></p>`)
+	markup = strings.Replace(markup, "<head>", `<head><meta charset="windows-1250">`, 1)
+	encoded, err := charmap.Windows1250.NewEncoder().String(markup)
+	if err != nil {
+		t.Fatal(err)
+	}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		io.WriteString(w, encoded)
+	}))
+	defer server.Close()
+
+	for _, format := range []string{"html", "text", "raw"} {
+		t.Run(format, func(t *testing.T) {
+			output := runMain(t, []string{"extractor", "--format=" + format, server.URL}, "")
+			assertContains(t, output, "Příliš žluťoučký kůň.")
+			if format != "text" {
+				assertContains(t, output, `href="`+server.URL+`/p%C5%99%C3%ADli%C5%A1"`)
+			}
+		})
+	}
+}
+
 func TestLargeOutputAndNonUTF8Page(t *testing.T) {
 	large := strings.Repeat("Readable large article text. ", 3000)
 	cfg := configJSON(t, InputConfig{HTML: articleHTML("<p>" + large + "</p>")})
-	output := runMain(t, []string{"extractor", "-t", "https://example.com/article"}, cfg)
+	output := runMain(t, []string{"extractor", "--format=text", "https://example.com/article"}, cfg)
 	if len(output) < len(large) {
 		t.Fatal("large output was truncated")
 	}
@@ -661,6 +689,6 @@ func TestLargeOutputAndNonUTF8Page(t *testing.T) {
 		io.WriteString(w, encoded)
 	}))
 	defer server.Close()
-	output = runMain(t, []string{"extractor", "-t", server.URL}, "")
+	output = runMain(t, []string{"extractor", "--format=text", server.URL}, "")
 	assertContains(t, output, "Příliš žluťoučký kůň.")
 }

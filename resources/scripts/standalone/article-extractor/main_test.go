@@ -22,7 +22,7 @@ func TestMainUsesConfiguredHTMLAndSkipsFetch(t *testing.T) {
 
 	cfg := `{"html":"<!doctype html><html><head><title>Configured title</title></head><body><article><h1>Configured headline</h1><p>Configured body from stdin.</p></article></body></html>"}`
 
-	output := runMain(t, []string{"rssguard-article-extractor", "-t", server.URL + "/article"}, cfg)
+	output := runMain(t, []string{"rssguard-article-extractor", "--format=text", server.URL + "/article"}, cfg)
 
 	if atomic.LoadInt32(&requests) != 0 {
 		t.Fatalf("expected configured HTML to skip network fetch, got %d request(s)", requests)
@@ -53,7 +53,7 @@ func TestMainFetchesURLWhenConfiguredHTMLIsMissing(t *testing.T) {
 
 	cfg := `{"headers":{"User-Agent":"RssGuardTest/1.0","X-Article-Test":"fetch"}}`
 
-	output := runMain(t, []string{"rssguard-article-extractor", "-t", server.URL + "/article"}, cfg)
+	output := runMain(t, []string{"rssguard-article-extractor", "--format=text", server.URL + "/article"}, cfg)
 
 	if atomic.LoadInt32(&requests) != 1 {
 		t.Fatalf("expected one network fetch, got %d request(s)", requests)
@@ -61,6 +61,41 @@ func TestMainFetchesURLWhenConfiguredHTMLIsMissing(t *testing.T) {
 
 	assertContains(t, output, "Fetched headline")
 	assertContains(t, output, "Fetched body from server.")
+}
+
+func TestRawPreservesDocumentAndResolvesLinks(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/article" {
+			http.Redirect(w, r, "/news/story/", http.StatusFound)
+			return
+		}
+		io.WriteString(w, `<!doctype html><html><head><title>Full page</title>
+<base href="../assets/"></head><body><nav>Navigation</nav>
+<a href="../about">About</a><a href="#section">Jump</a>
+<img src="image.png" srcset="image.png 1x, large.png 2x"></body></html>`)
+	}))
+	defer server.Close()
+
+	output := runMain(t, []string{"extractor", "--format=raw", server.URL + "/article"}, "")
+	for _, expected := range []string{
+		"<title>Full page</title>", "<nav>Navigation</nav>",
+		`href="` + server.URL + `/news/assets/"`,
+		`href="` + server.URL + `/news/about"`,
+		`src="` + server.URL + `/news/assets/image.png"`,
+		`href="#section"`, `srcset="image.png 1x, large.png 2x"`,
+	} {
+		assertContains(t, output, expected)
+	}
+}
+
+func TestReadableHTMLHonorsPageBase(t *testing.T) {
+	page := articleHTML(`<p><a href="reference">Reference</a><img src="photo.png"></p>`)
+	page = strings.Replace(page, "<head>", `<head><base href="../assets/">`, 1)
+	config := configJSON(t, InputConfig{HTML: page})
+
+	output := runMain(t, []string{"extractor", "--format=html", "https://example.test/news/story/"}, config)
+	assertContains(t, output, `href="https://example.test/news/assets/reference"`)
+	assertContains(t, output, `src="https://example.test/news/assets/photo.png"`)
 }
 
 func TestMainEmbedsRemoteImagesAsBase64(t *testing.T) {
