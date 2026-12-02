@@ -4,6 +4,7 @@
 #define FEEDREADER_H
 
 #include "core/feeddownloader.h"
+#include "core/message.h"
 #include "services/abstract/feed.h"
 
 #include <QDateTime>
@@ -70,6 +71,7 @@ class RSSGUARD_DLLSPEC FeedReader : public QObject {
     void removeMessageFilterToFeedAssignment(Feed* feed, MessageFilter* filter);
 
     static QString getFullArticle(Feed* feed, const QUrl& url, bool plain_text_only);
+    static QString getFullArticle(Feed* feed, const QUrl& url, ArticleFetchFormat format);
 
   public slots:
     void onFeedFetchRequested(const QList<Feed*>& feeds);

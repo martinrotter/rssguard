@@ -297,7 +297,7 @@ void MessagePreviewer::fetchFullMessageContents() {
   Message msg_new(m_message);
 
   try {
-    msg_new.m_contents = FeedReader::getFullArticle(m_feed, m_message.m_url, false);
+    msg_new.m_contents = FeedReader::getFullArticle(m_feed, m_message.m_url, ArticleFetchFormat::ReadableHtml);
     loadMessage(msg_new, m_root, m_feed);
     emit articleTweaked(m_message);
   }

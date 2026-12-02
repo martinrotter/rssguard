@@ -49,6 +49,12 @@ class RSSGUARD_DLLSPEC Enclosures {
 
 class Feed;
 
+enum class ArticleFetchFormat {
+  ReadableHtml,
+  PlainText,
+  FullPageHtml
+};
+
 // Represents RSS, JSON or ATOM category (or tag, label - depending on terminology of each entry.
 class RSSGUARD_DLLSPEC MessageCategory : public QObject {
     Q_OBJECT

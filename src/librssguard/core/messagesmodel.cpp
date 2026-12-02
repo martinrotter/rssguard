@@ -1309,7 +1309,8 @@ void MessagesModel::fetchFullArticleContents(const QModelIndexList& articles) {
     msgs,
     [&](Message msg) {
       try {
-        msg.m_contents = FeedReader::getFullArticle(feedById(msg.m_feedId), msg.m_url, false);
+        msg.m_contents =
+          FeedReader::getFullArticle(feedById(msg.m_feedId), msg.m_url, ArticleFetchFormat::ReadableHtml);
         updateSourceArticle(msg);
       }
       catch (const ApplicationException& ex) {

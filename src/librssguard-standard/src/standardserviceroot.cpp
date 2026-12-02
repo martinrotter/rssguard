@@ -557,7 +557,9 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
         continue;
       }
 
-      QString full_contents = FeedReader::getFullArticle(f, url, f->fetchFullArticlesInPlainText());
+      const auto format =
+        f->fetchFullArticlesInPlainText() ? ArticleFetchFormat::PlainText : ArticleFetchFormat::ReadableHtml;
+      QString full_contents = FeedReader::getFullArticle(f, url, format);
 
       if (full_contents.simplified().isEmpty()) {
         qWarningNN << LOGSEC_STANDARD << "Empty contents returned from article extractor for URL"

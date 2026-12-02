@@ -250,20 +250,39 @@ void FeedReader::showMessageFiltersManager() {
 }
 
 QString FeedReader::getFullArticle(Feed* feed, const QUrl& url, bool plain_text_only) {
+  return getFullArticle(feed, url, plain_text_only ? ArticleFetchFormat::PlainText : ArticleFetchFormat::ReadableHtml);
+}
+
+QString FeedReader::getFullArticle(Feed* feed, const QUrl& url, ArticleFetchFormat format) {
   static QString article_extractor =
     QCoreApplication::applicationDirPath() + QDir::separator() + QSL(ARTICLE_EXTRACTOR_NAME);
 
-  const QStringList params = {plain_text_only ? QSL("--format=text") : QSL("--format=html"), url.toString()};
+  QString format_option;
+
+  switch (format) {
+    case ArticleFetchFormat::ReadableHtml:
+      format_option = QSL("--format=html");
+      break;
+    case ArticleFetchFormat::PlainText:
+      format_option = QSL("--format=text");
+      break;
+    case ArticleFetchFormat::FullPageHtml:
+      format_option = QSL("--format=raw");
+      break;
+  }
+
+  const QStringList params{format_option, url.toString()};
 
   const QString config =
     feed == nullptr ? QString() : QString::fromUtf8(QJsonDocument(feed->articleExtractorSettings()).toJson());
-  const QString output = IOFactory::startProcessGetOutput(article_extractor, params, config).trimmed();
+  const QString output = IOFactory::startProcessGetOutput(article_extractor, params, config);
+  const QString trimmed = output.trimmed();
 
-  if (output.isEmpty()) {
+  if (trimmed.isEmpty()) {
     throw ApplicationException(tr("full article content is empty, likely due to required cookies or other problem"));
   }
 
-  return output;
+  return format == ArticleFetchFormat::FullPageHtml ? output : trimmed;
 }
 
 void FeedReader::updateAutoUpdateStatus() {

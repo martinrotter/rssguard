@@ -583,7 +583,8 @@ bool FilterMessage::fetchFullContents(bool plain_text_only) {
   }
 
   try {
-    QString full_contents = FeedReader::getFullArticle(system()->feed(), url, plain_text_only);
+    const auto format = plain_text_only ? ArticleFetchFormat::PlainText : ArticleFetchFormat::ReadableHtml;
+    QString full_contents = FeedReader::getFullArticle(system()->feed(), url, format);
 
     if (full_contents.simplified().isEmpty()) {
       qWarningNN << LOGSEC_CORE << "Empty contents returned from article extractor for URL"
