@@ -128,6 +128,9 @@ QString FilterMessage::url() const {
 }
 
 void FilterMessage::setUrl(const QString& url) {
+  if (m_message->m_url != url && m_message->m_contentsKind >= Message::ContentsKind::FetchedHtml) {
+    m_message->m_contentsKind = Message::ContentsKind::Adjusted;
+  }
   m_message->m_url = url;
 }
 
@@ -144,6 +147,9 @@ QString FilterMessage::contents() const {
 }
 
 void FilterMessage::setContents(const QString& contents) {
+  if (m_message->m_contents != contents) {
+    m_message->m_contentsKind = Message::ContentsKind::Adjusted;
+  }
   m_message->m_contents = contents;
 }
 
@@ -584,15 +590,7 @@ bool FilterMessage::fetchFullContents(bool plain_text_only) {
 
   try {
     const auto format = plain_text_only ? ArticleFetchFormat::PlainText : ArticleFetchFormat::ReadableHtml;
-    QString full_contents = FeedReader::getFullArticle(system()->feed(), url, format);
-
-    if (full_contents.simplified().isEmpty()) {
-      qWarningNN << LOGSEC_CORE << "Empty contents returned from article extractor for URL"
-                 << QUOTE_W_SPACE_DOT(m_message->m_url);
-      return false;
-    }
-
-    setContents(full_contents);
+    m_message->setFetchedContents(FeedReader::getFullArticle(system()->feed(), url, format), format);
     return true;
   }
   catch (const ApplicationException& ex) {

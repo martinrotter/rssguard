@@ -87,6 +87,7 @@ void TestMariaDbInserts::groupedIdsAndPartialWrite() {
              "IF NEW.custom_id='group-1040' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='injected failure'; "
              "END IF; END"));
   auto messages = articles(QSL("group-"), 1080);
+  messages[37].m_contentsKind = Message::ContentsKind::FetchedRaw;
   Label label(QSL("test label"), {}, m_feed->account()->labelsNode());
   label.setCustomId(QSL("test-label"));
   qApp->database()->worker()->write([&](const QSqlDatabase& db) {
@@ -136,6 +137,8 @@ void TestMariaDbInserts::groupedIdsAndPartialWrite() {
     QCOMPARE(retried.m_results.at(i).m_id, persisted.value(messages.at(i).m_customId));
   }
   QCOMPARE(scalar(QSL("SELECT contents FROM Messages WHERE id=320007")).toString(), messages.at(37).m_contents);
+  QCOMPARE(scalar(QSL("SELECT contents_kind FROM Messages WHERE id=320007")).toInt(),
+           int(Message::ContentsKind::FetchedRaw));
 }
 
 void TestMariaDbInserts::packetLimits() {

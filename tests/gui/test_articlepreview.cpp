@@ -112,6 +112,8 @@ class TestArticlePreview : public QObject {
     void delayedTabLoadPreservesVisibility();
     void delayedTabClosesWhenFeedIsRemoved();
     void textSearchWrapsBackward();
+    void fetchedPlainTextRendersLiterally();
+    void fullPageHtmlUsesItsOwnDocument();
     void linklessArticleUsesMatchingFeedBaseUrl();
     void followsArticlePreviewLinks_data();
     void followsArticlePreviewLinks();
@@ -242,6 +244,56 @@ void TestArticlePreview::delayedTabClosesWhenFeedIsRemoved() {
 
   QTRY_COMPARE(tabs->count(), 1);
   QTRY_VERIFY(page.isNull());
+}
+
+void TestArticlePreview::fetchedPlainTextRendersLiterally() {
+  auto* feeds = m_window->tabWidget()->feedMessageViewer();
+  Message article = m_message;
+  const QString body = QSL("<b>Literal tag</b>\nSecond line");
+  const auto display = [&]() {
+    return QMetaObject::invokeMethod(feeds,
+                                     "displayMessage",
+                                     Qt::DirectConnection,
+                                     Q_ARG(Message, article),
+                                     Q_ARG(RootItem*, m_feed),
+                                     Q_ARG(Feed*, m_feed));
+  };
+
+  article.setFetchedContents(body, ArticleFetchFormat::ReadableHtml);
+  QVERIFY(display());
+  auto* browser = feeds->webBrowser();
+  QVERIFY(browser != nullptr);
+  QTRY_VERIFY(browser->viewer()->plainText().contains(QSL("Literal tag")));
+  QVERIFY(!browser->viewer()->plainText().contains(QSL("<b>Literal tag</b>")));
+
+  article.setFetchedContents(body, ArticleFetchFormat::PlainText);
+  QVERIFY(display());
+  QTRY_VERIFY(browser->viewer()->plainText().contains(body));
+}
+
+void TestArticlePreview::fullPageHtmlUsesItsOwnDocument() {
+  auto* feeds = m_window->tabWidget()->feedMessageViewer();
+  Message article = m_message;
+  article.setFetchedContents(QSL("<!doctype html><html><head><title>Saved page title</title></head>"
+                                 "<body><nav>Saved navigation</nav><h1>Saved page heading</h1></body></html>"),
+                             ArticleFetchFormat::FullPageHtml);
+  QVERIFY(QMetaObject::invokeMethod(feeds,
+                                    "displayMessage",
+                                    Qt::DirectConnection,
+                                    Q_ARG(Message, article),
+                                    Q_ARG(RootItem*, m_feed),
+                                    Q_ARG(Feed*, m_feed)));
+  auto* browser = feeds->webBrowser();
+  QVERIFY(browser != nullptr);
+  auto* viewer = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+  if (viewer == nullptr) {
+    QSKIP("Requires the text browser.");
+  }
+
+  QCOMPARE(viewer->documentTitle(), QSL("Saved page title"));
+  QVERIFY(viewer->plainText().contains(QSL("Saved navigation")));
+  QVERIFY(viewer->plainText().contains(QSL("Saved page heading")));
+  QVERIFY(!viewer->plainText().contains(article.m_title));
 }
 
 void TestArticlePreview::textSearchWrapsBackward() {

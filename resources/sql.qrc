@@ -7,5 +7,6 @@
     <file>sql/db_update_103_104.sql</file>
     <file>sql/db_update_104_105.sql</file>
     <file>sql/db_update_105_106.sql</file>
+    <file>sql/db_update_106_107.sql</file>
   </qresource>
 </RCC>

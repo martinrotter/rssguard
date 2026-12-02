@@ -6,7 +6,7 @@
 #include <QDebug>
 #include <QtGlobal>
 
-#define RSSGUARD_PLUGIN_API_VERSION 3
+#define RSSGUARD_PLUGIN_API_VERSION 4
 
 #if QT_VERSION < 0x060700 // Qt < 6.7.0
 #define STATE_CHANGED stateChanged
@@ -215,7 +215,7 @@
 #define APP_DB_SQLITE_FILE   "database.db"
 
 // Keep this in sync with schema versions declared in SQL initialization code.
-#define APP_DB_SCHEMA_VERSION                "106"
+#define APP_DB_SCHEMA_VERSION                "107"
 #define APP_DB_SCHEMA_FIRST_VERSION          "100"
 #define APP_DB_INIT_FILE_PATTERN             "db_init.sql"
 #define APP_DB_UPDATE_FILE_PATTERN           "db_update_%1_%2.sql"
@@ -296,6 +296,7 @@
 #define MSG_DB_CUSTOM_ID_INDEX   15
 #define MSG_DB_CUSTOM_DATA_INDEX 16
 #define MSG_DB_LABELS_IDS        17
+#define MSG_DB_CONTENTS_KIND_INDEX 18
 
 // Indexes of columns as they are DEFINED IN THE TABLE for CATEGORIES.
 #define CAT_DB_ID_INDEX          0

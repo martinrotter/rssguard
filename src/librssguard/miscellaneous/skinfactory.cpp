@@ -307,7 +307,8 @@ QString SkinFactory::generateHtmlOfArticle(const Message& message,
     m_application->settings()->value(GROUP(Messages), SETTING(Messages::LimitEnclosureImagesHeight)).toInt();
   const int forced_article_img_height =
     m_application->settings()->value(GROUP(Messages), SETTING(Messages::LimitArticleImagesHeight)).toInt();
-  const bool is_plain = !TextFactory::couldBeHtml(message.m_contents);
+  const bool is_plain = message.m_contentsKind == Message::ContentsKind::FetchedText ||
+                        !TextFactory::couldBeHtml(message.m_contents);
 
   QString messages_layout;
   QString enclosures;

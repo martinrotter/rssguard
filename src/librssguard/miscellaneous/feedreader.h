@@ -70,7 +70,6 @@ class RSSGUARD_DLLSPEC FeedReader : public QObject {
     void assignMessageFilterToFeed(Feed* feed, MessageFilter* filter);
     void removeMessageFilterToFeedAssignment(Feed* feed, MessageFilter* filter);
 
-    static QString getFullArticle(Feed* feed, const QUrl& url, bool plain_text_only);
     static QString getFullArticle(Feed* feed, const QUrl& url, ArticleFetchFormat format);
 
   public slots:

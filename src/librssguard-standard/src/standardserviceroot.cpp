@@ -549,6 +549,8 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
   }
 
   if (f->fetchFullArticles() && f->type() != StandardFeed::Type::MediaWiki) {
+    const auto format =
+      f->fetchFullArticlesInPlainText() ? ArticleFetchFormat::PlainText : ArticleFetchFormat::ReadableHtml;
     for (Message& msg : messages) {
       QUrl url = msg.m_url;
 
@@ -557,17 +559,7 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
         continue;
       }
 
-      const auto format =
-        f->fetchFullArticlesInPlainText() ? ArticleFetchFormat::PlainText : ArticleFetchFormat::ReadableHtml;
-      QString full_contents = FeedReader::getFullArticle(f, url, format);
-
-      if (full_contents.simplified().isEmpty()) {
-        qWarningNN << LOGSEC_STANDARD << "Empty contents returned from article extractor for URL"
-                   << QUOTE_W_SPACE_DOT(msg.m_url);
-        continue;
-      }
-
-      msg.m_contents = full_contents;
+      msg.setFetchedContents(FeedReader::getFullArticle(f, url, format), format);
     }
   }
 

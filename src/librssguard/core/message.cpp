@@ -107,6 +107,7 @@ Message::Message(const Message& other) {
   m_url = other.m_url;
   m_author = other.m_author;
   m_contents = other.m_contents;
+  m_contentsKind = other.m_contentsKind;
   m_rawContents = other.m_rawContents;
   m_feedId = other.m_feedId;
   m_feedCustomId = other.m_feedCustomId;
@@ -133,6 +134,21 @@ Message::Message(const Message& other) {
   m_assignedLabels = other.m_assignedLabels;
   m_assignedLabelsByFilter = other.m_assignedLabelsByFilter;
   m_deassignedLabelsByFilter = other.m_deassignedLabelsByFilter;
+}
+
+void Message::setFetchedContents(const QString& contents, ArticleFetchFormat format) {
+  m_contents = contents;
+  switch (format) {
+    case ArticleFetchFormat::ReadableHtml:
+      m_contentsKind = ContentsKind::FetchedHtml;
+      break;
+    case ArticleFetchFormat::PlainText:
+      m_contentsKind = ContentsKind::FetchedText;
+      break;
+    case ArticleFetchFormat::FullPageHtml:
+      m_contentsKind = ContentsKind::FetchedRaw;
+      break;
+  }
 }
 
 void Message::sanitize(const Feed* feed, bool fix_future_datetimes) {
@@ -215,6 +231,10 @@ Message Message::fromSqlQuery(const SqlQuery& record, const QHash<QString, Label
   message.m_created = TextFactory::parseDateTime(record.value(MSG_DB_DCREATED_INDEX).value<qint64>());
   message.m_retrieved = TextFactory::parseDateTime(record.value(MSG_DB_DRETRIEVED_INDEX).value<qint64>());
   message.m_contents = record.value(MSG_DB_CONTENTS_INDEX).toString();
+  const int stored_kind = record.value(MSG_DB_CONTENTS_KIND_INDEX).toInt();
+  if (stored_kind >= int(ContentsKind::Original) && stored_kind <= int(ContentsKind::FetchedRaw)) {
+    message.m_contentsKind = static_cast<ContentsKind>(stored_kind);
+  }
   message.m_enclosures = Enclosures::decodeEnclosuresFromString(record.value(MSG_DB_ENCLOSURES_INDEX).toString());
   message.m_score = record.value(MSG_DB_SCORE_INDEX).toDouble();
   message.m_accountId = record.value(MSG_DB_ACCOUNT_ID_INDEX).toInt();

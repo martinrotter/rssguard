@@ -49,6 +49,7 @@ QStringList initMessageTableAttributes() {
                          "JOIN Labels ON lim.label = Labels.id "
                          "WHERE lim.message = Messages.id"
                          ") AS msg_labels"));
+  field_names.append(QSL("Messages.contents_kind"));
 
   return field_names;
 }
@@ -973,6 +974,7 @@ namespace {
     query.bindValue(pos++, articleTimestamp(message.m_created));
     query.bindValue(pos++, articleTimestamp(message.m_retrieved));
     query.bindValue(pos++, unnulifyString(message.m_contents));
+    query.bindValue(pos++, int(message.m_contentsKind));
     query.bindValue(pos++, enclosures);
     query.bindValue(pos++, feed_id);
     query.bindValue(pos++, unnulifyString(message.m_customData));
@@ -980,7 +982,7 @@ namespace {
   }
 
   constexpr int maria_insert_group = 32;
-  constexpr int insert_field_count = 15;
+  constexpr int insert_field_count = 16;
 
   qint64 mariaInsertPacketLimit(const QSqlDatabase& db, int count) {
     if (count < maria_insert_group || db.driverName() != QL1S(APP_DB_MYSQL_DRIVER) ||
@@ -1121,6 +1123,7 @@ namespace {
       QString m_title;
       QString m_author;
       bool m_isPdeleted;
+      int m_contentsKind;
   };
 
   struct MessageSavePolicy {
@@ -1181,7 +1184,7 @@ namespace {
     const QString contents_column = ignore_contents_changes ? QSL("NULL") : QSL("Messages.contents");
     const QString lookup_columns =
       QSL("Messages.id, Messages.date_created, Messages.is_read, Messages.is_important, %1, "
-          "Messages.feed, Messages.title, Messages.author, Messages.is_pdeleted")
+          "Messages.feed, Messages.title, Messages.author, Messages.is_pdeleted, Messages.contents_kind")
         .arg(contents_column);
     const auto lookup_query = [&lookup_columns](const QStringList& requested_rows,
                                                 const QString& join_condition,
@@ -1235,6 +1238,7 @@ namespace {
         existing_message.m_title = query.value(7).toString();
         existing_message.m_author = query.value(8).toString();
         existing_message.m_isPdeleted = query.value(9).toBool();
+        existing_message.m_contentsKind = query.value(10).toInt();
 
         if (inputs_by_id == nullptr) {
           existing_messages.insert(lookup_key, existing_message);
@@ -1370,7 +1374,9 @@ namespace {
     }
 
     // These are the existing update conditions, shared by preview and persistence.
-    const bool body_changed = !policy.m_ignoreContentsChanges && incoming.m_contents != stored->m_contents;
+    const bool body_changed = !policy.m_ignoreContentsChanges &&
+                              (incoming.m_contents != stored->m_contents ||
+                               int(incoming.m_contentsKind) != stored->m_contentsKind);
     const bool synchronized_update =
       !incoming.m_customId.isEmpty() && policy.m_syncable &&
       (articleTimestamp(incoming.m_created) != stored->m_created || incoming.m_isRead != stored->m_isRead ||
@@ -1496,6 +1502,7 @@ namespace {
     result.m_created = TextFactory::parseDateTime(articleTimestamp(incoming.m_created));
     result.m_retrieved = TextFactory::parseDateTime(articleTimestamp(incoming.m_retrieved));
     result.m_contents = incoming.m_contents;
+    result.m_contentsKind = incoming.m_contentsKind;
     result.m_enclosures = incoming.m_enclosures;
     result.m_feedId = incoming.m_feedId;
     result.m_customData = incoming.m_customData;
@@ -1731,7 +1738,8 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
         query_update.prepare(QSL("UPDATE Messages "
                                  "SET title = ?, is_read = ?, is_important = ?, is_deleted = ?, url = ?, "
                                  "author = ?, score = ?, date_created = ?, date_retrieved = ?, contents = ?, "
-                                 "enclosures = ?, feed = ?, custom_data = ? WHERE id = ? AND is_pdeleted = 0;"));
+                                 "contents_kind = ?, enclosures = ?, feed = ?, custom_data = ? "
+                                 "WHERE id = ? AND is_pdeleted = 0;"));
         const auto write_update = [&](const Message& message) -> std::optional<MessageSaveReason> {
           const int id_pos = bindArticleFields(query_update, 0, message, message.m_feedId,
                                                Enclosures::encodeEnclosuresToString(message.m_enclosures));
@@ -1816,15 +1824,16 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
       db_factory->worker()->write([&](const QSqlDatabase& db) {
         const QString insert = QSL("INSERT INTO Messages "
                                    "(title, is_read, is_important, is_deleted, url, author, score, date_created, "
-                                   "date_retrieved, contents, enclosures, feed, custom_data, custom_id, account_id) "
-                                   "VALUES ");
+                                   "date_retrieved, contents, contents_kind, enclosures, feed, custom_data, "
+                                   "custom_id, account_id) VALUES ");
         std::optional<MariaInsertGroups> groups;
         if (const qint64 limit = mariaInsertPacketLimit(db, int(inserts.size())); limit > 0) {
           groups.emplace(db, insert, limit);
         }
         // Destroy the prepared statement before the group cleanup can close the session.
         SqlQuery single(db);
-        if (!single.prepare(insert + QL1S("(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"))) {
+        const QString values = QSL("(%1?)").arg(QSL("?,").repeated(insert_field_count - 1));
+        if (!single.prepare(insert + values)) {
           THROW_EX(SqlException, single.lastError());
         }
 

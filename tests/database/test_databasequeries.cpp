@@ -128,6 +128,8 @@ class TestDatabaseQueries : public QObject {
     void matchesCustomIdsAcrossSynchronizedAccount();
     void messageStateBagsMatchSeparateQueries();
     void loadsFeedCustomDataWithoutReloading();
+    void loadsStoredContentsKind();
+    void savesContentsKindWithBody();
     void articleWriteErrorsPropagate();
     void init();
     void overwriteAndOrdinaryPolicies_data();
@@ -584,6 +586,61 @@ void TestDatabaseQueries::loadsFeedCustomDataWithoutReloading() {
     return DatabaseQueries::loadFeedCustomData(db, &missing);
   }),
                            SqlException);
+}
+
+void TestDatabaseQueries::loadsStoredContentsKind() {
+  QList<Message> batch{makeMessage(QSL("contents-kind"), 0, m_feed->id(), m_account->accountId(), QSL("contents-kind"))};
+  DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, true).throwIfFailed();
+  const int id = batch.first().m_id;
+  QVERIFY(id > 0);
+  QCOMPARE(storedMessage(id).m_contentsKind, Message::ContentsKind::Original);
+
+  const auto set_kind = [&](int kind) {
+    m_database.worker()->write([&](const QSqlDatabase& db) {
+      SqlQuery query(db);
+      query.prepare(QSL("UPDATE Messages SET contents_kind = ? WHERE id = ?"));
+      query.addBindValue(kind);
+      query.addBindValue(id);
+      query.exec();
+    });
+  };
+
+  set_kind(4);
+  const Message fetched = storedMessage(id);
+  QCOMPARE(fetched.m_contentsKind, Message::ContentsKind::FetchedRaw);
+  QCOMPARE(Message(fetched).m_contentsKind, Message::ContentsKind::FetchedRaw);
+
+  set_kind(99);
+  QCOMPARE(storedMessage(id).m_contentsKind, Message::ContentsKind::Original);
+}
+
+void TestDatabaseQueries::savesContentsKindWithBody() {
+  using Kind = Message::ContentsKind;
+  QList<Message> batch{makeMessage(QSL("saved-kind"), 0, m_feed->id(), m_account->accountId(), QSL("saved-kind"))};
+  batch.first().m_contentsKind = Kind::FetchedHtml;
+  DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false).throwIfFailed();
+  const int id = batch.first().m_id;
+  QVERIFY(id > 0);
+  QCOMPARE(storedMessage(id).m_contentsKind, Kind::FetchedHtml);
+
+  batch.first().m_contentsKind = Kind::FetchedRaw;
+  const auto preview = DatabaseQueries::previewMessageUpdates(&m_database, &m_settings, batch, m_feed);
+  QCOMPARE(preview.size(), 1);
+  QCOMPARE(preview.first().m_decision.m_action, MessageSaveAction::Update);
+  QCOMPARE(preview.first().m_expectedStored.m_contentsKind, Kind::FetchedRaw);
+  const auto updated = DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false);
+  updated.throwIfFailed();
+  QCOMPARE(updated.count(MessageWriteOutcome::Updated), 1);
+  const auto stored = storedMessage(id);
+  QCOMPARE(stored.m_contentsKind, Kind::FetchedRaw);
+  QCOMPARE(stored.m_contents, batch.first().m_contents);
+
+  m_settings.setValue(GROUP(Messages), Messages::IgnoreContentsChanges, true);
+  batch.first().m_contentsKind = Kind::FetchedText;
+  const auto ignored = DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false);
+  ignored.throwIfFailed();
+  QCOMPARE(ignored.count(MessageWriteOutcome::Skipped), 1);
+  QCOMPARE(storedMessage(id).m_contentsKind, Kind::FetchedRaw);
 }
 
 void TestDatabaseQueries::articleWriteErrorsPropagate() {

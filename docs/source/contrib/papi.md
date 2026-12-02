@@ -13,7 +13,9 @@ A plugin must be compiled as a separate library, which can then be loaded dynami
 
 Service plugin metadata must include an integer `rssguardPluginApiVersion` matching
 `RSSGUARD_PLUGIN_API_VERSION` in `definitions.h`. RSS Guard checks it before constructing a plugin.
-Rebuild external plugins for version 3. Services can override `ServiceRoot::alwaysDetectsArticleContentChanges()`
+Rebuild external plugins for version 4. `Message` now carries the stored article contents kind.
+
+Version 3 added `ServiceRoot::alwaysDetectsArticleContentChanges()`. Services can override it
 to compare article contents even when **Ignore contents changes** is enabled.
 
 In version 2, `TabContent::webBrowser()` started returning the active browser

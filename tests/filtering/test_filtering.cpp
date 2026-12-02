@@ -65,6 +65,7 @@ class TestFiltering : public QObject {
     void filterActionRequiresAnExactNumber_data();
     void filterActionRequiresAnExactNumber();
     void ordinaryWritesDoNotRequestOverwrite();
+    void changingFetchedBodyOrUrlMarksItAdjusted();
     void overwriteSurvivesChainAndCanBeCancelled();
     void detachedLookupCannotOverwriteIncomingArticle();
     void exactDuplicateCheckReportsMatches();
@@ -209,6 +210,34 @@ void TestFiltering::ordinaryWritesDoNotRequestOverwrite() {
   const int property = FilterMessage::staticMetaObject.indexOfProperty("overwrite");
   QVERIFY(property >= 0);
   QVERIFY(FilterMessage::staticMetaObject.property(property).isWritable());
+}
+
+void TestFiltering::changingFetchedBodyOrUrlMarksItAdjusted() {
+  using Kind = Message::ContentsKind;
+  Message incoming = message(QSL("fetched-contents"));
+  incoming.setFetchedContents(QSL("Readable body"), ArticleFetchFormat::ReadableHtml);
+  QCOMPARE(incoming.m_contentsKind, Kind::FetchedHtml);
+
+  auto filtering = system();
+  filtering->setMessage(&incoming);
+  MessageFilter unchanged, replace_body, replace_url;
+  setScript(unchanged, QSL("msg.contents = msg.contents; msg.url = msg.url"));
+  setScript(replace_body, QSL("msg.contents = 'Replacement body'"));
+  setScript(replace_url, QSL("msg.url = 'https://example.com/replacement'"));
+
+  QCOMPARE(filtering->filterMessage(unchanged), FilterMessage::FilteringAction::Accept);
+  QCOMPARE(incoming.m_contentsKind, Kind::FetchedHtml);
+  QCOMPARE(filtering->filterMessage(replace_body), FilterMessage::FilteringAction::Accept);
+  QCOMPARE(incoming.m_contentsKind, Kind::Adjusted);
+  QCOMPARE(incoming.m_contents, QSL("Replacement body"));
+
+  incoming.setFetchedContents(QSL("<html><body>Full page</body></html>"), ArticleFetchFormat::FullPageHtml);
+  QCOMPARE(incoming.m_contentsKind, Kind::FetchedRaw);
+  incoming.setFetchedContents(QSL("Plain text body"), ArticleFetchFormat::PlainText);
+  QCOMPARE(incoming.m_contentsKind, Kind::FetchedText);
+  QCOMPARE(filtering->filterMessage(replace_url), FilterMessage::FilteringAction::Accept);
+  QCOMPARE(incoming.m_contentsKind, Kind::Adjusted);
+  QCOMPARE(incoming.m_contents, QSL("Plain text body"));
 }
 
 void TestFiltering::overwriteSurvivesChainAndCanBeCancelled() {

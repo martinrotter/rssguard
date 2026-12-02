@@ -48,7 +48,6 @@ class MessagePreviewer : public TabContent {
     void markMessageAsUnread();
     void markMessageAsReadUnread(RootItem::ReadStatus read);
     void switchMessageImportance(bool checked);
-    void fetchFullMessageContents();
 
   signals:
     // The selected browser or its visibility changed.
@@ -66,6 +65,7 @@ class MessagePreviewer : public TabContent {
     void createConnections();
     void updateButtons();
     void updateLabels(bool only_clear);
+    void fetchFullMessageContents(ArticleFetchFormat format);
 
     void ensureItemDetailsVisible();
     void ensureDefaultBrowserVisible();

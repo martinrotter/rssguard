@@ -22,6 +22,7 @@
 #include <QCheckBox>
 #include <QGridLayout>
 #include <QKeyEvent>
+#include <QMenu>
 #include <QPainter>
 #include <QScrollBar>
 #include <QStackedLayout>
@@ -56,12 +57,17 @@ void MessagePreviewer::createConnections() {
           this,
           &MessagePreviewer::switchMessageImportance);
 
-  connect(m_actionFetchFullContents =
-            m_toolBar->addAction(qApp->icons()->fromTheme(QSL("download"), QSL("browser-download")),
-                                 tr("Fetch full contents")),
-          &QAction::triggered,
-          this,
-          &MessagePreviewer::fetchFullMessageContents);
+  m_actionFetchFullContents =
+    m_toolBar->addAction(qApp->icons()->fromTheme(QSL("download"), QSL("browser-download")), tr("Fetch full contents"));
+
+  auto* fetch_formats = new QMenu(this);
+  fetch_formats->addAction(tr("Readable HTML"), this, [this]() {
+    fetchFullMessageContents(ArticleFetchFormat::ReadableHtml);
+  });
+  fetch_formats->addAction(tr("Plain text"), this, [this]() { fetchFullMessageContents(ArticleFetchFormat::PlainText); });
+  m_actionFetchFullContents->setMenu(fetch_formats);
+  qobject_cast<QToolButton*>(m_toolBar->widgetForAction(m_actionFetchFullContents))
+    ->setPopupMode(QToolButton::ToolButtonPopupMode::InstantPopup);
 
   m_toolBar->addSeparator();
 
@@ -182,7 +188,8 @@ void MessagePreviewer::loadMessage(const Message& message, RootItem* root, Feed*
   // The owner controls visibility, so loading a background tab must not show it.
   m_toolBar->setVisible(m_toolbarVisible);
 
-  bool same_message = message.m_id == m_message.m_id && message.m_contents == m_message.m_contents && m_root == root;
+  const bool same_message = message.m_id == m_message.m_id && message.m_contents == m_message.m_contents &&
+                            message.m_contentsKind == m_message.m_contentsKind && m_root == root;
 
   m_message = message;
   m_feed = feed;
@@ -289,7 +296,7 @@ void MessagePreviewer::switchMessageImportance(bool checked) {
   }
 }
 
-void MessagePreviewer::fetchFullMessageContents() {
+void MessagePreviewer::fetchFullMessageContents(ArticleFetchFormat format) {
   if (m_message.m_url.trimmed().isEmpty()) {
     return;
   }
@@ -297,9 +304,9 @@ void MessagePreviewer::fetchFullMessageContents() {
   Message msg_new(m_message);
 
   try {
-    msg_new.m_contents = FeedReader::getFullArticle(m_feed, m_message.m_url, ArticleFetchFormat::ReadableHtml);
+    msg_new.setFetchedContents(FeedReader::getFullArticle(m_feed, msg_new.m_url, format), format);
     loadMessage(msg_new, m_root, m_feed);
-    emit articleTweaked(m_message);
+    emit articleTweaked(msg_new);
   }
   catch (const ApplicationException& ex) {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,

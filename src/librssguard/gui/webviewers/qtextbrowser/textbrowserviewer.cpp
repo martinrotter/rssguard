@@ -440,6 +440,10 @@ static void collectImageUrlsFromGumboNode(GumboNode* node, QList<QString>& image
 }
 
 QString TextBrowserViewer::htmlForMessage(const Message& message, RootItem* root, Feed* feed) const {
+  if (message.m_contentsKind == Message::ContentsKind::FetchedRaw) {
+    return message.m_contents;
+  }
+
   auto html_message = WebViewer::htmlForMessage(message, root, feed);
 
   // Remove other characters which cannot be displayed properly.

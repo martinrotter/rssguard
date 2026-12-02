@@ -249,10 +249,6 @@ void FeedReader::showMessageFiltersManager() {
   m_messagesModel->reloadWholeLayout();
 }
 
-QString FeedReader::getFullArticle(Feed* feed, const QUrl& url, bool plain_text_only) {
-  return getFullArticle(feed, url, plain_text_only ? ArticleFetchFormat::PlainText : ArticleFetchFormat::ReadableHtml);
-}
-
 QString FeedReader::getFullArticle(Feed* feed, const QUrl& url, ArticleFetchFormat format) {
   static QString article_extractor =
     QCoreApplication::applicationDirPath() + QDir::separator() + QSL(ARTICLE_EXTRACTOR_NAME);

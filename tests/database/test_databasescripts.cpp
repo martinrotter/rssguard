@@ -85,8 +85,13 @@ namespace {
         statement.remove(QRegularExpression(QSL("(?m)^\\s*exclude_global_unread[^\\n]*\\n")));
       }
     }
-    if (statement.startsWith(QSL("CREATE TABLE Messages")) && version < 103) {
-      statement.remove(QRegularExpression(QSL("(?m)^\\s*date_retrieved[^\\n]*\\n")));
+    if (statement.startsWith(QSL("CREATE TABLE Messages"))) {
+      if (version < 103) {
+        statement.remove(QRegularExpression(QSL("(?m)^\\s*date_retrieved[^\\n]*\\n")));
+      }
+      if (version < 107) {
+        statement.remove(QRegularExpression(QSL("(?m)^\\s*(?:json_data|contents_kind)[^\\n]*\\n")));
+      }
     }
     if (statement.startsWith(QSL("CREATE INDEX idx_Messages3")) && version < 105) {
       statement.replace(QSL("feed, is_deleted, is_pdeleted, is_read"), QSL("feed, is_deleted, is_pdeleted"));
@@ -257,7 +262,7 @@ void TestDatabaseScripts::schemaMigrations_data() {
   QTest::addColumn<bool>("maria");
   QTest::addColumn<int>("version");
   for (bool maria : {false, true}) {
-    for (int version : {0, 100, 101, 102, 103, 104, 105}) {
+    for (int version : {0, 100, 101, 102, 103, 104, 105, 106}) {
       QTest::newRow(qPrintable(QString::number(maria) + QL1C('-') + QString::number(version))) << maria << version;
     }
   }
@@ -282,7 +287,7 @@ void TestDatabaseScripts::schemaMigrations() {
       // Reverse just the historical schema changes so every supported start
       // version exercises the real shared migration chain and its data updates.
       for (const QString& statement : driver.prepareScript(APP_SQL_PATH, QSL("db_init.sql"), connection.schema)) {
-        if (!statement.contains(QSL("idx_Messages6"))) {
+        if (version >= 106 || !statement.contains(QSL("idx_Messages6"))) {
           QVERIFY2(query.exec(historicalStatement(statement, version)), qPrintable(query.lastError().text()));
         }
       }
@@ -295,15 +300,15 @@ void TestDatabaseScripts::schemaMigrations() {
       const QString date_column = version >= 103 ? QSL(", date_retrieved") : QString();
       const QString date_value = version >= 103 ? QSL(", 456") : QString();
       QVERIFY2(query.exec(QSL("INSERT INTO Messages (id, feed, account_id, title, contents, date_created, "
-                              "is_read, is_important, is_deleted, is_pdeleted, score%1) "
-                              "VALUES (1, 1, 1, 'retained', 'body', 123, 1, 1, 1, 1, 25%2)")
+                              "is_read, is_important, is_deleted, is_pdeleted, score, custom_data%1) "
+                              "VALUES (1, 1, 1, 'retained', 'body', 123, 1, 1, 1, 1, 25, 'free text'%2)")
                             .arg(date_column, date_value)),
                qPrintable(query.lastError().text()));
     }
     driver.migrate(connection.database, connection.schema);
     QVERIFY(query.exec(QSL("SELECT inf_value FROM Information WHERE inf_key='schema_version'")));
     QVERIFY(query.next());
-    QCOMPARE(query.value(0).toInt(), 106);
+    QCOMPARE(query.value(0).toString(), QSL(APP_DB_SCHEMA_VERSION));
     query.finish();
     // A second call must leave the current schema and the data untouched.
     driver.migrate(connection.database, connection.schema);
@@ -315,7 +320,8 @@ void TestDatabaseScripts::schemaMigrations() {
       QCOMPARE(query.value(1).toInt(), 0);
     }
     QVERIFY(query.exec(QSL("SELECT title, contents, date_created, date_retrieved, "
-                           "is_read, is_important, is_deleted, is_pdeleted, score FROM Messages")));
+                           "is_read, is_important, is_deleted, is_pdeleted, score, "
+                           "custom_data, json_data, contents_kind FROM Messages")));
     if (version != 0) {
       QVERIFY(query.next());
       QCOMPARE(query.value(0).toString(), QSL("retained"));
@@ -326,6 +332,9 @@ void TestDatabaseScripts::schemaMigrations() {
         QCOMPARE(query.value(column).toInt(), 1);
       }
       QCOMPARE(query.value(8).toInt(), 25);
+      QCOMPARE(query.value(9).toString(), QSL("free text"));
+      QVERIFY(query.value(10).isNull());
+      QCOMPARE(query.value(11).toInt(), 0);
       QVERIFY(!query.next());
     }
     for (int index : {3, 6}) {

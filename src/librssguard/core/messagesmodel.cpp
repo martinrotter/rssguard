@@ -1127,25 +1127,33 @@ bool MessagesModel::setMessageLabelsById(const QList<Message>& msgs) {
 }
 
 void MessagesModel::updateSourceArticle(const Message& msg) {
-  QList<Message> msgs = {msg};
+  auto* feed = feedById(msg.m_feedId);
+  if (feed == nullptr) {
+    return;
+  }
 
+  Message saved;
   try {
-    DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), msgs, feedById(msg.m_feedId), true, false)
-      .throwIfFailed();
+    QList<Message> msgs{msg};
+    const auto report = DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), msgs, feed, true, false);
+    report.throwIfFailed();
+    if (report.m_all.isEmpty()) {
+      return;
+    }
+    saved = report.m_all.constFirst();
   }
   catch (const ApplicationException& ex) {
     qCriticalNN << LOGSEC_MESSAGEMODEL << "Failed to update source article:" << QUOTE_W_SPACE_DOT(ex.message());
     return;
   }
 
-  auto msg_idx = rowForMessage(msg.m_id);
-
-  if (msg_idx < 0 || msg_idx >= m_messages.size()) {
+  const int row = rowForMessage(saved.m_id);
+  if (row < 0 || row >= m_messages.size()) {
     return;
   }
 
-  m_messages[msg_idx] = msg;
-  reloadChangedLayout({indexForMessage(msg.m_id)}, true);
+  m_messages[row] = saved;
+  reloadChangedLayout({indexForMessage(saved.m_id)}, true);
 }
 
 QString MessagesModel::formatLabels(const QList<Label*>& labels) const {
@@ -1309,9 +1317,9 @@ void MessagesModel::fetchFullArticleContents(const QModelIndexList& articles) {
     msgs,
     [&](Message msg) {
       try {
-        msg.m_contents =
-          FeedReader::getFullArticle(feedById(msg.m_feedId), msg.m_url, ArticleFetchFormat::ReadableHtml);
-        updateSourceArticle(msg);
+        constexpr auto format = ArticleFetchFormat::ReadableHtml;
+        msg.setFetchedContents(FeedReader::getFullArticle(feedById(msg.m_feedId), msg.m_url, format), format);
+        QMetaObject::invokeMethod(this, [this, msg]() { updateSourceArticle(msg); }, Qt::QueuedConnection);
       }
       catch (const ApplicationException& ex) {
         qCriticalNN << LOGSEC_CORE << "Cannot fetch full article" << QUOTE_W_SPACE_DOT(ex.message());

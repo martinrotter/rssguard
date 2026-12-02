@@ -76,9 +76,18 @@ class RSSGUARD_DLLSPEC MessageCategory : public QObject {
 // Represents single message.
 class RSSGUARD_DLLSPEC Message {
   public:
+    enum class ContentsKind {
+      Original = 0,
+      Adjusted = 1,
+      FetchedHtml = 2,
+      FetchedText = 3,
+      FetchedRaw = 4
+    };
+
     explicit Message();
     Message(const Message& other);
 
+    void setFetchedContents(const QString& contents, ArticleFetchFormat format);
     void sanitize(const Feed* feed, bool fix_future_datetimes);
 
     static Message fromSqlQuery(const SqlQuery& record, const QHash<QString, Label*>& labels);
@@ -89,6 +98,7 @@ class RSSGUARD_DLLSPEC Message {
     QString m_url;
     QString m_author;
     QString m_contents;
+    ContentsKind m_contentsKind = ContentsKind::Original;
     QString m_rawContents;
 
     // This should be preferably in UTC and should be converted
