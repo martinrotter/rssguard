@@ -4963,7 +4963,7 @@ currently installed one.</source>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="256"/>
       <source>Show downloaded installer</source>
-      <translation type="unfinished">Show downloaded installer</translation>
+      <translation>显示已下载的安装程序</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="265"/>
@@ -5272,7 +5272,7 @@ You can install it now.</source>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="72"/>
       <source>Local offsets and all-day time</source>
-      <translation type="unfinished">Local offsets and all-day time</translation>
+      <translation>本地偏移和全天时间</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="73"/>
