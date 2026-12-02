@@ -5279,9 +5279,9 @@ You can install it now.</source>
       <source>Enter comma-separated offsets in minutes. For timed events, offsets count back from the event start. An offset of 0 means at the start.
 
 For all-day events, offsets count back from the all-day time on the first day, in the calendar&apos;s time zone. For example, with an all-day time of 09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00.</source>
-      <translation type="unfinished">Enter comma-separated offsets in minutes. For timed events, offsets count back from the event start. An offset of 0 means at the start.
+      <translation>请输入以逗号分隔的分钟偏移量。对于定时事件，偏移量从事件开始时间倒推。偏移量为 0 表示活动开始时间。
 
-For all-day events, offsets count back from the all-day time on the first day, in the calendar&apos;s time zone. For example, with an all-day time of 09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00.</translation>
+对于全天事件，偏移量从日历&apos;时区第一天的全天时间倒推。例如，全天时间为 09:00，偏移量 30，则 08:30 和 09:00 间没有日程提醒。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="131"/>
@@ -5405,7 +5405,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="307"/>
       <source>Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}.</source>
-      <translation type="unfinished">Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}.</translation>
+      <translation>文本占位符： {title}, {start}, {end}, {calendar}, {location}, {url}。</translation>
     </message>
   </context>
   <context>
@@ -6375,7 +6375,7 @@ Token 过期时间：%2</translation>
     <message>
       <location filename="../src/librssguard/gui/guiutilities.cpp" line="23"/>
       <source>Open article in browser</source>
-      <translation type="unfinished">Open article in browser</translation>
+      <translation>在浏览器中打开文章</translation>
     </message>
   </context>
   <context>
@@ -7381,7 +7381,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="189"/>
       <source>Edit query…</source>
-      <translation type="unfinished">Edit query…</translation>
+      <translation>编辑查询……</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="289"/>
@@ -7819,7 +7819,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/gui/messagesview.cpp" line="1379"/>
       <source>Open external tools settings…</source>
-      <translation type="unfinished">Open external tools settings…</translation>
+      <translation>打开外部工具设置……</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagesview.cpp" line="1386"/>
@@ -8952,7 +8952,7 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard/miscellaneous/commandlinecontroller.cpp" line="115"/>
       <source>Add account…</source>
-      <translation type="unfinished">Add account…</translation>
+      <translation>添加账户……</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/commandlinecontroller.cpp" line="123"/>
@@ -11344,12 +11344,12 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardcategory.cpp" line="48"/>
       <source>Open application log</source>
-      <translation type="unfinished">Open application log</translation>
+      <translation>打开程序日志</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardcategory.cpp" line="49"/>
       <source>Cannot save folder data: %1</source>
-      <translation type="unfinished">Cannot save folder data: %1</translation>
+      <translation>无法保存文件夹数据： %1</translation>
     </message>
   </context>
   <context>
@@ -11402,12 +11402,12 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="599"/>
       <source>Open application log</source>
-      <translation type="unfinished">Open application log</translation>
+      <translation>打开程序日志</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="600"/>
       <source>Cannot move feed: %1</source>
-      <translation type="unfinished">Cannot move feed: %1</translation>
+      <translation>无法移动订阅源: %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="650"/>
@@ -12712,12 +12712,12 @@ Last login on: %4</source>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="162"/>
       <source>Copy file path</source>
-      <translation type="unfinished">Copy file path</translation>
+      <translation>复制文件路径</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="169"/>
       <source>Choose another save location…</source>
-      <translation type="unfinished">Choose another save location…</translation>
+      <translation>选择另一个保存位置……</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="179"/>
@@ -13216,7 +13216,7 @@ Service: %2</source>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="195"/>
       <source>Could not verify XMPP feeds from &apos;%1&apos;</source>
-      <translation type="unfinished">Could not verify XMPP feeds from &apos;%1&apos;</translation>
+      <translation>无法验证 &apos;%1&apos; 的 XMPP 源</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="211"/>
@@ -13241,7 +13241,7 @@ Service: %2</source>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="249"/>
       <source>XMPP service discovery timed out</source>
-      <translation type="unfinished">XMPP service discovery timed out</translation>
+      <translation>XMPP 服务发现超时</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppnetwork.cpp" line="290"/>
@@ -13294,12 +13294,12 @@ Service: %2</source>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="129"/>
       <source>Cannot save article obtained via push notification because its feed does not exist. Try refreshing the feed list.</source>
-      <translation type="unfinished">Cannot save article obtained via push notification because its feed does not exist. Try refreshing the feed list.</translation>
+      <translation>无法保存通过推送通知获取的文章，因为其订阅源不存在。试着刷新订阅源列表。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="133"/>
       <source>Refresh feed list</source>
-      <translation type="unfinished">Refresh feed list</translation>
+      <translation>刷新源列表</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="204"/>
