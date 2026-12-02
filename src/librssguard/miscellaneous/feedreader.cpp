@@ -481,20 +481,21 @@ void FeedReader::executeNextAutoUpdate() {
     (m_application->mainFormWidget()->isActiveWindow() || QApplication::activeModalWidget() != nullptr) &&
     m_globalAutoUpdateOnlyUnfocused;
   auto roots = m_feedsModel->serviceRoots();
-  auto full_caches = qlinq::from(roots)
-                       .select([](ServiceRoot* root) -> CacheForServiceRoot* {
-                         auto* cache = root->toCache();
+  const auto full_caches = qlinq::from(roots)
+                             .select([](ServiceRoot* root) -> CacheForServiceRoot* {
+                               auto* cache = root->toCache();
 
-                         if (cache != nullptr) {
-                           return cache;
-                         }
-                         else {
-                           return nullptr;
-                         }
-                       })
-                       .where([](CacheForServiceRoot* cache) {
-                         return cache != nullptr && cache->hasCachedData();
-                       });
+                               if (cache != nullptr) {
+                                 return cache;
+                               }
+                               else {
+                                 return nullptr;
+                               }
+                             })
+                             .where([](CacheForServiceRoot* cache) {
+                               return cache != nullptr && cache->hasCachedData();
+                             })
+                             .toList();
 
   // Skip this round of auto-updating, but only if user disabled it when main window is active
   // and there are no caches to synchronize and no feeds forced to fetch by accounts.
@@ -517,8 +518,7 @@ void FeedReader::executeNextAutoUpdate() {
 
   // Resynchronize caches.
   if (!full_caches.isEmpty()) {
-    QList<CacheForServiceRoot*> caches = full_caches.toList();
-    synchronizeMessageData(caches);
+    synchronizeMessageData(full_caches);
   }
 
   if (m_feedFetchingPaused || disable_update_with_window) {
