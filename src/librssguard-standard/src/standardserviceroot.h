@@ -49,6 +49,8 @@ class StandardServiceRoot : public ServiceRoot {
                                                          stated_messages,
                                                        const QHash<QString, QStringList>& tagged_messages) override;
 
+    virtual std::optional<Message> modifyArticleOnOpen(Feed& feed, const Message& message) override;
+
     virtual QList<QAction*> serviceMenu();
     virtual QList<QAction*> contextMenuFeedsList(const QList<RootItem*>& selected_items, QMenu* parent_menu);
 

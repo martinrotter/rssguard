@@ -39,7 +39,7 @@ FormStandardFeedDetails::FormStandardFeedDetails(ServiceRoot* service_root,
     m_parentToSelect(parent_to_select), m_urlToProcess(url) {
   insertScrollableCustomTab(m_standardFeedDetails, tr("General"), 0);
   insertScrollableCustomTab(m_networkDetails, tr("Network"));
-  insertScrollableCustomTab(m_standardFeedExpDetails, tr("Experimental"));
+  insertScrollableCustomTab(m_standardFeedExpDetails, tr("Additional"));
   activateTab(0);
 
   m_standardFeedDetails->setNetworkDetails(m_networkDetails);
@@ -293,6 +293,15 @@ void FormStandardFeedDetails::apply() {
       std_feed->setIcon(icon.value());
     }
 
+    if (isChangeAllowed(m_standardFeedDetails->m_ui.m_mcbContentFormat)) {
+      const auto format = m_standardFeedDetails->m_ui.m_cmbContentFormat->currentData().toInt();
+      std_feed->setContentFormat(StandardFeed::ContentFormat(format));
+    }
+
+    if (isChangeAllowed(m_standardFeedDetails->m_ui.m_mcbFetchFullArticlesOnOpen)) {
+      std_feed->setFetchFullArticlesOnOpen(m_standardFeedDetails->m_ui.m_cbFetchFullArticlesOnOpen->isChecked());
+    }
+
     if (isChangeAllowed(m_standardFeedDetails->m_ui.m_mcbSource)) {
       std_feed->setSource(m_standardFeedDetails->m_ui.m_txtSource->textEdit()->toPlainText());
     }
@@ -371,12 +380,6 @@ void FormStandardFeedDetails::apply() {
       std_feed->setReportAsBrokenIfEmpty(m_standardFeedExpDetails->m_ui.m_cbReportAsBrokenIfEmpty->isChecked());
     }
 
-    if (isChangeAllowed(m_standardFeedExpDetails->m_ui.m_mcbFetchFullArticles)) {
-      std_feed->setFetchFullArticles(m_standardFeedExpDetails->m_ui.m_cbFetchFullArticles->isChecked());
-      std_feed->setFetchFullArticlesInPlainText(m_standardFeedExpDetails->m_ui.m_cbFetchFullArticlesPlainTextOnly
-                                                  ->isChecked());
-    }
-
     std_feed->setCreationDate(QDateTime::currentDateTime());
     std_feed->setLastEtag({});
 
@@ -412,6 +415,9 @@ void FormStandardFeedDetails::loadFeedData() {
     m_standardFeedDetails->m_ui.m_mcbParentCategory->addActionWidget(m_standardFeedDetails->m_ui.m_cmbParentCategory);
     m_standardFeedDetails->m_ui.m_mcbPostProcessScript
       ->addActionWidget(m_standardFeedDetails->m_ui.m_txtPostProcessScript);
+    m_standardFeedDetails->m_ui.m_mcbContentFormat->addActionWidget(m_standardFeedDetails->m_ui.m_cmbContentFormat);
+    m_standardFeedDetails->m_ui.m_mcbFetchFullArticlesOnOpen
+      ->addActionWidget(m_standardFeedDetails->m_ui.m_cbFetchFullArticlesOnOpen);
     m_standardFeedDetails->m_ui.m_mcbSourceType->addActionWidget(m_standardFeedDetails->m_ui.m_cmbSourceType);
     m_standardFeedDetails->m_ui.m_mcbSource->addActionWidget(m_standardFeedDetails->m_ui.m_txtSource);
     m_standardFeedDetails->m_ui.m_mcbTitle->addActionWidget(m_standardFeedDetails->m_ui.m_txtTitle);
@@ -428,9 +434,6 @@ void FormStandardFeedDetails::loadFeedData() {
       ->addActionWidget(m_standardFeedExpDetails->m_ui.m_cbFetchComments);
     m_standardFeedExpDetails->m_ui.m_mcbReportAsBrokenIfEmpty
       ->addActionWidget(m_standardFeedExpDetails->m_ui.m_cbReportAsBrokenIfEmpty);
-
-    m_standardFeedExpDetails->m_ui.m_mcbFetchFullArticles
-      ->addActionWidget(m_standardFeedExpDetails->m_ui.m_wdgFetchFullArticles);
 
     m_networkDetails->m_ui.m_mcbNetworkProxy->addActionWidget(m_networkDetails->m_ui.m_wdgNetworkProxy);
 
@@ -473,7 +476,6 @@ void FormStandardFeedDetails::loadFeedData() {
     m_standardFeedExpDetails->m_ui.m_cmbPublishedInsteadOfUpdated
       ->setCurrentIndex(m_standardFeedExpDetails->m_ui.m_cmbPublishedInsteadOfUpdated
                           ->findData(int(StandardFeed::ArticleDateTimeBehavior::Published)));
-    m_standardFeedExpDetails->m_ui.m_cbFetchFullArticles->setChecked(false);
   }
   else {
     m_standardFeedDetails->setExistingFeed(m_serviceRoot, std_feed);
@@ -484,9 +486,6 @@ void FormStandardFeedDetails::loadFeedData() {
     m_standardFeedExpDetails->m_ui.m_cbDontUseRawXml->setChecked(std_feed->dontUseRawXmlSaving());
     m_standardFeedExpDetails->m_ui.m_cbFetchComments->setChecked(std_feed->fetchCommentsEnabled());
     m_standardFeedExpDetails->m_ui.m_cbReportAsBrokenIfEmpty->setChecked(std_feed->reportAsBrokenIfEmpty());
-    m_standardFeedExpDetails->m_ui.m_cbFetchFullArticles->setChecked(std_feed->fetchFullArticles());
-    m_standardFeedExpDetails->m_ui.m_cbFetchFullArticlesPlainTextOnly
-      ->setChecked(std_feed->fetchFullArticlesInPlainText());
 
     m_networkDetails->setHttp2Status(std_feed->http2Status());
     m_networkDetails->m_ui.m_spinUpdateTimeout->setValue(std_feed->updateTimeout());

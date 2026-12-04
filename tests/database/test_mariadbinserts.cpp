@@ -13,6 +13,7 @@
 #include "services/abstract/labelsnode.h"
 #include "services/abstract/serviceroot.h"
 
+#include <QJsonDocument>
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QTest>
@@ -148,10 +149,13 @@ void TestMariaDbInserts::packetLimits() {
   }
   // Each UTF-8 value fits, but a 32-row packet cannot. Include one large, still-valid single row.
   auto messages = articles(QSL("packet-"), 65);
+  const QJsonObject metadata{{QSL("data"), QString(qMin(packet / 20, 60000), QL1C('j'))}};
   for (auto& message : messages) {
     message.m_contents = QString(packet / 24, QChar(0x4e00));
+    message.setJsonData(metadata);
   }
   messages[32].m_contents = QString(packet - 2048, QL1C('x'));
+  messages[32].setJsonData({});
   const int before = preparedExecutions();
   const auto saved = save(messages);
   const int executions = preparedExecutions() - before;
@@ -162,6 +166,9 @@ void TestMariaDbInserts::packetLimits() {
            messages.at(1).m_contents.toUtf8().size());
   QCOMPARE(scalar(QSL("SELECT OCTET_LENGTH(contents) FROM Messages WHERE custom_id='packet-32'")).toInt(),
            messages.at(32).m_contents.size());
+  const auto json = scalar(QSL("SELECT json_data FROM Messages WHERE custom_id='packet-1'")).toString();
+  QCOMPARE(QJsonDocument::fromJson(json.toUtf8()).object(), metadata);
+  QVERIFY(scalar(QSL("SELECT json_data IS NULL FROM Messages WHERE custom_id='packet-32'")).toBool());
 
   // Earlier groups in this 1,000-row transaction must roll back when an individual row cannot fit.
   auto too_large = articles(QSL("oversize-"), 65);

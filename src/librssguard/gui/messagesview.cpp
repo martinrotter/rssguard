@@ -28,6 +28,8 @@
 #include <QClipboard>
 #include <QFileInfo>
 #include <QHeaderView>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QKeyEvent>
 #include <QMenu>
 #include <QProcess>
@@ -438,7 +440,18 @@ void MessagesView::restoreColumnProfile(ColumnProfile profile) {
     applyDefaultColumnProfile(profile);
   }
   else {
-    restoreHeaderState(QByteArray::fromBase64(state.toLocal8Bit()));
+    auto data = QByteArray::fromBase64(state.toLocal8Bit());
+    auto saved_header = QJsonDocument::fromJson(data).object();
+    if (saved_header.value(QSL("header_count")).toInt() == MSG_MDL_CONTENTS_KIND &&
+        header()->count() == MSG_MDL_CONTENTS_KIND + 1) {
+      const auto prefix = QSL("header_%1_").arg(MSG_MDL_CONTENTS_KIND);
+      saved_header[QSL("header_count")] = header()->count();
+      saved_header[prefix + QSL("idx")] = MSG_MDL_CONTENTS_KIND;
+      saved_header[prefix + QSL("size")] = header()->defaultSectionSize();
+      saved_header[prefix + QSL("hidden")] = true;
+      data = QJsonDocument(saved_header).toJson(QJsonDocument::Compact);
+    }
+    restoreHeaderState(data);
   }
 }
 
@@ -1415,6 +1428,7 @@ void MessagesView::adjustColumns() {
     hideColumn(MSG_MDL_FEED_TITLE_INDEX);
     hideColumn(MSG_MDL_HAS_ENCLOSURES);
     hideColumn(MSG_MDL_LABELS);
+    hideColumn(MSG_MDL_CONTENTS_KIND);
   }
 }
 

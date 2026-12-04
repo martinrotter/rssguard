@@ -282,6 +282,10 @@ void ServiceRoot::start(bool freshly_activated) {
 
 void ServiceRoot::stop() {}
 
+std::optional<Message> ServiceRoot::modifyArticleOnOpen(Feed&, const Message&) {
+  return std::nullopt;
+}
+
 CustomMessagePreviewer* ServiceRoot::customMessagePreviewer() {
   return nullptr;
 }

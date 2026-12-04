@@ -28,7 +28,13 @@ class MessagesProxyModel : public FilteringProxyModel {
       ShowLastWeek = 256,
       ShowOnlyWithAttachments = 512,
       ShowOnlyWithScore = 1024,
-      ShowRead = 2048
+      ShowRead = 2048,
+      ShowOriginalContents = 4096,
+      ShowAdjustedContents = 8192,
+      ShowFetchedContents = 16384,
+      ShowFetchedHtml = 32768,
+      ShowFetchedText = 65536,
+      ShowFetchedRaw = 131072
     };
 
     explicit MessagesProxyModel(MessagesModel* source_model, QObject* parent = nullptr);

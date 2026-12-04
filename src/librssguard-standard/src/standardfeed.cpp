@@ -59,8 +59,6 @@ StandardFeed::StandardFeed(RootItem* parent_item) : Feed(parent_item) {
   m_reportAsBrokenIfEmpty = false;
   m_updateTimeout = 0;
   m_useAccountProxy = true;
-  m_fetchFullArticles = false;
-  m_fetchFullArticlesInPlainText = false;
   m_publishedInsteadOfUpdatedTime = ArticleDateTimeBehavior::Published;
 }
 
@@ -82,8 +80,8 @@ StandardFeed::StandardFeed(const StandardFeed& other) : Feed(other) {
   m_ignoreCookies = other.ignoreCookies();
   m_proxy = other.networkProxy();
   m_useAccountProxy = other.useAccountProxy();
-  m_fetchFullArticles = other.fetchFullArticles();
-  m_fetchFullArticlesInPlainText = other.fetchFullArticlesInPlainText();
+  m_contentFormat = other.contentFormat();
+  m_fetchFullArticlesOnOpen = other.fetchFullArticlesOnOpen();
   m_publishedInsteadOfUpdatedTime = other.publishedInsteadOfUpdatedTime();
   m_proxyExtraDomains = other.proxyExtraDomains();
 }
@@ -119,7 +117,7 @@ QString StandardFeed::additionalTooltip() const {
                           "Ignore cookies: %7\n"
                           "Report empty feed as broken: %8\n"
                           "Feed timeout: %9\n"
-                          "Fetch full articles: %10 (plain text only: %11)")
+                          "Content format: %10")
                          .arg(encoding(),
                               StandardFeed::typeToString(type()),
                               m_postProcessScript.isEmpty() ? QSL("-") : m_postProcessScript,
@@ -130,8 +128,7 @@ QString StandardFeed::additionalTooltip() const {
                                                  : (ignoreCookies() ? tr("yes") : tr("no")),
                               reportAsBrokenIfEmpty() ? tr("yes") : tr("no"),
                               updateTimeout() > 0 ? tr("%1 ms").arg(updateTimeout()) : tr("application default"),
-                              fetchFullArticles() ? tr("yes") : tr("no"),
-                              fetchFullArticlesInPlainText() ? tr("yes") : tr("no"));
+                              contentFormatLabel(contentFormat(), /*inline_label=*/true));
 
   return source_str + QSL("\n\n") + Feed::additionalTooltip();
 }
@@ -226,8 +223,10 @@ QVariantHash StandardFeed::withSerializedSettings(QVariantHash data) const {
   data[QSL("update_timeout")] = updateTimeout();
   data[QSL("use_account_proxy")] = useAccountProxy();
 
-  data[QSL("fetch_full_articles")] = fetchFullArticles();
-  data[QSL("fetch_full_articles_plain_text")] = fetchFullArticlesInPlainText();
+  data[QSL("content_format")] = int(contentFormat());
+  data[QSL("fetch_full_articles_on_open")] = fetchFullArticlesOnOpen();
+  data.remove(QSL("fetch_full_articles"));
+  data.remove(QSL("fetch_full_articles_plain_text"));
 
   data[QSL("published_instead_of_updated")] = int(publishedInsteadOfUpdatedTime());
 
@@ -259,8 +258,19 @@ void StandardFeed::setCustomDatabaseData(const QVariantHash& data) {
   setReportAsBrokenIfEmpty(data[QSL("report_as_broken_if_empty")].toBool());
   setUpdateTimeout(data[QSL("update_timeout")].toInt());
 
-  setFetchFullArticles(data[QSL("fetch_full_articles")].toBool());
-  setFetchFullArticlesInPlainText(data[QSL("fetch_full_articles_plain_text")].toBool());
+  auto format = ContentFormat::Original;
+  if (const auto saved_format = data.value(QSL("content_format")); saved_format.isValid()) {
+    const int value = saved_format.toInt();
+    if (value >= int(ContentFormat::Original) && value <= int(ContentFormat::PlainText)) {
+      format = ContentFormat(value);
+    }
+  }
+  else if (data.value(QSL("fetch_full_articles")).toBool()) {
+    format = data.value(QSL("fetch_full_articles_plain_text")).toBool() ? ContentFormat::PlainText
+                                                                        : ContentFormat::ReadableHtml;
+  }
+  setContentFormat(format);
+  setFetchFullArticlesOnOpen(data.value(QSL("fetch_full_articles_on_open")).toBool());
 
   setPublishedInsteadOfUpdatedTime(static_cast<ArticleDateTimeBehavior>(data[QSL("published_instead_of_updated")]
                                                                           .toInt()));
@@ -668,20 +678,54 @@ void StandardFeed::setPublishedInsteadOfUpdatedTime(ArticleDateTimeBehavior publ
   m_publishedInsteadOfUpdatedTime = published;
 }
 
-bool StandardFeed::fetchFullArticlesInPlainText() const {
-  return m_fetchFullArticlesInPlainText;
+StandardFeed::ContentFormat StandardFeed::contentFormat() const {
+  return m_contentFormat;
 }
 
-void StandardFeed::setFetchFullArticlesInPlainText(bool fetch_full_articles_in_plain_text) {
-  m_fetchFullArticlesInPlainText = fetch_full_articles_in_plain_text;
+void StandardFeed::setContentFormat(ContentFormat format) {
+  m_contentFormat = format;
 }
 
-bool StandardFeed::fetchFullArticles() const {
-  return m_fetchFullArticles;
+bool StandardFeed::fetchFullArticlesOnOpen() const {
+  return m_fetchFullArticlesOnOpen;
 }
 
-void StandardFeed::setFetchFullArticles(bool fetch_full_articles) {
-  m_fetchFullArticles = fetch_full_articles;
+void StandardFeed::setFetchFullArticlesOnOpen(bool enabled) {
+  m_fetchFullArticlesOnOpen = enabled;
+}
+
+QString StandardFeed::contentFormatLabel(ContentFormat format, bool inline_label) {
+  switch (format) {
+    case ContentFormat::ReadableHtml:
+      return inline_label ? tr("readable HTML") : tr("Readable HTML");
+
+    case ContentFormat::FullPageHtml:
+      return inline_label ? tr("full page HTML") : tr("Full page HTML");
+
+    case ContentFormat::PlainText:
+      return inline_label ? tr("plain text") : tr("Plain text");
+
+    case ContentFormat::Original:
+    default:
+      return inline_label ? tr("original") : tr("Original");
+  }
+}
+
+std::optional<ArticleFetchFormat> StandardFeed::articleFetchFormat() const {
+  switch (contentFormat()) {
+    case ContentFormat::ReadableHtml:
+      return ArticleFetchFormat::ReadableHtml;
+
+    case ContentFormat::FullPageHtml:
+      return ArticleFetchFormat::FullPageHtml;
+
+    case ContentFormat::PlainText:
+      return ArticleFetchFormat::PlainText;
+
+    case ContentFormat::Original:
+    default:
+      return std::nullopt;
+  }
 }
 
 QNetworkProxy StandardFeed::networkProxy() const {

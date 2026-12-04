@@ -78,6 +78,7 @@ class RSSGUARD_DLLSPEC WebEngineViewer : public QWebEngineView, public WebViewer
     virtual void bindToBrowser(WebBrowser* browser);
     virtual void findText(const QString& text, bool backwards);
     virtual void loadMessage(const Message& message, RootItem* root, Feed* feed);
+    virtual QString htmlForMessage(const Message& message, RootItem* root, Feed* feed) const override;
     virtual void loadUrl(const QUrl& url);
     virtual void setHtml(const QString& html, const QUrl& url = {}, RootItem* root = nullptr, Feed* feed = nullptr);
     virtual QString html() const;

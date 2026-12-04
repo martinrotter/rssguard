@@ -10,8 +10,11 @@
 
 #include <QDataStream>
 #include <QDateTime>
+#include <QJsonObject>
 #include <QSqlRecord>
 #include <QStringList>
+
+#include <optional>
 
 class QSqlDatabase;
 class Label;
@@ -90,6 +93,10 @@ class RSSGUARD_DLLSPEC Message {
     void setFetchedContents(const QString& contents, ArticleFetchFormat format);
     void sanitize(const Feed* feed, bool fix_future_datetimes);
 
+    QJsonObject jsonData() const;
+    void setJsonData(const QJsonObject& data);
+    const std::optional<QJsonObject>& jsonDataReplacement() const;
+
     static Message fromSqlQuery(const SqlQuery& record, const QHash<QString, Label*>& labels);
     static QList<Label*> decodeLabelCustomIds(const QHash<QString, Label*>& labels, const QStringList& custom_ids);
 
@@ -142,6 +149,15 @@ class RSSGUARD_DLLSPEC Message {
 
     // Notice if the article was actually inserted/updated into DB when feed was fetched.
     bool m_insertedUpdated = false;
+
+    // Tracks an explicit assignment to the article's freeform data.
+    bool m_customDataChanged = false;
+
+  private:
+    friend class DatabaseQueries;
+
+    QString m_jsonDataText;
+    std::optional<QJsonObject> m_jsonDataReplacement;
 };
 
 inline bool operator==(const Message& lhs, const Message& rhs) {

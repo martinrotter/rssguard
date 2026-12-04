@@ -115,6 +115,20 @@ void MessagesProxyModel::initializeFilters() {
 
     return msg_score > MSG_SCORE_MIN;
   };
+
+  using Kind = Message::ContentsKind;
+  const auto add_content_kind = [this](MessageListFilter filter, Kind kind) {
+    m_filters[filter] = [this, kind](int row) { return m_sourceModel->messageForRow(row).m_contentsKind == kind; };
+  };
+  add_content_kind(MessageListFilter::ShowOriginalContents, Kind::Original);
+  add_content_kind(MessageListFilter::ShowAdjustedContents, Kind::Adjusted);
+  add_content_kind(MessageListFilter::ShowFetchedHtml, Kind::FetchedHtml);
+  add_content_kind(MessageListFilter::ShowFetchedText, Kind::FetchedText);
+  add_content_kind(MessageListFilter::ShowFetchedRaw, Kind::FetchedRaw);
+  m_filters[MessageListFilter::ShowFetchedContents] = [this](int row) {
+    const auto kind = m_sourceModel->messageForRow(row).m_contentsKind;
+    return kind == Kind::FetchedHtml || kind == Kind::FetchedText || kind == Kind::FetchedRaw;
+  };
 }
 
 bool MessagesProxyModel::filterAcceptsMessage(int msg_row_index) const {

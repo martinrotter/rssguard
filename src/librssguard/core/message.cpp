@@ -2,6 +2,7 @@
 
 #include "core/message.h"
 
+#include "exceptions/applicationexception.h"
 #include "miscellaneous/application.h"
 #include "miscellaneous/textfactory.h"
 #include "network-web/webfactory.h"
@@ -114,6 +115,9 @@ Message::Message(const Message& other) {
   m_feedTitle = other.m_feedTitle;
   m_customId = other.m_customId;
   m_customData = other.m_customData;
+  m_customDataChanged = other.m_customDataChanged;
+  m_jsonDataText = other.m_jsonDataText;
+  m_jsonDataReplacement = other.m_jsonDataReplacement;
   m_created = other.m_created;
   m_retrieved = other.m_retrieved;
   m_createdFromFeed = other.m_createdFromFeed;
@@ -149,6 +153,29 @@ void Message::setFetchedContents(const QString& contents, ArticleFetchFormat for
       m_contentsKind = ContentsKind::FetchedRaw;
       break;
   }
+}
+
+QJsonObject Message::jsonData() const {
+  if (m_jsonDataReplacement.has_value()) {
+    return *m_jsonDataReplacement;
+  }
+  if (m_jsonDataText.isEmpty()) {
+    return {};
+  }
+
+  const auto document = QJsonDocument::fromJson(m_jsonDataText.toUtf8());
+  if (!document.isObject()) {
+    throw ApplicationException(QObject::tr("Article JSON data must be a valid JSON object."));
+  }
+  return document.object();
+}
+
+void Message::setJsonData(const QJsonObject& data) {
+  m_jsonDataReplacement = data;
+}
+
+const std::optional<QJsonObject>& Message::jsonDataReplacement() const {
+  return m_jsonDataReplacement;
 }
 
 void Message::sanitize(const Feed* feed, bool fix_future_datetimes) {
@@ -240,6 +267,7 @@ Message Message::fromSqlQuery(const SqlQuery& record, const QHash<QString, Label
   message.m_accountId = record.value(MSG_DB_ACCOUNT_ID_INDEX).toInt();
   message.m_customId = record.value(MSG_DB_CUSTOM_ID_INDEX).toString();
   message.m_customData = record.value(MSG_DB_CUSTOM_DATA_INDEX).toString();
+  message.m_jsonDataText = record.value(MSG_DB_JSON_DATA_INDEX).toString();
   message.m_assignedLabels =
     decodeLabelCustomIds(labels, record.value(MSG_DB_LABELS_IDS).toString().split(',', SPLIT_BEHAVIOR::SkipEmptyParts));
 
@@ -314,6 +342,7 @@ QDataStream& operator>>(QDataStream& in, Message& my_obj) {
   my_obj.m_rtlBehavior = is_rtl;
   // Processing instructions must not survive persistent state-cache loading.
   my_obj.m_overwrite = false;
+  my_obj.m_customDataChanged = false;
 
   return in;
 }

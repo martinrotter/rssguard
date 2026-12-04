@@ -81,7 +81,7 @@ CREATE TABLE Messages (
   score           REAL            NOT NULL DEFAULT 0.0 CHECK (score >= 0.0 AND score <= 100.0),
   account_id      INTEGER         NOT NULL,
   custom_id       VARCHAR(250),
-  custom_data     TEXT, /* Custom column for (serialized) custom account-specific data. */
+  custom_data     TEXT, /* Freeform article data for filters. */
   date_retrieved  BIGINT          NOT NULL DEFAULT 0 CHECK (date_retrieved >= 0),
   json_data       TEXT,
   contents_kind   INTEGER         NOT NULL DEFAULT 0,

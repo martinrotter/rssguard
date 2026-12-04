@@ -17,6 +17,7 @@
 #include <optional>
 
 #include <QDateTime>
+#include <QJsonDocument>
 #include <QSet>
 #include <QSqlDriver>
 #include <QUrl>
@@ -50,6 +51,7 @@ QStringList initMessageTableAttributes() {
                          "WHERE lim.message = Messages.id"
                          ") AS msg_labels"));
   field_names.append(QSL("Messages.contents_kind"));
+  field_names.append(QSL("Messages.json_data"));
 
   return field_names;
 }
@@ -977,12 +979,28 @@ namespace {
     query.bindValue(pos++, int(message.m_contentsKind));
     query.bindValue(pos++, enclosures);
     query.bindValue(pos++, feed_id);
-    query.bindValue(pos++, unnulifyString(message.m_customData));
     return pos;
   }
 
   constexpr int maria_insert_group = 32;
-  constexpr int insert_field_count = 16;
+  constexpr int insert_field_count = 17;
+
+  QString serializedJsonData(const Message& message) {
+    const auto& data = message.jsonDataReplacement();
+    return data && !data->isEmpty() ? QString::fromUtf8(QJsonDocument(*data).toJson(QJsonDocument::Compact))
+                                    : QString();
+  }
+
+  QVariant nullableTextSqlValue(const QString& data) {
+    if (!data.isNull()) {
+      return QVariant(data);
+    }
+#if QT_VERSION_MAJOR < 6
+    return QVariant(QVariant::String);
+#else
+    return QVariant(QMetaType::fromType<QString>());
+#endif
+  }
 
   qint64 mariaInsertPacketLimit(const QSqlDatabase& db, int count) {
     if (count < maria_insert_group || db.driverName() != QL1S(APP_DB_MYSQL_DRIVER) ||
@@ -1026,7 +1044,7 @@ namespace {
       }
 
       int prepare(const QList<Message>& messages, const QList<int>& indices, int start) {
-        m_enclosures.clear();
+        m_serializedFields.clear();
         // Allow for the command header, column list and RETURNING clause. Per field,
         // 32 bytes covers a generated variable assignment (including cleanup), or
         // the type, length, null-bit and numeric value in the binary SET packet.
@@ -1035,18 +1053,19 @@ namespace {
         for (int i = start; i < end; ++i) {
           const Message& msg = messages.at(indices.at(i));
           const QString enclosures = Enclosures::encodeEnclosuresToString(msg.m_enclosures);
+          const QString json_data = serializedJsonData(msg);
           qint64 bytes = insert_field_count * 32;
           for (const QString* field : {&msg.m_title, &msg.m_url, &msg.m_author, &msg.m_contents, &enclosures,
-                                       &msg.m_customData, &msg.m_customId}) {
+                                       &msg.m_customData, &msg.m_customId, &json_data}) {
             bytes += field->toUtf8().size();
           }
           if (bytes > remaining) {
             break;
           }
           remaining -= bytes;
-          m_enclosures.append(enclosures);
+          m_serializedFields.append({enclosures, json_data});
         }
-        const int rows = int(m_enclosures.size());
+        const int rows = int(m_serializedFields.size());
         if (rows < 2) {
           return 1; // Large individual rows and single tails use the portable statement.
         }
@@ -1076,7 +1095,8 @@ namespace {
       }
 
       SqlQuery& stagingQuery() { return m_set; }
-      const QString& enclosures(int row) const { return m_enclosures.at(row); }
+      const QString& enclosures(int row) const { return m_serializedFields.at(row).m_enclosures; }
+      const QString& jsonData(int row) const { return m_serializedFields.at(row).m_jsonData; }
 
       void collectIds(QList<int>& ids) {
         SqlQuery returned(m_db);
@@ -1106,7 +1126,11 @@ namespace {
       QString m_insert;
       qint64 m_packetLimit;
       SqlQuery m_set;
-      QStringList m_enclosures;
+      struct SerializedFields {
+          QString m_enclosures;
+          QString m_jsonData;
+      };
+      QList<SerializedFields> m_serializedFields;
       QString m_returning;
       QString m_clear;
       int m_preparedRows = 0;
@@ -1393,6 +1417,9 @@ namespace {
 
     if (!synchronized_update && !local_content_update && !date_or_body_update && !policy.m_forceUpdate &&
         !incoming.m_overwrite) {
+      if (incoming.m_customDataChanged || incoming.jsonDataReplacement()) {
+        return {MessageSaveAction::Update, MessageSaveReason::MetadataOnly, true, true};
+      }
       return {MessageSaveAction::Skip, MessageSaveReason::NoUpdateTrigger};
     }
 
@@ -1487,6 +1514,15 @@ namespace {
     return result;
   }
 
+  void overlayArticleMetadata(Message& result, const Message& incoming) {
+    if (incoming.m_customDataChanged) {
+      result.m_customData = incoming.m_customData;
+    }
+    if (const auto& data = incoming.jsonDataReplacement()) {
+      result.setJsonData(*data);
+    }
+  }
+
   Message expectedStoredUpdate(const Message& incoming, const Message& stored) {
     // Overlay precisely the writable SQL fields. In particular, an existing
     // custom ID/account ID is not replaced merely because a script assigned it.
@@ -1505,7 +1541,7 @@ namespace {
     result.m_contentsKind = incoming.m_contentsKind;
     result.m_enclosures = incoming.m_enclosures;
     result.m_feedId = incoming.m_feedId;
-    result.m_customData = incoming.m_customData;
+    overlayArticleMetadata(result, incoming);
     if (result.m_customId.isEmpty()) {
       result.m_customId = QString::number(result.m_id);
     }
@@ -1578,13 +1614,20 @@ QList<MessageSavePreview> DatabaseQueries::previewMessageUpdates(DatabaseFactory
         result.m_decision = {MessageSaveAction::Skip, MessageSaveReason::PermanentlyDeleted};
       }
 
-      if (result.m_decision.m_action == MessageSaveAction::Update) {
+      if (result.m_decision.m_reason == MessageSaveReason::MetadataOnly) {
+        result.m_expectedStored = snapshots.value(result.m_id);
+        overlayArticleMetadata(result.m_expectedStored, incoming);
+      }
+      else if (result.m_decision.m_action == MessageSaveAction::Update) {
         result.m_expectedStored =
           expectedStoredUpdate(prepareMessageForUpdate(incoming, stored.value(), result.m_decision),
                                snapshots.value(result.m_id));
       }
       else if (result.m_decision.m_action == MessageSaveAction::Insert) {
         result.m_expectedStored = incoming;
+        if (!incoming.jsonDataReplacement()) {
+          result.m_expectedStored.setJsonData({});
+        }
         // The generated database ID is unknown until insertion succeeds.
         result.m_expectedStored.m_id = 0;
         result.m_expectedStored.m_isPdeleted = false;
@@ -1679,7 +1722,19 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
     receipt.m_id = saved.m_id;
     receipt.m_outcome = outcome;
     saved.m_insertedUpdated = true;
-    messages[index].m_insertedUpdated = true;
+    auto& incoming = messages[index];
+    incoming.m_insertedUpdated = true;
+    if (saved.m_jsonDataReplacement) {
+      const QString text = serializedJsonData(saved);
+      saved.m_jsonDataText = text;
+      incoming.m_jsonDataText = text;
+      saved.m_jsonDataReplacement.reset();
+      incoming.m_jsonDataReplacement.reset();
+    }
+    saved.m_customDataChanged = incoming.m_customDataChanged = false;
+    if (receipt.m_decision.m_reason == MessageSaveReason::MetadataOnly) {
+      return;
+    }
     report.m_all.append(saved);
     if (!saved.m_isRead && !saved.m_isDeleted) {
       report.m_unread.append(saved);
@@ -1734,19 +1789,39 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
 
     if (!updates.isEmpty()) {
       db_factory->worker()->write([&](const QSqlDatabase& db) {
+        const QString metadata_fields = QSL("custom_data = COALESCE(?, custom_data), "
+                                            "json_data = CASE WHEN ? THEN ? ELSE json_data END "
+                                            "WHERE id = ? AND is_pdeleted = 0;");
         SqlQuery query_update(db);
         query_update.prepare(QSL("UPDATE Messages "
                                  "SET title = ?, is_read = ?, is_important = ?, is_deleted = ?, url = ?, "
                                  "author = ?, score = ?, date_created = ?, date_retrieved = ?, contents = ?, "
-                                 "contents_kind = ?, enclosures = ?, feed = ?, custom_data = ? "
-                                 "WHERE id = ? AND is_pdeleted = 0;"));
-        const auto write_update = [&](const Message& message) -> std::optional<MessageSaveReason> {
-          const int id_pos = bindArticleFields(query_update, 0, message, message.m_feedId,
-                                               Enclosures::encodeEnclosuresToString(message.m_enclosures));
-          query_update.bindValue(id_pos, message.m_id);
-          query_update.exec();
-          const bool check_match = query_update.numRowsAffected() == 0;
-          query_update.finish();
+                                 "contents_kind = ?, enclosures = ?, feed = ?, ") + metadata_fields);
+        std::optional<SqlQuery> query_metadata;
+        const auto write_update = [&](const QPair<int, Message>& update) -> std::optional<MessageSaveReason> {
+          const Message& message = update.second;
+          const bool metadata_only =
+            report.m_results.at(update.first).m_decision.m_reason == MessageSaveReason::MetadataOnly;
+          if (metadata_only && !query_metadata) {
+            query_metadata.emplace(db);
+            if (!query_metadata->prepare(QSL("UPDATE Messages SET ") + metadata_fields)) {
+              THROW_EX(SqlException, query_metadata->lastError());
+            }
+          }
+          SqlQuery& query = metadata_only ? *query_metadata : query_update;
+          int pos = 0;
+          if (!metadata_only) {
+            pos = bindArticleFields(query, pos, message, message.m_feedId,
+                                    Enclosures::encodeEnclosuresToString(message.m_enclosures));
+          }
+          const QString custom_data = message.m_customDataChanged ? unnulifyString(message.m_customData) : QString();
+          query.bindValue(pos++, nullableTextSqlValue(custom_data));
+          query.bindValue(pos++, int(message.jsonDataReplacement().has_value()));
+          query.bindValue(pos++, nullableTextSqlValue(serializedJsonData(message)));
+          query.bindValue(pos, message.m_id);
+          query.exec();
+          const bool check_match = query.numRowsAffected() == 0;
+          query.finish();
           if (check_match) {
             // Some drivers also report zero affected rows for a successful no-op update.
             SqlQuery current(db);
@@ -1780,7 +1855,7 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
           const int end = std::min(start + batch_size, int(updates.size()));
           if (end == start + 1) {
             active_input = updates.at(start).first;
-            confirm_update(start, write_update(updates.at(start).second));
+            confirm_update(start, write_update(updates.at(start)));
             active_input = -1;
             continue;
           }
@@ -1791,7 +1866,7 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
             for (int i = start; i < end; ++i) {
               active_input = updates.at(i).first;
               unconfirmed_batch.append(active_input);
-              outcomes.append(write_update(updates.at(i).second));
+              outcomes.append(write_update(updates.at(i)));
             }
           }
           catch (const SqlException&) {
@@ -1799,12 +1874,15 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
             // rollback. Never replay the failed statement or an uncertain commit.
             const int failed_input = active_input;
             query_update.finish();
+            if (query_metadata) {
+              query_metadata->finish();
+            }
             if (transaction.rollback()) {
               unconfirmed_batch.clear();
               for (int i = 0; i < outcomes.size(); ++i) {
                 const auto& update = updates.at(start + i);
                 active_input = update.first;
-                confirm_update(start + i, write_update(update.second));
+                confirm_update(start + i, write_update(update));
               }
               active_input = failed_input;
             }
@@ -1825,7 +1903,7 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
         const QString insert = QSL("INSERT INTO Messages "
                                    "(title, is_read, is_important, is_deleted, url, author, score, date_created, "
                                    "date_retrieved, contents, contents_kind, enclosures, feed, custom_data, "
-                                   "custom_id, account_id) VALUES ");
+                                   "custom_id, account_id, json_data) VALUES ");
         std::optional<MariaInsertGroups> groups;
         if (const qint64 limit = mariaInsertPacketLimit(db, int(inserts.size())); limit > 0) {
           groups.emplace(db, insert, limit);
@@ -1858,8 +1936,11 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
               pos = bindArticleFields(query, pos, message, feed_id,
                                       rows > 1 ? groups->enclosures(row)
                                                : Enclosures::encodeEnclosuresToString(message.m_enclosures));
+              query.bindValue(pos++, unnulifyString(message.m_customData));
               query.bindValue(pos++, unnulifyString(message.m_customId));
               query.bindValue(pos++, account_id);
+              const QString json_data = rows > 1 ? groups->jsonData(row) : serializedJsonData(message);
+              query.bindValue(pos++, nullableTextSqlValue(json_data));
             }
             query.exec();
             if (rows == 1) {

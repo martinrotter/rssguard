@@ -116,6 +116,7 @@ class TestFilterMatchMode : public QObject {
     void foldersAndSelectedFeedRemainVisible();
     void editingFeedRefreshesEveryArticleFeedTitle();
     void articlesRefreshWhenOnlyModeChanges();
+    void articlesFilterByContentKind();
     void textSearchIntersectsWithBothModes();
     void selectedArticleRetainsItsException();
     void modeControlsAreSeparateFromCriteria_data();
@@ -177,11 +178,14 @@ void TestFilterMatchMode::initTestCase() {
     }
   });
   QList<Message> articles;
+  using Kind = Message::ContentsKind;
+  constexpr Kind kinds[] = {Kind::Original, Kind::Adjusted, Kind::FetchedText, Kind::FetchedRaw};
   for (int i = 0; i < 4; ++i) {
     Message article;
     article.m_title = QStringList{QSL("Both"), QSL("Unread"), QSL("Important"), QSL("Neither")}.at(i);
     article.m_customId = article.m_title;
     article.m_contents = QSL("Filter mode article");
+    article.m_contentsKind = kinds[i];
     article.m_accountId = m_account->accountId();
     article.m_feedId = m_enabledUnread->id();
     article.m_isRead = i >= 2;
@@ -651,6 +655,31 @@ void TestFilterMatchMode::articlesRefreshWhenOnlyModeChanges() {
   QVERIFY(articleTitles().isEmpty());
   trigger(toolbar, QSL("filter_match_any"));
   QCOMPARE(articleTitles().size(), 4);
+}
+
+void TestFilterMatchMode::articlesFilterByContentKind() {
+  selectArticles();
+  auto* toolbar = viewer()->messagesToolBar();
+
+  trigger(toolbar, QSL("articlelist_contents_original"));
+  QCOMPARE(articleTitles(), (QSet<QString>{QSL("Both")}));
+  clearArticleSelection();
+  trigger(toolbar, QSL("articlelist_contents_adjusted"));
+  QCOMPARE(articleTitles(), (QSet<QString>{QSL("Both"), QSL("Unread")}));
+  clearArticleSelection();
+  trigger(toolbar, QSL("filter_match_all"));
+  QVERIFY(articleTitles().isEmpty());
+
+  trigger(toolbar, QSL("articlelist_no_filtering"));
+  clearArticleSelection();
+  trigger(toolbar, QSL("articlelist_contents_fetched"));
+  QCOMPARE(articleTitles(), (QSet<QString>{QSL("Important"), QSL("Neither")}));
+  clearArticleSelection();
+  trigger(toolbar, QSL("articlelist_show_important"));
+  QCOMPARE(articleTitles(), (QSet<QString>{QSL("Important")}));
+  clearArticleSelection();
+  static_cast<BaseBar*>(toolbar)->loadSavedActions();
+  QCOMPARE(articleTitles(), (QSet<QString>{QSL("Important")}));
 }
 
 void TestFilterMatchMode::textSearchIntersectsWithBothModes() {

@@ -11,6 +11,7 @@
 #include "services/abstract/rootitem.h"
 
 #include <functional>
+#include <optional>
 #include <variant>
 
 #include <QFuture>
@@ -143,6 +144,10 @@ class RSSGUARD_DLLSPEC ServiceRoot : public RootItem {
                                                        const QHash<ServiceRoot::BagOfMessages, QStringList>&
                                                          stated_messages,
                                                        const QHash<QString, QStringList>& tagged_messages);
+
+    // Services may return a modified copy of the same article when it is opened.
+    // Return std::nullopt to keep the article as it is.
+    virtual std::optional<Message> modifyArticleOnOpen(Feed& feed, const Message& message);
 
     // Returns special widget to display articles of this account type.
     // Caller does NOT free returned previewer after usage from memory,

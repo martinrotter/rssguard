@@ -26,6 +26,8 @@
 #include <memory>
 
 #include <QAction>
+#include <QCheckBox>
+#include <QComboBox>
 #include <QContextMenuEvent>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -143,6 +145,9 @@ void TestFeedCloning::initTestCase() {
                                         {QSL("ignore_cookies"), true},
                                         {QSL("use_account_proxy"), true},
                                         {QSL("update_timeout"), 4500},
+                                        {QSL("fetch_full_articles"), id == 12},
+                                        {QSL("fetch_full_articles_plain_text"), true},
+                                        {QSL("fetch_full_articles_on_open"), id == 12},
                                         {QSL("http_headers"), QVariantHash{{QSL("X-Clone-Test"), QSL("copied")}}},
                                         {QSL("mediawiki"), QVariantHash{{QSL("backfill"), QSL("old cursor")}}}});
       query.exec(QSL("INSERT INTO Messages (feed, title, date_created, account_id, custom_id) "
@@ -354,7 +359,17 @@ void TestFeedCloning::cloneAndEdit() {
     QVERIFY(title->text() != original_title);
     QCOMPARE(source->textEdit()->toPlainText(), m_rssPath);
 
+    auto* content_format = dialog->findChild<QComboBox*>(QSL("m_cmbContentFormat"));
+    QVERIFY(content_format != nullptr);
+    QCOMPARE(content_format->count(), 4);
+    QCOMPARE(content_format->currentData().toInt(), save_edits ? 3 : 0); // Plain text or Original.
+    auto* fetch_on_open = dialog->findChild<QCheckBox*>(QSL("m_cbFetchFullArticlesOnOpen"));
+    QVERIFY(fetch_on_open != nullptr);
+    QCOMPARE(fetch_on_open->isChecked(), save_edits);
+
     if (save_edits) {
+      fetch_on_open->setChecked(false);
+      content_format->setCurrentIndex(content_format->findData(2)); // Full page HTML.
       title->setText(QSL("Edited copy"));
       source->textEdit()->setPlainText(m_editedRssPath);
       auto* buttons = dialog->findChild<QDialogButtonBox*>();
@@ -398,6 +413,10 @@ void TestFeedCloning::cloneAndEdit() {
                          QSL("ignore_cookies"), QSL("use_account_proxy"), QSL("update_timeout")}) {
     QCOMPARE(settings.value(key), original_settings.value(key));
   }
+  QCOMPARE(settings.value(QSL("content_format")).toInt(), save_edits ? 2 : 0);
+  QCOMPARE(settings.value(QSL("fetch_full_articles_on_open")).toBool(), false);
+  QVERIFY(!settings.contains(QSL("fetch_full_articles")));
+  QVERIFY(!settings.contains(QSL("fetch_full_articles_plain_text")));
   QVERIFY(original_settings.contains(QSL("mediawiki")));
   QVERIFY(!settings.contains(QSL("mediawiki")));
 

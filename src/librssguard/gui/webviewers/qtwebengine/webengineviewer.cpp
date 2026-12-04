@@ -129,6 +129,14 @@ void WebEngineViewer::loadMessage(const Message& message, RootItem* root, Feed* 
   setVerticalScrollBarPosition(0.0);
 }
 
+QString WebEngineViewer::htmlForMessage(const Message& message, RootItem* root, Feed* feed) const {
+  if (message.m_contentsKind == Message::ContentsKind::FetchedRaw) {
+    return message.m_contents;
+  }
+
+  return WebViewer::htmlForMessage(message, root, feed);
+}
+
 void WebEngineViewer::loadUrl(const QUrl& url) {
   m_hasImageSizeLimits = false;
   if (url.isValid()) {

@@ -342,6 +342,25 @@ void MessagesToolBar::initializeHighlighter() {
                   QVariant::fromValue(MessagesProxyModel::MessageListFilter::ShowOnlyWithScore),
                   QSL("articlelist_show_with_score"));
 
+  using ListFilter = MessagesProxyModel::MessageListFilter;
+  using Kind = Message::ContentsKind;
+  const auto content_icon = qApp->icons()->fromTheme(QSL("document-preview"), QSL("document-open"));
+  const auto add_content_filter = [&](ListFilter filter, const QString& label, const QString& name) {
+    addActionToMenu(m_menuMessageFilter, content_icon, tr("Content kind: %1").arg(label), al,
+                    QVariant::fromValue(filter), name);
+  };
+  add_content_filter(ListFilter::ShowOriginalContents, MessagesModel::contentsKindLabel(Kind::Original),
+                     QSL("articlelist_contents_original"));
+  add_content_filter(ListFilter::ShowAdjustedContents, MessagesModel::contentsKindLabel(Kind::Adjusted),
+                     QSL("articlelist_contents_adjusted"));
+  add_content_filter(ListFilter::ShowFetchedContents, tr("Fetched (any format)"), QSL("articlelist_contents_fetched"));
+  add_content_filter(ListFilter::ShowFetchedHtml, MessagesModel::contentsKindLabel(Kind::FetchedHtml),
+                     QSL("articlelist_contents_html"));
+  add_content_filter(ListFilter::ShowFetchedText, MessagesModel::contentsKindLabel(Kind::FetchedText),
+                     QSL("articlelist_contents_text"));
+  add_content_filter(ListFilter::ShowFetchedRaw, MessagesModel::contentsKindLabel(Kind::FetchedRaw),
+                     QSL("articlelist_contents_raw"));
+
   m_filterActions = m_menuMessageFilter->actions();
   m_actionNoFiltering = m_filterActions.constFirst();
   m_filterMatchModes =

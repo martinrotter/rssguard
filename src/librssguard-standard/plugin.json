@@ -1,5 +1,5 @@
 {
-  "rssguardPluginApiVersion": 4,
+  "rssguardPluginApiVersion": 5,
   "name": "Standard RSS/ATOM/JSON",
   "author": "Martin Rotter",
   "website": "https://github.com/martinrotter/rssguard"

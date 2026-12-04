@@ -126,6 +126,39 @@
     <widget class="LineEditWithStatus" name="m_txtDescription" native="true"/>
    </item>
    <item row="4" column="0">
+    <layout class="QHBoxLayout" name="m_hlContentFormat">
+     <item>
+      <widget class="MultiFeedEditCheckBox" name="m_mcbContentFormat"/>
+     </item>
+     <item>
+      <widget class="QLabel" name="m_lblContentFormat">
+       <property name="text">
+        <string>Content format</string>
+       </property>
+       <property name="buddy">
+        <cstring>m_cmbContentFormat</cstring>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item row="4" column="1">
+    <widget class="QComboBox" name="m_cmbContentFormat"/>
+   </item>
+   <item row="5" column="0" colspan="2">
+    <widget class="HelpSpoiler" name="m_helpContentFormat" native="true"/>
+   </item>
+   <item row="6" column="0">
+    <widget class="MultiFeedEditCheckBox" name="m_mcbFetchFullArticlesOnOpen"/>
+   </item>
+   <item row="6" column="1">
+    <widget class="QCheckBox" name="m_cbFetchFullArticlesOnOpen">
+     <property name="text">
+      <string>Fetch full articles only when opened</string>
+     </property>
+    </widget>
+   </item>
+   <item row="7" column="0">
     <layout class="QHBoxLayout" name="horizontalLayout_7">
      <item>
       <widget class="MultiFeedEditCheckBox" name="m_mcbSourceType"/>
@@ -142,13 +175,13 @@
      </item>
     </layout>
    </item>
-   <item row="4" column="1">
+   <item row="7" column="1">
     <widget class="QComboBox" name="m_cmbSourceType"/>
    </item>
-   <item row="5" column="0">
+   <item row="8" column="0">
     <widget class="MultiFeedEditCheckBox" name="m_mcbSource"/>
    </item>
-   <item row="5" column="1">
+   <item row="8" column="1">
     <widget class="TextEditWithStatus" name="m_txtSource" native="true">
      <property name="minimumSize">
       <size>
@@ -164,7 +197,7 @@
      </property>
     </widget>
    </item>
-   <item row="6" column="0" colspan="2">
+   <item row="9" column="0" colspan="2">
     <layout class="QHBoxLayout" name="horizontalLayout_8">
      <item>
       <widget class="MultiFeedEditCheckBox" name="m_mcbPostProcessScript"/>
@@ -181,7 +214,7 @@
      </item>
     </layout>
    </item>
-   <item row="7" column="0" colspan="2">
+   <item row="10" column="0" colspan="2">
     <widget class="TextEditWithStatus" name="m_txtPostProcessScript" native="true">
      <property name="minimumSize">
       <size>
@@ -197,10 +230,10 @@
      </property>
     </widget>
    </item>
-   <item row="8" column="0" colspan="2">
+   <item row="11" column="0" colspan="2">
     <widget class="HelpSpoiler" name="m_lblScriptInfo" native="true"/>
    </item>
-   <item row="9" column="1">
+   <item row="12" column="1">
     <widget class="TextEditWithStatus" name="m_lblFetchMetadata" native="true">
      <property name="sizePolicy">
       <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
@@ -213,7 +246,7 @@
      </property>
     </widget>
    </item>
-   <item row="10" column="0">
+   <item row="13" column="0">
     <layout class="QHBoxLayout" name="horizontalLayout_10">
      <item>
       <widget class="MultiFeedEditCheckBox" name="m_mcbIcon"/>
@@ -230,7 +263,7 @@
      </item>
     </layout>
    </item>
-   <item row="10" column="1">
+   <item row="13" column="1">
     <widget class="ColorIconToolButton" name="m_btnIcon">
      <property name="sizePolicy">
       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -258,7 +291,7 @@
      </property>
     </widget>
    </item>
-   <item row="11" column="0" colspan="2">
+   <item row="14" column="0" colspan="2">
     <spacer name="verticalSpacer_2">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
@@ -271,7 +304,7 @@
      </property>
     </spacer>
    </item>
-   <item row="9" column="0">
+   <item row="12" column="0">
     <widget class="QPushButton" name="m_btnFetchMetadata">
      <property name="text">
       <string>Fetch metadata</string>

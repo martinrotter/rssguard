@@ -14,6 +14,7 @@ class CalendarEvent {
                                   const QJsonObject& resource,
                                   const QByteArray& calendar_zone = QByteArray("UTC"));
     static CalendarEvent fromMessage(const Message& message, const QByteArray& calendar_zone = QByteArray("UTC"));
+    static CalendarEvent fromMetadata(const QJsonObject& metadata, const QByteArray& calendar_zone);
 
     bool isValid() const;
     bool isCancelled() const;

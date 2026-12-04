@@ -18,6 +18,7 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QJsonDocument>
 #include <QLoggingCategory>
 #include <QMetaProperty>
 #include <QSettings>
@@ -65,6 +66,10 @@ class TestFiltering : public QObject {
     void filterActionRequiresAnExactNumber_data();
     void filterActionRequiresAnExactNumber();
     void ordinaryWritesDoNotRequestOverwrite();
+    void writesArticleCustomData();
+    void readsArticleJsonAsScriptObject();
+    void writesArticleJsonAsScriptObject();
+    void rejectsInvalidArticleJsonAssignments();
     void changingFetchedBodyOrUrlMarksItAdjusted();
     void overwriteSurvivesChainAndCanBeCancelled();
     void detachedLookupCannotOverwriteIncomingArticle();
@@ -210,6 +215,125 @@ void TestFiltering::ordinaryWritesDoNotRequestOverwrite() {
   const int property = FilterMessage::staticMetaObject.indexOfProperty("overwrite");
   QVERIFY(property >= 0);
   QVERIFY(FilterMessage::staticMetaObject.property(property).isWritable());
+}
+
+void TestFiltering::writesArticleCustomData() {
+  const QString custom_id = QSL("filter-custom-data");
+  const QJsonObject service_data{{QSL("service"), true}};
+  QList<Message> batch{message(custom_id)};
+  batch.first().setJsonData(service_data);
+  DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false).throwIfFailed();
+  const int id = batch.first().m_id;
+  QVERIFY(id > 0);
+  batch.first() = storedMessage(id);
+
+  auto filtering = system(FilteringSystem::FiteringUseCase::ExistingArticles);
+  filtering->setMessage(&batch.first());
+  MessageFilter write, read, clear;
+  const QString note = QSL("  Filter note\nSecond line  ");
+  setScript(write, QSL("msg.customData = '  Filter note\\nSecond line  '"));
+  QCOMPARE(filtering->filterMessage(write), FilterMessage::FilteringAction::Accept);
+  QCOMPARE(batch.first().m_customData, note);
+  auto report = DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false);
+  report.throwIfFailed();
+  QCOMPARE(report.count(MessageWriteOutcome::Updated), 1);
+  QCOMPARE(storedMessage(id).m_customData, note);
+  QCOMPARE(storedMessage(id).jsonData(), service_data);
+
+  batch = {message(custom_id)};
+  batch.first().m_title = QSL("Updated title");
+  report = DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false);
+  report.throwIfFailed();
+  QCOMPARE(report.count(MessageWriteOutcome::Updated), 1);
+  batch.first() = storedMessage(id);
+  QCOMPARE(batch.first().m_customData, note);
+
+  filtering->setMessage(&batch.first());
+  setScript(read, QSL("if (msg.customData !== '  Filter note\\nSecond line  ') throw new Error('Expected the saved note')"));
+  QCOMPARE(filtering->filterMessage(read), FilterMessage::FilteringAction::Accept);
+  setScript(clear, QSL("msg.customData = ''"));
+  QCOMPARE(filtering->filterMessage(clear), FilterMessage::FilteringAction::Accept);
+  DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false).throwIfFailed();
+  QVERIFY(storedMessage(id).m_customData.isEmpty());
+  QCOMPARE(storedMessage(id).jsonData(), service_data);
+}
+
+void TestFiltering::readsArticleJsonAsScriptObject() {
+  Message incoming = message(QSL("filter-json"));
+  auto filtering = system(FilteringSystem::FiteringUseCase::ExistingArticles);
+  filtering->setMessage(&incoming);
+  MessageFilter empty, read, invalid;
+  setScript(empty, QSL("if (Object.keys(msg.jsonData).length !== 0) throw new Error('Expected empty JSON')"));
+  QCOMPARE(filtering->filterMessage(empty), FilterMessage::FilteringAction::Accept);
+
+  const auto metadata = QJsonDocument::fromJson(R"({"event":{"values":[null,true,42,"label"]}})").object();
+  QList<Message> batch{incoming};
+  batch.first().setJsonData(metadata);
+  DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false).throwIfFailed();
+  incoming = storedMessage(batch.first().m_id);
+  QVERIFY(incoming.m_id > 0);
+  setScript(read,
+            QSL("const values = msg.jsonData.event.values;"
+                "if (!Array.isArray(values) || values[0] !== null || values[1] !== true ||"
+                "    values[2] !== 42 || values[3] !== 'label') throw new Error('Wrong JSON values');"
+                "values[1] = false;"
+                "if (msg.jsonData.event.values[1] !== true) throw new Error('Expected a new snapshot')"));
+  QCOMPARE(filtering->filterMessage(read), FilterMessage::FilteringAction::Accept);
+  QCOMPARE(incoming.jsonData(), metadata);
+
+  m_database.worker()->write([id = incoming.m_id](const QSqlDatabase& db) {
+    SqlQuery query(db);
+    query.exec(QSL("UPDATE Messages SET json_data = '[' WHERE id = %1;").arg(id));
+  });
+  incoming = storedMessage(incoming.m_id);
+  setScript(invalid, QSL("void msg.jsonData"));
+  QVERIFY_EXCEPTION_THROWN(filtering->filterMessage(invalid), FilteringException);
+}
+
+void TestFiltering::writesArticleJsonAsScriptObject() {
+  QList<Message> batch{message(QSL("filter-json-setter"))};
+  batch.first().setJsonData({{QSL("old"), true}});
+  DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false).throwIfFailed();
+  const int id = batch.first().m_id;
+  QVERIFY(id > 0);
+  batch.first() = storedMessage(id);
+
+  auto filtering = system(FilteringSystem::FiteringUseCase::ExistingArticles);
+  filtering->setMessage(&batch.first());
+  MessageFilter replace, clear;
+  setScript(replace, QSL("msg.jsonData = { event: { values: [null, true, 42] } }"));
+  QCOMPARE(filtering->filterMessage(replace), FilterMessage::FilteringAction::Accept);
+  const auto expected = QJsonDocument::fromJson(R"({"event":{"values":[null,true,42]}})").object();
+  QCOMPARE(batch.first().jsonData(), expected);
+
+  auto report = DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false);
+  report.throwIfFailed();
+  QCOMPARE(report.count(MessageWriteOutcome::Updated), 1);
+  QCOMPARE(storedMessage(id).jsonData(), expected);
+
+  filtering->setMessage(&batch.first());
+  setScript(clear, QSL("msg.jsonData = {}"));
+  QCOMPARE(filtering->filterMessage(clear), FilterMessage::FilteringAction::Accept);
+  report = DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false);
+  report.throwIfFailed();
+  QCOMPARE(report.count(MessageWriteOutcome::Updated), 1);
+  QVERIFY(storedMessage(id).jsonData().isEmpty());
+}
+
+void TestFiltering::rejectsInvalidArticleJsonAssignments() {
+  Message incoming = message(QSL("invalid-filter-json-setter"));
+  const QJsonObject original{{QSL("old"), true}};
+  incoming.setJsonData(original);
+  auto filtering = system();
+  filtering->setMessage(&incoming);
+  MessageFilter array, text, cyclic;
+  setScript(array, QSL("msg.jsonData = [1]"));
+  setScript(text, QSL("msg.jsonData = '{\"old\": false}'"));
+  setScript(cyclic, QSL("const data = {}; data.self = data; msg.jsonData = data"));
+  for (const auto* filter : {&array, &text, &cyclic}) {
+    QVERIFY_EXCEPTION_THROWN(filtering->filterMessage(*filter), FilteringException);
+    QCOMPARE(incoming.jsonData(), original);
+  }
 }
 
 void TestFiltering::changingFetchedBodyOrUrlMarksItAdjusted() {

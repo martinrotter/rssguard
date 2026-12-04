@@ -1,6 +1,6 @@
 Article Extractor
 =================
-RSS Guard ships a standalone helper named `rssguard-article-extractor`. It is used internally by the `Fetch full articles` feature and by the article-filtering function `msg.fetchFullContents(...)`, but advanced users can also call it directly from scripts or other tools.
+RSS Guard ships a standalone helper named `rssguard-article-extractor`. RSS Guard uses it to fetch full articles for Standard feeds, the article previewer and the article-filtering function `msg.fetchFullContents(...)`. You can also call it directly from scripts or other tools.
 
 The extractor takes a web page, finds the main readable article content, and writes that cleaned-up article to standard output. It can either download the page from a URL or process HTML that you already have.
 

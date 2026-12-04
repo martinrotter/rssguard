@@ -43,6 +43,19 @@ StandardFeedDetails::StandardFeedDetails(QWidget* parent) : QWidget(parent) {
   m_ui.m_txtPostProcessScript->textEdit()->setToolTip(tr("You can enter full command including interpreter here."));
   m_ui.m_lblFetchMetadata->textEdit()->setReadOnly(true);
 
+  using ContentFormat = StandardFeed::ContentFormat;
+  for (auto format : {ContentFormat::Original, ContentFormat::ReadableHtml, ContentFormat::FullPageHtml,
+                      ContentFormat::PlainText}) {
+    m_ui.m_cmbContentFormat->addItem(StandardFeed::contentFormatLabel(format), int(format));
+  }
+
+  m_ui.m_helpContentFormat
+    ->setHelpText(tr("Fetching and storage"),
+                  tr("Original uses the content supplied by the feed. The other formats download linked pages during "
+                     "refresh or when you open an article, depending on the checkbox below. Downloads can take time, "
+                     "and Full page HTML can use more database space."),
+                  false);
+
   // Add source types.
   m_ui.m_cmbSourceType->addItem(StandardFeed::sourceTypeToString(StandardFeed::SourceType::Url),
                                 QVariant::fromValue(StandardFeed::SourceType::Url));
@@ -115,7 +128,9 @@ StandardFeedDetails::StandardFeedDetails(QWidget* parent) : QWidget(parent) {
   setTabOrder(m_ui.m_cmbType, m_ui.m_cmbEncoding);
   setTabOrder(m_ui.m_cmbEncoding, m_ui.m_txtTitle->lineEdit());
   setTabOrder(m_ui.m_txtTitle->lineEdit(), m_ui.m_txtDescription->lineEdit());
-  setTabOrder(m_ui.m_txtDescription->lineEdit(), m_ui.m_cmbSourceType);
+  setTabOrder(m_ui.m_txtDescription->lineEdit(), m_ui.m_cmbContentFormat);
+  setTabOrder(m_ui.m_cmbContentFormat, m_ui.m_cbFetchFullArticlesOnOpen);
+  setTabOrder(m_ui.m_cbFetchFullArticlesOnOpen, m_ui.m_cmbSourceType);
   setTabOrder(m_ui.m_cmbSourceType, m_ui.m_txtSource->textEdit());
   setTabOrder(m_ui.m_txtSource->textEdit(), m_ui.m_txtPostProcessScript->textEdit());
   setTabOrder(m_ui.m_txtPostProcessScript->textEdit(), m_ui.m_btnFetchMetadata);
@@ -328,6 +343,8 @@ void StandardFeedDetails::setExistingFeed(ServiceRoot* account, StandardFeed* fe
                              : m_networkDetails->m_ui.m_wdgNetworkProxy->proxy());
   m_ui.m_btnIcon->setAdditionalIcons(account->getSubTreeIcons());
 
+  m_ui.m_cmbContentFormat->setCurrentIndex(m_ui.m_cmbContentFormat->findData(int(feed->contentFormat())));
+  m_ui.m_cbFetchFullArticlesOnOpen->setChecked(feed->fetchFullArticlesOnOpen());
   m_ui.m_cmbSourceType->setCurrentIndex(m_ui.m_cmbSourceType->findData(QVariant::fromValue(feed->sourceType())));
   m_ui.m_cmbParentCategory->setCurrentIndex(m_ui.m_cmbParentCategory->findData(QVariant::fromValue(feed->parent())));
   m_ui.m_txtTitle->lineEdit()->setText(feed->title());

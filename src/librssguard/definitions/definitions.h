@@ -6,7 +6,7 @@
 #include <QDebug>
 #include <QtGlobal>
 
-#define RSSGUARD_PLUGIN_API_VERSION 4
+#define RSSGUARD_PLUGIN_API_VERSION 5
 
 #if QT_VERSION < 0x060700 // Qt < 6.7.0
 #define STATE_CHANGED stateChanged
@@ -276,6 +276,7 @@
 #define MSG_MDL_FEED_TITLE_INDEX  16
 #define MSG_MDL_HAS_ENCLOSURES    17
 #define MSG_MDL_LABELS            18
+#define MSG_MDL_CONTENTS_KIND     19
 
 // Indexes of columns as they are DEFINED IN THE TABLE for MESSAGES.
 #define MSG_DB_ID_INDEX          0
@@ -297,6 +298,7 @@
 #define MSG_DB_CUSTOM_DATA_INDEX 16
 #define MSG_DB_LABELS_IDS        17
 #define MSG_DB_CONTENTS_KIND_INDEX 18
+#define MSG_DB_JSON_DATA_INDEX     19
 
 // Indexes of columns as they are DEFINED IN THE TABLE for CATEGORIES.
 #define CAT_DB_ID_INDEX          0

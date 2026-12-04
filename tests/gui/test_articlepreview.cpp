@@ -71,7 +71,19 @@ namespace {
         return m_previewer.get();
       }
 
+      std::optional<Message> modifyArticleOnOpen(Feed&, const Message& message) override {
+        if (m_contentsOnOpen.isEmpty()) {
+          return std::nullopt;
+        }
+        ++m_openCalls;
+        Message changed(message);
+        changed.m_contents = m_contentsOnOpen;
+        return changed;
+      }
+
       std::unique_ptr<TestMessagePreviewer> m_previewer;
+      QString m_contentsOnOpen;
+      int m_openCalls = 0;
   };
 
   class ShowEventCounter : public QObject {
@@ -112,6 +124,7 @@ class TestArticlePreview : public QObject {
     void delayedTabLoadPreservesVisibility();
     void delayedTabClosesWhenFeedIsRemoved();
     void textSearchWrapsBackward();
+    void articleOpenCallbackUsesArticleId();
     void fetchedPlainTextRendersLiterally();
     void fullPageHtmlUsesItsOwnDocument();
     void linklessArticleUsesMatchingFeedBaseUrl();
@@ -164,6 +177,8 @@ void TestArticlePreview::init() {
   tabs->feedMessageViewer()->updateArticleViewerSettings();
   QVERIFY(tabs->feedMessageViewer()->messagesBrowser()->isHidden());
   m_account->m_previewer.reset();
+  m_account->m_contentsOnOpen.clear();
+  m_account->m_openCalls = 0;
 }
 
 int TestArticlePreview::openArticleTab(Feed* feed) {
@@ -246,6 +261,40 @@ void TestArticlePreview::delayedTabClosesWhenFeedIsRemoved() {
   QTRY_VERIFY(page.isNull());
 }
 
+void TestArticlePreview::articleOpenCallbackUsesArticleId() {
+  auto* feeds = m_window->tabWidget()->feedMessageViewer();
+  QSignalSpy tweaked(feeds->messagesBrowser(), SIGNAL(articleTweaked(Message)));
+  QVERIFY(tweaked.isValid());
+  Message article = m_message;
+  const auto display = [&]() {
+    return QMetaObject::invokeMethod(feeds,
+                                     "displayMessage",
+                                     Qt::DirectConnection,
+                                     Q_ARG(Message, article),
+                                     Q_ARG(RootItem*, m_feed),
+                                     Q_ARG(Feed*, m_feed));
+  };
+
+  m_account->m_contentsOnOpen = QSL("<p>Modified on open.</p>");
+  QVERIFY(display());
+  QCOMPARE(m_account->m_openCalls, 1);
+  QCOMPARE(tweaked.count(), 1);
+  auto* browser = feeds->webBrowser();
+  QVERIFY(browser != nullptr);
+  QTRY_VERIFY(browser->viewer()->plainText().contains(QSL("Modified on open.")));
+
+  article.m_isRead = true;
+  article.m_contents = QSL("<p>Redrawn article.</p>");
+  QVERIFY(display());
+  QCOMPARE(m_account->m_openCalls, 1);
+  QCOMPARE(tweaked.count(), 1);
+
+  ++article.m_id;
+  QVERIFY(display());
+  QCOMPARE(m_account->m_openCalls, 2);
+  QCOMPARE(tweaked.count(), 2);
+}
+
 void TestArticlePreview::fetchedPlainTextRendersLiterally() {
   auto* feeds = m_window->tabWidget()->feedMessageViewer();
   Message article = m_message;
@@ -285,13 +334,15 @@ void TestArticlePreview::fullPageHtmlUsesItsOwnDocument() {
                                     Q_ARG(Feed*, m_feed)));
   auto* browser = feeds->webBrowser();
   QVERIFY(browser != nullptr);
-  auto* viewer = dynamic_cast<TextBrowserViewer*>(browser->viewer());
-  if (viewer == nullptr) {
-    QSKIP("Requires the text browser.");
+  auto* viewer = browser->viewer();
+  QCOMPARE(viewer->htmlForMessage(article, m_feed, m_feed), article.m_contents);
+  if (auto* text_browser = dynamic_cast<TextBrowserViewer*>(viewer)) {
+    QCOMPARE(text_browser->documentTitle(), QSL("Saved page title"));
   }
-
-  QCOMPARE(viewer->documentTitle(), QSL("Saved page title"));
-  QVERIFY(viewer->plainText().contains(QSL("Saved navigation")));
+  else {
+    QTRY_VERIFY(viewer->html().contains(QSL("<title>Saved page title</title>")));
+  }
+  QTRY_VERIFY(viewer->plainText().contains(QSL("Saved navigation")));
   QVERIFY(viewer->plainText().contains(QSL("Saved page heading")));
   QVERIFY(!viewer->plainText().contains(article.m_title));
 }

@@ -31,6 +31,7 @@ MessagesModelSqlLayer::MessagesModelSqlLayer() : m_filter(QSL(DEFAULT_SQL_MESSAG
   m_orderByNames.append(QSL("Messages.custom_id"));
   m_orderByNames.append(QSL("Messages.custom_data"));
   m_orderByNames.append(QSL("msg_labels"));
+  m_orderByNames.append(QSL("Messages.contents_kind"));
 }
 
 void MessagesModelSqlLayer::addSortState(int column, Qt::SortOrder order, bool ignore_multicolumn_sorting) {
@@ -172,6 +173,9 @@ int MessagesModelSqlLayer::mapColumnToDatabase(int column) const {
 
     case MSG_MDL_LABELS:
       return MSG_DB_LABELS_IDS;
+
+    case MSG_MDL_CONTENTS_KIND:
+      return MSG_DB_CONTENTS_KIND_INDEX;
 
     case MSG_MDL_HAS_ENCLOSURES:
       return MSG_DB_ENCLOSURES_INDEX;

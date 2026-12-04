@@ -255,12 +255,12 @@ if(ENABLE_TESTING)
         COMMAND ${CMAKE_COMMAND} -E env
           "QT_QPA_PLATFORM=${ZOOM_TEST_PLATFORM}"
           "PATH=${CMAKE_SOURCE_DIR}/resources/scripts/libmpv$<SEMICOLON>$<TARGET_FILE_DIR:rssguard>$<SEMICOLON>$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>$<SEMICOLON>$ENV{PATH}"
-          $<TARGET_FILE:test_articlepreview> defaultBrowserWarmup)
+          $<TARGET_FILE:test_articlepreview> defaultBrowserWarmup fullPageHtmlUsesItsOwnDocument)
     else()
       add_test(NAME test_articlepreview_webengine
         COMMAND ${CMAKE_COMMAND} -E env
           "QT_QPA_PLATFORM=${ZOOM_TEST_PLATFORM}"
-          $<TARGET_FILE:test_articlepreview> defaultBrowserWarmup)
+          $<TARGET_FILE:test_articlepreview> defaultBrowserWarmup fullPageHtmlUsesItsOwnDocument)
     endif()
     set_tests_properties(test_articlepreview_webengine PROPERTIES
       ENVIRONMENT "RSSGUARD_TEST_WEBENGINE=1;QT_OPENGL=software;QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu"

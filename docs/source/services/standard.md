@@ -92,15 +92,22 @@ An optional post-processing command can transform downloaded or generated data b
 See [Scripts, local files and post-processing](standard-sources) for setup details and examples.
 
 ## Full Articles and Comments
-The **Experimental** feed settings include:
+On the feed's **General** tab, **Content format** controls where article bodies come from.
 
-* **Fetch full articles** to replace abbreviated feed contents with extracted website contents
-* **Fetch in plain text** to discard extracted HTML formatting
+* **Original** uses the content supplied by the feed. This is the default.
+* **Readable HTML** extracts the main article from the linked page and keeps its HTML formatting.
+* **Full page HTML** uses the complete HTML document from the linked page.
+* **Plain text** extracts the main article from the linked page as text.
+
+For the three formats that fetch linked pages, **Fetch full articles only when opened** moves the download from feed refresh to article preview. It applies to articles whose current content is **Original**.
+
+The **Additional** tab includes these settings.
+
 * **Fetch comments for articles** when the feed and target pages expose supported comment links
 * **Article date preference** to prefer the published or updated timestamp
 * **Report feed as broken when it contains no articles**
 
-Full-article and comment fetching performs extra downloads, so feed updates can take longer and the database can grow more quickly.
+Fetching linked pages or comments adds downloads, which can slow feed updates and increase database size.
 
 ## Per-Feed Network Settings
 The **Network** tab can override application or account behavior for one feed:

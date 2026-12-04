@@ -174,7 +174,8 @@ Here is the complete reference documentation of the functions and properties ava
 | `categories`       | `Array<MessageCategory>`  | Yes       | No           | List of categories of the article, extracted from the feed. |
 | `enclosures`       | `Array<MessageEnclosure>` | Yes       | No           | List of attachments of the article. |
 | `id`               | `Number`                  | Yes       | No           | ID assigned to the message in the local RSS Guard database. |
-| `customData`       | `String`                  | Yes       | No           | Opaque custom data associated with the article. Its format depends on the article source; structured data may commonly be encoded as JSON. |
+| `customData`       | `String`                  | No        | No           | Freeform text stored with the article. An assignment replaces the text. Assign an empty string to clear it. |
+| `jsonData`         | `Object`                  | No        | No           | A snapshot of the account's JSON data for this article. Returns `{}` when the article has no JSON data. |
 | `customId`         | `String`                  | No        | No           | ID of the message as provided by the remote service or feed file. |
 | `title`            | `String`                  | No        | No           | The message title. |
 | `url`              | `String`                  | No        | No           | The message URL. |
@@ -190,6 +191,16 @@ Here is the complete reference documentation of the functions and properties ava
 | `isImportant`      | `Boolean`                 | No        | Yes          | Is the message important? |
 | `isDeleted`        | `Boolean`                 | No        | No           | Recycle-bin state. This is not the permanent-deletion flag. |
 | `overwrite`        | `Boolean`                 | No        | No           | Defaults to `false` per article pass. Set to `true` to force saving the accepted full article result and its read/star states; cannot override permanent deletion. See [Explicit overwrite](#explicit-overwrite). |
+
+Assigning to `msg.jsonData` replaces the whole object. Assigning `{}` clears it. **Changing service metadata can affect how an account handles the article.** Retain the fields your filter needs to keep.
+
+```js
+const data = msg.jsonData;
+data.reviewed = true;
+msg.jsonData = data;
+```
+
+The setter uses JavaScript's `JSON.stringify()` conversion rules. Assignments must serialize to a JSON object. A cyclic value raises a filter error.
 
 #### Functions
 

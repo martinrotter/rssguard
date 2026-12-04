@@ -110,14 +110,17 @@ void TestGCalendarFetch::persistedAccountUsesGuiThread() {
 void TestGCalendarFetch::discoveryAndBatchFetch_data() {
   QTest::addColumn<bool>("update_counts_during_fetch");
   QTest::addColumn<bool>("ignore_contents");
-  QTest::newRow("batch-counts") << false << false;
-  QTest::newRow("per-feed-counts") << true << false;
-  QTest::newRow("global-ignore-enabled") << false << true;
+  QTest::addColumn<bool>("missing_json");
+  QTest::newRow("batch-counts") << false << false << false;
+  QTest::newRow("per-feed-counts") << true << false << false;
+  QTest::newRow("global-ignore-enabled") << false << true << false;
+  QTest::newRow("missing-json-on-refresh") << false << false << true;
 }
 
 void TestGCalendarFetch::discoveryAndBatchFetch() {
   QFETCH(bool, update_counts_during_fetch);
   QFETCH(bool, ignore_contents);
+  QFETCH(bool, missing_json);
   qApp->settings()->setValue(GROUP(Feeds), Feeds::UpdateFeedListDuringFetching, update_counts_during_fetch);
   qApp->settings()->setValue(GROUP(Messages), Messages::IgnoreContentsChanges, ignore_contents);
   qApp->settings()->setValue(GROUP(Messages), Messages::MarkUnreadOnUpdated, false);
@@ -200,6 +203,18 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
     const auto id = previous.first().m_id;
     DatabaseQueries::markMessagesReadUnread(db, {QString::number(id)}, RootItem::ReadStatus::Read);
     DatabaseQueries::markMessageImportant(db, id, RootItem::Importance::Important);
+    SqlQuery query(db);
+    if (missing_json) {
+      query.exec(QSL("UPDATE Messages SET json_data = NULL WHERE id = %1;").arg(id));
+    }
+    else {
+      auto metadata = previous.first().jsonData();
+      metadata[QSL("additional_field")] = true;
+      query.prepare(QSL("UPDATE Messages SET json_data = :metadata WHERE id = :id;"));
+      query.bindValue(QSL(":metadata"), QString::fromUtf8(QJsonDocument(metadata).toJson(QJsonDocument::Compact)));
+      query.bindValue(QSL(":id"), id);
+      query.exec();
+    }
   });
 
   QVERIFY(QMetaObject::invokeMethod(m_view, "loadItem", Qt::DirectConnection, Q_ARG(RootItem*, account)));
@@ -226,6 +241,10 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
   QVERIFY(after.first().m_isRead);
   QVERIFY(after.first().m_isImportant);
   QCOMPARE(CalendarEvent::fromMessage(after.first()).m_resource, edited);
+  QCOMPARE(after.first().m_contents, previous.first().m_contents);
+  if (!missing_json) {
+    QVERIFY(after.first().jsonData().value(QSL("additional_field")).toBool());
+  }
 
   if (ignore_contents) {
     const int event_id = after.first().m_id;
@@ -258,6 +277,8 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
     QVERIFY(stored_edit.first().m_isRead);
     QVERIFY(stored_edit.first().m_isImportant);
     QCOMPARE(CalendarEvent::fromMessage(stored_edit.first()).m_resource, written);
+    QVERIFY(QDateTime::fromString(stored_edit.first().jsonData().value(QSL("keep_until")).toString(),
+                                 Qt::ISODateWithMs).isValid());
   }
 }
 

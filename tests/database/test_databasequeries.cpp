@@ -3,6 +3,7 @@
 #include "database/databasefactory.h"
 #include "database/databasequeries.h"
 #include "database/databaseworker.h"
+#include "exceptions/applicationexception.h"
 #include "exceptions/sqlexception.h"
 #include "miscellaneous/settings.h"
 #include "miscellaneous/settingskeys.h"
@@ -129,6 +130,9 @@ class TestDatabaseQueries : public QObject {
     void messageStateBagsMatchSeparateQueries();
     void loadsFeedCustomDataWithoutReloading();
     void loadsStoredContentsKind();
+    void readsAndReplacesMessageJson();
+    void savesJsonWithArticleUpdates();
+    void savesArticleJsonOnItsOwn();
     void savesContentsKindWithBody();
     void articleWriteErrorsPropagate();
     void init();
@@ -614,6 +618,126 @@ void TestDatabaseQueries::loadsStoredContentsKind() {
   QCOMPARE(storedMessage(id).m_contentsKind, Message::ContentsKind::Original);
 }
 
+void TestDatabaseQueries::readsAndReplacesMessageJson() {
+  QList<Message> batch{makeMessage(QSL("json-data"), 0, m_feed->id(), m_account->accountId(), QSL("json-data"))};
+  DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, true).throwIfFailed();
+  const int id = batch.first().m_id;
+  QVERIFY(id > 0);
+  QVERIFY(storedMessage(id).jsonData().isEmpty());
+
+  const auto set_json = [&](const QString& data) {
+    m_database.worker()->write([&](const QSqlDatabase& db) {
+      SqlQuery query(db);
+      query.prepare(QSL("UPDATE Messages SET json_data = :data WHERE id = :id;"));
+      query.bindValue(QSL(":data"), data);
+      query.bindValue(QSL(":id"), id);
+      query.exec();
+    });
+  };
+
+  set_json(QSL("{\"confirmed\":true}"));
+  const Message valid = storedMessage(id);
+  const Message copy(valid);
+  QCOMPARE(copy.jsonData().value(QSL("confirmed")), QJsonValue(true));
+
+  Message edited(valid);
+  const QJsonObject replacement{{QSL("priority"), 2}};
+  edited.setJsonData(replacement);
+  QCOMPARE(Message(edited).jsonData(), replacement);
+
+  edited.setJsonData({});
+  QVERIFY(Message(edited).jsonData().isEmpty());
+  QCOMPARE(storedMessage(id).jsonData(), valid.jsonData());
+
+  for (const QString& text : {QSL("[]"), QSL("{")}) {
+    set_json(text);
+    const Message invalid = storedMessage(id);
+    QCOMPARE(invalid.m_id, id);
+    QVERIFY_EXCEPTION_THROWN(invalid.jsonData(), ApplicationException);
+  }
+}
+
+void TestDatabaseQueries::savesJsonWithArticleUpdates() {
+  const int feed_id = m_feed->id();
+  const int account_id = m_account->accountId();
+  const QString custom_id = QSL("json-update");
+  const QJsonObject original{{QSL("version"), 1}, {QSL("old"), true}};
+  const QJsonObject replacement{{QSL("version"), 2}};
+  QList<Message> batch{makeMessage(QSL("initial"), 0, feed_id, account_id, custom_id)};
+  const auto save = [&]() {
+    const auto report = DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false);
+    report.throwIfFailed();
+    return report;
+  };
+
+  batch.first().setJsonData(original);
+  QCOMPARE(save().count(MessageWriteOutcome::Inserted), 1);
+  const int id = batch.first().m_id;
+  QVERIFY(!batch.first().jsonDataReplacement());
+  QCOMPARE(batch.first().jsonData(), original);
+
+  batch = {makeMessage(QSL("refreshed"), 0, feed_id, account_id, custom_id)};
+  QCOMPARE(save().count(MessageWriteOutcome::Updated), 1);
+  QCOMPARE(storedMessage(id).jsonData(), original);
+
+  batch.first().m_title = QSL("edited");
+  batch.first().setJsonData(replacement);
+  const auto preview = DatabaseQueries::previewMessageUpdates(&m_database, &m_settings, batch, m_feed);
+  QCOMPARE(preview.size(), 1);
+  QCOMPARE(preview.first().m_expectedStored.jsonData(), replacement);
+  QCOMPARE(save().count(MessageWriteOutcome::Updated), 1);
+  QVERIFY(!batch.first().jsonDataReplacement());
+  QCOMPARE(batch.first().jsonData(), replacement);
+  QCOMPARE(storedMessage(id).jsonData(), replacement);
+
+  batch.first().m_title = QSL("cleared");
+  batch.first().setJsonData({});
+  QCOMPARE(save().count(MessageWriteOutcome::Updated), 1);
+  QVERIFY(storedMessage(id).jsonData().isEmpty());
+}
+
+void TestDatabaseQueries::savesArticleJsonOnItsOwn() {
+  QList<Message> batch{makeMessage(QSL("json-only"), 0, m_feed->id(), m_account->accountId(), QSL("json-only"))};
+  batch.first().m_isRead = batch.first().m_isImportant = true;
+  DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false).throwIfFailed();
+  const int id = batch.first().m_id;
+  QVERIFY(id > 0);
+  const Message original = storedMessage(id);
+
+  m_settings.setValue(GROUP(Messages), Messages::IgnoreContentsChanges, true);
+  m_settings.setValue(GROUP(Messages), Messages::MarkUnreadOnUpdated, true);
+  batch.first().m_contents = QSL("Ignored body");
+  batch.first().m_isRead = batch.first().m_isImportant = false;
+  batch.first().m_score = 80;
+  const QJsonObject metadata{{QSL("version"), 1}};
+  batch.first().setJsonData(metadata);
+
+  const auto preview = DatabaseQueries::previewMessageUpdates(&m_database, &m_settings, batch, m_feed);
+  QCOMPARE(preview.size(), 1);
+  QCOMPARE(preview.first().m_decision.m_reason, MessageSaveReason::MetadataOnly);
+  QCOMPARE(preview.first().m_expectedStored.m_contents, original.m_contents);
+  QCOMPARE(preview.first().m_expectedStored.jsonData(), metadata);
+
+  const auto report = DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false);
+  report.throwIfFailed();
+  QCOMPARE(report.count(MessageWriteOutcome::Updated), 1);
+  QVERIFY(report.m_all.isEmpty());
+  QVERIFY(report.m_unread.isEmpty());
+  QVERIFY(!batch.first().jsonDataReplacement());
+
+  const Message saved = storedMessage(id);
+  QCOMPARE(saved.jsonData(), metadata);
+  QCOMPARE(saved.m_contents, original.m_contents);
+  QCOMPARE(saved.m_score, original.m_score);
+  QVERIFY(saved.m_isRead && saved.m_isImportant);
+
+  batch.first().setJsonData({});
+  const auto cleared = DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false);
+  cleared.throwIfFailed();
+  QCOMPARE(cleared.count(MessageWriteOutcome::Updated), 1);
+  QVERIFY(storedMessage(id).jsonData().isEmpty());
+}
+
 void TestDatabaseQueries::savesContentsKindWithBody() {
   using Kind = Message::ContentsKind;
   QList<Message> batch{makeMessage(QSL("saved-kind"), 0, m_feed->id(), m_account->accountId(), QSL("saved-kind"))};
@@ -1069,6 +1193,8 @@ void TestDatabaseQueries::boundInsertPreservesLiteralsAndGeneratedIds() {
     message.m_customData = QSL("Apostrophe ' and :score");
     batch.append(message);
   }
+  batch[0].setJsonData({{QSL("description"), QSL("Apostrophe ' and :score")}});
+  batch[1].setJsonData({});
   // Deliberately introduce a gap between IDs generated by the two inserts.
   m_database.worker()->write([](const QSqlDatabase& db) {
     SqlQuery query(db);
@@ -1092,7 +1218,13 @@ void TestDatabaseQueries::boundInsertPreservesLiteralsAndGeneratedIds() {
     QCOMPARE(stored.m_contents, batch.at(i).m_contents);
     QCOMPARE(stored.m_customId, batch.at(i).m_customId);
     QCOMPARE(stored.m_customData, batch.at(i).m_customData);
+    QCOMPARE(stored.jsonData(), batch.at(i).jsonData());
   }
+  QVERIFY(m_database.worker()->read<bool>([id = batch.last().m_id](const QSqlDatabase& db) {
+    SqlQuery query(db);
+    query.exec(QSL("SELECT json_data IS NULL FROM Messages WHERE id = %1;").arg(id));
+    return query.next() && query.value(0).toBool();
+  }));
 }
 
 void TestDatabaseQueries::partialInsertFailureRollsBackOnlyFailedBatch() {

@@ -103,6 +103,7 @@ class TestArticleSorting : public QObject {
     void completeSortingSurvivesRestore_data();
     void completeSortingSurvivesRestore();
     void sqlSortIgnoresUnmappedColumn();
+    void contentsKindColumnRestoresLayoutAndSorts();
     void invalidSortingFallsBack_data();
     void invalidSortingFallsBack();
     void sortingValidationIsIndependentOfLayout();
@@ -149,6 +150,8 @@ void TestArticleSorting::initTestCase() {
     DatabaseQueries::createOverwriteFeed(db, m_first, m_account->accountId(), m_folder->id());
     DatabaseQueries::createOverwriteFeed(db, m_second, m_account->accountId(), NO_PARENT_CATEGORY);
   });
+  using Kind = Message::ContentsKind;
+  constexpr Kind kinds[] = {Kind::FetchedHtml, Kind::Adjusted, Kind::FetchedRaw, Kind::Original};
   for (auto* feed : {m_first, m_second}) {
     QList<Message> articles;
     for (int i = 0; i < 4; ++i) {
@@ -160,6 +163,7 @@ void TestArticleSorting::initTestCase() {
       article.m_feedId = feed->id();
       article.m_created = QDateTime::fromMSecsSinceEpoch(1700000000000).addSecs(i == 3 ? -1 : 0);
       article.m_retrieved = article.m_created;
+      article.m_contentsKind = kinds[i];
       articles.append(article);
     }
     DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), articles, feed, false, true).throwIfFailed();
@@ -250,6 +254,35 @@ void TestArticleSorting::sqlSortIgnoresUnmappedColumn() {
   sql.addSortState(999, Qt::AscendingOrder, true);
   QCOMPARE(sql.sortColumnAndOrders().m_columns, QList<int>{MSG_MDL_TITLE_INDEX});
   QCOMPARE(sql.sortColumnAndOrders().m_orders, QList<Qt::SortOrder>{Qt::DescendingOrder});
+}
+
+void TestArticleSorting::contentsKindColumnRestoresLayoutAndSorts() {
+  auto* header = view()->header();
+  QVERIFY(header->isSectionHidden(MSG_MDL_CONTENTS_KIND));
+
+  auto legacy = headerState(view());
+  legacy[QSL("header_count")] = MSG_MDL_CONTENTS_KIND;
+  legacy[QSL("header_%1_size").arg(MSG_MDL_TITLE_INDEX)] = 247;
+  legacy[QSL("header_%1_resize_mode").arg(MSG_MDL_TITLE_INDEX)] = int(QHeaderView::Interactive);
+  saveProfile(GUI::MessageViewState, legacy);
+
+  header->setSectionHidden(MSG_MDL_CONTENTS_KIND, false);
+  viewer()->loadSize();
+  QVERIFY(header->isSectionHidden(MSG_MDL_CONTENTS_KIND));
+  QCOMPARE(header->sectionSize(MSG_MDL_TITLE_INDEX), 247);
+
+  loadItem(m_first);
+  view()->showColumn(MSG_MDL_CONTENTS_KIND);
+  view()->sortByColumn(MSG_MDL_CONTENTS_KIND, Qt::AscendingOrder);
+  QTRY_COMPARE(articles(), (QStringList{QSL("Beta|B"), QSL("Alpha|Z"), QSL("Zulu|A"), QSL("Alpha|A")}));
+
+  const auto* model = view()->model();
+  const auto cell = model->index(0, MSG_MDL_CONTENTS_KIND);
+  QCOMPARE(cell.data(Qt::DisplayRole).toString(), QCoreApplication::translate("MessagesModel", "Original"));
+  QVERIFY(!cell.flags().testFlag(Qt::ItemIsEditable));
+  view()->sortByColumn(MSG_MDL_CONTENTS_KIND, Qt::DescendingOrder);
+  QTRY_COMPARE(model->index(0, MSG_MDL_CONTENTS_KIND).data().toString(),
+               QCoreApplication::translate("MessagesModel", "Full page HTML"));
 }
 
 void TestArticleSorting::invalidSortingFallsBack_data() {

@@ -120,6 +120,7 @@ class MessagesModel : public QAbstractTableModel, public MessagesModelSqlLayer {
     static QIcon generateIconForScore(double score);
     static QIcon generateUnreadIcon();
     static QString descriptionOfUnreadIcon(MessagesModel::MessageUnreadIcon type);
+    static QString contentsKindLabel(Message::ContentsKind kind);
 
     bool lazyLoading() const;
 

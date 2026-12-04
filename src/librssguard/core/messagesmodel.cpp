@@ -338,6 +338,9 @@ bool MessagesModel::setData(const QModelIndex& idx, const QVariant& value, int r
       msg.m_assignedLabels = value.value<QList<Label*>>();
       break;
 
+    case MSG_MDL_CONTENTS_KIND:
+      return false;
+
     default:
       throw ApplicationException(tr("cannot set model data for column %1").arg(idx.column()));
       break;
@@ -635,7 +638,7 @@ void MessagesModel::setupHeaderData() {
   m_headerData << tr("Id") << tr("Read") << tr("Important") << tr("Deleted") << tr("Permanently deleted")
                << tr("Feed ID") << tr("Title") << tr("URL") << tr("Author") << tr("Published") << tr("Received")
                << tr("Contents") << tr("Score") << tr("Account ID") << tr("Custom ID") << tr("Custom data")
-               << tr("Feed") << tr("Has attachments") << tr("Assigned labels");
+               << tr("Feed") << tr("Has attachments") << tr("Assigned labels") << tr("Content kind");
 
   m_tooltipData << tr("ID of the article.") << tr("Is article read?") << tr("Is article important?")
                 << tr("Is article deleted?") << tr("Is article permanently deleted from recycle bin?")
@@ -645,7 +648,27 @@ void MessagesModel::setupHeaderData() {
                 << tr("Score of the article.") << tr("Account ID of the article.") << tr("Custom ID of the article.")
                 << tr("Custom account-specific data of the article.") << tr("Name of feed of the article.")
                 << tr("Indication of attachments presence within the article.")
-                << tr("Labels assigned to the article.");
+                << tr("Labels assigned to the article.") << tr("Kind of content saved for the article.");
+}
+
+QString MessagesModel::contentsKindLabel(Message::ContentsKind kind) {
+  switch (kind) {
+    case Message::ContentsKind::Adjusted:
+      return tr("Adjusted");
+
+    case Message::ContentsKind::FetchedHtml:
+      return tr("Readable HTML");
+
+    case Message::ContentsKind::FetchedText:
+      return tr("Plain text");
+
+    case Message::ContentsKind::FetchedRaw:
+      return tr("Full page HTML");
+
+    case Message::ContentsKind::Original:
+    default:
+      return tr("Original");
+  }
 }
 
 QList<Message>& MessagesModel::messages() {
@@ -658,8 +681,8 @@ bool MessagesModel::lazyLoading() const {
 
 Qt::ItemFlags MessagesModel::flags(const QModelIndex& index) const {
   if (index.isValid()) {
-    return Qt::ItemFlag::ItemIsSelectable | Qt::ItemFlag::ItemIsEnabled | Qt::ItemFlag::ItemIsEditable |
-           Qt::ItemFlag::ItemNeverHasChildren;
+    const auto flags = Qt::ItemFlag::ItemIsSelectable | Qt::ItemFlag::ItemIsEnabled | Qt::ItemFlag::ItemNeverHasChildren;
+    return index.column() == MSG_MDL_CONTENTS_KIND ? flags : flags | Qt::ItemFlag::ItemIsEditable;
   }
   else {
     return Qt::ItemFlag::NoItemFlags;
@@ -792,6 +815,9 @@ QVariant MessagesModel::data(const QModelIndex& idx, int role) const {
         case MSG_MDL_LABELS:
           return QVariant::fromValue(msg.m_assignedLabels);
 
+        case MSG_MDL_CONTENTS_KIND:
+          return int(msg.m_contentsKind);
+
         default:
           throw ApplicationException(tr("article model column %1 is out of range").arg(idx.column()));
       }
@@ -859,6 +885,9 @@ QVariant MessagesModel::data(const QModelIndex& idx, int role) const {
         const Message& msg = messageForRow(idx.row());
 
         return formatLabels(msg.m_assignedLabels);
+      }
+      else if (index_column == MSG_MDL_CONTENTS_KIND) {
+        return contentsKindLabel(messageForRow(idx.row()).m_contentsKind);
       }
       else if (index_column == MSG_MDL_AUTHOR_INDEX) {
         const QString author_name = data(idx, Qt::ItemDataRole::EditRole).toString();

@@ -2,6 +2,8 @@
 
 #include "calendarevent.h"
 
+#include <librssguard/exceptions/applicationexception.h>
+
 #include <QCryptographicHash>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -111,17 +113,23 @@ CalendarEvent CalendarEvent::fromJson(const QString& calendar_id,
 }
 
 CalendarEvent CalendarEvent::fromMessage(const Message& message, const QByteArray& calendar_zone) {
-  const auto document = QJsonDocument::fromJson(message.m_customData.toUtf8());
-  const auto envelope = document.object().value(QStringLiteral("gcalendar")).toObject();
-  if (!document.isObject() || envelope.value(QStringLiteral("version")).toInt() != 1 ||
-      !envelope.value(QStringLiteral("event")).isObject()) {
+  try {
+    return fromMetadata(message.jsonData(), calendar_zone);
+  }
+  catch (const ApplicationException&) {
+    return fromMetadata({}, calendar_zone);
+  }
+}
+
+CalendarEvent CalendarEvent::fromMetadata(const QJsonObject& metadata, const QByteArray& calendar_zone) {
+  if (!metadata.value(QStringLiteral("event")).isObject()) {
     CalendarEvent invalid;
-    invalid.m_error = QObject::tr("Invalid or unsupported calendar event metadata.");
+    invalid.m_error = QObject::tr("Invalid calendar event metadata.");
     return invalid;
   }
-  return fromJson(envelope.value(QStringLiteral("calendar_id")).toString(),
-                  envelope.value(QStringLiteral("event")).toObject(),
-                  envelope.value(QStringLiteral("time_zone")).toString(QString::fromUtf8(calendar_zone)).toUtf8());
+  return fromJson(metadata.value(QStringLiteral("calendar_id")).toString(),
+                  metadata.value(QStringLiteral("event")).toObject(),
+                  metadata.value(QStringLiteral("time_zone")).toString(QString::fromUtf8(calendar_zone)).toUtf8());
 }
 
 bool CalendarEvent::isValid() const {
@@ -175,13 +183,10 @@ Message CalendarEvent::toMessage() const {
   result.m_url = m_resource.value(QStringLiteral("htmlLink")).toString();
   result.m_created = m_start;
   result.m_createdFromFeed = false;
-  const QJsonObject snapshot{{QStringLiteral("version"), 1},
-                             {QStringLiteral("calendar_id"), m_calendarId},
+  const QJsonObject snapshot{{QStringLiteral("calendar_id"), m_calendarId},
                              {QStringLiteral("time_zone"), QString::fromUtf8(m_zone.id())},
                              {QStringLiteral("event"), m_resource}};
-  const auto custom_data =
-    QJsonDocument(QJsonObject{{QStringLiteral("gcalendar"), snapshot}}).toJson(QJsonDocument::Compact);
-  result.m_customData = QString::fromUtf8(custom_data);
+  result.setJsonData(snapshot);
   const auto preview_start =
     isAllDay() ? displayStart() : QLocale().toString(m_start.toTimeZone(m_zone), QLocale::ShortFormat);
   const auto preview_end =
@@ -225,8 +230,5 @@ Message CalendarEvent::toMessage() const {
                entry.value(QStringLiteral("label")).toString(QObject::tr("Meeting link")).toHtmlEscaped());
     }
   }
-  // The shared save decision compares the HTML. Include changes that leave the rendered preview identical.
-  const auto revision = QCryptographicHash::hash(custom_data, QCryptographicHash::Sha256);
-  result.m_contents += QStringLiteral("<!-- Calendar event %1 -->").arg(QString::fromLatin1(revision.toHex()));
   return result;
 }

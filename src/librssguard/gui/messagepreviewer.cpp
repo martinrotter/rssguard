@@ -65,6 +65,9 @@ void MessagePreviewer::createConnections() {
     fetchFullMessageContents(ArticleFetchFormat::ReadableHtml);
   });
   fetch_formats->addAction(tr("Plain text"), this, [this]() { fetchFullMessageContents(ArticleFetchFormat::PlainText); });
+  fetch_formats->addAction(tr("Full page HTML"), this, [this]() {
+    fetchFullMessageContents(ArticleFetchFormat::FullPageHtml);
+  });
   m_actionFetchFullContents->setMenu(fetch_formats);
   qobject_cast<QToolButton*>(m_toolBar->widgetForAction(m_actionFetchFullContents))
     ->setPopupMode(QToolButton::ToolButtonPopupMode::InstantPopup);
@@ -188,7 +191,8 @@ void MessagePreviewer::loadMessage(const Message& message, RootItem* root, Feed*
   // The owner controls visibility, so loading a background tab must not show it.
   m_toolBar->setVisible(m_toolbarVisible);
 
-  const bool same_message = message.m_id == m_message.m_id && message.m_contents == m_message.m_contents &&
+  const bool article_changed = message.m_id != m_message.m_id;
+  const bool same_message = !article_changed && message.m_contents == m_message.m_contents &&
                             message.m_contentsKind == m_message.m_contentsKind && m_root == root;
 
   m_message = message;
@@ -219,6 +223,28 @@ void MessagePreviewer::loadMessage(const Message& message, RootItem* root, Feed*
         return;
       }
 
+      std::optional<Message> modified;
+      auto* account = article_feed == nullptr ? nullptr : article_feed->account();
+      if (article_changed && message.m_id > 0 && account != nullptr) {
+        try {
+          modified = account->modifyArticleOnOpen(*article_feed, message);
+          if (modified && (modified->m_id != message.m_id || modified->m_feedId != message.m_feedId ||
+                           modified->m_accountId != message.m_accountId || modified->m_customId != message.m_customId)) {
+            modified.reset();
+          }
+        }
+        catch (const ApplicationException& ex) {
+          qWarningNN << LOGSEC_GUI << "Cannot modify opened article:" << QUOTE_W_SPACE_DOT(ex.message());
+        }
+      }
+
+      if (modified) {
+        m_message = *modified;
+        updateButtons();
+        updateLabels(false);
+      }
+
+      const Message& display_message = modified ? *modified : message;
       CustomMessagePreviewer* custom_previewer = root->account()->customMessagePreviewer();
 
       if (custom_previewer != nullptr) {
@@ -241,11 +267,15 @@ void MessagePreviewer::loadMessage(const Message& message, RootItem* root, Feed*
         }
 
         m_viewerLayout->setCurrentIndex(INDEX_CUSTOM);
-        custom_previewer->loadMessage(message, root, feed);
+        custom_previewer->loadMessage(display_message, root, feed);
       }
       else {
         ensureDefaultBrowserVisible();
-        m_msgBrowser->loadMessage({message}, root, feed);
+        m_msgBrowser->loadMessage({display_message}, root, feed);
+      }
+
+      if (modified) {
+        emit articleTweaked(*modified);
       }
     }
   }

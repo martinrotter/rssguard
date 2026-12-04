@@ -33,6 +33,7 @@
 #include <librssguard/gui/dialogs/formprogressworker.h>
 #include <librssguard/gui/messagebox.h>
 #include <librssguard/miscellaneous/application.h>
+#include <librssguard/miscellaneous/feedreader.h>
 #include <librssguard/miscellaneous/iconfactory.h>
 #include <librssguard/miscellaneous/iofactory.h>
 #include <librssguard/miscellaneous/localization.h>
@@ -548,9 +549,8 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
     throw FeedFetchException(Feed::Status::ContainsNoArticles, tr("feed is working, but is empty"));
   }
 
-  if (f->fetchFullArticles() && f->type() != StandardFeed::Type::MediaWiki) {
-    const auto format =
-      f->fetchFullArticlesInPlainText() ? ArticleFetchFormat::PlainText : ArticleFetchFormat::ReadableHtml;
+  if (const auto format = f->articleFetchFormat();
+      format && !f->fetchFullArticlesOnOpen() && f->type() != StandardFeed::Type::MediaWiki) {
     for (Message& msg : messages) {
       QUrl url = msg.m_url;
 
@@ -559,7 +559,7 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
         continue;
       }
 
-      msg.setFetchedContents(FeedReader::getFullArticle(f, url, format), format);
+      msg.setFetchedContents(FeedReader::getFullArticle(f, url, *format), *format);
     }
   }
 
@@ -571,6 +571,25 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
   }
 
   return messages;
+}
+
+std::optional<Message> StandardServiceRoot::modifyArticleOnOpen(Feed& feed, const Message& message) {
+  auto* standard_feed = qobject_cast<StandardFeed*>(&feed);
+  if (standard_feed == nullptr || !standard_feed->fetchFullArticlesOnOpen() ||
+      message.m_contentsKind != Message::ContentsKind::Original || standard_feed->type() == StandardFeed::Type::MediaWiki) {
+    return std::nullopt;
+  }
+
+  const auto format = standard_feed->articleFetchFormat();
+  const QUrl url(message.m_url);
+  if (!format || !url.isValid() || url.host().isEmpty() ||
+      (url.scheme() != QL1S("http") && url.scheme() != QL1S("https"))) {
+    return std::nullopt;
+  }
+
+  Message updated(message);
+  updated.setFetchedContents(FeedReader::getFullArticle(standard_feed, url, *format), *format);
+  return updated;
 }
 
 QList<QAction*> StandardServiceRoot::contextMenuFeedsList(const QList<RootItem*>& selected_items, QMenu* parent_menu) {

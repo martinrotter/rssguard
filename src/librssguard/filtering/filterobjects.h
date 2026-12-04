@@ -10,6 +10,7 @@
 
 #include <QDateTime>
 #include <QDomElement>
+#include <QJSValue>
 #include <QObject>
 #include <QVariant>
 #include <QVector>
@@ -46,7 +47,8 @@ class FilterMessage : public FilterMechanism {
     Q_PROPERTY(QList<Label*> assignedLabels READ assignedLabels)
     Q_PROPERTY(bool hasEnclosures READ hasEnclosures)
     Q_PROPERTY(int id READ id)
-    Q_PROPERTY(QString customData READ customData)
+    Q_PROPERTY(QString customData READ customData WRITE setCustomData)
+    Q_PROPERTY(QJSValue jsonData READ jsonData WRITE setJsonData)
     Q_PROPERTY(QString customId READ customId WRITE setCustomId)
     Q_PROPERTY(QString title READ title WRITE setTitle)
     Q_PROPERTY(QString url READ url WRITE setUrl)
@@ -144,6 +146,9 @@ class FilterMessage : public FilterMechanism {
     int feedId() const;
 
     QString customData() const;
+    void setCustomData(const QString& data);
+    QJSValue jsonData() const;
+    void setJsonData(const QJSValue& value);
 
     QString customId() const;
     void setCustomId(const QString& custom_id);

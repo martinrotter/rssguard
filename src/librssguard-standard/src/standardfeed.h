@@ -3,6 +3,7 @@
 #ifndef FEEDSMODELFEED_H
 #define FEEDSMODELFEED_H
 
+#include <librssguard/core/message.h>
 #include <librssguard/network-web/networkfactory.h>
 #include <librssguard/services/abstract/feed.h>
 
@@ -45,6 +46,13 @@ class StandardFeed : public Feed {
       Gemlog = 7,
       WordpressJson = 8,
       MediaWiki = 9
+    };
+
+    enum class ContentFormat {
+      Original = 0,
+      ReadableHtml = 1,
+      FullPageHtml = 2,
+      PlainText = 3
     };
 
     enum class ArticleDateTimeBehavior {
@@ -129,11 +137,13 @@ class StandardFeed : public Feed {
     QNetworkProxy networkProxy() const;
     void setNetworkProxy(const QNetworkProxy& new_proxy);
 
-    bool fetchFullArticles() const;
-    void setFetchFullArticles(bool fetch_full_articles);
+    ContentFormat contentFormat() const;
+    void setContentFormat(ContentFormat format);
+    static QString contentFormatLabel(ContentFormat format, bool inline_label = false);
+    std::optional<ArticleFetchFormat> articleFetchFormat() const;
 
-    bool fetchFullArticlesInPlainText() const;
-    void setFetchFullArticlesInPlainText(bool fetch_full_articles_in_plain_text);
+    bool fetchFullArticlesOnOpen() const;
+    void setFetchFullArticlesOnOpen(bool enabled);
 
     ArticleDateTimeBehavior publishedInsteadOfUpdatedTime() const;
     void setPublishedInsteadOfUpdatedTime(ArticleDateTimeBehavior published);
@@ -216,8 +226,8 @@ class StandardFeed : public Feed {
     // proxy.
     bool m_useAccountProxy;
 
-    bool m_fetchFullArticles;
-    bool m_fetchFullArticlesInPlainText;
+    ContentFormat m_contentFormat = ContentFormat::Original;
+    bool m_fetchFullArticlesOnOpen = false;
 
     ArticleDateTimeBehavior m_publishedInsteadOfUpdatedTime;
     QStringList m_proxyExtraDomains;

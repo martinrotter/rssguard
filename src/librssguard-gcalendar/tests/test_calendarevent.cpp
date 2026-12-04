@@ -67,7 +67,7 @@ class TestCalendarEvent : public QObject {
       QVERIFY(CalendarEvent::fromJson(QStringLiteral("another-calendar"), raw).identity() != event.identity());
     }
 
-    void metadataChangesUpdateTheStoredBody() {
+    void metadataChangesPreserveTheBody() {
       auto raw = timedEvent();
       const auto original = CalendarEvent::fromJson(QStringLiteral("calendar"), raw).toMessage();
       raw[QStringLiteral("reminders")] =
@@ -80,11 +80,9 @@ class TestCalendarEvent : public QObject {
       QCOMPARE(updated.m_customId, original.m_customId);
       QCOMPARE(updated.m_created, original.m_created);
       QCOMPARE(updated.m_title, original.m_title);
-      QVERIFY(updated.m_contents != original.m_contents);
-      QCOMPARE(updated.m_contents.section(QStringLiteral("<!--"), 0, 0),
-               original.m_contents.section(QStringLiteral("<!--"), 0, 0));
+      QCOMPARE(updated.m_contents, original.m_contents);
       QCOMPARE(updated.m_contents, CalendarEvent::fromMessage(updated).toMessage().m_contents);
-      QVERIFY(updated.m_customData != original.m_customData);
+      QVERIFY(updated.jsonData() != original.jsonData());
     }
 
     void movedOccurrenceKeepsIdentity() {
@@ -145,9 +143,8 @@ class TestCalendarEvent : public QObject {
       raw[QStringLiteral("recurringEventId")] = QStringLiteral("series");
       QVERIFY(!CalendarEvent::fromJson(QStringLiteral("calendar"), raw).isValid());
       Message message;
-      message.m_customData = QStringLiteral("{invalid");
       QVERIFY(!CalendarEvent::fromMessage(message).isValid());
-      message.m_customData = QStringLiteral("{\"gcalendar\":{\"version\":99,\"event\":{}}}");
+      message.setJsonData({{QStringLiteral("event"), QStringLiteral("invalid event")}});
       QVERIFY(!CalendarEvent::fromMessage(message).isValid());
     }
 

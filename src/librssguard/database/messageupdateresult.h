@@ -25,7 +25,8 @@ enum class MessageSaveReason {
   NoUpdateTrigger,
   PermanentlyDeleted,
   MissingArticle,
-  InvalidArticle
+  InvalidArticle,
+  MetadataOnly
 };
 
 struct MessageSaveDecision {
@@ -65,8 +66,8 @@ struct MessageSavePreview {
     bool m_labelsChanged = false;
 };
 
-// The single result of persistence. Fetching uses m_all/m_unread as before;
-// manual processing also displays receipts. Detailed mode verifies label changes.
+// The result of persistence. m_all/m_unread contain inserted and updated articles.
+// Metadata-only updates appear in receipts. Detailed mode verifies label changes.
 // A failed batch retains confirmed writes and the original exception. Callers
 // which propagate failures must call throwIfFailed() before using the result.
 struct MessageUpdateReport {

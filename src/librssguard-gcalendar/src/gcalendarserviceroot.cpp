@@ -45,7 +45,7 @@ Q_DECLARE_METATYPE(ServiceRoot::SyncInResult)
 
 namespace {
   struct CachedEventData {
-      QJsonObject m_envelope;
+      QJsonObject m_metadata;
       bool m_isDeleted = false;
   };
 
@@ -862,7 +862,7 @@ FeedFetchResult GCalendarServiceRoot::fetchSnapshot(Feed* feed, const GCalendarN
   const auto remote = GCalendarNetworkFactory(context, m_transport).events(calendar_id, from, until);
   const auto cached_data = qApp->database()->worker()->read<QHash<QString, CachedEventData>>([&](const QSqlDatabase& db) {
     SqlQuery query(db);
-    query.prepare(QSL("SELECT custom_id, custom_data, is_pdeleted, is_deleted FROM Messages "
+    query.prepare(QSL("SELECT custom_id, json_data, is_pdeleted, is_deleted FROM Messages "
                       "WHERE feed = :feed AND account_id = :account;"));
     query.bindValue(QSL(":feed"), feed->id());
     query.bindValue(QSL(":account"), accountId());
@@ -870,16 +870,15 @@ FeedFetchResult GCalendarServiceRoot::fetchSnapshot(Feed* feed, const GCalendarN
     QHash<QString, CachedEventData> result;
     while (query.next()) {
       context.checkCancelled();
-      Message message;
-      message.m_customData = query.value(1).toString();
-      const auto event = CalendarEvent::fromMessage(message, zone);
-      if (!event.isValid()) {
+      const auto text = query.value(1).toByteArray();
+      const auto metadata = QJsonDocument::fromJson(text).object();
+      if (!text.isEmpty() && !CalendarEvent::fromMetadata(metadata, zone).isValid()) {
         if (query.value(2).toBool()) {
           continue;
         }
         throw ApplicationException(tr("Invalid cached event; calendar data was preserved."));
       }
-      result.insert(query.value(0).toString(), {readMetadata(message.m_customData), query.value(3).toBool()});
+      result.insert(query.value(0).toString(), {metadata, query.value(3).toBool()});
     }
     return result;
   });
@@ -900,12 +899,12 @@ FeedFetchResult GCalendarServiceRoot::fetchSnapshot(Feed* feed, const GCalendarN
       const auto cached = cached_data.constFind(event.identity());
       if (cached != cached_data.constEnd()) {
         message.m_isDeleted = cached->m_isDeleted;
-        auto envelope = cached->m_envelope;
-        auto metadata = envelope.value(QSL("gcalendar")).toObject();
-        metadata[QSL("event")] = item;
-        metadata[QSL("time_zone")] = QString::fromUtf8(zone);
-        envelope[QSL("gcalendar")] = metadata;
-        message.m_customData = QString::fromUtf8(QJsonDocument(envelope).toJson(QJsonDocument::Compact));
+        if (!cached->m_metadata.isEmpty()) {
+          auto metadata = cached->m_metadata;
+          metadata[QSL("event")] = item;
+          metadata[QSL("time_zone")] = QString::fromUtf8(zone);
+          message.setJsonData(metadata);
+        }
       }
       result.messages.append(message);
     }
@@ -934,7 +933,7 @@ QSet<int> GCalendarServiceRoot::reconcileSnapshot(int feed_id,
   qApp->database()->worker()->write([&](const QSqlDatabase& db) {
     context.checkCancelled();
     SqlQuery query(db);
-    query.prepare(QSL("SELECT id, custom_id, custom_data, is_deleted, is_pdeleted FROM Messages "
+    query.prepare(QSL("SELECT id, custom_id, json_data, is_deleted, is_pdeleted FROM Messages "
                       "WHERE account_id = :account AND feed = :feed;"));
     query.bindValue(QSL(":account"), accountId());
     query.bindValue(QSL(":feed"), feed_id);
@@ -952,9 +951,12 @@ QSet<int> GCalendarServiceRoot::reconcileSnapshot(int feed_id,
         continue;
       }
       const bool permanent = query.value(4).toBool();
-      Message message;
-      message.m_customData = query.value(2).toString();
-      const auto cached = CalendarEvent::fromMessage(message, zone);
+      const auto text = query.value(2).toByteArray();
+      if (text.isEmpty()) {
+        continue;
+      }
+      auto metadata = QJsonDocument::fromJson(text).object();
+      const auto cached = CalendarEvent::fromMetadata(metadata, zone);
       if (!cached.isValid() || cached.m_calendarId != calendar_id) {
         if (permanent) {
           continue; // Insufficient metadata is not permission to erase a local tombstone.
@@ -975,12 +977,7 @@ QSet<int> GCalendarServiceRoot::reconcileSnapshot(int feed_id,
         if (!retire_missing) {
           continue;
         }
-        const auto pin = QDateTime::fromString(readMetadata(message.m_customData)
-                                                 .value(QSL("gcalendar"))
-                                                 .toObject()
-                                                 .value(QSL("keep_until"))
-                                                 .toString(),
-                                               Qt::ISODateWithMs);
+        const auto pin = QDateTime::fromString(metadata.value(QSL("keep_until")).toString(), Qt::ISODateWithMs);
         if (!covered && pin > QDateTime::currentDateTimeUtc()) {
           continue;
         }
@@ -992,8 +989,6 @@ QSet<int> GCalendarServiceRoot::reconcileSnapshot(int feed_id,
         continue;
       }
       const auto remote = CalendarEvent::fromJson(calendar_id, incoming, zone);
-      auto envelope = readMetadata(message.m_customData);
-      auto metadata = envelope.value(QSL("gcalendar")).toObject();
       const bool was_deleted = query.value(3).toBool();
       bool deleted = was_deleted;
       if (remote.isCancelled()) {
@@ -1014,8 +1009,7 @@ QSet<int> GCalendarServiceRoot::reconcileSnapshot(int feed_id,
       else {
         continue;
       }
-      envelope[QSL("gcalendar")] = metadata;
-      changes.append({id, QString::fromUtf8(QJsonDocument(envelope).toJson(QJsonDocument::Compact)), deleted});
+      changes.append({id, QString::fromUtf8(QJsonDocument(metadata).toJson(QJsonDocument::Compact)), deleted});
       if (deleted != was_deleted) {
         changed_ids.insert(id);
       }
@@ -1029,7 +1023,7 @@ QSet<int> GCalendarServiceRoot::reconcileSnapshot(int feed_id,
     try {
       for (const auto& change : changes) {
         context.checkCancelled();
-        query.prepare(QSL("UPDATE Messages SET custom_data = :data, is_deleted = :deleted WHERE id = :id AND "
+        query.prepare(QSL("UPDATE Messages SET json_data = :data, is_deleted = :deleted WHERE id = :id AND "
                           "is_pdeleted = 0;"));
         query.bindValue(QSL(":data"), change.m_data);
         query.bindValue(QSL(":deleted"), change.m_deleted);
@@ -1517,30 +1511,28 @@ int GCalendarServiceRoot::storeConfirmedEvent(Feed* feed,
   }
   validateCachedStart(event);
   auto message = event.toMessage();
-  auto [envelope, is_deleted] = qApp->database()->worker()->read<CachedEventData>([&](const QSqlDatabase& db) {
+  auto [metadata, is_deleted] = qApp->database()->worker()->read<CachedEventData>([&](const QSqlDatabase& db) {
     SqlQuery query(db);
-    query.prepare(QSL("SELECT custom_data, is_deleted FROM Messages WHERE account_id = :account AND custom_id = :id;"));
+    query.prepare(QSL("SELECT json_data, is_deleted FROM Messages WHERE account_id = :account AND custom_id = :id;"));
     query.bindValue(QSL(":account"), accountId());
     query.bindValue(QSL(":id"), event.identity());
     query.exec();
     if (query.next()) {
-      Message cached;
-      cached.m_customData = query.value(0).toString();
-      if (!CalendarEvent::fromMessage(cached, zone).isValid()) {
+      const auto text = query.value(0).toByteArray();
+      const auto metadata = text.isEmpty() ? message.jsonData() : QJsonDocument::fromJson(text).object();
+      if (!CalendarEvent::fromMetadata(metadata, zone).isValid()) {
         throw ApplicationException(tr("Cached event metadata is invalid; the saved remote event was not applied "
                                       "locally."));
       }
-      return CachedEventData{readMetadata(cached.m_customData), query.value(1).toBool()};
+      return CachedEventData{metadata, query.value(1).toBool()};
     }
-    return CachedEventData{readMetadata(message.m_customData)};
+    return CachedEventData{message.jsonData()};
   });
   message.m_isDeleted = is_deleted;
-  auto metadata = envelope.value(QSL("gcalendar")).toObject();
   metadata[QSL("event")] = resource;
   metadata[QSL("time_zone")] = QString::fromUtf8(zone);
   metadata[QSL("keep_until")] = QDateTime::currentDateTimeUtc().addSecs(1800).toString(Qt::ISODateWithMs);
-  envelope[QSL("gcalendar")] = metadata;
-  message.m_customData = QString::fromUtf8(QJsonDocument(envelope).toJson(QJsonDocument::Compact));
+  message.setJsonData(metadata);
   context.checkCancelled();
   storeSnapshot(feed,
                 {{message},

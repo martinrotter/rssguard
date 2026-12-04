@@ -238,6 +238,40 @@ QString FilterMessage::customData() const {
   return m_message->m_customData;
 }
 
+void FilterMessage::setCustomData(const QString& data) {
+  m_message->m_customData = data;
+  m_message->m_customDataChanged = true;
+}
+
+QJSValue FilterMessage::jsonData() const {
+  auto& engine = system()->engine();
+  try {
+    return engine.toScriptValue(m_message->jsonData());
+  }
+  catch (const ApplicationException& error) {
+    engine.throwError(QJSValue::TypeError, error.message());
+    return {};
+  }
+}
+
+void FilterMessage::setJsonData(const QJSValue& value) {
+  auto& engine = system()->engine();
+  const auto json = engine.globalObject().property(QSL("JSON"));
+  const auto encoded = json.property(QSL("stringify")).call({value});
+  if (encoded.isError()) {
+    engine.throwError(QJSValue::TypeError, encoded.property(QSL("message")).toString());
+    return;
+  }
+
+  const auto document = encoded.isString() ? QJsonDocument::fromJson(encoded.toString().toUtf8()) : QJsonDocument();
+  if (!document.isObject()) {
+    engine.throwError(QJSValue::TypeError, tr("Expected a JSON object for article JSON data."));
+    return;
+  }
+
+  m_message->setJsonData(document.object());
+}
+
 QString FilterMessage::customId() const {
   return m_message->m_customId;
 }
