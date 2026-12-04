@@ -34,6 +34,7 @@ struct MessageSaveDecision {
     MessageSaveReason m_reason = MessageSaveReason::NoUpdateTrigger;
     bool m_preserveReadState = false;
     bool m_preserveImportantState = false;
+    bool m_preserveDeletedState = false;
 };
 
 enum class MessageWriteOutcome {

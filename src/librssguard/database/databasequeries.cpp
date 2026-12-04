@@ -965,11 +965,18 @@ namespace {
       bool m_active = true;
   };
 
-  int bindArticleFields(SqlQuery& query, int pos, const Message& message, int feed_id, const QString& enclosures) {
+  int bindArticleFields(SqlQuery& query,
+                        int pos,
+                        const Message& message,
+                        int feed_id,
+                        const QString& enclosures,
+                        bool write_deleted_state = true) {
     query.bindValue(pos++, unnulifyString(message.m_title));
     query.bindValue(pos++, int(message.m_isRead));
     query.bindValue(pos++, int(message.m_isImportant));
-    query.bindValue(pos++, int(message.m_isDeleted));
+    if (write_deleted_state) {
+      query.bindValue(pos++, int(message.m_isDeleted));
+    }
     query.bindValue(pos++, unnulifyString(message.m_url));
     query.bindValue(pos++, unnulifyString(message.m_author));
     query.bindValue(pos++, message.m_score);
@@ -1156,6 +1163,7 @@ namespace {
       bool m_markUnreadOnUpdated;
       bool m_forceUpdate;
       int m_feedId;
+      bool m_standardRss;
   };
 
   MessageSavePolicy messageSavePolicy(Settings* settings, Feed* feed, bool force_update) {
@@ -1168,7 +1176,8 @@ namespace {
             ignore_contents_changes,
             settings->value(GROUP(Messages), SETTING(Messages::MarkUnreadOnUpdated)).toBool(),
             force_update,
-            feed->id()};
+            feed->id(),
+            account->code() == QSL(SERVICE_CODE_STD_RSS)};
   }
 
   QHash<int, ExistingMessageInfo> findExistingMessages(const QSqlDatabase& db,
@@ -1429,6 +1438,7 @@ namespace {
                                                       : MessageSaveReason::OrdinaryUpdate};
     result.m_preserveReadState = !incoming.m_overwrite && !policy.m_syncable && !policy.m_markUnreadOnUpdated;
     result.m_preserveImportantState = !incoming.m_overwrite && !policy.m_syncable && !incoming.m_isImportant;
+    result.m_preserveDeletedState = policy.m_standardRss && !policy.m_syncable && !incoming.m_filterSetDeleted;
     return result;
   }
 
@@ -1523,14 +1533,16 @@ namespace {
     }
   }
 
-  Message expectedStoredUpdate(const Message& incoming, const Message& stored) {
+  Message expectedStoredUpdate(const Message& incoming, const Message& stored, const MessageSaveDecision& decision) {
     // Overlay precisely the writable SQL fields. In particular, an existing
     // custom ID/account ID is not replaced merely because a script assigned it.
     Message result(stored);
     result.m_title = incoming.m_title;
     result.m_isRead = incoming.m_isRead;
     result.m_isImportant = incoming.m_isImportant;
-    result.m_isDeleted = incoming.m_isDeleted;
+    if (!decision.m_preserveDeletedState) {
+      result.m_isDeleted = incoming.m_isDeleted;
+    }
     result.m_url = incoming.m_url;
     result.m_author = incoming.m_author;
     result.m_score = incoming.m_score;
@@ -1621,7 +1633,8 @@ QList<MessageSavePreview> DatabaseQueries::previewMessageUpdates(DatabaseFactory
       else if (result.m_decision.m_action == MessageSaveAction::Update) {
         result.m_expectedStored =
           expectedStoredUpdate(prepareMessageForUpdate(incoming, stored.value(), result.m_decision),
-                               snapshots.value(result.m_id));
+                               snapshots.value(result.m_id),
+                               result.m_decision);
       }
       else if (result.m_decision.m_action == MessageSaveAction::Insert) {
         result.m_expectedStored = incoming;
@@ -1732,6 +1745,7 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
       incoming.m_jsonDataReplacement.reset();
     }
     saved.m_customDataChanged = incoming.m_customDataChanged = false;
+    saved.m_filterSetDeleted = incoming.m_filterSetDeleted = false;
     if (receipt.m_decision.m_reason == MessageSaveReason::MetadataOnly) {
       return;
     }
@@ -1792,27 +1806,41 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
         const QString metadata_fields = QSL("custom_data = COALESCE(?, custom_data), "
                                             "json_data = CASE WHEN ? THEN ? ELSE json_data END "
                                             "WHERE id = ? AND is_pdeleted = 0;");
+        const QString update_prefix = QSL("UPDATE Messages SET title = ?, is_read = ?, is_important = ?, ");
+        const QString update_fields = QSL("url = ?, author = ?, score = ?, date_created = ?, date_retrieved = ?, "
+                                          "contents = ?, contents_kind = ?, enclosures = ?, feed = ?, ") +
+                                      metadata_fields;
         SqlQuery query_update(db);
-        query_update.prepare(QSL("UPDATE Messages "
-                                 "SET title = ?, is_read = ?, is_important = ?, is_deleted = ?, url = ?, "
-                                 "author = ?, score = ?, date_created = ?, date_retrieved = ?, contents = ?, "
-                                 "contents_kind = ?, enclosures = ?, feed = ?, ") + metadata_fields);
+        query_update.prepare(update_prefix + QSL("is_deleted = ?, ") + update_fields);
+        std::optional<SqlQuery> query_preserve_deleted;
         std::optional<SqlQuery> query_metadata;
-        const auto write_update = [&](const QPair<int, Message>& update) -> std::optional<MessageSaveReason> {
-          const Message& message = update.second;
-          const bool metadata_only =
-            report.m_results.at(update.first).m_decision.m_reason == MessageSaveReason::MetadataOnly;
+        std::optional<SqlQuery> query_current;
+        const auto write_update = [&](QPair<int, Message>& update) -> std::optional<MessageSaveReason> {
+          Message& message = update.second;
+          const auto& decision = report.m_results.at(update.first).m_decision;
+          const bool metadata_only = decision.m_reason == MessageSaveReason::MetadataOnly;
+          const bool preserve_deleted = decision.m_preserveDeletedState;
           if (metadata_only && !query_metadata) {
             query_metadata.emplace(db);
             if (!query_metadata->prepare(QSL("UPDATE Messages SET ") + metadata_fields)) {
               THROW_EX(SqlException, query_metadata->lastError());
             }
           }
-          SqlQuery& query = metadata_only ? *query_metadata : query_update;
+          if (preserve_deleted && !query_preserve_deleted) {
+            query_preserve_deleted.emplace(db);
+            if (!query_preserve_deleted->prepare(update_prefix + update_fields)) {
+              THROW_EX(SqlException, query_preserve_deleted->lastError());
+            }
+          }
+          SqlQuery& query = metadata_only ? *query_metadata : preserve_deleted ? *query_preserve_deleted : query_update;
           int pos = 0;
           if (!metadata_only) {
-            pos = bindArticleFields(query, pos, message, message.m_feedId,
-                                    Enclosures::encodeEnclosuresToString(message.m_enclosures));
+            pos = bindArticleFields(query,
+                                    pos,
+                                    message,
+                                    message.m_feedId,
+                                    Enclosures::encodeEnclosuresToString(message.m_enclosures),
+                                    !preserve_deleted);
           }
           const QString custom_data = message.m_customDataChanged ? unnulifyString(message.m_customData) : QString();
           query.bindValue(pos++, nullableTextSqlValue(custom_data));
@@ -1822,16 +1850,28 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
           query.exec();
           const bool check_match = query.numRowsAffected() == 0;
           query.finish();
-          if (check_match) {
+          if (check_match || preserve_deleted) {
             // Some drivers also report zero affected rows for a successful no-op update.
-            SqlQuery current(db);
-            current.prepare(QSL("SELECT is_pdeleted FROM Messages WHERE id = :id;"));
+            if (!query_current) {
+              query_current.emplace(db);
+              if (!query_current->prepare(QSL("SELECT is_pdeleted, is_deleted FROM Messages WHERE id = :id;"))) {
+                THROW_EX(SqlException, query_current->lastError());
+              }
+            }
+            auto& current = *query_current;
             current.bindValue(QSL(":id"), message.m_id);
             current.exec();
-            if (!current.next()) {
+            const bool found = current.next();
+            const bool permanently_deleted = found && current.value(0).toBool();
+            if (found && preserve_deleted) {
+              // Report the database state after any Delete or Restore that preceded this update.
+              message.m_isDeleted = current.value(1).toBool();
+            }
+            current.finish();
+            if (!found) {
               return MessageSaveReason::MissingArticle;
             }
-            if (current.value(0).toBool()) {
+            if (permanently_deleted) {
               return MessageSaveReason::PermanentlyDeleted;
             }
           }
@@ -1855,7 +1895,7 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
           const int end = std::min(start + batch_size, int(updates.size()));
           if (end == start + 1) {
             active_input = updates.at(start).first;
-            confirm_update(start, write_update(updates.at(start)));
+            confirm_update(start, write_update(updates[start]));
             active_input = -1;
             continue;
           }
@@ -1866,7 +1906,7 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
             for (int i = start; i < end; ++i) {
               active_input = updates.at(i).first;
               unconfirmed_batch.append(active_input);
-              outcomes.append(write_update(updates.at(i)));
+              outcomes.append(write_update(updates[i]));
             }
           }
           catch (const SqlException&) {
@@ -1874,13 +1914,19 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
             // rollback. Never replay the failed statement or an uncertain commit.
             const int failed_input = active_input;
             query_update.finish();
+            if (query_preserve_deleted) {
+              query_preserve_deleted->finish();
+            }
             if (query_metadata) {
               query_metadata->finish();
+            }
+            if (query_current) {
+              query_current->finish();
             }
             if (transaction.rollback()) {
               unconfirmed_batch.clear();
               for (int i = 0; i < outcomes.size(); ++i) {
-                const auto& update = updates.at(start + i);
+                auto& update = updates[start + i];
                 active_input = update.first;
                 confirm_update(start + i, write_update(update));
               }

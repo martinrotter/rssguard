@@ -146,6 +146,8 @@ class RSSGUARD_DLLSPEC Message {
     // Transient filtering instruction: force saving the complete writable article
     // and its incoming read/star states. Never overrides permanent deletion.
     bool m_overwrite = false;
+    // Whether a filter explicitly assigned isDeleted during this pass.
+    bool m_filterSetDeleted = false;
 
     // Notice if the article was actually inserted/updated into DB when feed was fetched.
     bool m_insertedUpdated = false;

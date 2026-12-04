@@ -32,10 +32,15 @@ namespace {
       TestServiceRoot() : ServiceRoot(false, nullptr) {}
 
       bool isSyncable() const override {
-        return false;
+        return m_syncable;
       }
+
+      void setSyncable(bool syncable) {
+        m_syncable = syncable;
+      }
+
       QString code() const override {
-        return QSL("filter-test");
+        return m_syncable ? QSL("filter-test") : QSL(SERVICE_CODE_STD_RSS);
       }
 
       QList<Message> obtainNewMessages(Feed*,
@@ -43,6 +48,9 @@ namespace {
                                        const QHash<QString, QStringList>&) override {
         return {};
       }
+
+    private:
+      bool m_syncable = false;
   };
 
   void setScript(MessageFilter& filter, const QString& body) {
@@ -79,6 +87,8 @@ class TestFiltering : public QObject {
     void winklerDuplicateCacheDropsPurgedArticles();
     void overwriteReachesDatabase_data();
     void overwriteReachesDatabase();
+    void refreshKeepsRecycleBinState_data();
+    void refreshKeepsRecycleBinState();
     void workflowsShareSavePolicy_data();
     void workflowsShareSavePolicy();
     void rejectedOverwriteDoesNotSave_data();
@@ -124,6 +134,7 @@ void TestFiltering::cleanupTestCase() {
 }
 
 void TestFiltering::init() {
+  m_account->setSyncable(false);
   m_settings.setValue(GROUP(Messages), Messages::IgnoreContentsChanges, true);
   m_settings.setValue(GROUP(Messages), Messages::MarkUnreadOnUpdated, false);
 }
@@ -546,6 +557,85 @@ void TestFiltering::overwriteReachesDatabase() {
   QCOMPARE(stored.m_score, saved ? 9.0 : 0.0);
   QCOMPARE(stored.m_enclosures.first()->mimeType(), saved ? QSL("audio/ogg") : QSL("audio/mpeg"));
   QVERIFY(!stored.m_overwrite);
+}
+
+void TestFiltering::refreshKeepsRecycleBinState_data() {
+  QTest::addColumn<bool>("syncable");
+  QTest::addColumn<bool>("title_changed");
+  QTest::addColumn<QString>("script");
+  QTest::addColumn<bool>("delete_during_update");
+  QTest::addColumn<bool>("expected_deleted");
+
+  QTest::newRow("ordinary-refresh") << false << true << QString() << false << true;
+  QTest::newRow("unrelated-overwrite") << false << true << QSL("msg.overwrite = true") << false << true;
+  QTest::newRow("explicit-restore") << false << true << QSL("msg.isDeleted = false") << false << false;
+  QTest::newRow("forced-restore") << false << false << QSL("msg.isDeleted = false; msg.overwrite = true") << false
+                                  << false;
+  QTest::newRow("synced-refresh") << true << true << QString() << false << false;
+  QTest::newRow("delete-during-update") << false << true << QString() << true << true;
+}
+
+void TestFiltering::refreshKeepsRecycleBinState() {
+  QFETCH(bool, syncable);
+  QFETCH(bool, title_changed);
+  QFETCH(QString, script);
+  QFETCH(bool, delete_during_update);
+  QFETCH(bool, expected_deleted);
+  m_account->setSyncable(syncable);
+
+  const QString custom_id = QString::fromLatin1(QTest::currentDataTag());
+  QList<Message> seed{message(custom_id)};
+  DatabaseQueries::updateMessages(&m_database, &m_settings, seed, m_feed, false, true).throwIfFailed();
+  const int id = seed.first().m_id;
+  QVERIFY(id > 0);
+  if (!delete_during_update) {
+    m_database.worker()->write([id](const QSqlDatabase& db) {
+      DatabaseQueries::deleteOrRestoreMessagesToFromBin(db, {QString::number(id)}, true);
+    });
+  }
+
+  QList<Message> incoming{message(custom_id)};
+  if (title_changed) {
+    incoming.first().m_title = QSL("Revised title");
+  }
+  if (!script.isEmpty()) {
+    auto filtering = system();
+    filtering->setMessage(&incoming.first());
+    MessageFilter filter;
+    setScript(filter, script);
+    QCOMPARE(filtering->filterMessage(filter), FilterMessage::FilteringAction::Accept);
+    filtering->setMessage(nullptr);
+  }
+
+  const auto preview = DatabaseQueries::previewMessageUpdates(&m_database, &m_settings, incoming, m_feed);
+  QCOMPARE(preview.size(), 1);
+  QCOMPARE(preview.first().m_decision.m_action, MessageSaveAction::Update);
+  QCOMPARE(preview.first().m_expectedStored.m_isDeleted, expected_deleted && !delete_during_update);
+
+  if (delete_during_update) {
+    m_database.worker()->write([id](const QSqlDatabase& db) {
+      SqlQuery query(db);
+      query.exec(QSL("CREATE TEMP TRIGGER trash_before_title_update BEFORE UPDATE OF title ON Messages "
+                     "WHEN OLD.id = %1 BEGIN UPDATE Messages SET is_deleted = 1 WHERE id = OLD.id; END;")
+                   .arg(id));
+    });
+  }
+  const auto updated = DatabaseQueries::updateMessages(&m_database, &m_settings, incoming, m_feed, false, false);
+  if (delete_during_update) {
+    m_database.worker()->write([](const QSqlDatabase& db) {
+      SqlQuery query(db);
+      query.exec(QSL("DROP TRIGGER trash_before_title_update;"));
+    });
+  }
+
+  QVERIFY2(updated.succeeded(), qPrintable(updated.m_error));
+  QCOMPARE(updated.m_all.size(), 1);
+  QCOMPARE(updated.m_all.first().m_id, id);
+  QCOMPARE(updated.m_all.first().m_isDeleted, expected_deleted);
+  QCOMPARE(updated.m_unread.size(), expected_deleted ? 0 : 1);
+  const auto stored = storedMessage(id);
+  QCOMPARE(stored.m_title, incoming.first().m_title);
+  QCOMPARE(stored.m_isDeleted, expected_deleted);
 }
 
 void TestFiltering::workflowsShareSavePolicy_data() {

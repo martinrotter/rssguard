@@ -207,6 +207,7 @@ bool FilterMessage::isDeleted() const {
 
 void FilterMessage::setIsDeleted(bool is_deleted) {
   m_message->m_isDeleted = is_deleted;
+  m_message->m_filterSetDeleted = true;
 }
 
 bool FilterMessage::overwrite() const {

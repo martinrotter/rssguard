@@ -82,7 +82,7 @@ function filterMessage() {
 When `overwrite` is true, the writer saves the incoming read and starred states, including `false`, instead of applying local state preservation. It also bypasses body-change suppression and the ordinary date-based update gate. It does not override `Ignore`/`Purge`, change article matching, or bypass later feed-level ignoring and cleanup.
 
 ```{attention}
-An overwrite saves the **complete set of fields supported by the existing article writer**, not just properties assigned by your script. Incoming read/star/trash states, score, contents, attachments, and dates can replace stored values. Use `getArticleFromDatabase()` and explicitly copy any stored values you need to preserve before enabling overwrite. Ordinary updates also use this writer; `overwrite = false` does not prohibit saving or enable field-by-field merging.
+An overwrite saves the **complete set of fields supported by the article writer**, subject to the recycle-bin rules below. Incoming read and starred states, score, contents, attachments, and dates can replace stored values. Use `getArticleFromDatabase()` and explicitly copy any stored values you need to preserve before enabling overwrite. Ordinary updates also use this writer.
 ```
 
 For example, a local feed with stable custom IDs can preserve selected stored state while explicitly marking an article read:
@@ -92,7 +92,6 @@ function filterMessage() {
   const previous = msg.getArticleFromDatabase(Msg.SameCustomId);
   if (previous !== null) {
     msg.isImportant = previous.isImportant;
-    msg.isDeleted = previous.isDeleted;
     msg.score = previous.score;
   }
   msg.isRead = true;
@@ -101,7 +100,7 @@ function filterMessage() {
 }
 ```
 
-This example preserves only the three copied properties. It still uses the incoming body, attachments, and dates. Temporary data such as `rawContents` does not gain database storage, and `overwrite` does not replace label associations wholesale: use the label methods for those changes.
+This example preserves the copied starred state and score. It still uses the incoming body, attachments, and dates. Temporary data such as `rawContents` does not gain database storage, and `overwrite` does not replace label associations wholesale: use the label methods for those changes.
 
 #### Shared saving policy and settings
 
@@ -123,10 +122,12 @@ Label assignments are processed separately and can be saved without an article-r
 #### Deleted articles and side effects
 
 ```{attention}
-A matching **permanently deleted** database record is protected during article updates, including its label associations. Neither `overwrite` nor a forced update can alter or restore it, for local or synchronized accounts. Ordinary recycle-bin articles are different: the existing writer can restore them when an eligible update saves `isDeleted = false`.
+A matching **permanently deleted** database record is protected during article updates, including its label associations. Neither `overwrite` nor a forced update can alter or restore it, for local or synchronized accounts.
 ```
 
 Emptying the recycle bin marks records permanently deleted while retaining them for matching. Physically purging records removes that protection, so a later fetch can insert an article again. Matching still relies on the existing identifiers; this protection cannot recognize a different identity as the same article.
+
+Updates to existing Standard RSS articles keep their recycle-bin state unless a filter explicitly assigns `msg.isDeleted`. Set `msg.isDeleted = false` to restore an article from the bin. Set `msg.overwrite = true` as well if ordinary update detection would skip the save.
 
 Filters run before this persistence check, so their other effects are not undone when a permanently deleted match is skipped. Feed-level ignore rules and article-count cleanup also run after filtering and may prevent an accepted article from being retained. Normal fetch notifications exclude saved articles in trash and permanently deleted records; script calls to `app.showNotification()` are independent.
 

@@ -44,8 +44,9 @@ FilteringSystem::FilteringSystem(FiteringUseCase mode,
 
 void FilteringSystem::setMessage(Message* message) {
   if (message != nullptr) {
-    // Reset once per article pass; successive filters share the final flag value.
+    // Reset save instructions once per article pass so successive filters can share them.
     message->m_overwrite = false;
+    message->m_filterSetDeleted = false;
   }
 
   m_filterMessage.setMessage(message);

@@ -17,6 +17,7 @@ Fixed:
 * Large fetch batches update feed counts once at completion. Feed preparation failures retain their status and message, and stopping an unfinished fetch restores its previous status and last-update time.
 * Delayed feed-tree expansion handles items moved or removed before its timer fires. Feed copies preserve status and article counts.
 * Article sorting ignores unmapped columns. Invalid article dates use the same fallback in database writes and filter previews.
+* Standard RSS refreshes keep deleted articles in the recycle bin when their content changes. Article filters can still restore them explicitly. (#2545)
 * "Next unread article" advances after toggling the selected article back to unread and continues to another feed when needed. (#2522)
 * Malformed OAuth token replies report a login error and preserve existing credentials. The HTTP downloader handles replies that are already finished, and Retry-After accepts HTTP dates.
 * OPML import uses the feed URL as its name when the file and available online metadata provide an empty or missing name. (#2540)
