@@ -13,7 +13,24 @@ A plugin must be compiled as a separate library, which can then be loaded dynami
 
 Service plugin metadata must include an integer `rssguardPluginApiVersion` matching
 `RSSGUARD_PLUGIN_API_VERSION` in `definitions.h`. RSS Guard checks it before constructing a plugin.
-Rebuild external plugins for version 4. `Message` now carries the stored article contents kind.
+Rebuild external plugins for version 5.
+
+Services can override `ServiceRoot::modifyArticleOnOpen(Feed&, const Message&)` to return
+a modified copy of a stored article when it is opened in the previewer. The default
+returns `std::nullopt` to keep the article as is. The hook runs synchronously on the
+GUI thread. Preserve the article's database ID, feed ID, account ID, and custom ID
+in the returned copy. RSS Guard displays the returned article and passes it through
+its normal article update path.
+
+Use `Message::jsonData()` to read the account's per-article metadata as a
+`QJsonObject`. `Message::setJsonData()` stages a whole-object replacement for the
+next save. Pass an empty object to clear it. To change one field, read the current
+object, edit the field, and pass the object back to the setter. `Message::m_customData`
+is freeform text for user workflows such as article filters.
+
+Version 4 added `Message::m_contentsKind` to record whether an article contains
+original, adjusted, or fetched content. Use `Message::setFetchedContents()` to
+set the body and its contents kind together after an extractor fetch.
 
 Version 3 added `ServiceRoot::alwaysDetectsArticleContentChanges()`. Services can override it
 to compare article contents even when **Ignore contents changes** is enabled.

@@ -106,6 +106,9 @@ For example, article templates can receive values such as:
 * article date
 * attachment markup
 
+Use `%article_contents_kind%` in `html_single_message.html` to show the
+localized content kind, such as **Original** or **Readable HTML**.
+
 The wrapper HTML also uses a `%style%` placeholder for injected article CSS.
 
 Add `%image_width_fit%` in the wrapper's `<head>`, before the skin's CSS, to enable

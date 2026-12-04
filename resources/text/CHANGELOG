@@ -5,7 +5,10 @@ Released on: 2026-12-XX
 Added:
 * Added a Google Calendar plugin for viewing and editing events and scheduling local reminders. Calendar always checks for changes to event details when fetching.
 * OAuth service plugins can opt into PKCE with S256 and use an OS-assigned loopback redirect port.
-* Service plugin metadata now declares the plugin API version. Rebuild external plugins for version 3.
+* Service plugin metadata now declares the plugin API version. Rebuild external plugins for version 5. Plugins can opt in to modifying an article when it opens in the previewer.
+* Standard feeds can fetch readable HTML, full page HTML, or plain text during refresh or when opening an article with original content. The article previewer's full-article fetch menu offers all three formats and saves the fetched copy. (#2118, #2136)
+* The Content kind column and article list filters distinguish original, adjusted, and fetched content.
+* Article filters can read and write freeform custom data and per-article JSON metadata.
 * The "Clone this" feed menu action copies a Standard RSS feed's settings and filter assignments into a new feed in the same folder, then opens it for editing. (#2535)
 
 Fixed:

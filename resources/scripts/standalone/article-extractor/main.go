@@ -444,6 +444,60 @@ func documentBase(head *html.Node, pageURL *url.URL) (*url.URL, *html.Attribute)
 	return pageURL, nil
 }
 
+func resolvePageReference(base *url.URL, value string) string {
+	ref := strings.TrimSpace(value)
+	if ref == "" || strings.HasPrefix(ref, "#") {
+		return value
+	}
+	parsed, err := url.Parse(ref)
+	if err != nil || parsed.IsAbs() {
+		return value
+	}
+	return base.ResolveReference(parsed).String()
+}
+
+func srcsetSpace(c byte) bool {
+	return c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\f'
+}
+
+func resolveSrcset(base *url.URL, value string) string {
+	var result strings.Builder
+	copiedThrough := 0
+	for i := 0; i < len(value); {
+		if srcsetSpace(value[i]) || value[i] == ',' {
+			i++
+			continue
+		}
+
+		// Read one URL token, including any internal commas, as used in data URLs.
+		urlStart := i
+		for i < len(value) && !srcsetSpace(value[i]) {
+			i++
+		}
+		urlEnd := urlStart + len(strings.TrimRight(value[urlStart:i], ","))
+		result.WriteString(value[copiedThrough:urlStart])
+		result.WriteString(resolvePageReference(base, value[urlStart:urlEnd]))
+		copiedThrough = urlEnd
+		if urlEnd < i {
+			continue
+		}
+
+		// Find the next separator while preserving the descriptor text.
+		inParens := false
+		for i < len(value) && (value[i] != ',' || inParens) {
+			switch value[i] {
+			case '(':
+				inParens = true
+			case ')':
+				inParens = false
+			}
+			i++
+		}
+	}
+	result.WriteString(value[copiedThrough:])
+	return result.String()
+}
+
 func renderFullPage(page []byte, pageURL *url.URL) (string, error) {
 	if len(bytes.TrimSpace(page)) == 0 {
 		return "", errors.New("page HTML is empty")
@@ -470,6 +524,9 @@ func renderFullPage(page []byte, pageURL *url.URL) (string, error) {
 		for i := range node.Attr {
 			attr := &node.Attr[i]
 			switch attr.Key {
+			case "srcset", "imagesrcset":
+				attr.Val = resolveSrcset(baseURL, attr.Val)
+				continue
 			case "href", "src", "poster", "action", "formaction", "cite", "background", "longdesc":
 			case "data":
 				if node.Data != "object" {
@@ -478,14 +535,7 @@ func renderFullPage(page []byte, pageURL *url.URL) (string, error) {
 			default:
 				continue
 			}
-			value := strings.TrimSpace(attr.Val)
-			if value == "" || strings.HasPrefix(value, "#") {
-				continue
-			}
-			ref, err := url.Parse(value)
-			if err == nil && !ref.IsAbs() {
-				attr.Val = baseURL.ResolveReference(ref).String()
-			}
+			attr.Val = resolvePageReference(baseURL, attr.Val)
 		}
 	}
 

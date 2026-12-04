@@ -70,9 +70,12 @@ func TestRawPreservesDocumentAndResolvesLinks(t *testing.T) {
 			return
 		}
 		io.WriteString(w, `<!doctype html><html><head><title>Full page</title>
-<base href="../assets/"></head><body><nav>Navigation</nav>
+<base href="../assets/">
+<link rel="preload" as="image" imagesrcset="/hero-small.png 400w, hero-large.png 800w" imagesizes="100vw">
+</head><body><nav>Navigation</nav>
 <a href="../about">About</a><a href="#section">Jump</a>
-<img src="image.png" srcset="image.png 1x, large.png 2x"></body></html>`)
+<picture><source srcset="image.webp, https://cdn.example.test/large.webp 2x">
+<img src="image.png" srcset="data:image/png;base64,AAAA 1x, large.png 2x"></picture></body></html>`)
 	}))
 	defer server.Close()
 
@@ -82,7 +85,10 @@ func TestRawPreservesDocumentAndResolvesLinks(t *testing.T) {
 		`href="` + server.URL + `/news/assets/"`,
 		`href="` + server.URL + `/news/about"`,
 		`src="` + server.URL + `/news/assets/image.png"`,
-		`href="#section"`, `srcset="image.png 1x, large.png 2x"`,
+		`href="#section"`,
+		`imagesrcset="` + server.URL + `/hero-small.png 400w, ` + server.URL + `/news/assets/hero-large.png 800w"`,
+		`srcset="` + server.URL + `/news/assets/image.webp, https://cdn.example.test/large.webp 2x"`,
+		`srcset="data:image/png;base64,AAAA 1x, ` + server.URL + `/news/assets/large.png 2x"`,
 	} {
 		assertContains(t, output, expected)
 	}

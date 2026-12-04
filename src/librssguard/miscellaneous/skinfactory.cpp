@@ -3,6 +3,7 @@
 #include "miscellaneous/skinfactory.h"
 
 #include "core/message.h"
+#include "core/messagesmodel.h"
 #include "definitions/globals.h"
 #include "gui/webviewers/webviewer.h"
 #include "miscellaneous/application.h"
@@ -379,6 +380,8 @@ QString SkinFactory::generateHtmlOfArticle(const Message& message,
   QString date_tooltip = QSL("Received: %1<br/>Published: %2").arg(msg_date_retrieved, msg_date_published);
 
   messages_layout.append(QString(skin.m_layoutMarkup)
+                           .replace(QSL("%article_contents_kind%"),
+                                    MessagesModel::contentsKindLabel(message.m_contentsKind).toHtmlEscaped())
                            .replace(QSL("%article_title%"), message.m_title.toHtmlEscaped())
                            .replace(QSL("%article_author%"),
                                     message.m_author.isEmpty() ? tr("unknown author") : message.m_author)
