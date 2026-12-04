@@ -44,16 +44,19 @@ StandardFeedDetails::StandardFeedDetails(QWidget* parent) : QWidget(parent) {
   m_ui.m_lblFetchMetadata->textEdit()->setReadOnly(true);
 
   using ContentFormat = StandardFeed::ContentFormat;
-  for (auto format : {ContentFormat::Original, ContentFormat::ReadableHtml, ContentFormat::FullPageHtml,
-                      ContentFormat::PlainText}) {
+  m_ui.m_cmbContentFormat->addItem(tr("From feed (original)"), int(ContentFormat::Original));
+  for (auto format : {ContentFormat::ReadableHtml, ContentFormat::FullPageHtml, ContentFormat::PlainText}) {
     m_ui.m_cmbContentFormat->addItem(StandardFeed::contentFormatLabel(format), int(format));
   }
 
+  using DownloadTiming = StandardFeed::ArticleDownloadTiming;
+  m_ui.m_cmbArticleDownloadTiming->addItem(tr("During feed refresh"), int(DownloadTiming::DuringRefresh));
+  m_ui.m_cmbArticleDownloadTiming->addItem(tr("When opened"), int(DownloadTiming::OnOpen));
+
   m_ui.m_helpContentFormat
     ->setHelpText(tr("Fetching and storage"),
-                  tr("Original uses the content supplied by the feed. The other formats download linked pages during "
-                     "refresh or when you open an article, depending on the checkbox below. Downloads can take time, "
-                     "and Full page HTML can use more database space."),
+                  tr("Choose When opened to use the feed body until you open the article and RSS Guard downloads the "
+                     "linked page. Full page HTML can use more database space."),
                   false);
 
   // Add source types.
@@ -129,8 +132,8 @@ StandardFeedDetails::StandardFeedDetails(QWidget* parent) : QWidget(parent) {
   setTabOrder(m_ui.m_cmbEncoding, m_ui.m_txtTitle->lineEdit());
   setTabOrder(m_ui.m_txtTitle->lineEdit(), m_ui.m_txtDescription->lineEdit());
   setTabOrder(m_ui.m_txtDescription->lineEdit(), m_ui.m_cmbContentFormat);
-  setTabOrder(m_ui.m_cmbContentFormat, m_ui.m_cbFetchFullArticlesOnOpen);
-  setTabOrder(m_ui.m_cbFetchFullArticlesOnOpen, m_ui.m_cmbSourceType);
+  setTabOrder(m_ui.m_cmbContentFormat, m_ui.m_cmbArticleDownloadTiming);
+  setTabOrder(m_ui.m_cmbArticleDownloadTiming, m_ui.m_cmbSourceType);
   setTabOrder(m_ui.m_cmbSourceType, m_ui.m_txtSource->textEdit());
   setTabOrder(m_ui.m_txtSource->textEdit(), m_ui.m_txtPostProcessScript->textEdit());
   setTabOrder(m_ui.m_txtPostProcessScript->textEdit(), m_ui.m_btnFetchMetadata);
@@ -344,7 +347,8 @@ void StandardFeedDetails::setExistingFeed(ServiceRoot* account, StandardFeed* fe
   m_ui.m_btnIcon->setAdditionalIcons(account->getSubTreeIcons());
 
   m_ui.m_cmbContentFormat->setCurrentIndex(m_ui.m_cmbContentFormat->findData(int(feed->contentFormat())));
-  m_ui.m_cbFetchFullArticlesOnOpen->setChecked(feed->fetchFullArticlesOnOpen());
+  m_ui.m_cmbArticleDownloadTiming
+    ->setCurrentIndex(m_ui.m_cmbArticleDownloadTiming->findData(int(feed->articleDownloadTiming())));
   m_ui.m_cmbSourceType->setCurrentIndex(m_ui.m_cmbSourceType->findData(QVariant::fromValue(feed->sourceType())));
   m_ui.m_cmbParentCategory->setCurrentIndex(m_ui.m_cmbParentCategory->findData(QVariant::fromValue(feed->parent())));
   m_ui.m_txtTitle->lineEdit()->setText(feed->title());

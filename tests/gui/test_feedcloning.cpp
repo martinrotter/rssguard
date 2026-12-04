@@ -79,6 +79,7 @@ class TestFeedCloning : public QObject {
     void cloneAndEdit();
     void failedAssignmentRollsBack();
     void busyUpdateRefusesClone();
+    void bulkEditArticleDownloadTiming();
     void cleanupTestCase();
 
   private:
@@ -145,9 +146,8 @@ void TestFeedCloning::initTestCase() {
                                         {QSL("ignore_cookies"), true},
                                         {QSL("use_account_proxy"), true},
                                         {QSL("update_timeout"), 4500},
-                                        {QSL("fetch_full_articles"), id == 12},
-                                        {QSL("fetch_full_articles_plain_text"), true},
-                                        {QSL("fetch_full_articles_on_open"), id == 12},
+                                        {QSL("content_format"), id == 12 ? 3 : 0},
+                                        {QSL("article_download_timing"), id == 12 ? 1 : 0},
                                         {QSL("http_headers"), QVariantHash{{QSL("X-Clone-Test"), QSL("copied")}}},
                                         {QSL("mediawiki"), QVariantHash{{QSL("backfill"), QSL("old cursor")}}}});
       query.exec(QSL("INSERT INTO Messages (feed, title, date_created, account_id, custom_id) "
@@ -363,13 +363,20 @@ void TestFeedCloning::cloneAndEdit() {
     QVERIFY(content_format != nullptr);
     QCOMPARE(content_format->count(), 4);
     QCOMPARE(content_format->currentData().toInt(), save_edits ? 3 : 0); // Plain text or Original.
-    auto* fetch_on_open = dialog->findChild<QCheckBox*>(QSL("m_cbFetchFullArticlesOnOpen"));
-    QVERIFY(fetch_on_open != nullptr);
-    QCOMPARE(fetch_on_open->isChecked(), save_edits);
+    auto* download_timing = dialog->findChild<QComboBox*>(QSL("m_cmbArticleDownloadTiming"));
+    QVERIFY(download_timing != nullptr);
+    QCOMPARE(download_timing->count(), 2);
+    QCOMPARE(download_timing->isEnabled(), save_edits);
+    QCOMPARE(download_timing->currentData().toInt(), save_edits ? 1 : 0);
 
     if (save_edits) {
-      fetch_on_open->setChecked(false);
+      content_format->setCurrentIndex(content_format->findData(0)); // Original.
+      QVERIFY(!download_timing->isEnabled());
+      QCOMPARE(download_timing->currentData().toInt(), 1); // On open.
       content_format->setCurrentIndex(content_format->findData(2)); // Full page HTML.
+      QVERIFY(download_timing->isEnabled());
+      QCOMPARE(download_timing->currentData().toInt(), 1);
+      download_timing->setCurrentIndex(download_timing->findData(0)); // During refresh.
       title->setText(QSL("Edited copy"));
       source->textEdit()->setPlainText(m_editedRssPath);
       auto* buttons = dialog->findChild<QDialogButtonBox*>();
@@ -414,9 +421,7 @@ void TestFeedCloning::cloneAndEdit() {
     QCOMPARE(settings.value(key), original_settings.value(key));
   }
   QCOMPARE(settings.value(QSL("content_format")).toInt(), save_edits ? 2 : 0);
-  QCOMPARE(settings.value(QSL("fetch_full_articles_on_open")).toBool(), false);
-  QVERIFY(!settings.contains(QSL("fetch_full_articles")));
-  QVERIFY(!settings.contains(QSL("fetch_full_articles_plain_text")));
+  QCOMPARE(settings.value(QSL("article_download_timing"), -1).toInt(), 0);
   QVERIFY(original_settings.contains(QSL("mediawiki")));
   QVERIFY(!settings.contains(QSL("mediawiki")));
 
@@ -476,6 +481,59 @@ void TestFeedCloning::busyUpdateRefusesClone() {
   const int original_count = savedFeedCount();
   QVERIFY(openMenu(m_nestedFeed, QContextMenuEvent::Mouse, true));
   QCOMPARE(savedFeedCount(), original_count);
+}
+
+void TestFeedCloning::bulkEditArticleDownloadTiming() {
+  const auto apply_timing = [this](int timing) {
+    QTimer::singleShot(0, this, [timing]() {
+      auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+      QVERIFY(dialog != nullptr);
+      const auto close_dialog = qScopeGuard([dialog]() {
+        if (dialog->isVisible()) {
+          dialog->reject();
+        }
+      });
+
+      auto* format_opt_in = dialog->findChild<QCheckBox*>(QSL("m_mcbContentFormat"));
+      auto* content_format = dialog->findChild<QComboBox*>(QSL("m_cmbContentFormat"));
+      auto* timing_opt_in = dialog->findChild<QCheckBox*>(QSL("m_mcbArticleDownloadTiming"));
+      auto* download_timing = dialog->findChild<QComboBox*>(QSL("m_cmbArticleDownloadTiming"));
+      QVERIFY(format_opt_in != nullptr && content_format != nullptr);
+      QVERIFY(timing_opt_in != nullptr && download_timing != nullptr);
+      QVERIFY(!format_opt_in->isChecked());
+      QVERIFY(!download_timing->isEnabled());
+      timing_opt_in->setChecked(true);
+      QVERIFY(download_timing->isEnabled());
+
+      format_opt_in->setChecked(true);
+      content_format->setCurrentIndex(content_format->findData(0)); // Original for both feeds.
+      QVERIFY(!download_timing->isEnabled());
+      format_opt_in->setChecked(false); // Keep the existing mix of formats.
+      timing_opt_in->setChecked(true);
+      QVERIFY(download_timing->isEnabled());
+      download_timing->setCurrentIndex(download_timing->findData(timing));
+
+      auto* buttons = dialog->findChild<QDialogButtonBox*>();
+      QVERIFY(buttons != nullptr && buttons->button(QDialogButtonBox::Ok) != nullptr);
+      buttons->button(QDialogButtonBox::Ok)->click();
+      QCOMPARE(dialog->result(), int(QDialog::Accepted));
+    });
+    m_account->editItems({m_rootFeed, m_nestedFeed});
+
+    QVariantHash root_settings;
+    QVariantHash nested_settings;
+    qApp->database()->worker()->read([&](const QSqlDatabase& db) {
+      root_settings = DatabaseQueries::loadFeedCustomData(db, m_rootFeed);
+      nested_settings = DatabaseQueries::loadFeedCustomData(db, m_nestedFeed);
+    });
+    QCOMPARE(root_settings.value(QSL("content_format"), -1).toInt(), 0);
+    QCOMPARE(root_settings.value(QSL("article_download_timing"), -1).toInt(), 0);
+    QCOMPARE(nested_settings.value(QSL("content_format"), -1).toInt(), 3);
+    QCOMPARE(nested_settings.value(QSL("article_download_timing"), -1).toInt(), timing);
+  };
+
+  apply_timing(0); // Change the nested feed to during refresh.
+  apply_timing(1); // Change it back to on open, leaving the Original feed's timing at refresh.
 }
 
 void TestFeedCloning::cleanupTestCase() {

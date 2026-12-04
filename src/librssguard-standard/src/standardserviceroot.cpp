@@ -550,7 +550,8 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
   }
 
   if (const auto format = f->articleFetchFormat();
-      format && !f->fetchFullArticlesOnOpen() && f->type() != StandardFeed::Type::MediaWiki) {
+      format && f->articleDownloadTiming() == StandardFeed::ArticleDownloadTiming::DuringRefresh &&
+      f->type() != StandardFeed::Type::MediaWiki) {
     for (Message& msg : messages) {
       QUrl url = msg.m_url;
 
@@ -575,8 +576,10 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
 
 std::optional<Message> StandardServiceRoot::modifyArticleOnOpen(Feed& feed, const Message& message) {
   auto* standard_feed = qobject_cast<StandardFeed*>(&feed);
-  if (standard_feed == nullptr || !standard_feed->fetchFullArticlesOnOpen() ||
-      message.m_contentsKind != Message::ContentsKind::Original || standard_feed->type() == StandardFeed::Type::MediaWiki) {
+  if (standard_feed == nullptr ||
+      standard_feed->articleDownloadTiming() != StandardFeed::ArticleDownloadTiming::OnOpen ||
+      message.m_contentsKind != Message::ContentsKind::Original ||
+      standard_feed->type() == StandardFeed::Type::MediaWiki) {
     return std::nullopt;
   }
 

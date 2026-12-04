@@ -55,6 +55,11 @@ class StandardFeed : public Feed {
       PlainText = 3
     };
 
+    enum class ArticleDownloadTiming {
+      DuringRefresh = 0,
+      OnOpen = 1
+    };
+
     enum class ArticleDateTimeBehavior {
       Published = 0, // Use original published date of article if available.
       Updated = 1    // Use updated date of article if article is update if available.
@@ -142,8 +147,8 @@ class StandardFeed : public Feed {
     static QString contentFormatLabel(ContentFormat format, bool inline_label = false);
     std::optional<ArticleFetchFormat> articleFetchFormat() const;
 
-    bool fetchFullArticlesOnOpen() const;
-    void setFetchFullArticlesOnOpen(bool enabled);
+    ArticleDownloadTiming articleDownloadTiming() const;
+    void setArticleDownloadTiming(ArticleDownloadTiming timing);
 
     ArticleDateTimeBehavior publishedInsteadOfUpdatedTime() const;
     void setPublishedInsteadOfUpdatedTime(ArticleDateTimeBehavior published);
@@ -227,7 +232,7 @@ class StandardFeed : public Feed {
     bool m_useAccountProxy;
 
     ContentFormat m_contentFormat = ContentFormat::Original;
-    bool m_fetchFullArticlesOnOpen = false;
+    ArticleDownloadTiming m_articleDownloadTiming = ArticleDownloadTiming::DuringRefresh;
 
     ArticleDateTimeBehavior m_publishedInsteadOfUpdatedTime;
     QStringList m_proxyExtraDomains;

@@ -8,6 +8,7 @@
 #include "src/standardfeed.h"
 #include "src/standardserviceroot.h"
 
+#include <algorithm>
 #include <exception>
 #include <librssguard/database/databasefactory.h>
 #include <librssguard/database/databasequeries.h>
@@ -54,6 +55,15 @@ FormStandardFeedDetails::FormStandardFeedDetails(ServiceRoot* service_root,
           &QLineEdit::textChanged,
           this,
           &FormStandardFeedDetails::onTitleChanged);
+
+  const auto& details = m_standardFeedDetails->m_ui;
+  connect(details.m_cmbContentFormat,
+          qOverload<int>(&QComboBox::currentIndexChanged),
+          this,
+          &FormStandardFeedDetails::updateArticleDownloadTimingAvailability);
+  for (auto* selector : {details.m_mcbContentFormat, details.m_mcbArticleDownloadTiming}) {
+    connect(selector, &QCheckBox::toggled, this, &FormStandardFeedDetails::updateArticleDownloadTimingAvailability);
+  }
 
   onTitleChanged(m_standardFeedDetails->m_ui.m_txtTitle->lineEdit()->text());
 }
@@ -264,9 +274,27 @@ void FormStandardFeedDetails::onTitleChanged(const QString& title) {
   buttonBox()->button(QDialogButtonBox::StandardButton::Ok)->setEnabled(!title.simplified().isEmpty());
 }
 
+void FormStandardFeedDetails::updateArticleDownloadTimingAvailability() {
+  const auto& details = m_standardFeedDetails->m_ui;
+  using ContentFormat = StandardFeed::ContentFormat;
+  bool can_download = ContentFormat(details.m_cmbContentFormat->currentData().toInt()) != ContentFormat::Original;
+
+  if (!isChangeAllowed(details.m_mcbContentFormat)) {
+    const auto selected_feeds = feeds<StandardFeed>();
+    can_download = std::any_of(selected_feeds.cbegin(), selected_feeds.cend(), [](const StandardFeed* feed) {
+      return feed->contentFormat() != ContentFormat::Original;
+    });
+  }
+
+  details.m_mcbArticleDownloadTiming->setEnabled(can_download);
+  details.m_lblArticleDownloadTiming->setEnabled(can_download);
+  details.m_cmbArticleDownloadTiming->setEnabled(can_download && isChangeAllowed(details.m_mcbArticleDownloadTiming));
+}
+
 void FormStandardFeedDetails::apply() {
   FormFeedDetails::apply();
 
+  const auto& details = m_standardFeedDetails->m_ui;
   RootItem* parent = m_standardFeedDetails->m_ui.m_cmbParentCategory->currentData().value<RootItem*>();
   StandardFeed::Type type =
     static_cast<StandardFeed::Type>(m_standardFeedDetails->m_ui.m_cmbType
@@ -293,13 +321,15 @@ void FormStandardFeedDetails::apply() {
       std_feed->setIcon(icon.value());
     }
 
-    if (isChangeAllowed(m_standardFeedDetails->m_ui.m_mcbContentFormat)) {
-      const auto format = m_standardFeedDetails->m_ui.m_cmbContentFormat->currentData().toInt();
+    if (isChangeAllowed(details.m_mcbContentFormat)) {
+      const auto format = details.m_cmbContentFormat->currentData().toInt();
       std_feed->setContentFormat(StandardFeed::ContentFormat(format));
     }
 
-    if (isChangeAllowed(m_standardFeedDetails->m_ui.m_mcbFetchFullArticlesOnOpen)) {
-      std_feed->setFetchFullArticlesOnOpen(m_standardFeedDetails->m_ui.m_cbFetchFullArticlesOnOpen->isChecked());
+    if (isChangeAllowed(details.m_mcbArticleDownloadTiming) &&
+        (!m_isBatchEdit || std_feed->contentFormat() != StandardFeed::ContentFormat::Original)) {
+      const auto timing = details.m_cmbArticleDownloadTiming->currentData().toInt();
+      std_feed->setArticleDownloadTiming(StandardFeed::ArticleDownloadTiming(timing));
     }
 
     if (isChangeAllowed(m_standardFeedDetails->m_ui.m_mcbSource)) {
@@ -416,8 +446,6 @@ void FormStandardFeedDetails::loadFeedData() {
     m_standardFeedDetails->m_ui.m_mcbPostProcessScript
       ->addActionWidget(m_standardFeedDetails->m_ui.m_txtPostProcessScript);
     m_standardFeedDetails->m_ui.m_mcbContentFormat->addActionWidget(m_standardFeedDetails->m_ui.m_cmbContentFormat);
-    m_standardFeedDetails->m_ui.m_mcbFetchFullArticlesOnOpen
-      ->addActionWidget(m_standardFeedDetails->m_ui.m_cbFetchFullArticlesOnOpen);
     m_standardFeedDetails->m_ui.m_mcbSourceType->addActionWidget(m_standardFeedDetails->m_ui.m_cmbSourceType);
     m_standardFeedDetails->m_ui.m_mcbSource->addActionWidget(m_standardFeedDetails->m_ui.m_txtSource);
     m_standardFeedDetails->m_ui.m_mcbTitle->addActionWidget(m_standardFeedDetails->m_ui.m_txtTitle);
@@ -491,4 +519,6 @@ void FormStandardFeedDetails::loadFeedData() {
     m_networkDetails->m_ui.m_spinUpdateTimeout->setValue(std_feed->updateTimeout());
     m_networkDetails->m_ui.m_cbIgnoreCookies->setChecked(std_feed->ignoreCookies());
   }
+
+  updateArticleDownloadTimingAvailability();
 }

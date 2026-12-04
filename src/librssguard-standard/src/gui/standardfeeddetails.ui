@@ -133,7 +133,7 @@
      <item>
       <widget class="QLabel" name="m_lblContentFormat">
        <property name="text">
-        <string>Content format</string>
+        <string>Article content</string>
        </property>
        <property name="buddy">
         <cstring>m_cmbContentFormat</cstring>
@@ -145,18 +145,28 @@
    <item row="4" column="1">
     <widget class="QComboBox" name="m_cmbContentFormat"/>
    </item>
-   <item row="5" column="0" colspan="2">
+   <item row="5" column="0">
+    <layout class="QHBoxLayout" name="m_hlArticleDownloadTiming">
+     <item>
+      <widget class="MultiFeedEditCheckBox" name="m_mcbArticleDownloadTiming"/>
+     </item>
+     <item>
+      <widget class="QLabel" name="m_lblArticleDownloadTiming">
+       <property name="text">
+        <string>Download linked page</string>
+       </property>
+       <property name="buddy">
+        <cstring>m_cmbArticleDownloadTiming</cstring>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item row="5" column="1">
+    <widget class="QComboBox" name="m_cmbArticleDownloadTiming"/>
+   </item>
+   <item row="6" column="0" colspan="2">
     <widget class="HelpSpoiler" name="m_helpContentFormat" native="true"/>
-   </item>
-   <item row="6" column="0">
-    <widget class="MultiFeedEditCheckBox" name="m_mcbFetchFullArticlesOnOpen"/>
-   </item>
-   <item row="6" column="1">
-    <widget class="QCheckBox" name="m_cbFetchFullArticlesOnOpen">
-     <property name="text">
-      <string>Fetch full articles only when opened</string>
-     </property>
-    </widget>
    </item>
    <item row="7" column="0">
     <layout class="QHBoxLayout" name="horizontalLayout_7">

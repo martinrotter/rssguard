@@ -81,7 +81,7 @@ StandardFeed::StandardFeed(const StandardFeed& other) : Feed(other) {
   m_proxy = other.networkProxy();
   m_useAccountProxy = other.useAccountProxy();
   m_contentFormat = other.contentFormat();
-  m_fetchFullArticlesOnOpen = other.fetchFullArticlesOnOpen();
+  m_articleDownloadTiming = other.articleDownloadTiming();
   m_publishedInsteadOfUpdatedTime = other.publishedInsteadOfUpdatedTime();
   m_proxyExtraDomains = other.proxyExtraDomains();
 }
@@ -224,7 +224,8 @@ QVariantHash StandardFeed::withSerializedSettings(QVariantHash data) const {
   data[QSL("use_account_proxy")] = useAccountProxy();
 
   data[QSL("content_format")] = int(contentFormat());
-  data[QSL("fetch_full_articles_on_open")] = fetchFullArticlesOnOpen();
+  data[QSL("article_download_timing")] = int(articleDownloadTiming());
+  data.remove(QSL("fetch_full_articles_on_open"));
   data.remove(QSL("fetch_full_articles"));
   data.remove(QSL("fetch_full_articles_plain_text"));
 
@@ -258,19 +259,14 @@ void StandardFeed::setCustomDatabaseData(const QVariantHash& data) {
   setReportAsBrokenIfEmpty(data[QSL("report_as_broken_if_empty")].toBool());
   setUpdateTimeout(data[QSL("update_timeout")].toInt());
 
-  auto format = ContentFormat::Original;
-  if (const auto saved_format = data.value(QSL("content_format")); saved_format.isValid()) {
-    const int value = saved_format.toInt();
-    if (value >= int(ContentFormat::Original) && value <= int(ContentFormat::PlainText)) {
-      format = ContentFormat(value);
-    }
-  }
-  else if (data.value(QSL("fetch_full_articles")).toBool()) {
-    format = data.value(QSL("fetch_full_articles_plain_text")).toBool() ? ContentFormat::PlainText
-                                                                        : ContentFormat::ReadableHtml;
-  }
-  setContentFormat(format);
-  setFetchFullArticlesOnOpen(data.value(QSL("fetch_full_articles_on_open")).toBool());
+  const int format = data.value(QSL("content_format")).toInt();
+  setContentFormat(format >= int(ContentFormat::Original) && format <= int(ContentFormat::PlainText)
+                     ? ContentFormat(format)
+                     : ContentFormat::Original);
+
+  const int timing = data.value(QSL("article_download_timing")).toInt();
+  setArticleDownloadTiming(timing == int(ArticleDownloadTiming::OnOpen) ? ArticleDownloadTiming::OnOpen
+                                                                        : ArticleDownloadTiming::DuringRefresh);
 
   setPublishedInsteadOfUpdatedTime(static_cast<ArticleDateTimeBehavior>(data[QSL("published_instead_of_updated")]
                                                                           .toInt()));
@@ -686,12 +682,12 @@ void StandardFeed::setContentFormat(ContentFormat format) {
   m_contentFormat = format;
 }
 
-bool StandardFeed::fetchFullArticlesOnOpen() const {
-  return m_fetchFullArticlesOnOpen;
+StandardFeed::ArticleDownloadTiming StandardFeed::articleDownloadTiming() const {
+  return m_articleDownloadTiming;
 }
 
-void StandardFeed::setFetchFullArticlesOnOpen(bool enabled) {
-  m_fetchFullArticlesOnOpen = enabled;
+void StandardFeed::setArticleDownloadTiming(ArticleDownloadTiming timing) {
+  m_articleDownloadTiming = timing;
 }
 
 QString StandardFeed::contentFormatLabel(ContentFormat format, bool inline_label) {

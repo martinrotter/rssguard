@@ -32,6 +32,7 @@ class FormStandardFeedDetails : public FormFeedDetails {
 
   private:
     virtual void loadFeedData();
+    void updateArticleDownloadTimingAvailability();
     FeedIconRequest iconRequest(StandardFeed* feed) const;
     void initializeIconFetching();
 
