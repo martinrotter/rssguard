@@ -903,27 +903,27 @@ Vlastní ID: %5</translation>
       <translation>soubor neobsahuje seznam filtrů</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="267"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="278"/>
       <source>full article content is empty, likely due to required cookies or other problem</source>
       <translation>plný obsah článku je prázdný, pravděpodobně kvůli vyžadovaným cookies nebo jinému problému</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="367"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="378"/>
       <source>Cannot start database transaction when removing article filter.</source>
       <translation>Při odstraňování filtru článků nelze zahájit databázovou transakci.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="375"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="386"/>
       <source>Cannot commit database transaction when removing article filter.</source>
       <translation>Při odstraňování filtru článků nelze potvrdit databázovou transakci.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="565"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="576"/>
       <source>Starting auto-download of some feeds&apos; articles</source>
       <translation>Zahajuji automatické stažení zpráv pro některé kanály</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="566"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="577"/>
       <source>I will auto-download new articles for %n feed(s).</source>
       <translation>
         <numerusform>Budou se stahovat zprávy pro %n kanál</numerusform>
@@ -933,17 +933,17 @@ Vlastní ID: %5</translation>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="588"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="599"/>
       <source>Show feeds with errors</source>
       <translation>Zobrazit kanály s chybou</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="594"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="605"/>
       <source>Some feeds have errors</source>
       <translation>Některé kanály mají chybu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="595"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="606"/>
       <source>Some feeds threw an error when fetching articles.</source>
       <translation>Některé kanály při načítání článků způsobily chybu.</translation>
     </message>
@@ -1612,6 +1612,14 @@ Vlastní ID: %5</translation>
       <location filename="../src/librssguard/gui/feedsview.cpp" line="205"/>
       <source>Not supported by account</source>
       <translation>Není podporováno</translation>
+    </message>
+  </context>
+  <context>
+    <name>FilterMessage</name>
+    <message>
+      <location filename="../src/librssguard/filtering/filterobjects.cpp" line="268"/>
+      <source>Expected a JSON object for article JSON data.</source>
+      <translation type="unfinished">Expected a JSON object for article JSON data.</translation>
     </message>
   </context>
   <context>
@@ -4588,8 +4596,8 @@ Musíte restartovat manuálně.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="42"/>
-      <source>Experimental</source>
-      <translation>Experimentální</translation>
+      <source>Additional</source>
+      <translation type="unfinished">Additional</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="100"/>
@@ -4647,7 +4655,7 @@ Musíte restartovat manuálně.</translation>
       <translation>Nastavení kanálů se změnilo. Chcete-li použít vlastní ikony pro jednotlivé kanály, stáhněte je znovu.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="408"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="411"/>
       <source>Fetch icons for each feed</source>
       <translation>Stáhnout ikonu pro každý kanál</translation>
     </message>
@@ -5483,9 +5491,9 @@ For all-day events, offsets count back from the all-day time on the first day, i
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="225"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1177"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1194"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1452"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1171"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1188"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1446"/>
       <source>An unexpected error occurred.</source>
       <translation type="unfinished">An unexpected error occurred.</translation>
     </message>
@@ -5576,7 +5584,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="844"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1686"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1678"/>
       <source>This calendar is disabled.</source>
       <translation type="unfinished">This calendar is disabled.</translation>
     </message>
@@ -5586,149 +5594,149 @@ For all-day events, offsets count back from the all-day time on the first day, i
       <translation type="unfinished">Calendar details are unavailable or access is limited to free/busy information.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="880"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="879"/>
       <source>Invalid cached event; calendar data was preserved.</source>
       <translation type="unfinished">Invalid cached event; calendar data was preserved.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="893"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="892"/>
       <source>Duplicate event occurrence in calendar response.</source>
       <translation type="unfinished">Duplicate event occurrence in calendar response.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="962"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="964"/>
       <source>Invalid cached event; destructive reconciliation was cancelled.</source>
       <translation type="unfinished">Invalid cached event; destructive reconciliation was cancelled.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1094"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1122"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1088"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1116"/>
       <source>New event</source>
       <translation type="unfinished">New event</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1110"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1104"/>
       <source>Authorize Google Calendar</source>
       <translation type="unfinished">Authorize Google Calendar</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1113"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1107"/>
       <source>Refresh calendar list</source>
       <translation type="unfinished">Refresh calendar list</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1141"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1135"/>
       <source>Event details</source>
       <translation type="unfinished">Event details</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1145"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1139"/>
       <source>Edit event</source>
       <translation type="unfinished">Edit event</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1174"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1177"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1168"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1171"/>
       <source>Cannot create event</source>
       <translation type="unfinished">Cannot create event</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1191"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1194"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1185"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1188"/>
       <source>Cannot edit event</source>
       <translation type="unfinished">Cannot edit event</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1361"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1364"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1355"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1358"/>
       <source>Reminder check failed</source>
       <translation type="unfinished">Reminder check failed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1365"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1382"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1359"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1376"/>
       <source>An unexpected error occurred while checking reminders.</source>
       <translation type="unfinished">An unexpected error occurred while checking reminders.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1422"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1416"/>
       <source>Open</source>
       <translation type="unfinished">Open</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1449"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1452"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1443"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1446"/>
       <source>Cannot open event details</source>
       <translation type="unfinished">Cannot open event details</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1516"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1510"/>
       <source>The saved event cannot be stored as an individual occurrence.</source>
       <translation type="unfinished">The saved event cannot be stored as an individual occurrence.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1530"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1524"/>
       <source>Cached event metadata is invalid; the saved remote event was not applied locally.</source>
       <translation type="unfinished">Cached event metadata is invalid; the saved remote event was not applied locally.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1590"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1582"/>
       <source>This Calendar account is stopped.</source>
       <translation type="unfinished">This Calendar account is stopped.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1593"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1585"/>
       <source>Wait for the calendar list to finish refreshing.</source>
       <translation type="unfinished">Wait for the calendar list to finish refreshing.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1597"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1589"/>
       <source>Select an available calendar.</source>
       <translation type="unfinished">Select an available calendar.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1625"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1782"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1617"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1774"/>
       <source>An unexpected error occurred while processing the event.</source>
       <translation type="unfinished">An unexpected error occurred while processing the event.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1642"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1634"/>
       <source>Saved in Google Calendar, but the local cache could not be refreshed: %1</source>
       <translation type="unfinished">Saved in Google Calendar, but the local cache could not be refreshed: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1648"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1640"/>
       <source>Calendar event operation failed</source>
       <translation type="unfinished">Calendar event operation failed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1665"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1657"/>
       <source>Calendar operation cancelled or account settings changed. The draft was preserved.</source>
       <translation type="unfinished">Calendar operation cancelled or account settings changed. The draft was preserved.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1680"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1672"/>
       <source>The remote event response is invalid.</source>
       <translation type="unfinished">The remote event response is invalid.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1697"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1689"/>
       <source>Unsupported field in event changes.</source>
       <translation type="unfinished">Unsupported field in event changes.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1703"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1695"/>
       <source>This event or calendar is read-only.</source>
       <translation type="unfinished">This event or calendar is read-only.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1721"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1713"/>
       <source>Google accepted the write but returned an invalid event resource. Refresh this calendar.</source>
       <translation type="unfinished">Google accepted the write but returned an invalid event resource. Refresh this calendar.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1748"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1740"/>
       <source>Invalid recurring-event occurrence returned after saving.</source>
       <translation type="unfinished">Invalid recurring-event occurrence returned after saving.</translation>
     </message>
@@ -6997,12 +7005,12 @@ Tokeny vyprší: %2</translation>
   <context>
     <name>MessageEnclosure</name>
     <message>
-      <location filename="../src/librssguard/core/message.cpp" line="51"/>
+      <location filename="../src/librssguard/core/message.cpp" line="52"/>
       <source>Attachment %1</source>
       <translation>Příloha %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/message.cpp" line="58"/>
+      <location filename="../src/librssguard/core/message.cpp" line="59"/>
       <source>%1 (%2)</source>
       <translation type="unfinished">%1 (%2)</translation>
     </message>
@@ -7010,22 +7018,22 @@ Tokeny vyprší: %2</translation>
   <context>
     <name>MessagePreviewer</name>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="36"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="37"/>
       <source>Reveal feed</source>
       <translation>Zobrazit kanál</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="44"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="45"/>
       <source>Mark article read</source>
       <translation>Označit zprávu jako přečtenou</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="49"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="50"/>
       <source>Mark article unread</source>
       <translation>Označit zprávu jako nepřečtenou</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="54"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="55"/>
       <source>Switch article importance</source>
       <translation>Nastavit důležitost zprávy;</translation>
     </message>
@@ -7035,17 +7043,32 @@ Tokeny vyprší: %2</translation>
       <translation>Stáhnout plný obsah</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="69"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="64"/>
+      <source>Readable HTML</source>
+      <translation type="unfinished">Readable HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="67"/>
+      <source>Plain text</source>
+      <translation type="unfinished">Plain text</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="68"/>
+      <source>Full page HTML</source>
+      <translation type="unfinished">Full page HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="78"/>
       <source>Show all labels</source>
       <translation>Zobrazit všechny štítky</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="306"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="343"/>
       <source>Fetching failed</source>
       <translation>Stahování selhalo</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="307"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="344"/>
       <source>Article cannot be fetched: %1.</source>
       <translation>Článek nelze stáhnout: %1.</translation>
     </message>
@@ -7340,67 +7363,67 @@ Odhad podle aktuálního stavu databáze. Pozdější změny, vedlejší účink
   <context>
     <name>MessagesModel</name>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Id</source>
       <translation>Id</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Read</source>
       <translation>Přečteno</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Deleted</source>
       <translation>Smazáno</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Important</source>
       <translation>Důležité</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Feed</source>
       <translation>Kanál</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Title</source>
       <translation>Nadpis</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Author</source>
       <translation>Autor</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Contents</source>
       <translation>Obsah</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Permanently deleted</source>
       <translation>Permanentně smazáno</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Account ID</source>
       <translation>ID účtu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Custom ID</source>
       <translation>Zvláštní ID</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Feed ID</source>
       <translation>ID kanálu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Score</source>
       <translation>Skóre</translation>
     </message>
@@ -7445,179 +7468,214 @@ Odhad podle aktuálního stavu databáze. Pozdější změny, vedlejší účink
       <translation>Načteno %1 článků za %2 ms (%3 ms vyčištění mezipaměti, %4 ms přenos dat z DB, %5 ms doplnění dynamických dat)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="342"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="345"/>
       <source>cannot set model data for column %1</source>
       <translation>nelze nastavit data modelu pro sloupec %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="410"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="413"/>
       <source>Loading of articles failed, maybe articles could not be downloaded.</source>
       <translation>Načtení článků selhalo, články se možná nepodařilo stáhnout.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="455"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="458"/>
       <source>Feed not found</source>
       <translation>Kanál nebyl nalezen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="456"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="459"/>
       <source>Feed cannot be edited because it was not found, this is weird.</source>
       <translation>Kanál nelze upravit, protože nebyl nalezen; to je zvláštní.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="462"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="471"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="465"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="474"/>
       <source>Cannot edit feed</source>
       <translation>Kanál nelze upravit</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="463"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="466"/>
       <source>The feed cannot be edited because this particular feed (or account) does not support it.</source>
       <translation>Kanál nelze upravit, protože tento konkrétní kanál nebo účet úpravy nepodporuje.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="472"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="475"/>
       <source>The feed cannot be edited because another critical operation is ongoing.</source>
       <translation>Kanál nelze upravit, protože právě probíhá jiná kritická operace.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="597"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="600"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="633"/>
       <source>article with row %1 not found</source>
       <translation>článek na řádku %1 nebyl nalezen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>URL</source>
       <translation>URL</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Published</source>
       <translation>Publikováno</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Received</source>
       <translation>Přijato</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Custom data</source>
       <translation>Vlastní data</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Assigned labels</source>
       <translation>Přiřazené štítky</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Has attachments</source>
       <translation>Má přílohy</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <source>Content kind</source>
+      <translation type="unfinished">Content kind</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
       <source>ID of the article.</source>
       <translation>ID zprávy.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
       <source>Is article read?</source>
       <translation>Je zpráva přečtená?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
       <source>Is article important?</source>
       <translation>Je zpráva důležitá?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
       <source>Is article deleted?</source>
       <translation>Je zpráva smazaná?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
       <source>Is article permanently deleted from recycle bin?</source>
       <translation>Je zpráva permanentně vysypána z koše?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
       <source>ID of feed which this article belongs to.</source>
       <translation>ID kanálu, ke kterému zpráva náleží.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
       <source>Title of the article.</source>
       <translation>Nadpis zprávy.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
       <source>Url of the article.</source>
       <translation>Url zprávy.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
       <source>Author of the article.</source>
       <translation>Autor zprávy.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
       <source>Creation date of the article.</source>
       <translation>Datum vytvoření zprávy.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
       <source>Contents of the article.</source>
       <translation>Obsah zprávy.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
       <source>Date and time when the article was received.</source>
       <translation>Datum a čas přijetí článku.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
       <source>Score of the article.</source>
       <translation>Skóre zprávy.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
       <source>Account ID of the article.</source>
       <translation>Účtové ID zprávy.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
       <source>Custom ID of the article.</source>
       <translation>Zvláštní ID zprávy.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="649"/>
       <source>Custom account-specific data of the article.</source>
       <translation>Vlastní data článku specifická pro účet.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="649"/>
       <source>Name of feed of the article.</source>
       <translation>Jméno kanálu zprávy.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="650"/>
       <source>Indication of attachments presence within the article.</source>
       <translation>Indikace přítomnosti příloh v článku.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="651"/>
       <source>Labels assigned to the article.</source>
       <translation>Přiřazené štítky.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="796"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="651"/>
+      <source>Kind of content saved for the article.</source>
+      <translation type="unfinished">Kind of content saved for the article.</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="657"/>
+      <source>Adjusted</source>
+      <translation type="unfinished">Adjusted</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="660"/>
+      <source>Readable HTML</source>
+      <translation type="unfinished">Readable HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="663"/>
+      <source>Plain text</source>
+      <translation type="unfinished">Plain text</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="666"/>
+      <source>Full page HTML</source>
+      <translation type="unfinished">Full page HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="670"/>
+      <source>Original</source>
+      <translation type="unfinished">Original</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="822"/>
       <source>article model column %1 is out of range</source>
       <translation>sloupec modelu článků %1 je mimo rozsah</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="820"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="846"/>
       <source>%n months ago</source>
       <translation>
         <numerusform>před %n měsícem</numerusform>
@@ -7627,7 +7685,7 @@ Odhad podle aktuálního stavu databáze. Pozdější změny, vedlejší účink
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="824"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="850"/>
       <source>%n weeks ago</source>
       <translation>
         <numerusform>před %n týdnem</numerusform>
@@ -7637,7 +7695,7 @@ Odhad podle aktuálního stavu databáze. Pozdější změny, vedlejší účink
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="828"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="854"/>
       <source>%n days ago</source>
       <translation>
         <numerusform>před %n dnem</numerusform>
@@ -7647,12 +7705,12 @@ Odhad podle aktuálního stavu databáze. Pozdější změny, vedlejší účink
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="832"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="858"/>
       <source>yesterday</source>
       <translation>včera</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="836"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="862"/>
       <source>%n hours ago</source>
       <translation>
         <numerusform>před %n hodinou</numerusform>
@@ -7662,7 +7720,7 @@ Odhad podle aktuálního stavu databáze. Pozdější změny, vedlejší účink
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="840"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="866"/>
       <source>%n minutes ago</source>
       <translation>
         <numerusform>před %n minutou</numerusform>
@@ -7672,17 +7730,17 @@ Odhad podle aktuálního stavu databáze. Pozdější změny, vedlejší účink
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="843"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="869"/>
       <source>just now</source>
       <translation>teď</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1307"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1344"/>
       <source>Fetch full article contents</source>
       <translation>Stáhnout plný obsah článků</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1320"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1358"/>
       <source>Fetched %n article(s)...</source>
       <translation>
         <numerusform>Stažen %n článek...</numerusform>
@@ -7692,7 +7750,7 @@ Odhad podle aktuálního stavu databáze. Pozdější změny, vedlejší účink
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="409"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="412"/>
       <source>Loading of articles from item &apos;%1&apos; failed</source>
       <translation>Načtení zpráv pro položku &apos;%1&apos; selhalo</translation>
     </message>
@@ -7815,18 +7873,28 @@ Odhad podle aktuálního stavu databáze. Pozdější změny, vedlejší účink
       <translation>Zobrazit oskórované zprávy</translation>
     </message>
     <message>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="349"/>
+      <source>Content kind: %1</source>
+      <translation type="unfinished">Content kind: %1</translation>
+    </message>
+    <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="356"/>
-      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="363"/>
+      <source>Fetched (any format)</source>
+      <translation type="unfinished">Fetched (any format)</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="375"/>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="382"/>
       <source>Display all articles</source>
       <translation>Zobrazit všechny zprávy</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="373"/>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="392"/>
       <source>Article highlighter</source>
       <translation>Zvýrazňovač zpráv</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="379"/>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="398"/>
       <source>Article list filter</source>
       <translation>Filtr seznamu zpráv</translation>
     </message>
@@ -7834,33 +7902,33 @@ Odhad podle aktuálního stavu databáze. Pozdější změny, vedlejší účink
   <context>
     <name>MessagesView</name>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1055"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1068"/>
       <source>Problem with starting external e-mail client</source>
       <translation>Problém se spuštěním externího e-mailového klienta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1056"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1069"/>
       <source>External e-mail client could not be started.</source>
       <translation>Externí e-mailový klient nemohl být úspěšně spuštěn.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="672"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="685"/>
       <source>Open with external tool</source>
       <translation>Otevřít s externím nástrojem</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="424"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="426"/>
       <source>Use source-specific article list columns</source>
       <translation>Používat sloupce seznamu článků podle zdroje</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="722"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="735"/>
       <source>Play attachment</source>
       <translation>Přehrát přílohu</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="857"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="858"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="870"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="871"/>
       <source>%n selected article(s)</source>
       <translation type="unfinished">
         <numerusform>%n vybraný článek</numerusform>
@@ -7870,14 +7938,14 @@ Odhad podle aktuálního stavu databáze. Pozdější změny, vedlejší účink
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="989"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1346"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1002"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1359"/>
       <source>Filtering changed</source>
       <translation>Filtrování bylo změněno</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="990"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1347"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1003"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1360"/>
       <source>%n article(s) left after filtering change</source>
       <translation>
         <numerusform>Po změně filtrování zbývá %n článek</numerusform>
@@ -7887,37 +7955,37 @@ Odhad podle aktuálního stavu databáze. Pozdější změny, vedlejší účink
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1021"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1034"/>
       <source>No URL</source>
       <translation>Žádná URL</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1022"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1035"/>
       <source>Article cannot be played in media player as it has no URL</source>
       <translation>Článek nelze přehrát v přehrávači médií, protože nemá URL</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1379"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1392"/>
       <source>Open external tools settings…</source>
       <translation type="unfinished">Open external tools settings…</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1386"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1399"/>
       <source>Cannot run external tool</source>
       <translation>Nelze spustit externí nástroj</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1387"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1400"/>
       <source>External tool &apos;%1&apos; could not be started.</source>
       <translation>Externí nástroj &apos;%1&apos; nelze spustit.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="693"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="706"/>
       <source>No external tools activated</source>
       <translation>Nemáte žádné externí nástroje</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="647"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="660"/>
       <source>Context menu for articles</source>
       <translation>Kontextové menu pro zprávy</translation>
     </message>
@@ -8464,24 +8532,24 @@ Feedly is a secure space where you can privately organize and research the topic
 Feedly je bezpečný prostor, kde můžete soukromě organizovat a prohledávat témata a trendy, které jsou pro vás důležité.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="97"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="100"/>
       <source>Feed no longer exists in the database.</source>
       <translation>Kanál už v databázi neexistuje.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1087"/>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1095"/>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1860"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1109"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1117"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1950"/>
       <source>Could not obtain the inserted article ID.</source>
       <translation>Nepodařilo se získat ID vloženého článku.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="2568"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="2658"/>
       <source>cannot move item of kind %1</source>
       <translation>nelze přesunout položku druhu %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="2709"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="2799"/>
       <source>Cannot insert article filter, because current database cannot return last inserted row ID.</source>
       <translation>Nelze vložit filtr zpráv, protože databáze neumí vrátit ID.</translation>
     </message>
@@ -8538,7 +8606,7 @@ Feedly je bezpečný prostor, kde můžete soukromě organizovat a prohledávat 
       <translation>Problém v JSON: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/parsers/feedparser.cpp" line="674"/>
+      <location filename="../src/librssguard-standard/src/parsers/feedparser.cpp" line="653"/>
       <location filename="../src/librssguard-xmpp/src/parsers/feedparser.cpp" line="451"/>
       <source>Comments</source>
       <translation>Komentáře</translation>
@@ -8564,62 +8632,62 @@ Podporované čtečky:</translation>
       <translation>Přihlášení selhalo</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="704"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="705"/>
       <source>interesting stuff</source>
       <translation>zajímavá věc</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="707"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="708"/>
       <source>interesting stuff (highlighted)</source>
       <translation>zajímavá věc (zvýrazněno)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="710"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="711"/>
       <source>errored items</source>
       <translation>chybové položky</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="713"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="714"/>
       <source>errored items (highlighted)</source>
       <translation>chybové položky (zvýrazněno)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="716"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="717"/>
       <source>items with new articles</source>
       <translation>položky s novými zprávami</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="719"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="720"/>
       <source>items with new articles (highlighted)</source>
       <translation>položky s novými zprávami (vybráno)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="722"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="723"/>
       <source>OK-ish color</source>
       <translation>vše v pořádku</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="725"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="726"/>
       <source>disabled items</source>
       <translation>zakázané položky</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="728"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="729"/>
       <source>folders background</source>
       <translation>pozadí složek</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="731"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="732"/>
       <source>folders background (highlighted)</source>
       <translation>pozadí složek (zvýrazněné)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="734"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="735"/>
       <source>article counts</source>
       <translation>počty článků</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="737"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="738"/>
       <source>article counts (highlighted)</source>
       <translation>počty článků (zvýrazněné)</translation>
     </message>
@@ -9202,48 +9270,48 @@ zásobník: %3</translation>
       <translation type="unfinished">Incompatible plugin API. Rebuild the plugin against this version of RSS Guard.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="73"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="75"/>
       <source>Invalid recurring event identity.</source>
       <translation type="unfinished">Invalid recurring event identity.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="81"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="83"/>
       <source>Missing calendar or event ID.</source>
       <translation type="unfinished">Missing calendar or event ID.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="108"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="110"/>
       <source>Invalid calendar event time range or time zone.</source>
       <translation type="unfinished">Invalid calendar event time range or time zone.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="119"/>
-      <source>Invalid or unsupported calendar event metadata.</source>
-      <translation type="unfinished">Invalid or unsupported calendar event metadata.</translation>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="127"/>
+      <source>Invalid calendar event metadata.</source>
+      <translation type="unfinished">Invalid calendar event metadata.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="168"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="176"/>
       <location filename="../src/librssguard-gcalendar/src/calendarreminders.cpp" line="36"/>
       <source>Untitled event</source>
       <translation type="unfinished">Untitled event</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="196"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="201"/>
       <source>Time zone: %1</source>
       <translation type="unfinished">Time zone: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="200"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="205"/>
       <source>Organizer: %1</source>
       <translation type="unfinished">Organizer: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="204"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="209"/>
       <source>Participants</source>
       <translation type="unfinished">Participants</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="225"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="230"/>
       <source>Meeting link</source>
       <translation type="unfinished">Meeting link</translation>
     </message>
@@ -9384,6 +9452,11 @@ zásobník: %3</translation>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="96"/>
       <source>This calendar no longer exists.</source>
       <translation type="unfinished">This calendar no longer exists.</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/message.cpp" line="168"/>
+      <source>Article JSON data must be a valid JSON object.</source>
+      <translation type="unfinished">Article JSON data must be a valid JSON object.</translation>
     </message>
   </context>
   <context>
@@ -9803,7 +9876,7 @@ zásobník: %3</translation>
       <translation>Synchronizovat stavy zpráv</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="408"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="412"/>
       <source>Number of feeds: %1
 Number of folders: %2
 Number of disabled feeds: %3</source>
@@ -9812,27 +9885,27 @@ Počet složek: %2
 Počet zakázaných kanálů: %3</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="722"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="726"/>
       <source>unknown synchronization error</source>
       <translation>neznámá chyba synchronizace</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="744"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="748"/>
       <source>no feed tree obtained</source>
       <translation>nepodařilo se získat strom kanálů</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="825"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="829"/>
       <source>unknown data returned from sync-in</source>
       <translation>při příchozí synchronizaci byla vrácena neznámá data</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="832"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="836"/>
       <source>Error when fetching list of feeds</source>
       <translation>Chyba při načítání seznamu kanálů</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="833"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="837"/>
       <source>Feeds &amp; folders for account &apos;%1&apos; were not fetched, error: %2</source>
       <translation>Kanály a složky účtu '%1' se nepodařilo načíst, chyba: %2</translation>
     </message>
@@ -11303,18 +11376,18 @@ Popis: %3</translation>
   <context>
     <name>SkinFactory</name>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="386"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="387"/>
       <source>Written by </source>
       <translation>Napsal </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="383"/>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="387"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="384"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="388"/>
       <source>unknown author</source>
       <translation>neznámý autor</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="628"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="629"/>
       <source>file %1 not found</source>
       <translation>soubor %1 nebyl nalezen</translation>
     </message>
@@ -11456,97 +11529,123 @@ V takovém případě je potřeba nastavit časové rozestupy při stahování t
   <context>
     <name>StandardFeed</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="126"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="127"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="130"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="131"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="133"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="134"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="124"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="125"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="128"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="129"/>
       <source>yes</source>
       <translation>ano</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="126"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="127"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="130"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="131"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="133"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="134"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="124"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="125"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="128"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="129"/>
       <source>no</source>
       <translation>ne</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="129"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="127"/>
       <source>yes (application setting)</source>
       <translation>ano (nastavení aplikace)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="132"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="130"/>
       <source>%1 ms</source>
       <translation type="unfinished">%1 ms</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="132"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="130"/>
       <source>application default</source>
       <translation>výchozí nastavení aplikace</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="321"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="331"/>
       <source>Script</source>
       <translation>Skript</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="324"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="334"/>
       <source>Local file</source>
       <translation>Místní soubor</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="599"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="609"/>
       <source>Open application log</source>
       <translation type="unfinished">Open application log</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="600"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="610"/>
       <source>Cannot move feed: %1</source>
       <translation type="unfinished">Cannot move feed: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="650"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="660"/>
       <source>uses application setting</source>
       <translation>používá nastavení aplikace</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="653"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="663"/>
       <source>enabled</source>
       <translation>povoleno</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="656"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="666"/>
       <source>disabled</source>
       <translation>zakázáno</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="659"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="669"/>
       <source>unknown state</source>
       <translation>neznámý stav</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="327"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="700"/>
+      <source>Readable HTML</source>
+      <translation type="unfinished">Readable HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="700"/>
+      <source>readable HTML</source>
+      <translation type="unfinished">readable HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="703"/>
+      <source>Full page HTML</source>
+      <translation type="unfinished">Full page HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="703"/>
+      <source>full page HTML</source>
+      <translation type="unfinished">full page HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="706"/>
+      <source>Plain text</source>
+      <translation type="unfinished">Plain text</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="706"/>
+      <source>plain text</source>
+      <translation type="unfinished">plain text</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="710"/>
+      <source>Original</source>
+      <translation type="unfinished">Original</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="710"/>
+      <source>original</source>
+      <translation type="unfinished">original</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="337"/>
       <source>Unknown</source>
       <translation>Neznámý</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="594"/>
-      <source>Cannot move feed, detailed information was logged via debug log.</source>
-      <translation>Kanál nelze přesunout, více informací najdete v aplikačním logu.</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="545"/>
-      <source>feed format not recognized</source>
-      <translation>nebyl rozpoznán formát kanálu</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="113"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="111"/>
       <source>Encoding: %1
 Type: %2
 Post-processing script: %3
@@ -11556,20 +11655,30 @@ HTTP/2: %6
 Ignore cookies: %7
 Report empty feed as broken: %8
 Feed timeout: %9
-Fetch full articles: %10 (plain text only: %11)</source>
-      <translation>Kódování: %1
-Typ: %2
-Skript pro následné zpracování: %3
-Ukládat původní XML: %4
-Stahovat komentáře článků: %5
+Content format: %10</source>
+      <translation type="unfinished">Encoding: %1
+Type: %2
+Post-processing script: %3
+Use raw XML saving: %4
+Fetch article comments: %5
 HTTP/2: %6
-Ignorovat cookies: %7
-Hlásit prázdný kanál jako nefunkční: %8
-Časový limit kanálu: %9
-Stahovat celé články: %10 (pouze prostý text: %11)</translation>
+Ignore cookies: %7
+Report empty feed as broken: %8
+Feed timeout: %9
+Content format: %10</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="593"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="604"/>
+      <source>Cannot move feed, detailed information was logged via debug log.</source>
+      <translation>Kanál nelze přesunout, více informací najdete v aplikačním logu.</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="555"/>
+      <source>feed format not recognized</source>
+      <translation>nebyl rozpoznán formát kanálu</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="603"/>
       <source>Cannot move feed</source>
       <translation>Kanál nelze přesunout</translation>
     </message>
@@ -11597,67 +11706,72 @@ Stahovat celé články: %10 (pouze prostý text: %11)</translation>
       <translation>Zvolte popis Vašeho kanálu.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="88"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="53"/>
+      <source>Fetching and storage</source>
+      <translation type="unfinished">Fetching and storage</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="101"/>
       <source>Fetch icon from feed</source>
       <translation>Stáhnout ikonu online z kanálu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="97"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="110"/>
       <source>No metadata fetched so far.</source>
       <translation>Metadata doposud nenačtena.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="186"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="201"/>
       <source>All metadata fetched successfully.</source>
       <translation>Metadata stažena úspěšně.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="204"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="219"/>
       <source>Feed name is ok.</source>
       <translation>Název kanálu je v pořádku.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="207"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="222"/>
       <source>Feed name is too short.</source>
       <translation>Název kanálu je příliš krátký.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="213"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="228"/>
       <source>Description is empty.</source>
       <translation>Popis je prázdný.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="216"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="231"/>
       <source>The description is ok.</source>
       <translation>Popis je v pořádku.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="224"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="239"/>
       <source>The URL is ok.</source>
       <translation>URL je v pořádku.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="228"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="243"/>
       <source>The URL does not meet standard pattern. Does your URL start with &quot;http://&quot; or &quot;https://&quot; prefix.</source>
       <translation>URL nemá standardní tvar. Začíná vaše URL na &quot;http://&quot; či &quot;https://&quot;?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="232"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="247"/>
       <source>The URL is empty.</source>
       <translation>URL je prázdná.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="241"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="256"/>
       <source>Source is ok.</source>
       <translation>Zdroj je v pořádku.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="251"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="266"/>
       <source>File exists.</source>
       <translation>Soubor existuje.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="254"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="269"/>
       <source>File does not exist.</source>
       <translation>Soubor neexistuje.</translation>
     </message>
@@ -11682,39 +11796,44 @@ Stahovat celé články: %10 (pouze prostý text: %11)</translation>
       <translation>Sem můžete zadat plné volání externího programu i s parametry, které vyprodukuje kanálová data.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="261"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="54"/>
+      <source>Original uses the content supplied by the feed. The other formats download linked pages during refresh or when you open an article, depending on the checkbox below. Downloads can take time, and Full page HTML can use more database space.</source>
+      <translation type="unfinished">Original uses the content supplied by the feed. The other formats download linked pages during refresh or when you open an article, depending on the checkbox below. Downloads can take time, and Full page HTML can use more database space.</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="276"/>
       <source>The source is ok.</source>
       <translation>Zdroj je ok.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="268"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="283"/>
       <source>Command is ok.</source>
       <translation>Příkaz je v pořádku.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="192"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="207"/>
       <source>Script failed: %1</source>
       <translation>Skript selhal: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="195"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="210"/>
       <source>Network error: %1</source>
       <translation>Síťová chyba: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="198"/>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="244"/>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="271"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="213"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="259"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="286"/>
       <source>Error: %1</source>
       <translation>Chyba: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="124"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="139"/>
       <source>What is post-processing script?</source>
       <translation>Co je to post-procesní skript?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="125"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="140"/>
       <source>You can use URL as a source of your feed or you can produce your feed with custom script.
 
 Also, you can post-process generated feed data with yet another script if you wish. These are advanced features and make sure to read the documentation before your use them.</source>
@@ -11759,21 +11878,31 @@ Stažená data kanálů můžete také dodatečně zpracovat post-procesním skr
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="136"/>
+      <source>Content format</source>
+      <translation type="unfinished">Content format</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="157"/>
+      <source>Fetch full articles only when opened</source>
+      <translation type="unfinished">Fetch full articles only when opened</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="169"/>
       <source>Source</source>
       <translation>Zdroj</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="175"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="208"/>
       <source>Post-processing script</source>
       <translation>Post-procesní skript</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="277"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="310"/>
       <source>Fetch metadata</source>
       <translation>Načíst metadata</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="224"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="257"/>
       <source>Icon</source>
       <translation>Ikona</translation>
     </message>
@@ -11783,7 +11912,7 @@ Stažená data kanálů můžete také dodatečně zpracovat post-procesním skr
       <translation>Nadřazená složka</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="248"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="281"/>
       <source>Select icon for your feed.</source>
       <translation>Zvolte ikonu pro Váš kanál.</translation>
     </message>
@@ -11801,37 +11930,22 @@ Stažená data kanálů můžete také dodatečně zpracovat post-procesním skr
       <translation>Použít starší mechanismus pro extrakci surových XML dat</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="54"/>
-      <source>Fetch full articles</source>
-      <translation>Stahovat plné články</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="64"/>
-      <source>Fetch in plain text</source>
-      <translation>Stahovat jako prostý text</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="94"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="39"/>
       <source>Fetch comments for articles</source>
       <translation>Stahovat komentáře k článkům</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="108"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="53"/>
       <source>Report feed as broken when it contains no articles</source>
       <translation>Hlásit kanál jako nefunkční, pokud neobsahuje žádné články</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="125"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="70"/>
       <source>Article date preference</source>
       <translation>Preference data článku</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="24"/>
-      <source>Turning this setting ON will fetch full source articles for this feed. Note that this will slow down feed fetching and also can make your database considerably bigger.</source>
-      <translation>Zapnutí tohoto nastavení bude pro tento kanál stahovat celé zdrojové články. Upozorňujeme, že to zpomalí stahování kanálu a může výrazně zvětšit databázi.</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="28"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="23"/>
       <source>Turning this setting ON might bring considerable performance boost when fetching this feed, but only in some very specific conditions.
 
 This setting is useful when raw XML parsing of the feed is very slow, this happens for feed which do have very long contents.</source>
@@ -11840,27 +11954,27 @@ This setting is useful when raw XML parsing of the feed is very slow, this happe
 Hodí se tehdy, když je zpracování surového XML kanálu velmi pomalé, což se stává u kanálů s velmi dlouhým obsahem.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="34"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="29"/>
       <source>This enables fetching of embedded article comments. Note that if the feed has many articles and each of them has comments, then the whole feed fetching can be much much slower with this option enabled.</source>
       <translation>Tím se povolí stahování vložených komentářů článků. Pokud má kanál mnoho článků a každý z nich má komentáře, může být při zapnutí této volby stahování celého kanálu výrazně pomalejší.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="40"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="35"/>
       <source>When enabled, a successfully downloaded and parsed feed which contains no articles will be reported as broken. Empty feeds are valid, so keep this disabled for feeds where having no articles is expected.</source>
       <translation>Pokud je tato volba zapnutá, úspěšně stažený a zpracovaný kanál bez článků bude označen jako nefunkční. Prázdné kanály jsou platné, proto tuto volbu nechte vypnutou u kanálů, kde je prázdný obsah očekávaný.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="46"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="41"/>
       <source>This decides whether &apos;Published&apos; or &apos;Updated&apos; timestamp is used when deciding the date and time of each article.</source>
       <translation>Určuje, zda se při stanovení data a času každého článku použije časové razítko &apos;Published&apos; nebo &apos;Updated&apos;.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="50"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="45"/>
       <source>Use &apos;Published&apos; date</source>
       <translation>Použít datum &apos;Published&apos;</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="52"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="47"/>
       <source>Use &apos;Updated&apos; date</source>
       <translation>Použít datum &apos;Updated&apos;</translation>
     </message>
@@ -11964,27 +12078,27 @@ Tato funkce funguje pouze ve „webové“ verzi aplikace. V „textové“ verz
   <context>
     <name>StandardServiceRoot</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="891"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="904"/>
       <source>Error when loading initial feeds</source>
       <translation>Chyba při načítání úvodních kanálů</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="617"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="630"/>
       <source>Fetch metadata</source>
       <translation>Načíst metadata</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="106"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="107"/>
       <source>First steps</source>
       <translation>První kroky</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="107"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="108"/>
       <source>This new profile does not include any feeds. What do you want to do?</source>
       <translation>Tento nový profil neobsahuje žádné kanály. Co chcete udělat?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="109"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="110"/>
       <source>Import from RSS Guard 4.x: Only standard RSS/ATOM feeds, folders, articles, labels and queries are imported. Article filters are imported too but with old syntax. You have to double check and fix them after the migration. Article filters assignments are NOT migrated. Make sure to assign them again after the migration. Only latest database file version from newest RSS Guard 4.x is supported.
 
 Import from QuiteRSS: All feeds, folders, articles and labels are imported. Only latest database file version from newest available QuiteRSS is supported.
@@ -12001,89 +12115,89 @@ Načíst ze souboru OPML: Standardní import souboru OPML 2.0.
 Načíst výchozí kanály: Načte malou sadu různých zajímavých kanálů.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="122"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="123"/>
       <source>Import from &amp;RSS Guard 4.x</source>
       <translation>Importovat z &amp;RSS Guard 4.x</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="127"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="128"/>
       <source>Import from &amp;QuiteRSS</source>
       <translation>Importovat z &amp;QuiteRSS</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="132"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="133"/>
       <source>Load from &amp;OPML file</source>
       <translation>Načíst ze souboru &amp;OPML</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="137"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="138"/>
       <source>Load &amp;default feeds</source>
       <translation>Načíst &amp;výchozí kanály</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="388"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="389"/>
       <source>MediaWiki API returned HTTP 304 without the required JSON catalog.</source>
       <translation>API MediaWiki vrátilo HTTP 304 bez požadovaného katalogu ve formátu JSON.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="500"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="501"/>
       <source>Unsupported feed type.</source>
       <translation>Nepodporovaný typ kanálu.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="548"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="549"/>
       <source>feed is working, but is empty</source>
       <translation>kanál funguje, ale je prázdný</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="592"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="605"/>
       <source>Clone this</source>
       <translation type="unfinished">Clone this</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="643"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="685"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="656"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="698"/>
       <source>Cannot clone feed</source>
       <translation type="unfinished">Cannot clone feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="644"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="657"/>
       <source>Cannot clone feed because another critical operation is ongoing.</source>
       <translation type="unfinished">Cannot clone feed because another critical operation is ongoing.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="653"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="666"/>
       <source>%1 (copy)</source>
       <translation type="unfinished">%1 (copy)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="686"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="699"/>
       <source>Cannot save feed: %1</source>
       <translation>Nelze uložit kanál: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="828"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="841"/>
       <source>Some feeds/folders were not imported due to error, check debug log for more details.</source>
       <translation>Některé kanály/složky nebyly kvůli chybě importovány, další podrobnosti najdete v ladicím logu.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="851"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="864"/>
       <source>Cannot add folder</source>
       <translation>Složku nelze přidat</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="852"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="865"/>
       <source>Cannot add folder because another critical operation is ongoing.</source>
       <translation>Složku nelze přidat, protože právě probíhá jiná kritická operace.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="907"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="916"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="920"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="929"/>
       <source>Error during file import</source>
       <translation>Chyba při importu souboru</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="931"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="944"/>
       <source>Fetching metadata for %n feeds</source>
       <translation>
         <numerusform>Stahuji metadata pro %n kanál</numerusform>
@@ -12093,7 +12207,7 @@ Načíst výchozí kanály: Načte malou sadu různých zajímavých kanálů.</
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="940"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="953"/>
       <source>Fetched %n feeds...</source>
       <translation>
         <numerusform>Stažen %n kanál...</numerusform>
@@ -12103,42 +12217,42 @@ Načíst výchozí kanály: Načte malou sadu různých zajímavých kanálů.</
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="950"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="963"/>
       <source>Export feeds</source>
       <translation>Exportovat kanály</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="951"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="964"/>
       <source>Import feeds</source>
       <translation>Importovat kanály</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="953"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="966"/>
       <source>Import from QuiteRSS</source>
       <translation>Importovat z QuiteRSS</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="955"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="968"/>
       <source>Import from RSS Guard 4.x</source>
       <translation>Importovat z RSS Guard 4.x</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="67"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="68"/>
       <source>This is the obligatory service account for standard RSS/RDF/ATOM feeds.</source>
       <translation>Jedná se o klasicky účet pro standardní RSS/RDF/ATOM kanály.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="215"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="216"/>
       <source>Cannot add item</source>
       <translation>Nelze přidat položku</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="216"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="217"/>
       <source>Cannot add feed because another critical operation is ongoing.</source>
       <translation>Nelze přidat kanál, protože probíhá jiná kritická operace.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="831"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="844"/>
       <source>Import was completely successful.</source>
       <translation>Import byl úspěšný.</translation>
     </message>
@@ -12228,7 +12342,7 @@ Načíst výchozí kanály: Načte malou sadu různých zajímavých kanálů.</
   <context>
     <name>TextBrowserViewer</name>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtextbrowser/textbrowserviewer.cpp" line="674"/>
+      <location filename="../src/librssguard/gui/webviewers/qtextbrowser/textbrowserviewer.cpp" line="678"/>
       <source>The page cannot be loaded with HTTP/%1 error.</source>
       <translation>Stránku nelze načíst kvůli chybě HTTP/%1.</translation>
     </message>
@@ -12887,47 +13001,47 @@ Poslední čas přihlášení: %4</translation>
       <translation>Zobrazit zdrojový kód</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="494"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="502"/>
       <source>Save page to PDF file</source>
       <translation>Uložit stránku do PDF souboru</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="497"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="505"/>
       <source>PDF files (*.pdf)</source>
       <translation>Soubory PDF (*.pdf)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="513"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="521"/>
       <source>Save complete page to file</source>
       <translation>Uložit celou stránku do souboru</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="516"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="524"/>
       <source>Mime HTML files (*.mhtml)</source>
       <translation>Soubory MIME HTML (*.mhtml)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="569"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="577"/>
       <source>Advanced</source>
       <translation>Pokročilé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="572"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="580"/>
       <source>Extra actions</source>
       <translation>Další akce</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="575"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="583"/>
       <source>Page actions</source>
       <translation>Akce stránky</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="582"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="590"/>
       <source>Web attributes</source>
       <translation>Vlastnosti webu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="586"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="594"/>
       <source>Diagnostics</source>
       <translation>Diagnostika</translation>
     </message>
