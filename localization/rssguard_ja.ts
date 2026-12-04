@@ -1601,7 +1601,7 @@ Item custom ID: %5</source>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="268"/>
       <source>Expected a JSON object for article JSON data.</source>
-      <translation type="unfinished">Expected a JSON object for article JSON data.</translation>
+      <translation>記事の JSON データには JSON オブジェクトが必要です。</translation>
     </message>
   </context>
   <context>
@@ -4555,7 +4555,7 @@ You have to restart manually.</source>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="42"/>
       <source>Additional</source>
-      <translation type="unfinished">Additional</translation>
+      <translation>追加</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="100"/>
@@ -7004,17 +7004,17 @@ Login tokens expiration: %2</source>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="64"/>
       <source>Readable HTML</source>
-      <translation type="unfinished">Readable HTML</translation>
+      <translation>読み取り可能な HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="67"/>
       <source>Plain text</source>
-      <translation type="unfinished">Plain text</translation>
+      <translation>プレーンテキスト</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="68"/>
       <source>Full page HTML</source>
-      <translation type="unfinished">Full page HTML</translation>
+      <translation>ページ全体の HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="78"/>
@@ -7489,7 +7489,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Content kind</source>
-      <translation type="unfinished">Content kind</translation>
+      <translation>コンテンツの種類</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
@@ -7589,32 +7589,32 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="651"/>
       <source>Kind of content saved for the article.</source>
-      <translation type="unfinished">Kind of content saved for the article.</translation>
+      <translation>記事として保存されたコンテンツの種類。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="657"/>
       <source>Adjusted</source>
-      <translation type="unfinished">Adjusted</translation>
+      <translation>調整済み</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="660"/>
       <source>Readable HTML</source>
-      <translation type="unfinished">Readable HTML</translation>
+      <translation>読み取り可能な HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="663"/>
       <source>Plain text</source>
-      <translation type="unfinished">Plain text</translation>
+      <translation>プレーンテキスト</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="666"/>
       <source>Full page HTML</source>
-      <translation type="unfinished">Full page HTML</translation>
+      <translation>ページ全体の HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="670"/>
       <source>Original</source>
-      <translation type="unfinished">Original</translation>
+      <translation>オリジナル</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="822"/>
@@ -7804,12 +7804,12 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="349"/>
       <source>Content kind: %1</source>
-      <translation type="unfinished">Content kind: %1</translation>
+      <translation>コンテンツの種類: %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="356"/>
       <source>Fetched (any format)</source>
-      <translation type="unfinished">Fetched (any format)</translation>
+      <translation>取得済み (すべての形式)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="375"/>
@@ -9201,7 +9201,7 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="127"/>
       <source>Invalid calendar event metadata.</source>
-      <translation type="unfinished">Invalid calendar event metadata.</translation>
+      <translation>カレンダーイベントのメタデータが無効です。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="176"/>
@@ -9370,7 +9370,7 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard/core/message.cpp" line="168"/>
       <source>Article JSON data must be a valid JSON object.</source>
-      <translation type="unfinished">Article JSON data must be a valid JSON object.</translation>
+      <translation>記事の JSON データは有効な JSON オブジェクトである必要があります。</translation>
     </message>
   </context>
   <context>
@@ -11504,42 +11504,42 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="700"/>
       <source>Readable HTML</source>
-      <translation type="unfinished">Readable HTML</translation>
+      <translation>読み取り可能な HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="700"/>
       <source>readable HTML</source>
-      <translation type="unfinished">readable HTML</translation>
+      <translation>読み取り可能な HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="703"/>
       <source>Full page HTML</source>
-      <translation type="unfinished">Full page HTML</translation>
+      <translation>ページ全体の HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="703"/>
       <source>full page HTML</source>
-      <translation type="unfinished">full page HTML</translation>
+      <translation>ページ全体の HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="706"/>
       <source>Plain text</source>
-      <translation type="unfinished">Plain text</translation>
+      <translation>プレーンテキスト</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="706"/>
       <source>plain text</source>
-      <translation type="unfinished">plain text</translation>
+      <translation>プレーンテキスト</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="710"/>
       <source>Original</source>
-      <translation type="unfinished">Original</translation>
+      <translation>オリジナル</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="710"/>
       <source>original</source>
-      <translation type="unfinished">original</translation>
+      <translation>オリジナル</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="337"/>
@@ -11558,16 +11558,16 @@ Ignore cookies: %7
 Report empty feed as broken: %8
 Feed timeout: %9
 Content format: %10</source>
-      <translation type="unfinished">Encoding: %1
-Type: %2
-Post-processing script: %3
-Use raw XML saving: %4
-Fetch article comments: %5
+      <translation>エンコーディング: %1
+タイプ: %2
+後処理スクリプト: %3
+生のXMLとして保存: %4
+記事のコメントを取得: %5
 HTTP/2: %6
-Ignore cookies: %7
-Report empty feed as broken: %8
-Feed timeout: %9
-Content format: %10</translation>
+クッキーを無視: %7
+空のフィードを破損として報告: %8
+フィードのタイムアウト: %9
+コンテンツ形式: %10</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="604"/>
@@ -11610,7 +11610,7 @@ Content format: %10</translation>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="53"/>
       <source>Fetching and storage</source>
-      <translation type="unfinished">Fetching and storage</translation>
+      <translation>取得と保存</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="101"/>
@@ -11700,7 +11700,7 @@ Content format: %10</translation>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="54"/>
       <source>Original uses the content supplied by the feed. The other formats download linked pages during refresh or when you open an article, depending on the checkbox below. Downloads can take time, and Full page HTML can use more database space.</source>
-      <translation type="unfinished">Original uses the content supplied by the feed. The other formats download linked pages during refresh or when you open an article, depending on the checkbox below. Downloads can take time, and Full page HTML can use more database space.</translation>
+      <translation>オリジナル はフィードから提供されたコンテンツを使用します。その他の形式は、下のチェックボックスの設定に応じて、更新時または記事を開いたときにリンク先のページをダウンロードします。ダウンロードには時間がかかる場合があり、ページ全体の HTML はデータベースの容量をより多く消費することがあります。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="276"/>
@@ -11781,12 +11781,12 @@ Also, you can post-process generated feed data with yet another script if you wi
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="136"/>
       <source>Content format</source>
-      <translation type="unfinished">Content format</translation>
+      <translation>コンテンツ形式</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="157"/>
       <source>Fetch full articles only when opened</source>
-      <translation type="unfinished">Fetch full articles only when opened</translation>
+      <translation>記事を開いたときのみ全文を取得</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="169"/>
