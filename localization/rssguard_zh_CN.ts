@@ -3936,7 +3936,7 @@ Attachments supplied by the feed are separate from the webpage and might not app
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="589"/>
       <source>Close opened modal dialogs first.</source>
-      <translation>请先关闭已打开的模式对话框。</translation>
+      <translation>请先关闭已打开的模态对话框。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="932"/>
@@ -11627,7 +11627,7 @@ HTTP/2: %6
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="58"/>
       <source>Choose When opened to use the feed body until you open the article and RSS Guard downloads the linked page. Full page HTML can use more database space.</source>
-      <translation>选择何时打开来使用新闻源，直到你打开文章并下载链接的页面。 整页 HTML 可能使用更多的数据库空间。</translation>
+      <translation>选择“打开时”在你打开文章且 RSS Guard 下载了链接的页面后才使用源正文。 整页 HTML 可以使用更多的数据库空间。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="104"/>
@@ -12389,7 +12389,7 @@ Load default feeds: Will load small set of various interesting feeds.</source>
     <message>
       <location filename="../src/librssguard/gui/tray/trayicon.cpp" line="20"/>
       <source>Close opened modal dialogs first.</source>
-      <translation>请先关闭已打开的对话框。</translation>
+      <translation>请先关闭已打开的模态对话框。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/tray/trayicon.cpp" line="19"/>
