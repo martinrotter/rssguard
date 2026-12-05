@@ -11610,17 +11610,17 @@ HTTP/2: %6
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="47"/>
       <source>From feed (original)</source>
-      <translation type="unfinished">From feed (original)</translation>
+      <translation>フィードから（オリジナル）</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="53"/>
       <source>During feed refresh</source>
-      <translation type="unfinished">During feed refresh</translation>
+      <translation>フィードの更新時</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="54"/>
       <source>When opened</source>
-      <translation type="unfinished">When opened</translation>
+      <translation>開いたとき</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="57"/>
@@ -11630,7 +11630,7 @@ HTTP/2: %6
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="58"/>
       <source>Choose When opened to use the feed body until you open the article and RSS Guard downloads the linked page. Full page HTML can use more database space.</source>
-      <translation type="unfinished">Choose When opened to use the feed body until you open the article and RSS Guard downloads the linked page. Full page HTML can use more database space.</translation>
+      <translation>開いたとき を選択すると、記事を開くまではフィードの本文が表示され、開いた時点で RSS Guard がリンク先のページをダウンロードします。ページ全体の HTML を保存すると、データベースの容量を多く消費する場合があります。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="104"/>
@@ -11821,12 +11821,12 @@ Also, you can post-process generated feed data with yet another script if you wi
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="136"/>
       <source>Article content</source>
-      <translation type="unfinished">Article content</translation>
+      <translation>記事の内容</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="156"/>
       <source>Download linked page</source>
-      <translation type="unfinished">Download linked page</translation>
+      <translation>リンク先ページをダウンロード</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="291"/>
