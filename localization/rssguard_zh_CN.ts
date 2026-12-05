@@ -1600,7 +1600,7 @@ Item custom ID: %5</source>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="269"/>
       <source>Expected a JSON object for article JSON data.</source>
-      <translation type="unfinished">Expected a JSON object for article JSON data.</translation>
+      <translation>预期一个文章 JSON 数据的 JSON 对象。</translation>
     </message>
   </context>
   <context>
@@ -4555,7 +4555,7 @@ You have to restart manually.</source>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="43"/>
       <source>Additional</source>
-      <translation type="unfinished">Additional</translation>
+      <translation>附加</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="110"/>
@@ -7001,17 +7001,17 @@ Token 过期时间：%2</translation>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="64"/>
       <source>Readable HTML</source>
-      <translation type="unfinished">Readable HTML</translation>
+      <translation>可读的 HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="67"/>
       <source>Plain text</source>
-      <translation type="unfinished">Plain text</translation>
+      <translation>纯文本</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="68"/>
       <source>Full page HTML</source>
-      <translation type="unfinished">Full page HTML</translation>
+      <translation>整页 HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="78"/>
@@ -7486,7 +7486,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Content kind</source>
-      <translation type="unfinished">Content kind</translation>
+      <translation>内容类型</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
@@ -7596,17 +7596,17 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="660"/>
       <source>Readable HTML</source>
-      <translation type="unfinished">Readable HTML</translation>
+      <translation>可读的 HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="663"/>
       <source>Plain text</source>
-      <translation type="unfinished">Plain text</translation>
+      <translation>纯文本</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="666"/>
       <source>Full page HTML</source>
-      <translation type="unfinished">Full page HTML</translation>
+      <translation>整页 HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="670"/>
@@ -11501,7 +11501,7 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="696"/>
       <source>Readable HTML</source>
-      <translation type="unfinished">Readable HTML</translation>
+      <translation>可读的 HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="696"/>
@@ -11511,7 +11511,7 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="699"/>
       <source>Full page HTML</source>
-      <translation type="unfinished">Full page HTML</translation>
+      <translation>整页 HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="699"/>
@@ -11521,7 +11521,7 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="702"/>
       <source>Plain text</source>
-      <translation type="unfinished">Plain text</translation>
+      <translation>纯文本</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="702"/>
