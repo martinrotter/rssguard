@@ -7586,12 +7586,12 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="651"/>
       <source>Kind of content saved for the article.</source>
-      <translation type="unfinished">Kind of content saved for the article.</translation>
+      <translation>以何种内容类型保存文章。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="657"/>
       <source>Adjusted</source>
-      <translation type="unfinished">Adjusted</translation>
+      <translation>已调整</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="660"/>
@@ -7611,7 +7611,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="670"/>
       <source>Original</source>
-      <translation type="unfinished">Original</translation>
+      <translation>原始</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="822"/>
@@ -7801,12 +7801,12 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="349"/>
       <source>Content kind: %1</source>
-      <translation type="unfinished">Content kind: %1</translation>
+      <translation>内容类型： %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="356"/>
       <source>Fetched (any format)</source>
-      <translation type="unfinished">Fetched (any format)</translation>
+      <translation>已获取 (任意格式)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="375"/>
@@ -9198,7 +9198,7 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="127"/>
       <source>Invalid calendar event metadata.</source>
-      <translation type="unfinished">Invalid calendar event metadata.</translation>
+      <translation>无效的日历活动元数据。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="176"/>
@@ -9367,7 +9367,7 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard/core/message.cpp" line="169"/>
       <source>Article JSON data must be a valid JSON object.</source>
-      <translation type="unfinished">Article JSON data must be a valid JSON object.</translation>
+      <translation>文章 JSON 数据必须是一个有效的 JSON 对象。</translation>
     </message>
   </context>
   <context>
@@ -11506,7 +11506,7 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="696"/>
       <source>readable HTML</source>
-      <translation type="unfinished">readable HTML</translation>
+      <translation>可读的 HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="699"/>
@@ -11516,7 +11516,7 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="699"/>
       <source>full page HTML</source>
-      <translation type="unfinished">full page HTML</translation>
+      <translation>整页 HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="702"/>
@@ -11526,17 +11526,17 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="702"/>
       <source>plain text</source>
-      <translation type="unfinished">plain text</translation>
+      <translation>纯文本</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="706"/>
       <source>Original</source>
-      <translation type="unfinished">Original</translation>
+      <translation>原始</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="706"/>
       <source>original</source>
-      <translation type="unfinished">original</translation>
+      <translation>原始</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="333"/>
@@ -11555,16 +11555,16 @@ Ignore cookies: %7
 Report empty feed as broken: %8
 Feed timeout: %9
 Content format: %10</source>
-      <translation type="unfinished">Encoding: %1
-Type: %2
-Post-processing script: %3
-Use raw XML saving: %4
-Fetch article comments: %5
+      <translation>编码: %1
+类型: %2
+后期处理脚本: %3
+使用原始 XML 保存: %4
+获取文章评论: %5
 HTTP/2: %6
-Ignore cookies: %7
-Report empty feed as broken: %8
-Feed timeout: %9
-Content format: %10</translation>
+忽略cookies: %7
+将空源报告为损坏: %8
+源超时：%9
+内容类型：%10</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="600"/>
@@ -11607,27 +11607,27 @@ Content format: %10</translation>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="47"/>
       <source>From feed (original)</source>
-      <translation type="unfinished">From feed (original)</translation>
+      <translation>来自源（原始）</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="53"/>
       <source>During feed refresh</source>
-      <translation type="unfinished">During feed refresh</translation>
+      <translation>源刷新期间</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="54"/>
       <source>When opened</source>
-      <translation type="unfinished">When opened</translation>
+      <translation>打开时</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="57"/>
       <source>Fetching and storage</source>
-      <translation type="unfinished">Fetching and storage</translation>
+      <translation>获取和存储</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="58"/>
       <source>Choose When opened to use the feed body until you open the article and RSS Guard downloads the linked page. Full page HTML can use more database space.</source>
-      <translation type="unfinished">Choose When opened to use the feed body until you open the article and RSS Guard downloads the linked page. Full page HTML can use more database space.</translation>
+      <translation>选择何时打开来使用新闻源，直到你打开文章并下载链接的页面。 整页 HTML 可能使用更多的数据库空间。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="104"/>
@@ -11818,12 +11818,12 @@ Also, you can post-process generated feed data with yet another script if you wi
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="136"/>
       <source>Article content</source>
-      <translation type="unfinished">Article content</translation>
+      <translation>文章内容</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="156"/>
       <source>Download linked page</source>
-      <translation type="unfinished">Download linked page</translation>
+      <translation>下载链接页面</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="291"/>
