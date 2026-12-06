@@ -15,6 +15,7 @@ class TestCommandSearch : public QObject {
     void ranksMatchesByTitleAliasContextAndSubsequence();
     void requiresAllTokensAcrossSearchableFields();
     void preservesProviderOrderForEmptyQuery();
+    void punctuationAloneDoesNotMatchCommands();
     void breaksTiesByAvailabilityThenContextAndProviderOrder();
     void storesMetadataIndependentlyOfActionData();
 };
@@ -62,9 +63,16 @@ void TestCommandSearch::preservesProviderOrderForEmptyQuery() {
     {3, QStringLiteral("Fetch metadata"), {}, QString(), 10}
   });
 
-  QCOMPARE(index.matching(QStringLiteral("  … ")), QVector<int>({6, 3}));
+  QCOMPARE(index.matching(QStringLiteral("  \t ")), QVector<int>({6, 3}));
   index.setCandidates({});
   QVERIFY(index.matching(QStringLiteral("fetch")).isEmpty());
+}
+
+void TestCommandSearch::punctuationAloneDoesNotMatchCommands() {
+  CommandSearch::Index index;
+  index.setCandidates({{1, QStringLiteral("Fetch metadata")}});
+  QVERIFY(index.matching(QStringLiteral("?")).isEmpty());
+  QVERIFY(index.matching(QStringLiteral("  … ")).isEmpty());
 }
 
 void TestCommandSearch::breaksTiesByAvailabilityThenContextAndProviderOrder() {

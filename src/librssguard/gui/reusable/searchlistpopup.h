@@ -19,6 +19,7 @@ class QLineEdit;
 class QListView;
 class QModelIndex;
 class QMouseEvent;
+class QRegion;
 
 class RSSGUARD_DLLSPEC SearchListPopup : public QFrame {
     Q_OBJECT
@@ -46,6 +47,10 @@ class RSSGUARD_DLLSPEC SearchListPopup : public QFrame {
     explicit SearchListPopup(QWidget* parent = nullptr);
 
     void openAt(const QRect& global_anchor, const QString& placeholder, const QString& context_text);
+    void openAt(const QRect& global_anchor,
+                const QString& placeholder,
+                const QString& context_text,
+                const QRegion& no_mouse_replay_area);
     void setRows(QVector<Row> rows, std::optional<int> preferred_id = std::nullopt);
     QString query() const;
     std::optional<int> selectedId() const;
@@ -68,6 +73,7 @@ class RSSGUARD_DLLSPEC SearchListPopup : public QFrame {
 
     void activate(const QModelIndex& index);
     void moveSelection(int direction, int steps = 1);
+    void scrollToResult(const QModelIndex& index);
     void updateGeometryForAnchor();
 
     QLabel* m_context;

@@ -28,6 +28,7 @@
 #include <QHash>
 #include <QItemSelectionModel>
 #include <QPointer>
+#include <QRegion>
 #include <QSet>
 #include <QTimer>
 
@@ -159,6 +160,14 @@ void CommandPalette::open() {
                                                                      : tabs->tabBar();
   const int y = anchor->mapToGlobal(QPoint(0, 0)).y();
   const QRect bounds(QPoint(m_form.mapToGlobal(QPoint(0, 0)).x(), y), QSize(m_form.width(), anchor->height()));
+  QRegion opener_area;
+  auto* viewer = tabs->feedMessageViewer();
+  for (auto* bar : {static_cast<QToolBar*>(toolbar), static_cast<QToolBar*>(viewer->feedsToolBar())}) {
+    if (auto* button = bar->widgetForAction(&m_opener); button != nullptr && button->isVisible()) {
+      opener_area += QRect(button->mapToGlobal(QPoint()), button->size());
+    }
+  }
+
   QStringList context;
   if (session.context.feedsTab && session.context.focusedFeed) {
     context.append(session.context.focusedFeed->title());
@@ -169,7 +178,7 @@ void CommandPalette::open() {
   if (!session.context.feedsTab) {
     context.append(tabs->tabText(tabs->currentIndex()));
   }
-  m_popup->openAt(bounds, tr("Search commands…"), context.join(QSL("  ·  ")));
+  m_popup->openAt(bounds, tr("Search commands…"), context.join(QSL("  ·  ")), opener_area);
 }
 
 void CommandPalette::collect(Session& session) {

@@ -15,12 +15,20 @@
 #include <QListView>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QPersistentModelIndex>
+#include <QRegion>
 #include <QScreen>
 #include <QSignalBlocker>
 #include <QStyle>
 #include <QStyleOption>
 #include <QStyledItemDelegate>
+#include <QTimer>
 #include <QVBoxLayout>
+
+namespace {
+  // Store the per-opening region without changing the exported widget layout.
+  constexpr char NoMouseReplayAreaProperty[] = "rssguard.searchListPopup.noMouseReplayArea";
+}
 
 class SearchListPopup::RowModel final : public QAbstractListModel {
   public:
@@ -88,8 +96,11 @@ class SearchListPopup::RowModel final : public QAbstractListModel {
           }
 
           return tr("%1, %2").arg(row.detail, row.trailingText);
-        case Qt::ToolTipRole:
-          return row.detail.isEmpty() ? row.title : tr("%1\n%2").arg(row.title, row.detail);
+        case Qt::ToolTipRole: {
+          const QString text = row.detail.isEmpty() ? row.title : tr("%1\n%2").arg(row.title, row.detail);
+          const auto escaped = text.toHtmlEscaped().replace(QLatin1Char('\n'), QStringLiteral("<br>"));
+          return QString(QStringLiteral("<qt>") + escaped + QStringLiteral("</qt>"));
+        }
         case Qt::CheckStateRole:
           if (row.checked.has_value()) {
             return *row.checked ? Qt::Checked : Qt::Unchecked;
@@ -265,6 +276,7 @@ SearchListPopup::SearchListPopup(QWidget* parent)
   m_results->setEditTriggers(QAbstractItemView::NoEditTriggers);
   m_results->setFocusPolicy(Qt::NoFocus);
   m_results->setMouseTracking(true);
+  m_results->viewport()->installEventFilter(this);
   m_results->setSelectionMode(QAbstractItemView::SingleSelection);
   m_results->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
   m_results->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -273,8 +285,8 @@ SearchListPopup::SearchListPopup(QWidget* parent)
   m_emptyState->setAlignment(Qt::AlignCenter);
 
   auto* contents = new QVBoxLayout(this);
-  contents->addWidget(m_context);
   contents->addWidget(m_editor);
+  contents->addWidget(m_context);
   contents->addWidget(m_results, 1);
   contents->addWidget(m_emptyState);
   contents->setSizeConstraint(QLayout::SetNoConstraint);
@@ -285,7 +297,15 @@ SearchListPopup::SearchListPopup(QWidget* parent)
 }
 
 void SearchListPopup::openAt(const QRect& global_anchor, const QString& placeholder, const QString& context_text) {
+  openAt(global_anchor, placeholder, context_text, QRegion(global_anchor));
+}
+
+void SearchListPopup::openAt(const QRect& global_anchor,
+                             const QString& placeholder,
+                             const QString& context_text,
+                             const QRegion& no_mouse_replay_area) {
   m_anchor = global_anchor;
+  setProperty(NoMouseReplayAreaProperty, QVariant::fromValue(no_mouse_replay_area));
   m_openBelow.reset();
   m_contextText = context_text;
   m_context->setAccessibleName(context_text);
@@ -304,9 +324,7 @@ void SearchListPopup::openAt(const QRect& global_anchor, const QString& placehol
   show();
   m_editor->setFocus(Qt::PopupFocusReason);
 
-  if (m_results->currentIndex().isValid()) {
-    m_results->scrollTo(m_results->currentIndex(), QAbstractItemView::EnsureVisible);
-  }
+  scrollToResult(m_results->currentIndex());
 }
 
 void SearchListPopup::setRows(QVector<Row> rows, std::optional<int> preferred_id) {
@@ -337,9 +355,7 @@ void SearchListPopup::setRows(QVector<Row> rows, std::optional<int> preferred_id
 
   if (m_open) {
     updateGeometryForAnchor();
-    if (current.isValid()) {
-      m_results->scrollTo(current, QAbstractItemView::EnsureVisible);
-    }
+    scrollToResult(current);
   }
 }
 
@@ -357,6 +373,16 @@ void SearchListPopup::closeForActivation() {
 }
 
 bool SearchListPopup::eventFilter(QObject* watched, QEvent* event) {
+  if (watched == m_results->viewport() && event->type() == QEvent::MouseButtonRelease) {
+    // Let the view resolve the click before scrolling rows underneath the pointer.
+    const QPersistentModelIndex selected(m_results->currentIndex());
+    QTimer::singleShot(0, this, [this, selected]() {
+      if (m_open && selected == m_results->currentIndex()) {
+        scrollToResult(selected);
+      }
+    });
+  }
+
   if (watched != m_editor) {
     return QFrame::eventFilter(watched, event);
   }
@@ -422,8 +448,8 @@ void SearchListPopup::mousePressEvent(QMouseEvent* event) {
   const QPoint global_pos = event->globalPos();
 #endif
 
-  // An outside press on the anchor should close the popup without reopening it on replay.
-  if (!geometry().contains(global_pos) && m_anchor.contains(global_pos)) {
+  // A press on an opener should dismiss the popup without reopening it on replay.
+  if (!geometry().contains(global_pos) && property(NoMouseReplayAreaProperty).value<QRegion>().contains(global_pos)) {
     setAttribute(Qt::WA_NoMouseReplay);
   }
 
@@ -441,6 +467,7 @@ void SearchListPopup::hideEvent(QHideEvent* event) {
 void SearchListPopup::activate(const QModelIndex& index) {
   if (m_open) {
     if (const auto id = m_model->availableId(index)) {
+      scrollToResult(index);
       emit activationRequested(*id);
     }
   }
@@ -465,8 +492,21 @@ void SearchListPopup::moveSelection(int direction, int steps) {
 
   if (index.isValid()) {
     m_results->setCurrentIndex(index);
-    m_results->scrollTo(index, QAbstractItemView::EnsureVisible);
+    scrollToResult(index);
   }
+}
+
+void SearchListPopup::scrollToResult(const QModelIndex& index) {
+  if (!index.isValid()) {
+    return;
+  }
+
+  const auto previous = m_model->index(index.row() - 1, 0);
+  const auto* entry = m_model->entry(previous);
+  if (entry != nullptr && entry->heading) {
+    m_results->scrollTo(previous, QAbstractItemView::EnsureVisible);
+  }
+  m_results->scrollTo(index, QAbstractItemView::EnsureVisible);
 }
 
 void SearchListPopup::updateGeometryForAnchor() {

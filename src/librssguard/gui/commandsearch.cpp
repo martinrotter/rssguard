@@ -130,9 +130,11 @@ QVector<int> CommandSearch::Index::matching(const QString& query) const {
   const QString phrase = normalized(query);
   QVector<int> results;
   if (phrase.isEmpty()) {
-    results.reserve(m_candidates.size());
-    for (const IndexedCandidate& candidate : m_candidates) {
-      results.append(candidate.id);
+    if (query.trimmed().isEmpty()) {
+      results.reserve(m_candidates.size());
+      for (const IndexedCandidate& candidate : m_candidates) {
+        results.append(candidate.id);
+      }
     }
     return results;
   }

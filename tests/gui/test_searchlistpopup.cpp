@@ -6,11 +6,15 @@
 
 #include <QApplication>
 #include <QInputMethodEvent>
+#include <QLabel>
 #include <QLineEdit>
 #include <QListView>
+#include <QMouseEvent>
+#include <QRegion>
 #include <QScreen>
 #include <QSignalSpy>
 #include <QTest>
+#include <QTextDocument>
 
 namespace {
   SearchListPopup::Row row(int id, const QString& title, const QString& section = {}, bool enabled = true) {
@@ -32,6 +36,9 @@ class TestSearchListPopup : public QObject {
 
   private slots:
     void activatesEnabledRowsWithKeyboardAndMouse();
+    void revealsHeadingWhenReturningToFirstResult();
+    void suppressesMouseReplayOnlyAtTheOpener();
+    void tooltipsDisplayLiteralText();
     void resetsQueryAndPreservesPreparedRows();
     void doesNotActivateDuringInputMethodComposition();
     void fitsOnScreen();
@@ -49,8 +56,11 @@ void TestSearchListPopup::activatesEnabledRowsWithKeyboardAndMouse() {
 
   popup.openAt(anchorAt(), QStringLiteral("Search"), QStringLiteral("Current selection"));
   auto* edit = popup.findChild<QLineEdit*>();
+  auto* context = popup.findChild<QLabel*>();
   auto* view = popup.findChild<QListView*>();
-  QVERIFY(edit != nullptr && view != nullptr);
+  QVERIFY(edit != nullptr && context != nullptr && view != nullptr);
+  QCOMPARE(context->text(), QStringLiteral("Current selection"));
+  QVERIFY(edit->geometry().bottom() < context->geometry().top());
   QCOMPARE(view->model()->rowCount(), 5);
   QCOMPARE(popup.selectedId().value_or(-1), 1);
   QCOMPARE(popup.styleSheet(), QString());
@@ -79,6 +89,79 @@ void TestSearchListPopup::activatesEnabledRowsWithKeyboardAndMouse() {
   QTest::mouseClick(view->viewport(), Qt::LeftButton, Qt::NoModifier, view->visualRect(enabled_item).center());
   QCOMPARE(activated.count(), 1);
   QCOMPARE(activated.takeFirst().first().toInt(), 3);
+}
+
+void TestSearchListPopup::revealsHeadingWhenReturningToFirstResult() {
+  SearchListPopup popup;
+  QVector<SearchListPopup::Row> rows;
+  for (int id = 0; id < 25; ++id) {
+    rows.append(row(id, QStringLiteral("Command %1").arg(id), QStringLiteral("Commands")));
+  }
+  popup.setRows(std::move(rows));
+  popup.openAt(anchorAt(), QStringLiteral("Search"), {});
+  auto* view = popup.findChild<QListView*>();
+  auto* edit = popup.findChild<QLineEdit*>();
+  QVERIFY(view != nullptr && edit != nullptr);
+
+  const auto heading = view->model()->index(0, 0);
+  const auto first = view->model()->index(1, 0);
+  const auto second = view->model()->index(2, 0);
+  QSignalSpy activation(&popup, &SearchListPopup::activationRequested);
+
+  view->setCurrentIndex(second);
+  view->scrollTo(first, QAbstractItemView::PositionAtTop);
+  QVERIFY(view->visualRect(heading).bottom() < 0);
+  QTest::keyClick(edit, Qt::Key_Up);
+  QCOMPARE(popup.selectedId().value_or(-1), 0);
+  QCOMPARE(view->visualRect(heading).top(), 0);
+
+  view->scrollTo(first, QAbstractItemView::PositionAtTop);
+  QVERIFY(view->visualRect(heading).bottom() < 0);
+  auto* viewport = view->viewport();
+  const QPoint first_pos = view->visualRect(first).center();
+  QTest::mousePress(viewport, Qt::LeftButton, Qt::NoModifier, view->visualRect(second).center());
+  QMouseEvent drag(QEvent::MouseMove, first_pos, viewport->mapToGlobal(first_pos),
+                   Qt::NoButton, Qt::LeftButton, Qt::NoModifier);
+  QApplication::sendEvent(viewport, &drag);
+  QTest::mouseRelease(viewport, Qt::LeftButton, Qt::NoModifier, first_pos);
+  QCOMPARE(popup.selectedId().value_or(-1), 0);
+  QCOMPARE(activation.count(), 0);
+  QTRY_COMPARE(view->visualRect(heading).top(), 0);
+
+  view->scrollTo(first, QAbstractItemView::PositionAtTop);
+  QTest::mouseClick(viewport, Qt::LeftButton, Qt::NoModifier, view->visualRect(first).center());
+  QCOMPARE(activation.count(), 1);
+  QCOMPARE(activation.first().first().toInt(), 0);
+}
+
+void TestSearchListPopup::suppressesMouseReplayOnlyAtTheOpener() {
+  const QPoint center = QGuiApplication::primaryScreen()->availableGeometry().center();
+  const QRect anchor(center - QPoint(40, 10), QSize(80, 20));
+  const QRect opener(center - QPoint(30, 7), QSize(15, 15));
+
+  for (const QPoint& point : {anchor.center(), opener.center()}) {
+    SearchListPopup popup;
+    popup.setRows({row(0, QStringLiteral("Settings"))});
+    popup.openAt(anchor, QStringLiteral("Search"), {}, QRegion(opener));
+    QVERIFY(!popup.geometry().contains(point));
+    QMouseEvent outside_press(QEvent::MouseButtonPress, popup.mapFromGlobal(point), point,
+                              Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+    QApplication::sendEvent(&popup, &outside_press);
+    QCOMPARE(popup.testAttribute(Qt::WA_NoMouseReplay), opener.contains(point));
+  }
+}
+
+void TestSearchListPopup::tooltipsDisplayLiteralText() {
+  SearchListPopup popup;
+  auto entry = row(0, QStringLiteral("<b>Budget</b>"));
+  entry.detail = QStringLiteral("Work & Home");
+  popup.setRows({entry});
+  const auto* view = popup.findChild<QListView*>();
+  QVERIFY(view != nullptr);
+  const auto index = view->model()->index(0, 0);
+  QTextDocument tooltip;
+  tooltip.setHtml(index.data(Qt::ToolTipRole).toString());
+  QCOMPARE(tooltip.toPlainText(), QStringLiteral("<b>Budget</b>\nWork & Home"));
 }
 
 void TestSearchListPopup::resetsQueryAndPreservesPreparedRows() {
