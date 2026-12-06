@@ -170,6 +170,7 @@
     <addaction name="m_menuEditItems"/>
     <addaction name="m_actionDeleteSelectedItem"/>
     <addaction name="separator"/>
+    <addaction name="m_actionClearSearchFeeds"/>
     <addaction name="m_menuSort"/>
     <addaction name="m_menuExpandCollapse"/>
     <addaction name="m_menuFeedsMove"/>
@@ -220,6 +221,7 @@
     <addaction name="m_actionDeleteSelectedMessages"/>
     <addaction name="m_actionRestoreSelectedMessages"/>
     <addaction name="separator"/>
+    <addaction name="m_actionClearSearchArticles"/>
     <addaction name="m_actionMessageFilters"/>
    </widget>
    <widget class="QMenu" name="m_menuRecycleBin">
@@ -946,6 +948,16 @@
   <action name="m_actionApplicationLog">
    <property name="text">
     <string>Display application &amp;log</string>
+   </property>
+  </action>
+  <action name="m_actionClearSearchFeeds">
+   <property name="text">
+    <string>Clear feed search box</string>
+   </property>
+  </action>
+  <action name="m_actionClearSearchArticles">
+   <property name="text">
+    <string>Clear article search box</string>
    </property>
   </action>
   <action name="m_actionFocusSearchFeeds">

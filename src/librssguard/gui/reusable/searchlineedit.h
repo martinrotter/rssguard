@@ -50,6 +50,9 @@ class SearchLineEdit : public BaseLineEdit {
                                int custom_criteria,
                                const QString& phrase);
 
+  protected:
+    void keyPressEvent(QKeyEvent* event) override;
+
   private:
     QString titleForMode(SearchMode mode);
     void updateListFilteredVisuals();

@@ -37,6 +37,7 @@
 
 #include <QClipboard>
 #include <QCloseEvent>
+#include <QLineEdit>
 #include <QMenu>
 #include <QPointer>
 #include <QRect>
@@ -266,6 +267,8 @@ QList<QAction*> FormMain::allActions() const {
   actions << m_ui->m_actionCopyDataOfSelectedArticlesWithoutDialog;
   actions << m_ui->m_actionFocusSearchFeeds;
   actions << m_ui->m_actionFocusSearchArticles;
+  actions << m_ui->m_actionClearSearchFeeds;
+  actions << m_ui->m_actionClearSearchArticles;
   actions << m_ui->m_actionFocusFeedList;
   actions << m_ui->m_actionFocusArticleList;
   actions << m_ui->m_actionFocusArticlePreview;
@@ -1011,11 +1014,19 @@ void FormMain::createConnections() {
       }
     });
   };
-  connect_focus(m_ui->m_actionFocusSearchFeeds, tabWidget()->feedMessageViewer()->feedsToolBar()->searchBox());
-  connect_focus(m_ui->m_actionFocusSearchArticles, tabWidget()->feedMessageViewer()->messagesToolBar()->searchBox());
+
+  auto* feed_search_box = tabWidget()->feedMessageViewer()->feedsToolBar()->searchBox();
+  auto* article_search_box = tabWidget()->feedMessageViewer()->messagesToolBar()->searchBox();
+
+  connect_focus(m_ui->m_actionFocusSearchFeeds, feed_search_box);
+  connect_focus(m_ui->m_actionFocusSearchArticles, article_search_box);
   connect_focus(m_ui->m_actionFocusFeedList, tabWidget()->feedMessageViewer()->feedsView());
   connect_focus(m_ui->m_actionFocusArticleList, tabWidget()->feedMessageViewer()->messagesView());
   connect_focus(m_ui->m_actionFocusArticlePreview, tabWidget()->feedMessageViewer()->messagesBrowser());
+
+  connect(m_ui->m_actionClearSearchFeeds, &QAction::triggered, feed_search_box, &QLineEdit::clear);
+  connect(m_ui->m_actionClearSearchArticles, &QAction::triggered, article_search_box, &QLineEdit::clear);
+
   connect(m_ui->m_actionAddFeedIntoSelectedItem,
           &QAction::triggered,
           tabWidget()->feedMessageViewer()->feedsView(),

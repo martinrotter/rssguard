@@ -8,6 +8,7 @@
 #include "miscellaneous/settings.h"
 
 #include <QActionGroup>
+#include <QKeyEvent>
 #include <QMenu>
 #include <QTimer>
 #include <QWidgetAction>
@@ -103,6 +104,16 @@ SearchLineEdit::SearchLineEdit(const QString& object_name,
   connect(this, &SearchLineEdit::searchCriteriaChanged, this, &SearchLineEdit::saveSearchConfig);
 
   setListFilteredTooltip(tr("Some items are hidden by current search or filtering."));
+}
+
+void SearchLineEdit::keyPressEvent(QKeyEvent* event) {
+  if (event->key() == Qt::Key::Key_Escape && event->modifiers() == Qt::NoModifier && hasFocus() && !text().isEmpty()) {
+    event->accept();
+    clear();
+    return;
+  }
+
+  BaseLineEdit::keyPressEvent(event);
 }
 
 void SearchLineEdit::onSearchTextChanged(const QString& text) {
