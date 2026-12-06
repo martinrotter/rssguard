@@ -4,6 +4,9 @@
 
 #include "definitions/definitions.h"
 #include "definitions/globals.h"
+#include "dynamic-shortcuts/shortcutpriority.h"
+#include "gui/actionmetadata.h"
+#include "gui/commandpalette.h"
 #include "gui/dialogs/formabout.h"
 #include "gui/dialogs/formaddaccount.h"
 #include "gui/dialogs/formbackupdatabasesettings.h"
@@ -75,6 +78,7 @@ FormMain::FormMain(QWidget* parent, Qt::WindowFlags f)
   qDebugNN << LOGSEC_GUI << "Creating main application form in thread:" << QUOTE_W_SPACE_DOT(getThreadID());
   // setAttribute(Qt::WA_WindowPropagation, true);
   m_ui->setupUi(this);
+  setupCommandMetadata();
   qApp->setMainForm(this);
 
   setWindowIcon(qApp->desktopAwareIcon());
@@ -126,6 +130,7 @@ FormMain::FormMain(QWidget* parent, Qt::WindowFlags f)
   tabWidget()->feedMessageViewer()->messagesToolBar()->loadSavedActions();
 
   // Establish connections.
+  m_commandPalette.reset(new CommandPalette(*this, *m_ui->m_actionCommandPalette));
   createConnections();
   updateMessageButtonsAvailability();
   updateFeedButtonsAvailability();
@@ -204,6 +209,7 @@ QList<QAction*> FormMain::allActions() const {
 
   // Add basic actions.
   actions << m_ui->m_actionSettings;
+  actions << m_ui->m_actionCommandPalette;
   actions << m_ui->m_actionRestoreDatabaseSettings;
   actions << m_ui->m_actionBackupDatabaseSettings;
   actions << m_ui->m_actionQuit;
@@ -305,6 +311,83 @@ QList<QAction*> FormMain::allActions() const {
   return actions;
 }
 
+void FormMain::resolveCommandPaletteShortcut(const QList<QAction*>& actions) {
+  auto* opener = m_ui->m_actionCommandPalette;
+  if (qApp->settings()->contains(GROUP(Keyboard), opener->objectName())) {
+    return;
+  }
+
+  const QKeySequence shortcut = opener->shortcut();
+  for (const auto* action : actions) {
+    if (action != nullptr && action != opener && ShortcutPriority::sequencesConflict(shortcut, action->shortcut())) {
+      opener->setShortcut(QKeySequence());
+      break;
+    }
+  }
+}
+
+void FormMain::setupCommandMetadata() {
+  using Category = ActionCategory;
+  using Scope = ActionScope;
+  const auto tag = [](QAction* action, Category category, Scope scope, const QStringList& keywords = {},
+                      const QString& title = {}, ActionTone tone = ActionTone::Normal) {
+    ActionMetadata::set(*action, {{}, title, keywords, category, scope, tone});
+  };
+  tag(m_ui->m_actionSettings, Category::Tools, Scope::Application, {tr("preferences"), tr("options")});
+  tag(m_ui->m_actionUpdateAllItems, Category::Feeds, Scope::Application, {tr("refresh"), tr("update")},
+      tr("Fetch all feeds"));
+  tag(m_ui->m_actionUpdateSelectedItems, Category::Feeds, Scope::FeedSelection, {tr("refresh"), tr("update")},
+      tr("Fetch selected feeds"));
+  tag(m_ui->m_actionStopRunningItemsUpdate, Category::Feeds, Scope::Application, {tr("cancel update")});
+  tag(m_ui->m_actionPauseFeedFetching, Category::Feeds, Scope::Application, {tr("pause updates")});
+  tag(m_ui->m_actionAddFeedIntoSelectedItem, Category::Feeds, Scope::FeedSelection, {tr("subscribe")});
+  tag(m_ui->m_actionServiceAdd, Category::Accounts, Scope::Application, {tr("new account")});
+  tag(m_ui->m_actionFocusSearchArticles, Category::Articles, Scope::Application, {tr("find articles"), tr("filter")});
+  tag(m_ui->m_actionFocusSearchFeeds, Category::Feeds, Scope::Application, {tr("find feeds"), tr("filter")});
+  tag(m_ui->m_actionMarkSelectedMessagesAsRead, Category::Articles, Scope::ArticleSelection, {},
+      tr("Mark selected articles as read"));
+  tag(m_ui->m_actionMarkSelectedMessagesAsUnread, Category::Articles, Scope::ArticleSelection, {},
+      tr("Mark selected articles as unread"));
+
+  for (auto* action : {m_ui->m_actionEditSelectedItem, m_ui->m_actionMarkSelectedItemsAsRead,
+                       m_ui->m_actionMarkSelectedItemsAsUnread, m_ui->m_actionCopyUrlSelectedFeed,
+                       m_ui->m_actionAddCategoryIntoSelectedItem, m_ui->m_actionEnableDisableFeeds,
+                       m_ui->m_actionEditChildFeeds, m_ui->m_actionEditChildFeedsRecursive,
+                       m_ui->m_actionUpdateSelectedItemsWithCustomTimers}) {
+    tag(action, Category::Feeds, Scope::FeedSelection);
+  }
+  for (auto* action : {m_ui->m_actionToggleArticlesReadUnread, m_ui->m_actionSwitchImportanceOfSelectedMessages,
+                       m_ui->m_actionOpenSelectedSourceArticlesExternally, m_ui->m_actionOpenSelectedMessagesInternally,
+                       m_ui->m_actionCopyDataOfSelectedArticles, m_ui->m_actionCopyDataOfSelectedArticlesWithoutDialog,
+                       m_ui->m_actionEditFeedOfSelectedArticle, m_ui->m_actionFetchFullSelectedArticles,
+                       m_ui->m_actionRestoreSelectedMessages, m_ui->m_actionPlaySelectedArticlesInMediaPlayer}) {
+    tag(action, Category::Articles, Scope::ArticleSelection);
+  }
+  for (auto* action : {m_ui->m_actionSwitchFeedsList, m_ui->m_actionSwitchToolBars, m_ui->m_actionSwitchListHeaders,
+                       m_ui->m_actionSwitchStatusBar, m_ui->m_actionMessagePreviewEnabled,
+                       m_ui->m_actionSwitchMessageListOrientation, m_ui->m_actionFullscreen}) {
+    tag(action, Category::View, Scope::Application);
+  }
+  for (auto* action : {m_ui->m_actionTabsNext, m_ui->m_actionTabsPrevious, m_ui->m_actionTabsCloseCurrent,
+                       m_ui->m_actionTabsCloseAllExceptCurrent, m_ui->m_actionTabsCloseAll}) {
+    tag(action, Category::Tabs, Scope::CurrentTab);
+  }
+  tag(m_ui->m_actionTabsNewBrowser, Category::Browser, Scope::Application, {tr("new tab")});
+  tag(m_ui->m_actionBrowserScrollUp, Category::Browser, Scope::CurrentTab);
+  tag(m_ui->m_actionBrowserScrollDown, Category::Browser, Scope::CurrentTab);
+
+  tag(m_ui->m_actionDeleteSelectedMessages, Category::Articles, Scope::ArticleSelection, {}, {},
+      ActionTone::Destructive);
+  tag(m_ui->m_actionServiceDelete, Category::Accounts, Scope::FeedSelection, {}, {}, ActionTone::Destructive);
+  for (auto* action : {m_ui->m_actionDeleteSelectedItem, m_ui->m_actionClearSelectedItems,
+                       m_ui->m_actionPurgeSelectedItems}) {
+    tag(action, Category::Feeds, Scope::FeedSelection, {}, {}, ActionTone::Destructive);
+  }
+  for (auto* action : {m_ui->m_actionClearAllItems, m_ui->m_actionEmptyAllRecycleBins}) {
+    tag(action, Category::Feeds, Scope::Application, {}, {}, ActionTone::Destructive);
+  }
+}
+
 #if defined(Q_OS_WIN)
 QList<QAction*> FormMain::taskbarThumbnailActions() const {
   return {m_ui->m_actionPauseFeedFetching, m_ui->m_actionUpdateAllItems, m_ui->m_actionSettings};
@@ -336,25 +419,8 @@ void FormMain::updateAddItemMenu() {
 
     root_menu->setIcon(activated_root->icon());
     root_menu->setToolTip(activated_root->description());
-    QList<QAction*> specific_root_actions = activated_root->addItemMenu();
-
-    if (activated_root->supportsCategoryAdding()) {
-      QAction* action_new_category =
-        root_menu->addAction(qApp->icons()->fromTheme(QSL("folder")), tr("Add new folder"));
-
-      connect(action_new_category, &QAction::triggered, activated_root, [activated_root]() {
-        activated_root->addNewCategory(activated_root);
-      });
-    }
-
-    if (activated_root->supportsFeedAdding()) {
-      QAction* action_new_feed =
-        root_menu->addAction(qApp->icons()->fromTheme(QSL("application-rss+xml")), tr("Add new feed"));
-
-      connect(action_new_feed, &QAction::triggered, activated_root, [activated_root]() {
-        activated_root->addNewFeed(activated_root, QGuiApplication::clipboard()->text(QClipboard::Mode::Clipboard));
-      });
-    }
+    const auto specific_root_actions = activated_root->addItemMenu();
+    root_menu->addActions(createAccountAddActions(*activated_root, *root_menu));
 
     if (!specific_root_actions.isEmpty()) {
       if (!root_menu->isEmpty()) {
@@ -377,6 +443,32 @@ void FormMain::updateAddItemMenu() {
   }
 }
 
+QList<QAction*> FormMain::createAccountAddActions(ServiceRoot& account, QObject& owner) {
+  QList<QAction*> actions;
+
+  if (account.supportsCategoryAdding()) {
+    auto* action = new QAction(qApp->icons()->fromTheme(QSL("folder")), tr("Add new folder"), &owner);
+    ActionMetadata::set(*action, {QSL("add-folder"), tr("Add folder"), {tr("create category")}, ActionCategory::Feeds,
+                                  ActionScope::Account});
+    connect(action, &QAction::triggered, &account, [root = &account]() {
+      root->addNewCategory(root);
+    });
+    actions.append(action);
+  }
+
+  if (account.supportsFeedAdding()) {
+    auto* action = new QAction(qApp->icons()->fromTheme(QSL("application-rss+xml")), tr("Add new feed"), &owner);
+    ActionMetadata::set(*action, {QSL("add-feed"), tr("Add feed"), {tr("subscribe")}, ActionCategory::Feeds,
+                                  ActionScope::Account});
+    connect(action, &QAction::triggered, &account, [root = &account]() {
+      root->addNewFeed(root, QGuiApplication::clipboard()->text(QClipboard::Mode::Clipboard));
+    });
+    actions.append(action);
+  }
+
+  return actions;
+}
+
 void FormMain::updateRecycleBinMenu() {
   clearAccountMenu(m_ui->m_menuRecycleBin);
 
@@ -396,7 +488,7 @@ void FormMain::updateRecycleBinMenu() {
 
       no_action->setEnabled(false);
     }
-    else if ((context_menu = activated_root->contextMenuFeedsList({bin}, root_menu)).isEmpty()) {
+    else if ((context_menu = activated_root->feedContextActions({bin}, nullptr, *root_menu)).isEmpty()) {
       QAction* no_action =
         root_menu->addAction(qApp->icons()->fromTheme(QSL("dialog-error")), tr("No actions possible"));
 
@@ -659,6 +751,7 @@ void FormMain::setupIcons() {
   IconFactory* icon_theme_factory = qApp->icons();
 
   // Setup icons of this main window.
+  m_ui->m_actionCommandPalette->setIcon(icon_theme_factory->fromTheme(QSL("system-search")));
   m_ui->m_actionSettings->setIcon(icon_theme_factory->fromTheme(QSL("emblem-system"), QSL("applications-system")));
   m_ui->m_actionQuit->setIcon(icon_theme_factory->fromTheme(QSL("application-exit")));
   m_ui->m_actionAboutGuard->setIcon(icon_theme_factory->fromTheme(QSL("help-about")));
@@ -925,6 +1018,7 @@ void FormMain::createConnections() {
   });
 
   // Menu "Tools" connections.
+  connect(m_ui->m_actionCommandPalette, &QAction::triggered, m_commandPalette.data(), &CommandPalette::open);
   connect(m_ui->m_actionSettings, &QAction::triggered, this, [this]() {
     showSettings();
   });

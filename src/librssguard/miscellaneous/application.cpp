@@ -350,7 +350,9 @@ void Application::hideOrShowMainForm() {
 }
 
 void Application::loadDynamicShortcuts() {
-  DynamicShortcuts::load(userAndExtraActions());
+  const auto actions = userAndExtraActions();
+  DynamicShortcuts::load(actions);
+  m_mainForm->resolveCommandPaletteShortcut(actions);
   // FormMain and its full action registry are ready at this point.
   m_shortcutPriority.reset(new ShortcutPriority(m_mainForm, [this]() {
     return userAndExtraActions();

@@ -486,7 +486,7 @@ DVALUE(int) GUI::MessagesFilterMatchModeDef = 0;
 DVALUE(char*)
 GUI::MessagesToolbarDefaultButtonsDef =
   "m_actionMarkSelectedMessagesAsRead,m_actionMarkSelectedMessagesAsUnread,m_actionSwitchImportanceOfSelectedMessages,"
-  "separator,highlighter,filter,m_actionLoadAllArticles,spacer,search";
+  "separator,highlighter,filter,m_actionLoadAllArticles,spacer,m_actionCommandPalette,search";
 
 DKEY GUI::DefaultSortColumnFeeds = QSL("default_sort_column_feeds");
 DVALUE(int) GUI::DefaultSortColumnFeedsDef = FDS_MODEL_TITLE_INDEX;

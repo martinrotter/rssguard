@@ -8,6 +8,7 @@
 #include "src/gui/formstandardfeeddetails.h"
 #include "src/gui/formstandardimportexport.h"
 #include "src/parsers/atomparser.h"
+#include "src/parsers/feedparser.h"
 #include "src/parsers/gemlogparser.h"
 #include "src/parsers/icalparser.h"
 #include "src/parsers/jsonparser.h"
@@ -30,6 +31,7 @@
 #include <librssguard/exceptions/scriptexception.h>
 #include <librssguard/exceptions/sqlexception.h>
 #include <librssguard/filtering/messagefilter.h>
+#include <librssguard/gui/actionmetadata.h>
 #include <librssguard/gui/dialogs/formprogressworker.h>
 #include <librssguard/gui/messagebox.h>
 #include <librssguard/miscellaneous/application.h>
@@ -51,19 +53,32 @@
 #endif
 
 #include <memory>
+#include <variant>
+#include <vector>
 
 #include <QAction>
 #include <QElapsedTimer>
-#include <QMenu>
 #include <QPointer>
 #include <QScopeGuard>
+#include <QSet>
 #include <QSqlDatabase>
 #include <QSqlTableModel>
 #include <QStack>
 #include <QThread>
 
-StandardServiceRoot::StandardServiceRoot(RootItem* parent)
-  : ServiceRoot(parent), m_spacingSameHostsRequests(0), m_actionFetchMetadata(nullptr) {
+namespace {
+  bool belongsToAccount(const RootItem* item, const ServiceRoot* account) {
+    for (auto* current = item; current != nullptr && !current->deleting(); current = current->parent()) {
+      if (current == account) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+} // namespace
+
+StandardServiceRoot::StandardServiceRoot(RootItem* parent) : ServiceRoot(parent), m_spacingSameHostsRequests(0) {
   setIcon(StandardServiceEntryPoint().icon());
   setDescription(tr("This is the obligatory service account for standard RSS/RDF/ATOM feeds."));
 }
@@ -595,62 +610,63 @@ std::optional<Message> StandardServiceRoot::modifyArticleOnOpen(Feed& feed, cons
   return updated;
 }
 
-QList<QAction*> StandardServiceRoot::contextMenuFeedsList(const QList<RootItem*>& selected_items, QMenu* parent_menu) {
-  auto base_menu = ServiceRoot::contextMenuFeedsList(selected_items, parent_menu);
-  auto items_linq = qlinq::from(selected_items);
-  QList<QAction*> my_menu;
+QList<QAction*> StandardServiceRoot::feedContextActions(const QList<RootItem*>& selected_items,
+                                                       RootItem* focused_item,
+                                                       QObject& action_owner) {
+  auto actions = ServiceRoot::feedContextActions(selected_items, focused_item, action_owner);
+  QList<QAction*> selection_actions;
 
-  if (parent_menu != nullptr && selected_items.size() == 1) {
-    const QPointer<StandardFeed> feed(qobject_cast<StandardFeed*>(
-      parent_menu->menuAction()->data().value<RootItem*>()));
-
-    if (feed != nullptr && feed.data() == selected_items.constFirst() && !feed->deleting()) {
-      auto* clone = new QAction(qApp->icons()->fromTheme(QSL("edit-copy")), tr("Clone this"), parent_menu);
-      clone->setObjectName(QSL("m_actionCloneFeed"));
-      const QPointer<StandardServiceRoot> service(this);
-      connect(clone, &QAction::triggered, parent_menu, [service, feed]() {
-        if (service != nullptr && feed != nullptr && !feed->deleting() && feed->account() == service.data()) {
-          service->cloneFeed(*feed);
-        }
-      });
-      my_menu.append(clone);
-    }
+  const QPointer<StandardFeed> feed(qobject_cast<StandardFeed*>(focused_item));
+  if (selected_items.size() == 1 && feed.data() == selected_items.constFirst() && belongsToAccount(feed, this)) {
+    auto* clone = new QAction(qApp->icons()->fromTheme(QSL("edit-copy")), tr("Clone this"), &action_owner);
+    clone->setObjectName(QSL("m_actionCloneFeed"));
+    ActionMetadata::set(*clone,
+                        {QSL("clone-feed"),
+                         tr("Clone feed"),
+                         {tr("duplicate feed"), tr("copy feed")},
+                         ActionCategory::Feeds,
+                         ActionScope::FeedSelection});
+    connect(clone, &QAction::triggered, this, [this, feed]() {
+      if (belongsToAccount(feed, this)) {
+        cloneFeed(*feed);
+      }
+    });
+    selection_actions.append(clone);
   }
 
-  if (items_linq.all([](RootItem* it) {
+  if (!selected_items.isEmpty() && qlinq::from(selected_items).all([](RootItem* it) {
         return it->kind() == RootItem::Kind::ServiceRoot || it->kind() == RootItem::Kind::Feed ||
                it->kind() == RootItem::Kind::Category;
       })) {
-    // All selected items are feeds-containing.
-    auto all_feeds = items_linq
-                       .selectMany([](RootItem* it) {
-                         return it->getSubTreeFeeds(true);
-                       })
-                       .toList();
-
-    if (m_actionFetchMetadata == nullptr) {
-      m_actionFetchMetadata =
-        new QAction(qApp->icons()->fromTheme(QSL("download"), QSL("emblem-downloads")), tr("Fetch metadata"), this);
+    QList<QPointer<RootItem>> selection;
+    selection.reserve(selected_items.size());
+    for (auto* item : selected_items) {
+      selection.append(QPointer<RootItem>(item));
     }
 
-    my_menu.append(m_actionFetchMetadata);
-    m_actionFetchMetadata->disconnect();
-    connect(m_actionFetchMetadata, &QAction::triggered, this, [this, all_feeds, selected_items]() {
-      fetchMetadataForAllFeeds(all_feeds);
-      itemChanged(selected_items);
+    auto* fetch = new QAction(qApp->icons()->fromTheme(QSL("download"), QSL("emblem-downloads")),
+                              tr("Fetch metadata"),
+                              &action_owner);
+    ActionMetadata::set(*fetch,
+                        {QSL("fetch-metadata"),
+                         {},
+                         {tr("refresh"), tr("update feed details")},
+                         ActionCategory::Feeds,
+                         ActionScope::FeedSelection});
+    connect(fetch, &QAction::triggered, this, [this, selection = std::move(selection)]() {
+      fetchMetadataForSelection(selection);
     });
+    selection_actions.append(fetch);
   }
 
-  if (!my_menu.isEmpty()) {
-    QObject* action_parent = parent_menu != nullptr ? static_cast<QObject*>(parent_menu) : static_cast<QObject*>(this);
-    auto* sep = new QAction(action_parent);
+  if (!actions.isEmpty() && !selection_actions.isEmpty()) {
+    auto* sep = new QAction(&action_owner);
     sep->setSeparator(true);
-
-    base_menu.append(sep);
-    base_menu.append(my_menu);
+    actions.append(sep);
   }
 
-  return base_menu;
+  actions.append(selection_actions);
+  return actions;
 }
 
 void StandardServiceRoot::cloneFeed(const StandardFeed& source) {
@@ -940,23 +956,101 @@ void StandardServiceRoot::exportFeeds() {
   form.data()->exec();
 }
 
-void StandardServiceRoot::fetchMetadataForAllFeeds(const QList<Feed*>& feeds) {
+void StandardServiceRoot::fetchMetadataForSelection(QList<QPointer<RootItem>> selected_items) {
+  if (!qApp->feedUpdateLock()->tryLock()) {
+    qApp->showGuiMessage(Notification::Event::GeneralEvent,
+                         {tr("Cannot fetch feed metadata"),
+                          tr("Feed metadata cannot be fetched because another critical operation is ongoing."),
+                          QSystemTrayIcon::MessageIcon::Warning});
+    return;
+  }
+
+  // Keep the account alive for per-host request spacing until all worker jobs have finished.
+  const auto unlock = qScopeGuard([]() { qApp->feedUpdateLock()->unlock(); });
+  struct MetadataJob {
+      FeedIconRequest m_request;
+      std::variant<std::monostate, StandardFeed::Metadata, QString> m_result{};
+  };
+
+  QList<QPointer<StandardFeed>> targets;
+  std::vector<MetadataJob> jobs;
+  QSet<StandardFeed*> seen;
+  for (const auto& item : std::as_const(selected_items)) {
+    if (!belongsToAccount(item, this)) {
+      continue;
+    }
+
+    const auto feeds = item->getSubTreeFeeds();
+    for (auto* feed : feeds) {
+      auto* standard_feed = qobject_cast<StandardFeed*>(feed);
+      if (belongsToAccount(standard_feed, this) && !seen.contains(standard_feed)) {
+        seen.insert(standard_feed);
+        targets.append(QPointer<StandardFeed>(standard_feed));
+        jobs.push_back({standard_feed->metadataRequest()});
+      }
+    }
+  }
+
+  if (jobs.empty()) {
+    return;
+  }
+
+  QList<MetadataJob*> work;
+  work.reserve(targets.size());
+  for (auto& job : jobs) {
+    work.append(&job);
+  }
+
+  // Each worker writes to its own job. doWork() waits for them before we apply any results.
   FormProgressWorker worker(qApp->mainFormWidget());
 
-  worker.doWork<Feed*>(
-    tr("Fetching metadata for %n feeds", nullptr, feeds.size()),
+  worker.doWork<MetadataJob*>(
+    tr("Fetching metadata for %n feeds", nullptr, work.size()),
     true,
-    feeds,
-    [](Feed* fd) {
-      if (fd != nullptr) {
-        qobject_cast<StandardFeed*>(fd)->fetchMetadataForItself();
+    work,
+    [this](MetadataJob* job) {
+      try {
+        job->m_result = StandardFeed::fetchMetadata(job->m_request, *this);
+      }
+      catch (const ApplicationException& ex) {
+        job->m_result = ex.message();
       }
     },
     [](int progress) {
       return tr("Fetched %n feeds...", nullptr, progress);
     });
 
-  itemChanged(qlinq::from(feeds).ofType<RootItem*>().toList());
+  QList<RootItem*> changed;
+  for (qsizetype index = 0; index < work.size(); ++index) {
+    auto* feed = targets.at(index).data();
+    const auto& job = *work.at(index);
+    if (std::holds_alternative<std::monostate>(job.m_result) || !belongsToAccount(feed, this) ||
+        feed->source() != job.m_request.m_source || feed->sourceType() != job.m_request.m_sourceType) {
+      continue;
+    }
+
+    try {
+      if (const auto* error = std::get_if<QString>(&job.m_result)) {
+        throw ApplicationException(*error);
+      }
+
+      feed->applyMetadata(std::get<StandardFeed::Metadata>(job.m_result));
+    }
+    catch (const ApplicationException& ex) {
+      feed->setStatus(Feed::Status::OtherError, ex.message());
+      qCriticalNN << LOGSEC_DB << "Cannot save feed after metadata fetch:" << QUOTE_W_SPACE_DOT(ex.message());
+    }
+    changed.append(feed);
+  }
+
+  if (!changed.isEmpty()) {
+    for (const auto& item : std::as_const(selected_items)) {
+      if (belongsToAccount(item, this) && !changed.contains(item.data())) {
+        changed.append(item.data());
+      }
+    }
+    itemChanged(changed);
+  }
 }
 
 QList<QAction*> StandardServiceRoot::serviceMenu() {
@@ -965,6 +1059,10 @@ QList<QAction*> StandardServiceRoot::serviceMenu() {
 
     auto* action_export_feeds = new QAction(qApp->icons()->fromTheme(QSL("document-export")), tr("Export feeds"), this);
     auto* action_import_feeds = new QAction(qApp->icons()->fromTheme(QSL("document-import")), tr("Import feeds"), this);
+    ActionMetadata::set(*action_export_feeds,
+                        {QSL("export-feeds"), {}, {QSL("OPML")}, ActionCategory::Feeds, ActionScope::Account});
+    ActionMetadata::set(*action_import_feeds,
+                        {QSL("import-feeds"), {}, {QSL("OPML")}, ActionCategory::Feeds, ActionScope::Account});
     auto* action_import_quiterss =
       new QAction(qApp->icons()->fromTheme(QSL("document-import")), tr("Import from QuiteRSS"), this);
     auto* action_import_rssguard4 =

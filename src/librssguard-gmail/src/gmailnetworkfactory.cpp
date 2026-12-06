@@ -58,7 +58,7 @@ void GmailNetworkFactory::setBatchSize(int batch_size) {
 
 QString GmailNetworkFactory::sendEmail(Mimesis::Message msg,
                                        const QNetworkProxy& custom_proxy,
-                                       Message* reply_to_message) {
+                                       const Message* reply_to_message) {
   QString bearer = m_oauth2->bearer().toLocal8Bit();
 
   if (bearer.isEmpty()) {

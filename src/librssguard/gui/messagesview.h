@@ -51,6 +51,7 @@ class MessagesView : public BaseTreeView {
 
     MessagesProxyModel* model() const;
     MessagesModel* sourceModel() const;
+    QList<Message> selectedMessages() const;
 
     void reloadFontSettings();
     void setupArticleMarkingPolicy();

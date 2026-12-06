@@ -14,6 +14,8 @@
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/iconfactory.h>
 
+#include <utility>
+
 #include <QCloseEvent>
 #include <QPointer>
 #include <QPushButton>
@@ -22,7 +24,7 @@
 #include <QTimer>
 
 FormAddEditEmail::FormAddEditEmail(GmailServiceRoot* root, QWidget* parent)
-  : QDialog(parent), m_root(root), m_originalMessage(nullptr), m_possibleRecipientsModel(this) {
+  : QDialog(parent), m_root(root), m_possibleRecipientsModel(this) {
   m_ui.setupUi(this);
 
   GuiUtilities::applyDialogProperties(*this, qApp->icons()->fromTheme(QSL("mail-message-new")));
@@ -60,18 +62,23 @@ FormAddEditEmail::FormAddEditEmail(GmailServiceRoot* root, QWidget* parent)
   }
 }
 
-void FormAddEditEmail::show(FormAddEditEmail::Mode mode, Message* original_message) {
+void FormAddEditEmail::show(Mode mode, std::optional<Message> original_message) {
   if (mode != Mode::SendNew) {
-    m_originalMessage = original_message;
+    if (!original_message.has_value()) {
+      return;
+    }
+
+    m_originalMessage = std::move(original_message);
+    const Message& original = *m_originalMessage;
     m_ui.m_txtSubject->setText(QSL("%1: %2").arg(mode == Mode::Reply ? QSL("Re") : QSL("Fwd"),
-                                                 m_originalMessage->m_title));
+                                                 original.m_title));
     m_ui.m_txtSubject->setEnabled(false);
     m_ui.m_txtMessage->setFocus();
 
     QString message_header;
 
     try {
-      message_header = messageHeader(mode, original_message);
+      message_header = messageHeader(mode, original);
     }
     catch (const ApplicationException& ex) {
       qWarningNN << LOGSEC_GMAIL << "Failed to prepare e-mail:" << QUOTE_W_SPACE_DOT(ex.message());
@@ -84,13 +91,13 @@ void FormAddEditEmail::show(FormAddEditEmail::Mode mode, Message* original_messa
       return;
     }
 
-    m_ui.m_txtMessage->setText(QSL("<br/>") + message_header + QSL("<br/>") + m_originalMessage->m_contents);
+    m_ui.m_txtMessage->setText(QSL("<br/>") + message_header + QSL("<br/>") + original.m_contents);
     m_ui.m_txtMessage->editor()->moveCursor(QTextCursor::MoveOperation::Start);
 
     if (mode == Mode::Reply) {
       try {
         auto from_header =
-          m_root->network()->getMessageMetadata(original_message->m_customId, {QSL("FROM")}, m_root->networkProxy());
+          m_root->network()->getMessageMetadata(original.m_customId, {QSL("FROM")}, m_root->networkProxy());
         addRecipientRow(from_header.value(QSL("From")));
       }
       catch (const ApplicationException& ex) {
@@ -99,13 +106,14 @@ void FormAddEditEmail::show(FormAddEditEmail::Mode mode, Message* original_messa
     }
   }
   else {
+    m_originalMessage.reset();
     addRecipientRow()->setFocus();
   }
 
   QDialog::exec();
 }
 
-QString FormAddEditEmail::messageHeader(Mode mode, Message* original_message) {
+QString FormAddEditEmail::messageHeader(Mode mode, const Message& original_message) {
   if (mode == Mode::Reply) {
     return QSL("<pre>"
                "---------- %1 ----------"
@@ -114,7 +122,7 @@ QString FormAddEditEmail::messageHeader(Mode mode, Message* original_message) {
   }
   else {
     const QString to_header =
-      m_root->network()->getMessageMetadata(original_message->m_customId, {QSL("TO")}, m_root->networkProxy())["To"];
+      m_root->network()->getMessageMetadata(original_message.m_customId, {QSL("TO")}, m_root->networkProxy())["To"];
 
     return QSL("<pre>"
                "---------- %1 ---------<br/>"
@@ -124,9 +132,9 @@ QString FormAddEditEmail::messageHeader(Mode mode, Message* original_message) {
                "To: %5"
                "</pre>")
       .arg(tr("Forwarded message"),
-           m_originalMessage->m_author,
-           m_originalMessage->m_created.toString(),
-           m_originalMessage->m_title,
+           original_message.m_author,
+           original_message.m_created.toString(),
+           original_message.m_title,
            to_header);
   }
 }
@@ -200,7 +208,7 @@ void FormAddEditEmail::onOkClicked() {
     msg.set_html(m_ui.m_txtMessage->toHtml().toStdString());
     msg.set_header(HTTP_HEADERS_CONTENT_TYPE, "text/html; charset=utf-8");
 
-    m_root->network()->sendEmail(msg, m_root->networkProxy(), m_originalMessage);
+    m_root->network()->sendEmail(msg, m_root->networkProxy(), m_originalMessage ? &*m_originalMessage : nullptr);
     accept();
   }
   catch (const ApplicationException& ex) {

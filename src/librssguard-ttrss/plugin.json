@@ -1,5 +1,5 @@
 {
-  "rssguardPluginApiVersion": 5,
+  "rssguardPluginApiVersion": 6,
   "name": "Tiny Tiny RSS",
   "author": "Martin Rotter",
   "website": "https://github.com/martinrotter/rssguard"

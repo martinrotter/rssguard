@@ -1155,8 +1155,7 @@ void FeedsView::contextMenuEvent(QContextMenuEvent* event) {
 
     auto account = accounts.first();
     QMenu* base_menu = baseContextMenu(items);
-    base_menu->menuAction()->setData(QVariant::fromValue(clicked_item));
-    auto service_specific_items = account->contextMenuFeedsList(items, base_menu);
+    auto service_specific_items = account->feedContextActions(items, clicked_item, *base_menu);
 
     if (!service_specific_items.isEmpty()) {
       base_menu->addSeparator();

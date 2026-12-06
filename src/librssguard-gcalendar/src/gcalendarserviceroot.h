@@ -38,10 +38,12 @@ class GCalendarServiceRoot : public ServiceRoot {
     virtual QVariantHash customDatabaseData() const override;
     virtual void setCustomDatabaseData(const QVariantHash& data) override;
     virtual void saveAccountDataToDatabase() override;
-    virtual QList<QAction*> contextMenuFeedsList(const QList<RootItem*>& items, QMenu* parent_menu) override;
+    QList<QAction*> feedContextActions(const QList<RootItem*>& selected_items,
+                                      RootItem* focused_item,
+                                      QObject& action_owner) override;
     virtual QList<QAction*> serviceMenu() override;
     virtual QList<QAction*> addItemMenu() override;
-    virtual QList<QAction*> contextMenuMessagesList(const QList<Message>& messages, QMenu* parent_menu) override;
+    QList<QAction*> messageContextActions(const QList<Message>& selected_messages, QObject& action_owner) override;
     virtual CustomMessagePreviewer* customMessagePreviewer() override;
     virtual QString additionalTooltip() const override;
     virtual void start(bool freshly_activated) override;

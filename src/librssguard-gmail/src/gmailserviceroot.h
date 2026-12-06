@@ -26,7 +26,7 @@ class GmailServiceRoot : public ServiceRoot, public CacheForServiceRoot {
 
     QList<GmailRecipient> getAllGmailRecipients(const QSqlDatabase& db);
 
-    virtual QList<QAction*> contextMenuMessagesList(const QList<Message>& messages, QMenu* parent_menu);
+    QList<QAction*> messageContextActions(const QList<Message>& selected_messages, QObject& action_owner) override;
     virtual QList<QAction*> serviceMenu();
     virtual bool isSyncable() const;
     virtual bool canBeEdited() const;
@@ -52,7 +52,6 @@ class GmailServiceRoot : public ServiceRoot, public CacheForServiceRoot {
     virtual void requestSyncIn();
 
   private slots:
-    void replyToEmail();
     void writeNewEmail();
 
   private:
@@ -61,8 +60,6 @@ class GmailServiceRoot : public ServiceRoot, public CacheForServiceRoot {
   private:
     QPointer<EmailPreviewer> m_emailPreview;
     GmailNetworkFactory* m_network;
-    QAction* m_actionReply;
-    Message m_replyToMessage;
 };
 
 #endif // GMAILSERVICEROOT_H

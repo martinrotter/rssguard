@@ -33,7 +33,8 @@ function(add_rssguard_test TEST_TARGET)
            TEST_TARGET STREQUAL "test_filteringresults" OR TEST_TARGET STREQUAL "test_sqlitevacuum" OR
            TEST_TARGET STREQUAL "test_articlepreview" OR TEST_TARGET STREQUAL "test_externaltool" OR
            TEST_TARGET STREQUAL "test_externaltoolsettings" OR TEST_TARGET STREQUAL "test_filtermatchmode" OR
-           TEST_TARGET STREQUAL "test_articlesorting")
+           TEST_TARGET STREQUAL "test_articlesorting" OR TEST_TARGET STREQUAL "test_commandsearch" OR
+           TEST_TARGET STREQUAL "test_searchlistpopup")
       set(TEST_EXTRA_PATH "${CMAKE_SOURCE_DIR}/resources/scripts/libmpv$<SEMICOLON>")
     endif()
 
@@ -196,6 +197,12 @@ if(ENABLE_TESTING)
     set_tests_properties(test_styleditemdelegate PROPERTIES
       ENVIRONMENT "QT_QPA_FONTDIR=$ENV{WINDIR}/Fonts")
   endif()
+
+  add_rssguard_test(test_commandsearch
+    gui/test_commandsearch.cpp
+    ${CMAKE_SOURCE_DIR}/src/librssguard/gui/commandsearch.cpp
+  )
+  add_rssguard_test(test_searchlistpopup gui/test_searchlistpopup.cpp)
 
   add_rssguard_test(test_sqlitevacuum database/test_sqlitevacuum.cpp)
   set_tests_properties(test_sqlitevacuum PROPERTIES TIMEOUT 60)

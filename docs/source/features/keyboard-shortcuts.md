@@ -3,6 +3,14 @@ Keyboard Shortcuts
 
 Configure commands in Settings > Keyboard shortcuts. Changes remain staged until you choose Apply or save the settings dialog. Cancel discards edits that have not been applied. The undo button restores the binding present when the settings page was loaded, and the clear button removes a binding.
 
+## Command Palette
+
+Open **Tools → Command Palette…** or press `Ctrl+Shift+P`. Type a command name or a related keyword, such as `refresh` or `OPML`. Use `Up` and `Down` to choose a result, `Enter` to run it, or `Esc` to close the palette. You can change the opening shortcut in Settings > Keyboard shortcuts.
+
+The palette includes built-in commands and commands from active accounts. The current tab, selected feeds or articles, and account determine which commands are available. When several accounts offer the same command, use the account shown in the result to choose its target.
+
+The default article toolbar includes a Command Palette button. If you have customized that toolbar, you can add the button in Settings > Toolbars. When an existing shortcut conflicts with the new default, use the Tools menu and assign a shortcut in Settings > Keyboard shortcuts.
+
 ## Default Shortcuts
 
 Saved assignments override these defaults, including empty assignments for shortcuts you cleared. Loading shortcuts does not rewrite saved settings. An action without a saved assignment uses its current default; an existing profile with only some assignments saved therefore keeps those assignments and uses defaults for the remaining actions.
@@ -27,7 +35,6 @@ The following table uses Windows/Linux key names. Commands run only while enable
 | Switch importance | `Ctrl+Shift+I` |
 | Open in internal browser | `Ctrl+O` |
 | Open in external browser | `Ctrl+Shift+O` |
-| Play in media player | `Ctrl+Shift+P` |
 | Fetch full contents | `Ctrl+Shift+D` |
 | Copy article data (no dialog) | `Ctrl+Shift+C` |
 | Focus article search box | `Ctrl+Shift+F` |
@@ -43,11 +50,12 @@ The following table uses Windows/Linux key names. Commands run only while enable
 | Go to next tab | `Ctrl+Tab` |
 | Go to previous tab | `Ctrl+Shift+Tab` |
 | Settings | `Ctrl+,` |
+| Command Palette | `Ctrl+Shift+P` |
 | Fullscreen | `F11` |
 | Quit | `Ctrl+Q` |
 | Open main menu | `F10` |
 
-Secondary commands share the Ctrl+K prefix: press Ctrl+K, release it, then press the two indicated keys in order. For example, Ctrl+K, A, G reveals the selected article's feed. Ctrl+K has no standalone action. The categories are A (articles), F (feeds), V (view), T (tabs) and S (show/filter).
+Secondary commands share the Ctrl+K prefix. Press Ctrl+K, release it, then press the remaining keys in order. For example, Ctrl+K, A, G reveals the selected article's feed. Ctrl+K has no standalone action. The categories are A (articles), F (feeds), V (view), T (tabs) and S (show/filter).
 
 | After Ctrl+K | Action |
 | --- | --- |
@@ -57,6 +65,7 @@ Secondary commands share the Ctrl+K prefix: press Ctrl+K, release it, then press
 | `A, C` | Copy article data... |
 | `A, L` | Load all remaining articles |
 | `A, F` | Article filters |
+| `A, P` | Play in media player |
 | `F, R` | Mark selected items read |
 | `F, U` | Mark selected items unread |
 | `F, C` | Copy URL of selected item |

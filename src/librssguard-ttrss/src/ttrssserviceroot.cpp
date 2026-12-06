@@ -102,8 +102,10 @@ bool TtRssServiceRoot::supportsCategoryAdding() const {
   return false;
 }
 
-QList<QAction*> TtRssServiceRoot::contextMenuFeedsList(const QList<RootItem*>& selected_items, QMenu* parent_menu) {
-  auto base_menu = ServiceRoot::contextMenuFeedsList(selected_items, parent_menu);
+QList<QAction*> TtRssServiceRoot::feedContextActions(const QList<RootItem*>& selected_items,
+                                                  RootItem* focused_item,
+                                                  QObject& action_owner) {
+  auto actions = ServiceRoot::feedContextActions(selected_items, focused_item, action_owner);
 
   if (selected_items.size() == 1) {
     auto* first = selected_items.first();
@@ -111,20 +113,19 @@ QList<QAction*> TtRssServiceRoot::contextMenuFeedsList(const QList<RootItem*>& s
     if (first->kind() == RootItem::Kind::Feed) {
       auto* feed = qobject_cast<TtRssFeed*>(first);
 
-      if (feed->customNumericId() == TTRSS_PUBLISHED_FEED_ID) {
+      if (feed != nullptr && feed->customNumericId() == TTRSS_PUBLISHED_FEED_ID) {
         if (m_actionSharePublished == nullptr) {
           m_actionSharePublished =
             new QAction(qApp->icons()->fromTheme(QSL("emblem-shared")), tr("Share to published"), this);
+          connect(m_actionSharePublished, &QAction::triggered, this, &TtRssServiceRoot::shareToPublished);
         }
 
-        m_actionSharePublished->disconnect();
-        connect(m_actionSharePublished, &QAction::triggered, this, &TtRssServiceRoot::shareToPublished);
-        base_menu.append(m_actionSharePublished);
+        actions.append(m_actionSharePublished);
       }
     }
   }
 
-  return base_menu;
+  return actions;
 }
 
 void TtRssServiceRoot::addNewFeed(RootItem* selected_item, const QString& url) {

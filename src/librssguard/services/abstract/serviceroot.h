@@ -31,7 +31,6 @@ class MessagesModel;
 class CustomMessagePreviewer;
 class CacheForServiceRoot;
 class FormAccountDetails;
-class QMenu;
 
 struct FeedFetchResult {
     QList<Message> messages;
@@ -108,12 +107,13 @@ class RSSGUARD_DLLSPEC ServiceRoot : public RootItem {
     // NOTE: Caller does NOT take ownership of created menu/actions!
     virtual QList<QAction*> addItemMenu();
 
-    // The feed tree provides the clicked or focused RootItem* in parent_menu->menuAction()->data().
-    // Services may parent temporary actions to parent_menu.
-    virtual QList<QAction*> contextMenuFeedsList(const QList<RootItem*>& selected_items, QMenu* parent_menu);
-
-    // NOTE: Services may parent temporary actions to parent_menu.
-    virtual QList<QAction*> contextMenuMessagesList(const QList<Message>& messages, QMenu* parent_menu);
+    // Call on the GUI thread with a selection from this account. The clicked or focused item may be null.
+    // Parent temporary actions to action_owner and bind them to this selection for their lifetime.
+    // Actions with a fixed target may be borrowed from their existing owner.
+    virtual QList<QAction*> feedContextActions(const QList<RootItem*>& selected_items,
+                                               RootItem* focused_item,
+                                               QObject& action_owner);
+    virtual QList<QAction*> messageContextActions(const QList<Message>& selected_messages, QObject& action_owner);
 
     // Returns list of specific actions to be shown in main window menu
     // bar in sections "Services -> 'this service'".

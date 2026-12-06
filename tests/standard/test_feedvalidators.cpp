@@ -11,6 +11,9 @@
 
 #include <librssguard-standard/src/standardfeed.h>
 
+#include <algorithm>
+
+#include <QAction>
 #include <QDir>
 #include <QPluginLoader>
 #include <QSettings>
@@ -175,7 +178,14 @@ void TestFeedValidators::commitOnlyAfterSuccessfulStorage() {
 
   // Batch metadata refresh may replace a feed's source with the redirect target.
   redirect_metadata = true;
-  QVERIFY(QMetaObject::invokeMethod(feed, "fetchMetadataForItself", Qt::DirectConnection));
+  QObject action_owner;
+  const auto actions = account->feedContextActions({feed}, feed, action_owner);
+  const QString metadata_title = QCoreApplication::translate("StandardServiceRoot", "Fetch metadata");
+  const auto metadata = std::find_if(actions.cbegin(), actions.cend(), [&metadata_title](const QAction* action) {
+    return action->text() == metadata_title;
+  });
+  QVERIFY(metadata != actions.cend());
+  (*metadata)->trigger();
   QVERIFY(feed->source().endsWith(QL1S("/new-feed")));
   QVERIFY(refresh());
   QCOMPARE(requests.last(), QByteArray());

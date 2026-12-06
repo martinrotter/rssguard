@@ -42,7 +42,7 @@ class GmailNetworkFactory : public QObject {
     QMap<QString, QString> getMessageMetadata(const QString& msg_id,
                                               const QStringList& metadata,
                                               const QNetworkProxy& custom_proxy);
-    QString sendEmail(Mimesis::Message msg, const QNetworkProxy& custom_proxy, Message* reply_to_message = nullptr);
+    QString sendEmail(Mimesis::Message msg, const QNetworkProxy& custom_proxy, const Message* reply_to_message = nullptr);
     QList<Message> messages(Feed* feed,
                             const QHash<ServiceRoot::BagOfMessages, QStringList>& stated_messages,
                             Feed::Status& error,
