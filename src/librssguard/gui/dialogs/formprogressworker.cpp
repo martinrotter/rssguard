@@ -73,8 +73,15 @@ void FormProgressWorker::keyPressEvent(QKeyEvent* event) {
 int FormProgressWorker::doSingleWork(const QString& title,
                                      const std::function<void(QFutureWatcher<void>&)>& work_functor,
                                      const std::function<QString(int)>& label_functor) {
+  return doSingleWork(title, false, work_functor, label_functor);
+}
+
+int FormProgressWorker::doSingleWork(const QString& title,
+                                     bool can_cancel,
+                                     const std::function<void(QFutureWatcher<void>&)>& work_functor,
+                                     const std::function<QString(int)>& label_functor) {
   m_wasCanceled = false;
-  setCancelEnabled(false);
+  setCancelEnabled(can_cancel);
   setWindowTitle(title);
 
   auto wat_fut = QSharedPointer<QFutureWatcher<void>>::create();

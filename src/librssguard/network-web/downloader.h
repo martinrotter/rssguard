@@ -37,6 +37,7 @@ class RSSGUARD_DLLSPEC Downloader : public QObject {
     int lastHttpStatusCode() const;
     const QMap<QString, QString>& lastHeaders() const;
     QUrl lastUrl() const;
+    bool lastBodySkipped() const;
 
     void setHttp2Status(NetworkFactory::Http2Status status);
 
@@ -118,7 +119,8 @@ class RSSGUARD_DLLSPEC Downloader : public QObject {
   private:
     void setCustomPropsToReply(QNetworkReply* reply);
     void watchReply(QNetworkReply* reply);
-    void finishReply(QNetworkReply* reply);
+    void finishReply(QNetworkReply* reply, bool skip_body = false);
+    bool shouldSkipResponseBody(const QNetworkReply& reply) const;
     void startRequest(const QNetworkRequest& request, QNetworkAccessManager::Operation operation);
     void completeWithError(const QUrl& url, QNetworkReply::NetworkError error, int http_code = 0);
     QList<HttpResponse> decodeMultipartAnswer(QNetworkReply* reply);
@@ -151,6 +153,7 @@ class RSSGUARD_DLLSPEC Downloader : public QObject {
     bool m_ignoreCookies;
     QPointer<QIODevice> m_outputDevice;
     bool m_outputDeviceWriteFailed;
+    std::function<bool(const QNetworkReply&)> m_skipResponseBody;
 
     // Response data.
     QByteArray m_lastOutputData;
@@ -161,6 +164,7 @@ class RSSGUARD_DLLSPEC Downloader : public QObject {
     QUrl m_lastUrl;
     QList<QNetworkCookie> m_lastCookies;
     QMap<QString, QString> m_lastHeaders;
+    bool m_lastBodySkipped = false;
 };
 
 #endif // DOWNLOADER_H

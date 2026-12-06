@@ -10,20 +10,30 @@
 #include "miscellaneous/feedreader.h"
 #include "miscellaneous/settings.h"
 #include "miscellaneous/settingskeys.h"
+#include "network-web/webfactory.h"
 #include "services/abstract/gui/custommessagepreviewer.h"
 
 #include <memory>
+#include <utility>
 
 #include <QAction>
 #include <QBuffer>
+#include <QClipboard>
 #include <QDir>
 #include <QFile>
+#include <QFileDialog>
 #include <QFileInfo>
+#include <QMessageBox>
 #include <QPointer>
+#include <QPushButton>
+#include <QScopeGuard>
 #include <QSettings>
 #include <QSignalSpy>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTimer>
 #include <QVBoxLayout>
 
 namespace {
@@ -99,6 +109,179 @@ namespace {
       }
   };
 
+  class DownloadLinkServer : public QTcpServer {
+    public:
+      explicit DownloadLinkServer(bool stall_first_body) : m_stallFirstBody(stall_first_body) {
+        connect(this, &QTcpServer::newConnection, this, [this]() {
+          while (hasPendingConnections()) {
+            auto* socket = nextPendingConnection();
+            connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
+            connect(socket, &QTcpSocket::readyRead, socket, [this, socket, request = QByteArray()]() mutable {
+              request += socket->readAll();
+              if (!request.contains("\r\n\r\n")) {
+                return;
+              }
+              QObject::disconnect(socket, &QTcpSocket::readyRead, nullptr, nullptr);
+              respond(socket, request.split(' ').value(1));
+            });
+          }
+        });
+      }
+
+      QUrl url(const QString& path) const {
+        return QUrl(QSL("http://127.0.0.1:%1%2").arg(serverPort()).arg(path));
+      }
+
+      const QByteArray m_archive = QByteArray::fromHex("504b0506000000000000000000000000000000000000");
+      int m_redirectRequests = 0;
+      int m_fileRequests = 0;
+      int m_pageRequests = 0;
+      bool m_probeClosed = false;
+
+    private:
+      void respond(QTcpSocket* socket, const QByteArray& path) {
+        if (path == "/go") {
+          ++m_redirectRequests;
+          socket->write("HTTP/1.1 302 Found\r\nLocation: /asset\r\n"
+                        "Content-Length: 0\r\nConnection: close\r\n\r\n");
+        }
+        else if (path == "/release.zip" || path == "/asset") {
+          ++m_fileRequests;
+          const QByteArray type = path == "/asset" ? "text/plain" : "application/zip";
+          const QByteArray disposition =
+            path == "/asset" ? "Content-Disposition: Attachment; filename*=UTF-8''release%20asset.zip\r\n" : "";
+          socket->write("HTTP/1.1 200 OK\r\nContent-Type: " + type + "\r\n" + disposition +
+                        "Cache-Control: no-store\r\nContent-Length: " + QByteArray::number(m_archive.size()) +
+                        "\r\nConnection: close\r\n\r\n");
+          if (m_stallFirstBody && m_fileRequests == 1) {
+            // Leave most of the body unwritten. The viewer should stop at the response headers.
+            connect(socket, &QTcpSocket::disconnected, this, [this]() {
+              m_probeClosed = true;
+            });
+            socket->write(m_archive.left(2));
+            return;
+          }
+          socket->write(m_archive);
+        }
+        else if (path == "/page.zip") {
+          ++m_pageRequests;
+          const QByteArray html = "<p>HTML served from a ZIP-looking URL.</p>";
+          socket->write("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: " +
+                        QByteArray::number(html.size()) + "\r\nConnection: close\r\n\r\n" + html);
+        }
+        else {
+          socket->write("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+        }
+        socket->disconnectFromHost();
+      }
+
+      const bool m_stallFirstBody;
+  };
+
+  class DownloadDialogs : public QObject {
+    public:
+      DownloadDialogs(const DownloadLinkServer& server, QString action, QString path, bool cancel_transfer = false)
+        : m_server(server), m_action(std::move(action)), m_path(std::move(path)), m_cancelTransfer(cancel_transfer) {
+        qApp->installEventFilter(this);
+      }
+
+      QStringList m_actions;
+      QString m_offerText;
+      QString m_suggestedName;
+      QString m_error;
+      int m_offerCount = 0;
+      int m_saveDialogCount = 0;
+      int m_requestsAtPicker = -1;
+      bool m_transferCanceled = false;
+
+    protected:
+      bool eventFilter(QObject* watched, QEvent* event) override {
+        if (event->type() != QEvent::Show) {
+          return false;
+        }
+        auto* box = qobject_cast<QMessageBox*>(watched);
+        if (box && box->windowTitle() == QCoreApplication::translate("WebFactory", "File download")) {
+          QTimer::singleShot(0, this, [this, box = QPointer<QMessageBox>(box)]() {
+            if (box.isNull()) {
+              return;
+            }
+            ++m_offerCount;
+            m_offerText = box->text();
+            QAbstractButton* chosen = nullptr;
+            for (auto* button : box->buttons()) {
+              if (box->standardButton(button) == QMessageBox::NoButton) {
+                m_actions.append(button->text());
+                if (button->text() == m_action) {
+                  chosen = button;
+                }
+              }
+            }
+            if (chosen) {
+              chosen->click();
+            }
+            if (box && box->isVisible()) {
+              box->reject();
+            }
+          });
+        }
+        else if (box && box->windowTitle() == QObject::tr("Cannot download file")) {
+          m_error = box->text() + QSL("\n") + box->detailedText();
+          QTimer::singleShot(0, box, &QDialog::reject);
+        }
+        else if (auto* dialog = qobject_cast<QFileDialog*>(watched);
+                 dialog && dialog->acceptMode() == QFileDialog::AcceptSave) {
+          QTimer::singleShot(0, this, [this, dialog = QPointer<QFileDialog>(dialog)]() {
+            if (dialog.isNull()) {
+              return;
+            }
+            ++m_saveDialogCount;
+            m_requestsAtPicker = m_server.m_fileRequests;
+            m_suggestedName = QFileInfo(dialog->selectedFiles().value(0)).fileName();
+            if (m_path.isEmpty()) {
+              dialog->reject();
+              return;
+            }
+
+            // This case starts with an existing destination to check that Cancel preserves it.
+            if (m_cancelTransfer) {
+              dialog->setOption(QFileDialog::DontConfirmOverwrite);
+            }
+            const QFileInfo target(m_path);
+            dialog->setDirectory(target.absolutePath());
+            dialog->selectFile(target.fileName());
+            static_cast<QDialog*>(dialog.data())->accept();
+            if (dialog && dialog->isVisible()) {
+              dialog->reject();
+            }
+          });
+        }
+        else if (auto* progress = qobject_cast<QDialog*>(watched);
+                 m_cancelTransfer && progress && progress->windowTitle() == QObject::tr("Download file")) {
+          for (auto* button : progress->findChildren<QPushButton*>()) {
+            if (button->text() == QCoreApplication::translate("FormProgressWorker", "&Cancel")) {
+              auto* timer = new QTimer(progress);
+              connect(timer, &QTimer::timeout, button, [this, timer, button]() {
+                if (m_server.m_fileRequests > 0) {
+                  timer->stop();
+                  m_transferCanceled = button->isEnabled();
+                  button->click();
+                }
+              });
+              timer->start(10);
+              break;
+            }
+          }
+        }
+        return false;
+      }
+
+    private:
+      const DownloadLinkServer& m_server;
+      const QString m_action;
+      const QString m_path;
+      const bool m_cancelTransfer;
+  };
+
   void prepareProfile(const QString& profile) {
     QDir().mkpath(profile + QDir::separator() + QSL(APP_CFG_PATH));
     QSettings settings(profile + QDir::separator() + QSL(APP_CFG_PATH) + QDir::separator() + QSL(APP_CFG_FILE),
@@ -130,6 +313,11 @@ class TestArticlePreview : public QObject {
     void linklessArticleUsesMatchingFeedBaseUrl();
     void followsArticlePreviewLinks_data();
     void followsArticlePreviewLinks();
+    void offersBinaryArticleLinks_data();
+    void offersBinaryArticleLinks();
+    void rendersHtmlFromFileLikeLink();
+    void cancelDownloadDestination();
+    void cancelDownloadTransfer();
     void embeddedPreviewAfterClear_data();
     void embeddedPreviewAfterClear();
     void embeddedPreviewDoesNotRevealBackgroundTab();
@@ -448,6 +636,153 @@ void TestArticlePreview::followsArticlePreviewLinks() {
   }
 }
 
+void TestArticlePreview::offersBinaryArticleLinks_data() {
+  QTest::addColumn<QString>("link_path");
+  QTest::addColumn<bool>("save");
+  QTest::newRow("zip-mime-copy") << QSL("/release.zip") << false;
+  QTest::newRow("attachment-save") << QSL("/asset") << true;
+  QTest::newRow("redirected-attachment-copy") << QSL("/go") << false;
+}
+
+void TestArticlePreview::offersBinaryArticleLinks() {
+  QFETCH(QString, link_path);
+  QFETCH(bool, save);
+
+  WebBrowser browser;
+  auto* text = dynamic_cast<TextBrowserViewer*>(browser.viewer());
+  const bool redirected = link_path == QSL("/go");
+  if (redirected && text == nullptr) {
+    QSKIP("The original URL is retained by the text viewer's redirect handling.");
+  }
+
+  DownloadLinkServer server(text != nullptr);
+  QVERIFY(server.listen(QHostAddress::LocalHost));
+  const auto url = server.url(link_path);
+  const auto base = server.url(QSL("/article"));
+  const auto expected_name = link_path == QSL("/release.zip") ? QSL("release.zip") : QSL("release asset.zip");
+  QTemporaryDir directory;
+  QVERIFY(directory.isValid());
+  const QString saved_path = directory.filePath(QSL("saved.zip"));
+  const QString download_action = QCoreApplication::translate("WebFactory", "Download as…");
+  const QString copy_action = QCoreApplication::translate("WebFactory", "Copy file URL");
+
+  auto* settings = qApp->settings();
+  const QVariant notifications = settings->value(GROUP(GUI), SETTING(GUI::EnableNotifications));
+  const QVariant follow_links = settings->value(GROUP(Web), SETTING(Web::FollowLinks));
+  const auto restore_settings = qScopeGuard([&]() {
+    settings->setValue(GROUP(GUI), GUI::EnableNotifications, notifications);
+    settings->setValue(GROUP(Web), Web::FollowLinks, follow_links);
+  });
+  settings->setValue(GROUP(GUI), GUI::EnableNotifications, false);
+  settings->setValue(GROUP(Web), Web::FollowLinks, true);
+  DownloadDialogs dialogs(server, save ? download_action : copy_action, saved_path);
+
+  browser.resize(600, 400);
+  browser.show();
+  QGuiApplication::clipboard()->setText(QSL("not copied yet"));
+
+  if (text != nullptr) {
+    auto article = m_message;
+    article.m_url = base.toString();
+    article.m_contents = QSL("<p>Current article. <a href=\"%1\">Release asset</a></p>").arg(url.toString());
+    browser.loadMessage(article, m_account.get(), m_feed);
+    QVERIFY(text->plainText().contains(QSL("Current article.")));
+    auto link = text->document()->find(QSL("Release asset"));
+    QVERIFY(!link.isNull());
+    link.setPosition(link.selectionStart() + 1);
+    const QPoint position = text->cursorRect(link).center();
+    QVERIFY(!text->anchorAt(position).isEmpty());
+    QSignalSpy finished(text, SIGNAL(loadingFinished(bool)));
+    QTest::mouseClick(text->viewport(), Qt::LeftButton, Qt::NoModifier, position);
+    QCOMPARE(finished.size(), 1);
+    QVERIFY(finished.at(0).at(0).toBool());
+    QCOMPARE(text->url(), base);
+    QVERIFY(text->plainText().contains(QSL("Current article.")));
+  }
+  else {
+    browser.loadUrl(url);
+  }
+
+  QTRY_COMPARE(dialogs.m_offerCount, 1);
+  QCOMPARE(dialogs.m_actions, (QStringList{download_action, copy_action}));
+  QVERIFY(dialogs.m_offerText.contains(expected_name));
+  QCOMPARE(server.m_redirectRequests, redirected ? 1 : 0);
+  if (text != nullptr) {
+    QTRY_VERIFY(server.m_probeClosed);
+  }
+
+  if (save) {
+    QTRY_VERIFY(QFileInfo::exists(saved_path) || !dialogs.m_error.isEmpty());
+    QVERIFY2(dialogs.m_error.isEmpty(), qPrintable(dialogs.m_error));
+    QCOMPARE(dialogs.m_saveDialogCount, 1);
+    QCOMPARE(dialogs.m_requestsAtPicker, 1);
+    QCOMPARE(dialogs.m_suggestedName, expected_name);
+    QFile file(saved_path);
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    QCOMPARE(file.readAll(), server.m_archive);
+    QCOMPARE(server.m_fileRequests, 2);
+  }
+  else {
+    QTRY_COMPARE(QUrl(QGuiApplication::clipboard()->text()), url);
+    QCOMPARE(dialogs.m_saveDialogCount, 0);
+    QCOMPARE(server.m_fileRequests, 1);
+  }
+}
+
+void TestArticlePreview::rendersHtmlFromFileLikeLink() {
+  TextBrowserViewer viewer;
+  DownloadLinkServer server(false);
+  QVERIFY(server.listen(QHostAddress::LocalHost));
+  const auto url = server.url(QSL("/page.zip"));
+  QSignalSpy finished(&viewer, SIGNAL(loadingFinished(bool)));
+
+  viewer.loadUrl(url);
+  QCOMPARE(server.m_pageRequests, 1);
+  QCOMPARE(viewer.url(), url);
+  QCOMPARE(viewer.plainText().trimmed(), QSL("HTML served from a ZIP-looking URL."));
+  QCOMPARE(finished.size(), 1);
+  QVERIFY(finished.at(0).at(0).toBool());
+}
+
+void TestArticlePreview::cancelDownloadDestination() {
+  DownloadLinkServer server(false);
+  QVERIFY(server.listen(QHostAddress::LocalHost));
+  DownloadDialogs dialogs(server, {}, {});
+
+  QVERIFY(!qApp->web()->downloadUrlToFile(server.url(QSL("/release.zip"))));
+  QCOMPARE(dialogs.m_saveDialogCount, 1);
+  QCOMPARE(dialogs.m_suggestedName, QSL("release.zip"));
+  QCOMPARE(dialogs.m_requestsAtPicker, 0);
+  QCOMPARE(server.m_fileRequests, 0);
+  QVERIFY(dialogs.m_error.isEmpty());
+}
+
+void TestArticlePreview::cancelDownloadTransfer() {
+  DownloadLinkServer server(true);
+  QVERIFY(server.listen(QHostAddress::LocalHost));
+  QTemporaryDir directory;
+  QVERIFY(directory.isValid());
+  const QString path = directory.filePath(QSL("saved.zip"));
+  const QByteArray existing = "existing contents";
+  QFile destination(path);
+  QVERIFY(destination.open(QIODevice::WriteOnly));
+  QCOMPARE(destination.write(existing), qint64(existing.size()));
+  destination.close();
+
+  DownloadDialogs dialogs(server, {}, path, true);
+  QVERIFY(!qApp->web()->downloadUrlToFile(server.url(QSL("/asset")), QSL("offered.zip")));
+  QCOMPARE(dialogs.m_requestsAtPicker, 0);
+  QCOMPARE(dialogs.m_suggestedName, QSL("offered.zip"));
+  QVERIFY(dialogs.m_transferCanceled);
+  QTRY_VERIFY(server.m_probeClosed);
+  QCOMPARE(server.m_fileRequests, 1);
+  QVERIFY(dialogs.m_error.isEmpty());
+
+  QVERIFY(destination.open(QIODevice::ReadOnly));
+  QCOMPARE(destination.readAll(), existing);
+  QCOMPARE(QDir(directory.path()).entryList(QDir::Files | QDir::Hidden), QStringList{QSL("saved.zip")});
+}
+
 void TestArticlePreview::embeddedPreviewAfterClear_data() {
   QTest::addColumn<bool>("valid_item");
   QTest::newRow("selected-article") << true;
@@ -635,6 +970,7 @@ void TestArticlePreview::cleanupTestCase() {
 
 int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
+  QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
   QTemporaryDir directory;
   if (!directory.isValid()) {
     return 1;

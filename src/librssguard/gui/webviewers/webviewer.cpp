@@ -23,6 +23,7 @@
 #include <utility>
 
 #include <QClipboard>
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QList>
 #include <QPrintDialog>
@@ -412,6 +413,20 @@ void WebViewer::copySelectedImageLink() {
   if (clip != nullptr && m_contextMenuData.m_imgLinkUrl.isValid()) {
     clip->setText(m_contextMenuData.m_imgLinkUrl.toString());
   }
+}
+
+void WebViewer::offerDownload(const QUrl& url, const QString& file_name) {
+  qApp->showGuiMessage(
+    Notification::Event::GeneralEvent,
+    GuiMessage(QCoreApplication::translate("WebFactory", "File download"),
+               QCoreApplication::translate("WebFactory", "Download of file '%1' was offered.").arg(file_name)),
+    GuiMessageDestination(true, true, false),
+    {GuiAction(QCoreApplication::translate("WebFactory", "Download as…"), qApp, [url, file_name]() {
+       qApp->web()->downloadUrlToFile(url, file_name);
+     }),
+     GuiAction(QCoreApplication::translate("WebFactory", "Copy file URL"), qApp, [url]() {
+       QGuiApplication::clipboard()->setText(url.toString());
+     })});
 }
 
 void WebViewer::downloadSelectedLink() {

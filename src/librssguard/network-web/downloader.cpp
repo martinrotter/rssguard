@@ -208,6 +208,9 @@ void Downloader::manipulateData(const QString& url,
                                 const QString& username,
                                 const QString& password,
                                 const NetworkFactory::HttpRequestOptions& options) {
+  m_skipResponseBody = options.m_skipResponseBody;
+  m_lastBodySkipped = false;
+
   const auto sanitized_url = NetworkFactory::sanitizeUrl(url);
 
   if (operation != QNetworkAccessManager::CustomOperation && m_geminiClient->supportsUrl(sanitized_url)) {
@@ -268,7 +271,21 @@ static bool hasSameOrigin(const QUrl& first, const QUrl& second) {
          effectivePort(first) == effectivePort(second);
 }
 
-void Downloader::finishReply(QNetworkReply* reply) {
+bool Downloader::shouldSkipResponseBody(const QNetworkReply& reply) const {
+  if (!m_skipResponseBody || reply.operation() != QNetworkAccessManager::GetOperation ||
+      reply.error() != QNetworkReply::NoError) {
+    return false;
+  }
+
+  const auto scheme = reply.url().scheme();
+  const int status = reply.attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+  return (scheme == QL1S("http") || scheme == QL1S("https")) &&
+         status >= 200 && status < 300 && status != 204 && status != 205 &&
+         !reply.attribute(QNetworkRequest::RedirectionTargetAttribute).toUrl().isValid() &&
+         m_skipResponseBody(reply);
+}
+
+void Downloader::finishReply(QNetworkReply* reply, bool skip_body) {
   if (reply != m_activeReply) {
     return;
   }
@@ -322,9 +339,12 @@ void Downloader::finishReply(QNetworkReply* reply) {
     }
   }
   else {
-    // No redirection is indicated. Final file is obtained in our "reply" object.
-    // Read the data into output buffer.
-    if (m_inputMultipartData == nullptr) {
+    m_lastBodySkipped = skip_body || shouldSkipResponseBody(*reply);
+    if (m_lastBodySkipped) {
+      m_lastOutputData.clear();
+      m_lastOutputMultipartData.clear();
+    }
+    else if (m_inputMultipartData == nullptr) {
       if (m_outputDevice.isNull()) {
         m_lastOutputData = reply->readAll();
       }
@@ -361,12 +381,13 @@ void Downloader::finishReply(QNetworkReply* reply) {
       m_lastHeaders.insert(QString::fromLocal8Bit(head.first).toLower(), head.second);
     }
 
-    // original_url = m_activeReply->property("original_url").toUrl();
-
-    if (m_activeReply != nullptr) {
-      m_activeReply->deleteLater();
-      m_activeReply = nullptr;
+    m_activeReply = nullptr;
+    if (m_lastBodySkipped && !reply->isFinished()) {
+      // abort() can emit finished() synchronously.
+      reply->disconnect(this);
+      reply->abort();
     }
+    reply->deleteLater();
 
     if (m_inputMultipartData != nullptr) {
       m_inputMultipartData->deleteLater();
@@ -531,6 +552,17 @@ void Downloader::watchReply(QNetworkReply* reply) {
       finishReply(reply);
     });
   }
+  else if (m_skipResponseBody) {
+    const auto check_headers = [this, reply]() {
+      if (reply == m_activeReply && shouldSkipResponseBody(*reply)) {
+        finishReply(reply, true);
+      }
+    };
+    connect(reply, &QNetworkReply::metaDataChanged, this, check_headers);
+
+    // Check metadata that was already available when the reply was returned.
+    QTimer::singleShot(0, reply, check_headers);
+  }
 }
 
 void Downloader::startRequest(const QNetworkRequest& request, QNetworkAccessManager::Operation operation) {
@@ -562,6 +594,10 @@ void Downloader::startRequest(const QNetworkRequest& request, QNetworkAccessMana
 
 QUrl Downloader::lastUrl() const {
   return m_lastUrl;
+}
+
+bool Downloader::lastBodySkipped() const {
+  return m_lastBodySkipped;
 }
 
 void Downloader::setHttp2Status(NetworkFactory::Http2Status status) {

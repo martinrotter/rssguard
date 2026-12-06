@@ -35,6 +35,8 @@ class RSSGUARD_DLLSPEC WebBrowser : public TabContent {
 
     WebViewer* viewer() const;
 
+    void focusLocation();
+
     void reloadFontSettings();
     void reloadZoomFactor();
 

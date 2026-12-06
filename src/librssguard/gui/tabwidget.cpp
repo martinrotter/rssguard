@@ -351,7 +351,10 @@ int TabWidget::addLinkedBrowser(const QUrl& initial_url) {
 }
 
 int TabWidget::addEmptyBrowser() {
-  return addBrowser(false, true);
+  auto* browser = new WebBrowser(nullptr, this);
+  const int index = addBrowser(false, true, browser);
+  browser->focusLocation();
+  return index;
 }
 
 int TabWidget::addBrowser(bool move_after_current, bool make_active, WebBrowser* browser) {

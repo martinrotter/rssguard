@@ -120,6 +120,10 @@ void WebBrowser::createConnections() {
 
 WebBrowser::~WebBrowser() {}
 
+void WebBrowser::focusLocation() {
+  m_txtLocation->setFocus(Qt::FocusReason::OtherFocusReason);
+}
+
 void WebBrowser::updateUrl(const QUrl& url) {
   m_txtLocation->setText(url.toString());
 }

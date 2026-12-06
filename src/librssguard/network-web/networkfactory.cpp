@@ -450,6 +450,7 @@ NetworkResult NetworkFactory::performNetworkOperation(const QString& url,
   result.m_httpCode = downloader.lastHttpStatusCode();
   result.m_headers = downloader.lastHeaders();
   result.m_url = downloader.lastUrl();
+  result.m_bodySkipped = downloader.lastBodySkipped();
 
   qDebugNN << LOGSEC_NETWORK << "URLS\nRequest: " << url << "\nResponse: " << result.m_url.toString();
 

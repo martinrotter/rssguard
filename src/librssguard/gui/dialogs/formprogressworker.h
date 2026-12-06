@@ -22,6 +22,10 @@ class RSSGUARD_DLLSPEC FormProgressWorker : public QDialog {
     int doSingleWork(const QString& title,
                      const std::function<void(QFutureWatcher<void>&)>& work_functor,
                      const std::function<QString(int)>& label_functor);
+    int doSingleWork(const QString& title,
+                     bool can_cancel,
+                     const std::function<void(QFutureWatcher<void>&)>& work_functor,
+                     const std::function<QString(int)>& label_functor);
 
     template <class TInput>
     int doWork(const QString& title,

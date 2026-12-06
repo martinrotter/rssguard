@@ -24,26 +24,27 @@
 #include "services/abstract/serviceroot.h"
 
 #include <algorithm>
+#include <atomic>
 #include <limits>
+#include <memory>
 #include <optional>
 #include <utility>
 
-#include <QClipboard>
 #include <QDateTime>
 #include <QDesktopServices>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QEventLoop>
-#include <QFile>
 #include <QFileInfo>
 #include <QFutureWatcher>
 #include <QIODevice>
 #include <QProcess>
 #include <QRegularExpression>
+#include <QSaveFile>
 #include <QSet>
 #include <QStringView>
 #include <QTcpSocket>
-#include <QTemporaryFile>
+#include <QThread>
 #include <QUrl>
 
 namespace {
@@ -186,24 +187,6 @@ namespace {
     }
 
     return sanitizeDownloadFileName(file_name);
-  }
-
-  void copyDeviceContents(QIODevice& source, QIODevice& destination) {
-    if (!source.seek(0)) {
-      throw ApplicationException(QObject::tr("Cannot read downloaded file data."));
-    }
-
-    while (!source.atEnd()) {
-      const QByteArray chunk = source.read(64 * 1024);
-
-      if (chunk.isEmpty()) {
-        throw ApplicationException(QObject::tr("Cannot read downloaded file data."));
-      }
-
-      if (destination.write(chunk) != chunk.size()) {
-        throw ApplicationException(QObject::tr("Cannot write downloaded file data."));
-      }
-    }
   }
 
   QString pacStringLiteral(const QString& value) {
@@ -557,16 +540,7 @@ void WebFactory::onDownloadRequested(QWebEngineDownloadRequest* download) {
     download->accept();
   }
   else {
-    QString url = download->url().toString();
-
-    qApp->showGuiMessage(Notification::Event::GeneralEvent,
-                         GuiMessage(tr("File download"),
-                                    tr("Download of file '%1' was offered.").arg(download->downloadFileName())),
-                         GuiMessageDestination(true, true, false),
-                         {GuiAction(tr("Copy file URL"), m_webEngineProfile, [url]() {
-                           QGuiApplication::clipboard()->setText(url);
-                         })});
-
+    WebViewer::offerDownload(download->url(), download->downloadFileName());
     download->cancel();
   }
 }
@@ -915,27 +889,72 @@ bool WebFactory::openUrlInExternalBrowser(const QUrl& url, bool use_external_too
   return openUrlInExternalBrowser(QList<QUrl>{url}, use_external_tools, false);
 }
 
+QString WebFactory::suggestedDownloadFileName(const QUrl& original_url,
+                                              const QUrl& final_url,
+                                              const QMap<QString, QString>& headers) {
+  const QString header_name = fileNameFromContentDisposition(headers);
+  if (!header_name.isEmpty()) {
+    return header_name;
+  }
+
+  return suggestedDownloadFileNameFromUrl(
+    final_url.isValid() && !final_url.fileName().isEmpty() ? final_url : original_url);
+}
+
 bool WebFactory::downloadUrlToFile(const QUrl& url) const {
+  return downloadUrlToFile(url, {});
+}
+
+bool WebFactory::downloadUrlToFile(const QUrl& url, const QString& file_name_hint) const {
   if (!url.isValid()) {
     return false;
   }
 
   try {
-    FormProgressWorker wrkr(qApp->mainFormWidget());
-    QTemporaryFile temporary_file;
-    QMap<QString, QString> headers;
-    QUrl downloaded_url;
-    QNetworkReply::NetworkError download_error = QNetworkReply::NetworkError::NoError;
-
-    if (!temporary_file.open()) {
-      throw ApplicationException(QObject::tr("Cannot create temporary file for download."));
+    QString suggested_file_name = sanitizeDownloadFileName(file_name_hint);
+    if (suggested_file_name.isEmpty()) {
+      suggested_file_name = suggestedDownloadFileNameFromUrl(url);
     }
 
-    wrkr.doSingleWork(
+    const QString save_file_name = FileDialog::saveFileName(qApp->mainFormWidget(),
+                                                            QObject::tr("Select file destination"),
+                                                            qApp->documentsFolder(),
+                                                            suggested_file_name,
+                                                            suggestedFilterFromFileName(suggested_file_name),
+                                                            nullptr,
+                                                            GENERAL_REMEMBERED_PATH);
+    if (save_file_name.isEmpty()) {
+      return false;
+    }
+
+    FormProgressWorker wrkr(qApp->mainFormWidget());
+    std::atomic_bool canceled{false};
+    std::unique_ptr<QSaveFile> completed_file;
+    QString file_error;
+    auto download_error = QNetworkReply::NoError;
+    auto* const gui_thread = QThread::currentThread();
+
+    QObject::connect(&wrkr, &FormProgressWorker::cancelRequested, &wrkr, [&canceled]() {
+      canceled.store(true);
+    });
+
+    const int result = wrkr.doSingleWork(
       QObject::tr("Download file"),
+      true,
       [&](QFutureWatcher<void>& rprt) {
+        auto file = std::make_unique<QSaveFile>(save_file_name);
+        file->setDirectWriteFallback(false);
+        if (!file->open(QIODevice::WriteOnly)) {
+          file_error = QObject::tr("Cannot open file '%1' for writing.").arg(save_file_name) +
+                       QL1C('\n') + file->errorString();
+          return;
+        }
+
         Downloader dwnl;
         QEventLoop loop;
+        bool finished = false;
+        QObject::connect(&wrkr, &FormProgressWorker::cancelRequested, &dwnl, &Downloader::cancel,
+                         Qt::QueuedConnection);
 
         emit rprt.progressRangeChanged(0, 0);
 
@@ -947,8 +966,11 @@ bool WebFactory::downloadUrlToFile(const QUrl& url) const {
           return int(kilobytes);
         };
 
-        QObject::connect(&dwnl, &Downloader::completed, &loop, &QEventLoop::quit);
-        QObject::connect(&dwnl, &Downloader::progress, &rprt, [&](qint64 bytes_received, qint64 bytes_total) {
+        QObject::connect(&dwnl, &Downloader::completed, &loop, [&]() {
+          finished = true;
+          loop.quit();
+        });
+        QObject::connect(&dwnl, &Downloader::progress, &dwnl, [&](qint64 bytes_received, qint64 bytes_total) {
           if (!range_adjusted && bytes_total > 0) {
             range_adjusted = true;
             progress_maximum = std::max(1, bytesToKilobytes(bytes_total));
@@ -960,55 +982,38 @@ bool WebFactory::downloadUrlToFile(const QUrl& url) const {
                                            : bytesToKilobytes(bytes_received));
         });
 
-        dwnl.downloadFile(url.toString(), &temporary_file);
-        loop.exec();
+        if (canceled.load()) {
+          return;
+        }
+
+        dwnl.downloadFile(url.toString(), file.get());
+        if (!finished) {
+          loop.exec();
+        }
 
         download_error = dwnl.lastOutputError();
-        headers = dwnl.lastHeaders();
-        downloaded_url = dwnl.lastUrl();
+        if (download_error == QNetworkReply::NoError) {
+          // Let the GUI decide whether to commit after the worker and dialog are finished.
+          file->moveToThread(gui_thread);
+          completed_file = std::move(file);
+        }
       },
       [](int progress) {
         return QObject::tr("Downloaded %1 kB...").arg(progress);
       });
 
-    if (download_error != QNetworkReply::NetworkError::NoError) {
-      throw NetworkException(download_error, QObject::tr("Failed to download file '%1'.").arg(url.toString()));
-    }
-
-    QString suggested_file_name = fileNameFromContentDisposition(headers);
-    QString suggested_filter;
-
-    if (suggested_file_name.isEmpty() && downloaded_url.isValid() && !downloaded_url.fileName().isEmpty()) {
-      suggested_file_name = suggestedDownloadFileNameFromUrl(downloaded_url);
-    }
-
-    if (suggested_file_name.isEmpty()) {
-      suggested_file_name = suggestedDownloadFileNameFromUrl(url);
-    }
-
-    if (!suggested_file_name.isEmpty()) {
-      suggested_filter = suggestedFilterFromFileName(suggested_file_name);
-    }
-
-    const QString save_file_name = FileDialog::saveFileName(qApp->mainFormWidget(),
-                                                            QObject::tr("Select file destination"),
-                                                            qApp->documentsFolder(),
-                                                            suggested_file_name,
-                                                            suggested_filter,
-                                                            nullptr,
-                                                            GENERAL_REMEMBERED_PATH);
-
-    if (save_file_name.isEmpty()) {
+    if (canceled.load() || result != QDialog::Accepted) {
       return false;
     }
-
-    QFile output_file(save_file_name);
-
-    if (!output_file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
-      throw ApplicationException(QObject::tr("Cannot open file '%1' for writing.").arg(save_file_name));
+    if (!file_error.isEmpty()) {
+      throw ApplicationException(file_error);
     }
-
-    copyDeviceContents(temporary_file, output_file);
+    if (download_error != QNetworkReply::NoError) {
+      throw NetworkException(download_error, QObject::tr("Failed to download file '%1'.").arg(url.toString()));
+    }
+    if (!completed_file || !completed_file->commit()) {
+      throw ApplicationException(QObject::tr("Cannot write downloaded file data."));
+    }
     return true;
   }
   catch (const NetworkException& net_ex) {

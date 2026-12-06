@@ -43,6 +43,8 @@ class WebViewer {
     WebViewer();
     virtual ~WebViewer();
 
+    static void offerDownload(const QUrl& url, const QString& file_name);
+
     // Performs necessary steps to make viewer work with browser.
     // NOTE: Each implementor must do this in this method:
     //   1. Initialize all WebBrowser QActions and maintain their "enabled" state all the time.

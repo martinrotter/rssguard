@@ -148,6 +148,7 @@ class RSSGUARD_DLLSPEC TextBrowserViewer : public QTextBrowser, public WebViewer
   private:
     WebBrowser* m_browser;
     QUrl m_currentUrl;
+    quint64 m_navigationGeneration = 0;
     QString m_currentHtml;
     QFont m_baseFont;
     qreal m_zoomFactor = 1.0;

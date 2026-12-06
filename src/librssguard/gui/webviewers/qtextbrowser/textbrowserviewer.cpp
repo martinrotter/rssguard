@@ -26,6 +26,7 @@
 #include <QJsonDocument>
 #include <QJsonParseError>
 #include <QMenu>
+#include <QMimeDatabase>
 #include <QRegularExpression>
 #include <QScrollBar>
 #include <QSet>
@@ -35,6 +36,42 @@
 #include <QUuid>
 
 namespace {
+  QString navigationMimeType(const QString& content_type, const QUrl& final_url, const QUrl& original_url) {
+    const QString type = content_type.section(QL1C(';'), 0, 0).trimmed().toLower();
+    const auto scheme = final_url.scheme();
+    if ((scheme != QL1S("http") && scheme != QL1S("https")) ||
+        (!type.isEmpty() && type != QL1S("application/octet-stream"))) {
+      return type;
+    }
+
+    const QMimeDatabase database;
+    for (const auto& candidate : {final_url, original_url}) {
+      const auto inferred = database.mimeTypeForFile(candidate.fileName(), QMimeDatabase::MatchExtension);
+      if (!inferred.isDefault()) {
+        return inferred.name();
+      }
+    }
+
+    return type;
+  }
+
+  bool shouldOfferDownload(const QNetworkReply& reply, const QUrl& original_url) {
+    const QString disposition = QString::fromLatin1(reply.rawHeader("Content-Disposition"));
+    if (disposition.section(QL1C(';'), 0, 0).trimmed().compare(QL1S("attachment"), Qt::CaseInsensitive) == 0) {
+      return true;
+    }
+
+    const QString type = navigationMimeType(reply.header(QNetworkRequest::ContentTypeHeader).toString(),
+                                            reply.url(),
+                                            original_url);
+    return !type.isEmpty() && !type.startsWith(QL1S("text/")) && !type.startsWith(QL1S("image/")) &&
+           type != QL1S("application/json") && !type.endsWith(QL1S("+json")) &&
+           type != QL1S("application/xml") && !type.endsWith(QL1S("+xml")) &&
+           type != QL1S("application/markdown") && type != QL1S("application/x-markdown") &&
+           type != QL1S("application/javascript") && type != QL1S("application/x-javascript") &&
+           !QMimeDatabase().mimeTypeForName(type).inherits(QSL("text/plain"));
+  }
+
   struct ImageImportMetadata {
       QString m_originalAlt;
       int m_maximumHeight;
@@ -574,6 +611,7 @@ void TextBrowserViewer::contextMenuEvent(QContextMenuEvent* event) {
 }
 
 void TextBrowserViewer::loadMessage(const Message& message, RootItem* root, Feed* feed) {
+  ++m_navigationGeneration;
   emit loadingStarted();
 
   m_selectedItem = root;
@@ -600,7 +638,7 @@ void TextBrowserViewer::loadMessage(const Message& message, RootItem* root, Feed
 
 void TextBrowserViewer::displayDownloadedPage(const QUrl& url, const QByteArray& data, const NetworkResult& res) {
   if (res.m_networkError == QNetworkReply::NetworkError::NoError) {
-    const QString content_type = res.m_contentType.toLower();
+    const QString content_type = navigationMimeType(res.m_contentType, res.m_url, url);
     const QString path = url.path().toLower();
 
     // Images handling - either open externally or open as "data:base64".
@@ -611,7 +649,7 @@ void TextBrowserViewer::displayDownloadedPage(const QUrl& url, const QByteArray&
       else {
         const QString image_data = QString::fromLatin1(data.toBase64());
         const QString html =
-          QSL("<html><body><img src=\"data:%1;base64,%2\"></body></html>").arg(res.m_contentType, image_data);
+          QSL("<html><body><img src=\"data:%1;base64,%2\"></body></html>").arg(content_type, image_data);
 
         loadStaticHtml(html, url);
       }
@@ -700,24 +738,49 @@ void TextBrowserViewer::loadUrl(const QUrl& url) {
     return;
   }
 
+  const QUrl original_url = url;
+  const auto generation = ++m_navigationGeneration;
+  const QPointer<TextBrowserViewer> guard(this);
   emit loadingStarted();
+  if (guard.isNull() || generation != m_navigationGeneration) {
+    return;
+  }
+
+  NetworkFactory::HttpRequestOptions options;
+  options.m_skipResponseBody = [original_url](const QNetworkReply& reply) {
+    return shouldOfferDownload(reply, original_url);
+  };
 
   QByteArray output;
-  auto download_res = NetworkFactory::performNetworkOperation(url.toString(),
-                                                              5000,
-                                                              {},
-                                                              output,
-                                                              QNetworkAccessManager::Operation::GetOperation,
-                                                              {},
-                                                              {},
-                                                              {},
-                                                              {},
-                                                              networkProxyForCurrentRoot());
+  const auto response = NetworkFactory::performNetworkOperation(original_url.toString(),
+                                                                5000,
+                                                                {},
+                                                                output,
+                                                                QNetworkAccessManager::GetOperation,
+                                                                {},
+                                                                false,
+                                                                {},
+                                                                {},
+                                                                networkProxyForCurrentRoot(),
+                                                                NetworkFactory::Http2Status::DontSet,
+                                                                NetworkFactory::CookiePolicy::UseSharedCookieJar,
+                                                                options);
 
-  displayDownloadedPage(url, output, download_res);
+  if (guard.isNull() || generation != m_navigationGeneration) {
+    return;
+  }
+
+  if (response.m_bodySkipped) {
+    emit loadingFinished(true);
+    offerDownload(original_url, WebFactory::suggestedDownloadFileName(original_url, response.m_url, response.m_headers));
+    return;
+  }
+
+  displayDownloadedPage(original_url, output, response);
 }
 
 void TextBrowserViewer::setHtml(const QString& html, const QUrl& url, RootItem* root, Feed* feed) {
+  ++m_navigationGeneration;
   emit loadingStarted();
 
   m_selectedItem = root;

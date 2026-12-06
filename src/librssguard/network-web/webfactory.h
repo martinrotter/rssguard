@@ -80,6 +80,9 @@ class RSSGUARD_DLLSPEC WebFactory : public QObject {
     QString defaultUserAgent() const;
     QString customUserAgent() const;
     void setCustomUserAgent(const QString& user_agent);
+    static QString suggestedDownloadFileName(const QUrl& original_url,
+                                             const QUrl& final_url,
+                                             const QMap<QString, QString>& headers);
 
   signals:
     void zoomFactorChanged(qreal zoom_factor);
@@ -89,6 +92,7 @@ class RSSGUARD_DLLSPEC WebFactory : public QObject {
     bool openUrlInExternalBrowser(const QUrl& url, bool use_external_tools) const;
     bool openUrlInExternalBrowser(const QList<QUrl>& urls, bool use_external_tools, bool can_bring_forward_after) const;
     bool downloadUrlToFile(const QUrl& url) const;
+    bool downloadUrlToFile(const QUrl& url, const QString& file_name_hint) const;
 
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
   public:

@@ -6,6 +6,8 @@
 #include "definitions/typedefs.h"
 #include "network-web/httpresponse.h"
 
+#include <functional>
+
 #include <QCoreApplication>
 #include <QHttpPart>
 #include <QImage>
@@ -22,6 +24,7 @@ struct RSSGUARD_DLLSPEC NetworkResult {
     QList<QNetworkCookie> m_cookies;
     QMap<QString, QString> m_headers;
     QUrl m_url;
+    bool m_bodySkipped = false;
 
     explicit NetworkResult();
     explicit NetworkResult(QNetworkReply::NetworkError err,
@@ -63,6 +66,10 @@ class RSSGUARD_DLLSPEC NetworkFactory {
     struct HttpRequestOptions {
         QByteArray m_customMethod;
         RedirectPolicy m_redirectPolicy = RedirectPolicy::Follow;
+
+        // For successful HTTP GET replies. May be called again when metadata changes.
+        // Return true to keep the response metadata and finish without reading the body.
+        std::function<bool(const QNetworkReply&)> m_skipResponseBody;
     };
 
     static QDateTime extractRetryAfter(const QString& retry_after_value);

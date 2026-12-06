@@ -13,6 +13,7 @@ Added:
 * The Feeds and Articles menus offer separate commands for clearing their search boxes. Each command has a configurable shortcut, and Esc clears the focused search box. (#2521)
 
 Fixed:
+* The text viewer now offers downloads for attachments and binary links. Both viewers offer "Download as…" and "Copy file URL" from the download notification. Downloads ask for a destination before transferring and can be canceled from the progress dialog. (#2520)
 * Preview scrolling follows the active browser, including Gmail's preview. Startup browser initialization and cache cleanup work regardless of the selected preview. Closing the window disconnects preview visibility notifications before destroying the UI.
 * Added a Qt WebEngine workaround for a reported crash when switching between Slashdot articles. (#2529)
 * Large fetch batches update feed counts once at completion. Feed preparation failures retain their status and message, and stopping an unfinished fetch restores its previous status and last-update time.
