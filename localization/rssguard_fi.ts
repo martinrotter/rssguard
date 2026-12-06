@@ -895,27 +895,27 @@ Kohteen mukautettu tunnus: %5</translation>
       <translation>tiedostossa ei ole suodatinluetteloa</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="267"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="278"/>
       <source>full article content is empty, likely due to required cookies or other problem</source>
       <translation>artikkelin koko sisältö on tyhjä; todennäköisesti pakollisten evästeiden tai jonkin muun ongelman vuoksi</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="367"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="378"/>
       <source>Cannot start database transaction when removing article filter.</source>
       <translation>Tietokantatoimenpidettä ei voi käynnistää, kun artikkelisuodatin poistetaan käytöstä.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="375"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="386"/>
       <source>Cannot commit database transaction when removing article filter.</source>
       <translation>Tietokantatoimenpidettä ei voi toteuttaa, kun artikkelisuodatin poistetaan käytöstä.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="565"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="576"/>
       <source>Starting auto-download of some feeds&apos; articles</source>
       <translation>Joidenkin syötteiden artikkelien automaattinen lataus aloitetaan</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="566"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="577"/>
       <source>I will auto-download new articles for %n feed(s).</source>
       <translation>
         <numerusform>Lataan uudet artikkelit automaattisesti %n syötteelle.</numerusform>
@@ -923,17 +923,17 @@ Kohteen mukautettu tunnus: %5</translation>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="588"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="599"/>
       <source>Show feeds with errors</source>
       <translation>Näytä virheelliset syötteet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="594"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="605"/>
       <source>Some feeds have errors</source>
       <translation>Joissakin syötteissä on virheitä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="595"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="606"/>
       <source>Some feeds threw an error when fetching articles.</source>
       <translation>Jotkin syötteet ilmoittivat virheestä artikkeleja noudettaessa.</translation>
     </message>
@@ -1603,14 +1603,22 @@ Kohteen mukautettu tunnus: %5</translation>
     </message>
   </context>
   <context>
+    <name>FilterMessage</name>
+    <message>
+      <location filename="../src/librssguard/filtering/filterobjects.cpp" line="269"/>
+      <source>Expected a JSON object for article JSON data.</source>
+      <translation type="unfinished">Expected a JSON object for article JSON data.</translation>
+    </message>
+  </context>
+  <context>
     <name>FilteringSystem</name>
     <message>
-      <location filename="../src/librssguard/filtering/filteringsystem.cpp" line="133"/>
+      <location filename="../src/librssguard/filtering/filteringsystem.cpp" line="134"/>
       <source>article filter &apos;%1&apos; must return valid FilteringAction value.</source>
       <translation>artikkelisuodattimen &apos;%1&apos; on tuotettava kelvollinen FilteringAction-arvo.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/filtering/filteringsystem.cpp" line="242"/>
+      <location filename="../src/librssguard/filtering/filteringsystem.cpp" line="243"/>
       <source>Article filter &apos;%1&apos; does not define a callable filterMessage() function.</source>
       <translation>Artikkelisuodattimessa &apos;%1&apos; ei ole määritelty kutsuttavissa olevaa filterMessage()-funktiota.</translation>
     </message>
@@ -4549,77 +4557,77 @@ Sinun tulee käynnistää sovellus uudelleen itse.</translation>
   <context>
     <name>FormStandardFeedDetails</name>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="40"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="41"/>
       <source>General</source>
       <translation>Yleiset</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="41"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="42"/>
       <source>Network</source>
       <translation>Verkko</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="42"/>
-      <source>Experimental</source>
-      <translation>Kokeelliset</translation>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="43"/>
+      <source>Additional</source>
+      <translation type="unfinished">Additional</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="100"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="110"/>
       <source>Fetching feed icons</source>
       <translation type="unfinished">Fetching feed icons</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="107"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="117"/>
       <source>No usable icon found.</source>
       <translation type="unfinished">No usable icon found.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="117"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="127"/>
       <source>Icon fetching failed.</source>
       <translation type="unfinished">Icon fetching failed.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="121"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="131"/>
       <source>Processed %1 of %2 feeds.</source>
       <translation type="unfinished">Processed %1 of %2 feeds.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="137"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="147"/>
       <source>%1: %2</source>
       <translation type="unfinished">%1: %2</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="144"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="154"/>
       <source>Individual icons are ready for %1 feeds.</source>
       <translation type="unfinished">Individual icons are ready for %1 feeds.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="150"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="160"/>
       <source>Fetched %1 of %2 icons. Existing icons will be kept for unsuccessful feeds.</source>
       <translation type="unfinished">Fetched %1 of %2 icons. Existing icons will be kept for unsuccessful feeds.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="206"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="216"/>
       <source>Select icon for your feed.</source>
       <translation>Valitse kuvake syötteelle.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="210"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="220"/>
       <source>The selected icon will be applied to all selected feeds.</source>
       <translation type="unfinished">The selected icon will be applied to all selected feeds.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="256"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="266"/>
       <source>Fetch icons again after changing feed settings.</source>
       <translation type="unfinished">Fetch icons again after changing feed settings.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="259"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="269"/>
       <source>Feed settings changed. Fetch icons again to apply individual icons.</source>
       <translation type="unfinished">Feed settings changed. Fetch icons again to apply individual icons.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="408"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="441"/>
       <source>Fetch icons for each feed</source>
       <translation type="unfinished">Fetch icons for each feed</translation>
     </message>
@@ -5456,9 +5464,9 @@ For all-day events, offsets count back from the all-day time on the first day, i
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="225"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1177"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1194"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1452"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1171"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1188"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1446"/>
       <source>An unexpected error occurred.</source>
       <translation type="unfinished">An unexpected error occurred.</translation>
     </message>
@@ -5549,7 +5557,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="844"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1686"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1678"/>
       <source>This calendar is disabled.</source>
       <translation type="unfinished">This calendar is disabled.</translation>
     </message>
@@ -5559,149 +5567,149 @@ For all-day events, offsets count back from the all-day time on the first day, i
       <translation type="unfinished">Calendar details are unavailable or access is limited to free/busy information.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="880"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="879"/>
       <source>Invalid cached event; calendar data was preserved.</source>
       <translation type="unfinished">Invalid cached event; calendar data was preserved.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="893"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="892"/>
       <source>Duplicate event occurrence in calendar response.</source>
       <translation type="unfinished">Duplicate event occurrence in calendar response.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="962"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="964"/>
       <source>Invalid cached event; destructive reconciliation was cancelled.</source>
       <translation type="unfinished">Invalid cached event; destructive reconciliation was cancelled.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1094"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1122"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1088"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1116"/>
       <source>New event</source>
       <translation type="unfinished">New event</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1110"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1104"/>
       <source>Authorize Google Calendar</source>
       <translation type="unfinished">Authorize Google Calendar</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1113"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1107"/>
       <source>Refresh calendar list</source>
       <translation type="unfinished">Refresh calendar list</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1141"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1135"/>
       <source>Event details</source>
       <translation type="unfinished">Event details</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1145"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1139"/>
       <source>Edit event</source>
       <translation type="unfinished">Edit event</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1174"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1177"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1168"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1171"/>
       <source>Cannot create event</source>
       <translation type="unfinished">Cannot create event</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1191"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1194"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1185"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1188"/>
       <source>Cannot edit event</source>
       <translation type="unfinished">Cannot edit event</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1361"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1364"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1355"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1358"/>
       <source>Reminder check failed</source>
       <translation type="unfinished">Reminder check failed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1365"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1382"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1359"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1376"/>
       <source>An unexpected error occurred while checking reminders.</source>
       <translation type="unfinished">An unexpected error occurred while checking reminders.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1422"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1416"/>
       <source>Open</source>
       <translation type="unfinished">Open</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1449"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1452"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1443"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1446"/>
       <source>Cannot open event details</source>
       <translation type="unfinished">Cannot open event details</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1516"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1510"/>
       <source>The saved event cannot be stored as an individual occurrence.</source>
       <translation type="unfinished">The saved event cannot be stored as an individual occurrence.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1530"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1524"/>
       <source>Cached event metadata is invalid; the saved remote event was not applied locally.</source>
       <translation type="unfinished">Cached event metadata is invalid; the saved remote event was not applied locally.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1590"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1582"/>
       <source>This Calendar account is stopped.</source>
       <translation type="unfinished">This Calendar account is stopped.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1593"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1585"/>
       <source>Wait for the calendar list to finish refreshing.</source>
       <translation type="unfinished">Wait for the calendar list to finish refreshing.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1597"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1589"/>
       <source>Select an available calendar.</source>
       <translation type="unfinished">Select an available calendar.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1625"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1782"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1617"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1774"/>
       <source>An unexpected error occurred while processing the event.</source>
       <translation type="unfinished">An unexpected error occurred while processing the event.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1642"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1634"/>
       <source>Saved in Google Calendar, but the local cache could not be refreshed: %1</source>
       <translation type="unfinished">Saved in Google Calendar, but the local cache could not be refreshed: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1648"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1640"/>
       <source>Calendar event operation failed</source>
       <translation type="unfinished">Calendar event operation failed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1665"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1657"/>
       <source>Calendar operation cancelled or account settings changed. The draft was preserved.</source>
       <translation type="unfinished">Calendar operation cancelled or account settings changed. The draft was preserved.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1680"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1672"/>
       <source>The remote event response is invalid.</source>
       <translation type="unfinished">The remote event response is invalid.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1697"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1689"/>
       <source>Unsupported field in event changes.</source>
       <translation type="unfinished">Unsupported field in event changes.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1703"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1695"/>
       <source>This event or calendar is read-only.</source>
       <translation type="unfinished">This event or calendar is read-only.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1721"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1713"/>
       <source>Google accepted the write but returned an invalid event resource. Refresh this calendar.</source>
       <translation type="unfinished">Google accepted the write but returned an invalid event resource. Refresh this calendar.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1748"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1740"/>
       <source>Invalid recurring-event occurrence returned after saving.</source>
       <translation type="unfinished">Invalid recurring-event occurrence returned after saving.</translation>
     </message>
@@ -6970,12 +6978,12 @@ Kirjautumistunnusten vanhentuminen: %2</translation>
   <context>
     <name>MessageEnclosure</name>
     <message>
-      <location filename="../src/librssguard/core/message.cpp" line="51"/>
+      <location filename="../src/librssguard/core/message.cpp" line="52"/>
       <source>Attachment %1</source>
       <translation type="unfinished">Attachment %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/message.cpp" line="58"/>
+      <location filename="../src/librssguard/core/message.cpp" line="59"/>
       <source>%1 (%2)</source>
       <translation type="unfinished">%1 (%2)</translation>
     </message>
@@ -6983,22 +6991,22 @@ Kirjautumistunnusten vanhentuminen: %2</translation>
   <context>
     <name>MessagePreviewer</name>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="36"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="37"/>
       <source>Reveal feed</source>
       <translation>Näytä syöte</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="44"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="45"/>
       <source>Mark article read</source>
       <translation>Merkitse artikkeli luetuksi</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="49"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="50"/>
       <source>Mark article unread</source>
       <translation>Merkitse artikkeli lukemattomaksi</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="54"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="55"/>
       <source>Switch article importance</source>
       <translation>Muuta tärkeysasetusta</translation>
     </message>
@@ -7008,17 +7016,32 @@ Kirjautumistunnusten vanhentuminen: %2</translation>
       <translation>Nouda koko sisältö</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="69"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="64"/>
+      <source>Readable HTML</source>
+      <translation type="unfinished">Readable HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="67"/>
+      <source>Plain text</source>
+      <translation type="unfinished">Plain text</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="68"/>
+      <source>Full page HTML</source>
+      <translation type="unfinished">Full page HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="78"/>
       <source>Show all labels</source>
       <translation>Näytä kaikki tunnisteet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="306"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="343"/>
       <source>Fetching failed</source>
       <translation>Nouto epäonnistui</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="307"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="344"/>
       <source>Article cannot be fetched: %1.</source>
       <translation>Artikkelia ei voi noutaa: %1.</translation>
     </message>
@@ -7305,67 +7328,67 @@ Prediction against the current database. Later changes, script side effects and 
   <context>
     <name>MessagesModel</name>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Id</source>
       <translation>Tunnus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Read</source>
       <translation>Lue</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Deleted</source>
       <translation>Poistettu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Important</source>
       <translation>Tärkeä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Feed</source>
       <translation>Syöte</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Title</source>
       <translation>Otsikko</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Author</source>
       <translation>Tekijä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Contents</source>
       <translation>Sisältö</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Permanently deleted</source>
       <translation>Poistettu pysyvästi</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Account ID</source>
       <translation>Tilin tunnus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Custom ID</source>
       <translation>Mukautettu tunnus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Feed ID</source>
       <translation>Syötteen tunnus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Score</source>
       <translation>Tulos</translation>
     </message>
@@ -7410,179 +7433,214 @@ Prediction against the current database. Later changes, script side effects and 
       <translation>Ladattiin %1 artikkelia ajassa %2 ms (%3 ms välimuistin tyhjennykseen, %4 ms tietokannan siirtoon, %5 ms dynaamisten tietojen lisäämiseen)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="342"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="345"/>
       <source>cannot set model data for column %1</source>
       <translation>sarakkeen %1 mallitietoja ei voi asettaa</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="410"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="413"/>
       <source>Loading of articles failed, maybe articles could not be downloaded.</source>
       <translation>Artikkelien lataus epäonnistui, joten artikkeleja ei voitu ehkä ladata.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="455"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="458"/>
       <source>Feed not found</source>
       <translation>Syötettä ei löytynyt</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="456"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="459"/>
       <source>Feed cannot be edited because it was not found, this is weird.</source>
       <translation>Syötettä ei voi muokata, koska sitä ei löytynyt. Tämä on outoa.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="462"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="471"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="465"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="474"/>
       <source>Cannot edit feed</source>
       <translation>Syötettä ei voi muokata</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="463"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="466"/>
       <source>The feed cannot be edited because this particular feed (or account) does not support it.</source>
       <translation>Syötettä ei voi muokata, koska tämä syöte (tai tili) ei tue muokkaamista.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="472"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="475"/>
       <source>The feed cannot be edited because another critical operation is ongoing.</source>
       <translation>Syötettä ei voi muokata, koska toinen tärkeä toiminto on käynnissä.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="597"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="600"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="633"/>
       <source>article with row %1 not found</source>
       <translation>artikkelia, jossa on rivi %1, ei löytynyt</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>URL</source>
       <translation>Verkko-osoite</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Published</source>
       <translation>Julkaistu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Received</source>
       <translation>Vastaanotettu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Custom data</source>
       <translation>Mukautetut tiedot</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Assigned labels</source>
       <translation>Annetut tunnisteet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Has attachments</source>
       <translation>Sisältää liitteitä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <source>Content kind</source>
+      <translation type="unfinished">Content kind</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
       <source>ID of the article.</source>
       <translation>Artikkelin tunniste.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
       <source>Is article read?</source>
       <translation>Onko artikkeli luettu?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
       <source>Is article important?</source>
       <translation>Onko artikkeli tärkeä?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
       <source>Is article deleted?</source>
       <translation>Onko artikkeli poistettu?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
       <source>Is article permanently deleted from recycle bin?</source>
       <translation>Onko artikkeli poistettu pysyvästi roskakorista?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
       <source>ID of feed which this article belongs to.</source>
       <translation>Sen syötteen tunnus, johon tämä artikkeli kuuluu.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
       <source>Title of the article.</source>
       <translation>Artikkelin otsikko.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
       <source>Url of the article.</source>
       <translation>Artikkelin verkko-osoite.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
       <source>Author of the article.</source>
       <translation>Artikkelin kirjoittaja.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
       <source>Creation date of the article.</source>
       <translation>Artikkelin luontipäivä.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
       <source>Contents of the article.</source>
       <translation>Artikkelin sisältö.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
       <source>Date and time when the article was received.</source>
       <translation>Artikkelin saapumispäivä ja -aika.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
       <source>Score of the article.</source>
       <translation>Artikkelin pisteytys.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
       <source>Account ID of the article.</source>
       <translation>Artikkelin tilin tunnus.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
       <source>Custom ID of the article.</source>
       <translation>Artikkelin mukautettu tunnus.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="649"/>
       <source>Custom account-specific data of the article.</source>
       <translation>Artikkelin mukautetut tilikohtaiset tiedot.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="649"/>
       <source>Name of feed of the article.</source>
       <translation>Artikkelin syötteen nimi.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="650"/>
       <source>Indication of attachments presence within the article.</source>
       <translation>Merkki liitteistä artikkelissa.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="651"/>
       <source>Labels assigned to the article.</source>
       <translation>Artikkeliin liitetyt tunnisteet.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="796"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="651"/>
+      <source>Kind of content saved for the article.</source>
+      <translation type="unfinished">Kind of content saved for the article.</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="657"/>
+      <source>Adjusted</source>
+      <translation type="unfinished">Adjusted</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="660"/>
+      <source>Readable HTML</source>
+      <translation type="unfinished">Readable HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="663"/>
+      <source>Plain text</source>
+      <translation type="unfinished">Plain text</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="666"/>
+      <source>Full page HTML</source>
+      <translation type="unfinished">Full page HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="670"/>
+      <source>Original</source>
+      <translation type="unfinished">Original</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="822"/>
       <source>article model column %1 is out of range</source>
       <translation>artikkelin mallisarake %1 on alueen ulkopuolella</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="820"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="846"/>
       <source>%n months ago</source>
       <translation>
         <numerusform>%n kuukausi sitten</numerusform>
@@ -7590,7 +7648,7 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="824"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="850"/>
       <source>%n weeks ago</source>
       <translation>
         <numerusform>%n viikko sitten</numerusform>
@@ -7598,7 +7656,7 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="828"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="854"/>
       <source>%n days ago</source>
       <translation>
         <numerusform>%n päivä sitten</numerusform>
@@ -7606,12 +7664,12 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="832"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="858"/>
       <source>yesterday</source>
       <translation>eilen</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="836"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="862"/>
       <source>%n hours ago</source>
       <translation>
         <numerusform>%n tunti sitten</numerusform>
@@ -7619,7 +7677,7 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="840"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="866"/>
       <source>%n minutes ago</source>
       <translation>
         <numerusform>%n minuutti sitten</numerusform>
@@ -7627,17 +7685,17 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="843"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="869"/>
       <source>just now</source>
       <translation>nyt</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1307"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1344"/>
       <source>Fetch full article contents</source>
       <translation>Nouda artikkelin koko sisältö</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1320"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1358"/>
       <source>Fetched %n article(s)...</source>
       <translation>
         <numerusform>Noudettiin %n artikkeli(a)...</numerusform>
@@ -7645,7 +7703,7 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="409"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="412"/>
       <source>Loading of articles from item &apos;%1&apos; failed</source>
       <translation>Artikkeleiden lataus kohteesta %1 epäonnistui</translation>
     </message>
@@ -7768,18 +7826,28 @@ Prediction against the current database. Later changes, script side effects and 
       <translation>Näytä artikkelit, joilla on jokin pisteytys</translation>
     </message>
     <message>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="349"/>
+      <source>Content kind: %1</source>
+      <translation type="unfinished">Content kind: %1</translation>
+    </message>
+    <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="356"/>
-      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="363"/>
+      <source>Fetched (any format)</source>
+      <translation type="unfinished">Fetched (any format)</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="375"/>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="382"/>
       <source>Display all articles</source>
       <translation>Näytä kaikki artikkelit</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="373"/>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="392"/>
       <source>Article highlighter</source>
       <translation>Artikkelin korostus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="379"/>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="398"/>
       <source>Article list filter</source>
       <translation>Artikkeliluettelon suodatin</translation>
     </message>
@@ -7787,33 +7855,33 @@ Prediction against the current database. Later changes, script side effects and 
   <context>
     <name>MessagesView</name>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1055"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1068"/>
       <source>Problem with starting external e-mail client</source>
       <translation>Ongelma käynnistäessä erillistä sähköpostisovellusta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1056"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1069"/>
       <source>External e-mail client could not be started.</source>
       <translation>Erillistä sähköpostisovellusta ei voitu käynnistää.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="672"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="685"/>
       <source>Open with external tool</source>
       <translation>Avaa erillisellä työkalulla</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="424"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="426"/>
       <source>Use source-specific article list columns</source>
       <translation>Käytä lähdekohtaisia artikkeliluettelojen sarakkeita</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="722"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="735"/>
       <source>Play attachment</source>
       <translation type="unfinished">Play attachment</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="857"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="858"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="870"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="871"/>
       <source>%n selected article(s)</source>
       <translation>
         <numerusform>%n valittu artikkeli</numerusform>
@@ -7821,14 +7889,14 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="989"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1346"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1002"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1359"/>
       <source>Filtering changed</source>
       <translation>Suodatusta on muutettu</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="990"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1347"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1003"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1360"/>
       <source>%n article(s) left after filtering change</source>
       <translation>
         <numerusform>%n artikkeli jäljellä suodatuksen muutoksen jälkeen</numerusform>
@@ -7836,37 +7904,37 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1021"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1034"/>
       <source>No URL</source>
       <translation>Ei verkko-osoitetta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1022"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1035"/>
       <source>Article cannot be played in media player as it has no URL</source>
       <translation>Artikkelia ei voi toistaa mediasoittimessa, koska sillä ei ole verkko-osoitetta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1379"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1392"/>
       <source>Open external tools settings…</source>
       <translation type="unfinished">Open external tools settings…</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1386"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1399"/>
       <source>Cannot run external tool</source>
       <translation>Erillistä työkalua ei voi suorittaa</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1387"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1400"/>
       <source>External tool &apos;%1&apos; could not be started.</source>
       <translation>Erillistä työkalua &apos;%1&apos; ei voitu käynnistää.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="693"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="706"/>
       <source>No external tools activated</source>
       <translation>Ulkoisia työkaluja ei ole aktivoitu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="647"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="660"/>
       <source>Context menu for articles</source>
       <translation>Artikkelien pikavalikko</translation>
     </message>
@@ -8407,24 +8475,24 @@ Feedly is a secure space where you can privately organize and research the topic
 Feedly on turvallinen sovellus, jossa voit järjestää ja tutustua haluamiisi aiheisiin ja trendeihin.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="97"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="100"/>
       <source>Feed no longer exists in the database.</source>
       <translation type="unfinished">Feed no longer exists in the database.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1087"/>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1095"/>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1860"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1116"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1124"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1996"/>
       <source>Could not obtain the inserted article ID.</source>
       <translation type="unfinished">Could not obtain the inserted article ID.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="2568"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="2704"/>
       <source>cannot move item of kind %1</source>
       <translation>tyypin %1 kohdetta ei voi siirtää</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="2709"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="2845"/>
       <source>Cannot insert article filter, because current database cannot return last inserted row ID.</source>
       <translation>Artikkelisuodatinta ei voi lisätä, koska nykyinen tietokanta ei pysty tuottamaan viimeisimmän lisätyn rivin tunnusta.</translation>
     </message>
@@ -8481,7 +8549,7 @@ Feedly on turvallinen sovellus, jossa voit järjestää ja tutustua haluamiisi a
       <translation>JSON-ongelma: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/parsers/feedparser.cpp" line="674"/>
+      <location filename="../src/librssguard-standard/src/parsers/feedparser.cpp" line="653"/>
       <location filename="../src/librssguard-xmpp/src/parsers/feedparser.cpp" line="451"/>
       <source>Comments</source>
       <translation>Kommentit</translation>
@@ -8507,62 +8575,62 @@ Tuetut lukuohjelmat:</translation>
       <translation>Kirjautuminen epäonnistui</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="704"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="708"/>
       <source>interesting stuff</source>
       <translation>mielenkiintoista kamaa</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="707"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="711"/>
       <source>interesting stuff (highlighted)</source>
       <translation>mielenkiintoista kamaa (korostettuna)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="710"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="714"/>
       <source>errored items</source>
       <translation>virheellistä kohdetta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="713"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="717"/>
       <source>errored items (highlighted)</source>
       <translation>virheellistä kohdetta (korostettuina)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="716"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="720"/>
       <source>items with new articles</source>
       <translation>kohdetta, joissa on uusia artikkeleja</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="719"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="723"/>
       <source>items with new articles (highlighted)</source>
       <translation>kohdetta, joissa on uusia artikkeleja (korostettuina)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="722"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="726"/>
       <source>OK-ish color</source>
       <translation>Hyväksyttävä väri</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="725"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="729"/>
       <source>disabled items</source>
       <translation>käytöstä poistettua kohdetta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="728"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="732"/>
       <source>folders background</source>
       <translation>kansioiden tausta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="731"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="735"/>
       <source>folders background (highlighted)</source>
       <translation>kansioiden tausta (korostettu)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="734"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="738"/>
       <source>article counts</source>
       <translation>artikkelimäärät</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="737"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="741"/>
       <source>article counts (highlighted)</source>
       <translation>artikkelien määrä (korostettu)</translation>
     </message>
@@ -9145,48 +9213,48 @@ pino: %3</translation>
       <translation type="unfinished">Incompatible plugin API. Rebuild the plugin against this version of RSS Guard.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="73"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="75"/>
       <source>Invalid recurring event identity.</source>
       <translation type="unfinished">Invalid recurring event identity.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="81"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="83"/>
       <source>Missing calendar or event ID.</source>
       <translation type="unfinished">Missing calendar or event ID.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="108"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="110"/>
       <source>Invalid calendar event time range or time zone.</source>
       <translation type="unfinished">Invalid calendar event time range or time zone.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="119"/>
-      <source>Invalid or unsupported calendar event metadata.</source>
-      <translation type="unfinished">Invalid or unsupported calendar event metadata.</translation>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="127"/>
+      <source>Invalid calendar event metadata.</source>
+      <translation type="unfinished">Invalid calendar event metadata.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="168"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="176"/>
       <location filename="../src/librssguard-gcalendar/src/calendarreminders.cpp" line="36"/>
       <source>Untitled event</source>
       <translation type="unfinished">Untitled event</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="196"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="201"/>
       <source>Time zone: %1</source>
       <translation type="unfinished">Time zone: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="200"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="205"/>
       <source>Organizer: %1</source>
       <translation type="unfinished">Organizer: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="204"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="209"/>
       <source>Participants</source>
       <translation type="unfinished">Participants</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="225"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="230"/>
       <source>Meeting link</source>
       <translation type="unfinished">Meeting link</translation>
     </message>
@@ -9327,6 +9395,11 @@ pino: %3</translation>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="96"/>
       <source>This calendar no longer exists.</source>
       <translation type="unfinished">This calendar no longer exists.</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/message.cpp" line="169"/>
+      <source>Article JSON data must be a valid JSON object.</source>
+      <translation type="unfinished">Article JSON data must be a valid JSON object.</translation>
     </message>
   </context>
   <context>
@@ -9742,7 +9815,7 @@ pino: %3</translation>
       <translation>Synkronoi artikkelien välimuisti</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="408"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="412"/>
       <source>Number of feeds: %1
 Number of folders: %2
 Number of disabled feeds: %3</source>
@@ -9751,27 +9824,27 @@ Kansioiden määrä: %2
 Käytöstä poistettujen syötteiden määrä: %3</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="722"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="726"/>
       <source>unknown synchronization error</source>
       <translation>tuntematon synkronointivirhe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="744"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="748"/>
       <source>no feed tree obtained</source>
       <translation>syötteen hakemistorakennetta ei saatu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="825"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="829"/>
       <source>unknown data returned from sync-in</source>
       <translation>synkronointi tuotti tuntematonta dataa</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="832"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="836"/>
       <source>Error when fetching list of feeds</source>
       <translation>Syöteluetteloa noudettaessa tapahtui virhe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="833"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="837"/>
       <source>Feeds &amp; folders for account &apos;%1&apos; were not fetched, error: %2</source>
       <translation>Tilin &apos;%1&apos; syötteitä ja kansioita ei noudettu; virhe: %2</translation>
     </message>
@@ -11240,18 +11313,18 @@ Kuvaus: %3</translation>
   <context>
     <name>SkinFactory</name>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="386"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="390"/>
       <source>Written by </source>
       <translation>Kirjoittanut </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="383"/>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="387"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="391"/>
       <source>unknown author</source>
       <translation>tuntematon tekijä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="628"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="632"/>
       <source>file %1 not found</source>
       <translation>tiedostoa %1 ei löydy</translation>
     </message>
@@ -11391,97 +11464,123 @@ Jos näin käy, sinun on asetetttava näiden syötteiden noutamiselle jotkin aik
   <context>
     <name>StandardFeed</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="126"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="127"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="130"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="131"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="133"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="134"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="124"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="125"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="128"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="129"/>
       <source>yes</source>
       <translation>kyllä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="126"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="127"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="130"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="131"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="133"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="134"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="124"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="125"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="128"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="129"/>
       <source>no</source>
       <translation>ei</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="129"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="127"/>
       <source>yes (application setting)</source>
       <translation type="unfinished">yes (application setting)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="132"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="130"/>
       <source>%1 ms</source>
       <translation>%1 ms</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="132"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="130"/>
       <source>application default</source>
       <translation>sovelluksen oletus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="321"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="327"/>
       <source>Script</source>
       <translation>Komentosarja</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="324"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="330"/>
       <source>Local file</source>
       <translation>Paikallinen tiedosto</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="599"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="605"/>
       <source>Open application log</source>
       <translation type="unfinished">Open application log</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="600"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="606"/>
       <source>Cannot move feed: %1</source>
       <translation type="unfinished">Cannot move feed: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="650"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="656"/>
       <source>uses application setting</source>
       <translation>käyttää sovelluksen asetusta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="653"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="659"/>
       <source>enabled</source>
       <translation>käytössä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="656"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="662"/>
       <source>disabled</source>
       <translation>poissa käytöstä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="659"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="665"/>
       <source>unknown state</source>
       <translation>tuntematon tila</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="327"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="696"/>
+      <source>Readable HTML</source>
+      <translation type="unfinished">Readable HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="696"/>
+      <source>readable HTML</source>
+      <translation type="unfinished">readable HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="699"/>
+      <source>Full page HTML</source>
+      <translation type="unfinished">Full page HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="699"/>
+      <source>full page HTML</source>
+      <translation type="unfinished">full page HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="702"/>
+      <source>Plain text</source>
+      <translation type="unfinished">Plain text</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="702"/>
+      <source>plain text</source>
+      <translation type="unfinished">plain text</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="706"/>
+      <source>Original</source>
+      <translation type="unfinished">Original</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="706"/>
+      <source>original</source>
+      <translation type="unfinished">original</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="333"/>
       <source>Unknown</source>
       <translation>Tuntematon</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="594"/>
-      <source>Cannot move feed, detailed information was logged via debug log.</source>
-      <translation>Syötettä ei voida siirtää. Saat lisätietoja virheidenkorjauslokista.</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="545"/>
-      <source>feed format not recognized</source>
-      <translation>syötteen muotoa ei tunnisteta</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="113"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="111"/>
       <source>Encoding: %1
 Type: %2
 Post-processing script: %3
@@ -11491,20 +11590,30 @@ HTTP/2: %6
 Ignore cookies: %7
 Report empty feed as broken: %8
 Feed timeout: %9
-Fetch full articles: %10 (plain text only: %11)</source>
-      <translation>Merkistö: %1
-Tyyppi: %2
-Jälkikäsittelyskripti: %3
-Tallenna muokkaamaton XML: %4
-Nouda artikkelien kommentit: %5
+Content format: %10</source>
+      <translation type="unfinished">Encoding: %1
+Type: %2
+Post-processing script: %3
+Use raw XML saving: %4
+Fetch article comments: %5
 HTTP/2: %6
-Ohita evästeet: %7
-Ilmoita tyhjä syöte vialliseksi: %8
+Ignore cookies: %7
+Report empty feed as broken: %8
 Feed timeout: %9
-Nouda koko artikkelit: %10 (pelkkä teksti -muoto: %11)</translation>
+Content format: %10</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="593"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="600"/>
+      <source>Cannot move feed, detailed information was logged via debug log.</source>
+      <translation>Syötettä ei voida siirtää. Saat lisätietoja virheidenkorjauslokista.</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="551"/>
+      <source>feed format not recognized</source>
+      <translation>syötteen muotoa ei tunnisteta</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="599"/>
       <source>Cannot move feed</source>
       <translation>Syötettä ei voi siirtää</translation>
     </message>
@@ -11532,67 +11641,92 @@ Nouda koko artikkelit: %10 (pelkkä teksti -muoto: %11)</translation>
       <translation>Aseta kuvaus syötteelle.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="88"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="47"/>
+      <source>From feed (original)</source>
+      <translation type="unfinished">From feed (original)</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="53"/>
+      <source>During feed refresh</source>
+      <translation type="unfinished">During feed refresh</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="54"/>
+      <source>When opened</source>
+      <translation type="unfinished">When opened</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="57"/>
+      <source>Fetching and storage</source>
+      <translation type="unfinished">Fetching and storage</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="58"/>
+      <source>Choose When opened to use the feed body until you open the article and RSS Guard downloads the linked page. Full page HTML can use more database space.</source>
+      <translation type="unfinished">Choose When opened to use the feed body until you open the article and RSS Guard downloads the linked page. Full page HTML can use more database space.</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="104"/>
       <source>Fetch icon from feed</source>
       <translation>Nouda kuvake syötteestä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="97"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="113"/>
       <source>No metadata fetched so far.</source>
       <translation>Metatietoja ei ole vielä noudettu.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="186"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="204"/>
       <source>All metadata fetched successfully.</source>
       <translation>Kaikki metatiedot noudettu onnistuneesti.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="204"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="222"/>
       <source>Feed name is ok.</source>
       <translation>Syötteen nimi on oikein.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="207"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="225"/>
       <source>Feed name is too short.</source>
       <translation>Syötteen nimi on liian lyhyt.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="213"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="231"/>
       <source>Description is empty.</source>
       <translation>Kuvaus on tyhjä.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="216"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="234"/>
       <source>The description is ok.</source>
       <translation>Kuvaus on OK.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="224"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="242"/>
       <source>The URL is ok.</source>
       <translation>Verkko-osoite on OK.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="228"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="246"/>
       <source>The URL does not meet standard pattern. Does your URL start with &quot;http://&quot; or &quot;https://&quot; prefix.</source>
       <translation>Verkko-osoite ei ole vakiomuotoinen. Varmista, että osoitteen alussa on etuliite http:// tai https://.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="232"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="250"/>
       <source>The URL is empty.</source>
       <translation>Verkko-osoite on tyhjä.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="241"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="259"/>
       <source>Source is ok.</source>
       <translation>Lähde on OK.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="251"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="269"/>
       <source>File exists.</source>
       <translation>Tiedosto on jo olemassa.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="254"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="272"/>
       <source>File does not exist.</source>
       <translation>Tiedostoa ei ole olemassa.</translation>
     </message>
@@ -11617,39 +11751,39 @@ Nouda koko artikkelit: %10 (pelkkä teksti -muoto: %11)</translation>
       <translation>Voit syöttää koko komennon komentotulkkeineen tähän.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="261"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="279"/>
       <source>The source is ok.</source>
       <translation>Lähde on OK.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="268"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="286"/>
       <source>Command is ok.</source>
       <translation>Komento on oikein.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="192"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="210"/>
       <source>Script failed: %1</source>
       <translation>Komentosarja epäonnistui: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="195"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="213"/>
       <source>Network error: %1</source>
       <translation>Verkkovirhe: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="198"/>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="244"/>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="271"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="216"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="262"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="289"/>
       <source>Error: %1</source>
       <translation>Virhe: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="124"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="142"/>
       <source>What is post-processing script?</source>
       <translation>Mitä jälkikäsittelyskriptit ovat?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="125"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="143"/>
       <source>You can use URL as a source of your feed or you can produce your feed with custom script.
 
 Also, you can post-process generated feed data with yet another script if you wish. These are advanced features and make sure to read the documentation before your use them.</source>
@@ -11693,22 +11827,22 @@ Voit myös halutessasi jälkikäsitellä luotuja syötetietoja jollakin toisella
       <translation>Kuvaus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="136"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="179"/>
       <source>Source</source>
       <translation>Lähde</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="175"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="218"/>
       <source>Post-processing script</source>
       <translation>Jälkikäsittelyskripti</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="277"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="320"/>
       <source>Fetch metadata</source>
       <translation>Hae metatiedot</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="224"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="267"/>
       <source>Icon</source>
       <translation>Kuvake</translation>
     </message>
@@ -11718,7 +11852,17 @@ Voit myös halutessasi jälkikäsitellä luotuja syötetietoja jollakin toisella
       <translation>Pääkansio</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="248"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="136"/>
+      <source>Article content</source>
+      <translation type="unfinished">Article content</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="156"/>
+      <source>Download linked page</source>
+      <translation type="unfinished">Download linked page</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="291"/>
       <source>Select icon for your feed.</source>
       <translation>Valitse kuvake syötteelle.</translation>
     </message>
@@ -11736,37 +11880,22 @@ Voit myös halutessasi jälkikäsitellä luotuja syötetietoja jollakin toisella
       <translation>Käytä vanhaa mekanismia muokkaamattomien XML-tietojen noutamiseen</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="54"/>
-      <source>Fetch full articles</source>
-      <translation>Nouda koko artikkelit</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="64"/>
-      <source>Fetch in plain text</source>
-      <translation>Nouda pelkkä teksti</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="94"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="39"/>
       <source>Fetch comments for articles</source>
       <translation>Nouda artikkelien kommentit</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="108"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="53"/>
       <source>Report feed as broken when it contains no articles</source>
       <translation>Ilmoita syöte vialliseksi, jos siinä ei ole artikkeleita</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="125"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="70"/>
       <source>Article date preference</source>
       <translation>Artikkelien päivämääräasetus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="24"/>
-      <source>Turning this setting ON will fetch full source articles for this feed. Note that this will slow down feed fetching and also can make your database considerably bigger.</source>
-      <translation>Jos otat tämän asetuksen käyttöön, tämän syötteen artikkelit noudetaan kokonaisuudessaan. Huomaathan, että tämä hidastaa syötteiden noutamista ja voi kasvattaa tietokannan kokoa merkittävästi.</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="28"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="23"/>
       <source>Turning this setting ON might bring considerable performance boost when fetching this feed, but only in some very specific conditions.
 
 This setting is useful when raw XML parsing of the feed is very slow, this happens for feed which do have very long contents.</source>
@@ -11775,27 +11904,27 @@ This setting is useful when raw XML parsing of the feed is very slow, this happe
 Tästä asetuksesta voi olla hyötyä muokkaamatonta XML:ää jäsenneltäessä, jos prosessi on hidas. Näin voi käydä sellaisissa syötteissä, joiden sisältö on todella pitkä.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="34"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="29"/>
       <source>This enables fetching of embedded article comments. Note that if the feed has many articles and each of them has comments, then the whole feed fetching can be much much slower with this option enabled.</source>
       <translation>Tämä ottaa artikkeliin upotettujen kommenttien noutamisen käyttöön. Huomaathan, että jos syötteessä on useita artikkeleja ja niissä kaikissa kommentteja, koko syytteen noutaminen voi olla todella paljon hitaampaa tätä asetusta käytettäessä.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="40"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="35"/>
       <source>When enabled, a successfully downloaded and parsed feed which contains no articles will be reported as broken. Empty feeds are valid, so keep this disabled for feeds where having no articles is expected.</source>
       <translation>Kun tämä on käytössä, oikein ladattu ja jäsennetty syöte, jossa ei ole artikkeleja, ilmoitetaan vialliseksi. Tyhjät syötteet ovat kelvollisia, joten älä pidä tätä käytössä syötteille, joissa ei odotetakaan olevan artikkeleja.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="46"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="41"/>
       <source>This decides whether &apos;Published&apos; or &apos;Updated&apos; timestamp is used when deciding the date and time of each article.</source>
       <translation>Tämä määrittelee, asetetaanko artikkelien päivämäärät ja kellonajat &apos;Julkaistu&apos;- vai &apos;Päivitetty&apos;-aikaleimojen perusteella.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="50"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="45"/>
       <source>Use &apos;Published&apos; date</source>
       <translation>Käytä &apos;Julkaistu&apos;-päivämäärää</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="52"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="47"/>
       <source>Use &apos;Updated&apos; date</source>
       <translation>Käytä &apos;Päivitetty&apos;-päivämäärää</translation>
     </message>
@@ -11899,27 +12028,27 @@ Tämä toiminto toimii vain sovelluksen verkkoversiossa, koska tekstiversiota ei
   <context>
     <name>StandardServiceRoot</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="891"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="907"/>
       <source>Error when loading initial feeds</source>
       <translation>Virhe ladattaessa alkusyötteitä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="617"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="633"/>
       <source>Fetch metadata</source>
       <translation>Hae metatiedot</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="106"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="107"/>
       <source>First steps</source>
       <translation>Ensimmäiset vaiheet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="107"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="108"/>
       <source>This new profile does not include any feeds. What do you want to do?</source>
       <translation>Tässä uudessa profiilissa ei ole syötteitä. Mitä haluat tehdä?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="109"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="110"/>
       <source>Import from RSS Guard 4.x: Only standard RSS/ATOM feeds, folders, articles, labels and queries are imported. Article filters are imported too but with old syntax. You have to double check and fix them after the migration. Article filters assignments are NOT migrated. Make sure to assign them again after the migration. Only latest database file version from newest RSS Guard 4.x is supported.
 
 Import from QuiteRSS: All feeds, folders, articles and labels are imported. Only latest database file version from newest available QuiteRSS is supported.
@@ -11936,89 +12065,89 @@ Lataa OPML-tiedostosta: vakiomuotoisten OPML 2.0 -tiedostojen tuonti.
 Lataa oletussyötteet: lataa joitakin kiinnostavia syötteitä.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="122"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="123"/>
       <source>Import from &amp;RSS Guard 4.x</source>
       <translation>Tuo &amp;RSS Guard 4.x -versiosta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="127"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="128"/>
       <source>Import from &amp;QuiteRSS</source>
       <translation>Tuo &amp;QuiteRSS-sovelluksesta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="132"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="133"/>
       <source>Load from &amp;OPML file</source>
       <translation>Lataa &amp;OPML-tiedostosta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="137"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="138"/>
       <source>Load &amp;default feeds</source>
       <translation>Lataa &amp;oletussyötteet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="388"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="389"/>
       <source>MediaWiki API returned HTTP 304 without the required JSON catalog.</source>
       <translation type="unfinished">MediaWiki API returned HTTP 304 without the required JSON catalog.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="500"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="501"/>
       <source>Unsupported feed type.</source>
       <translation type="unfinished">Unsupported feed type.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="548"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="549"/>
       <source>feed is working, but is empty</source>
       <translation>syöte toimii, mutta se on tyhjä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="592"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="608"/>
       <source>Clone this</source>
       <translation type="unfinished">Clone this</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="643"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="685"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="659"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="701"/>
       <source>Cannot clone feed</source>
       <translation type="unfinished">Cannot clone feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="644"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="660"/>
       <source>Cannot clone feed because another critical operation is ongoing.</source>
       <translation type="unfinished">Cannot clone feed because another critical operation is ongoing.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="653"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="669"/>
       <source>%1 (copy)</source>
       <translation type="unfinished">%1 (copy)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="686"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="702"/>
       <source>Cannot save feed: %1</source>
       <translation>Seuraavaa syötettä ei voi tallentaa: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="828"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="844"/>
       <source>Some feeds/folders were not imported due to error, check debug log for more details.</source>
       <translation>Joitakin syötteitä/kansioita ei tuotu virheen vuoksi. Tarkista tiedot virhelokista.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="851"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="867"/>
       <source>Cannot add folder</source>
       <translation>Kansiota ei voi lisätä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="852"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="868"/>
       <source>Cannot add folder because another critical operation is ongoing.</source>
       <translation>Kansiota ei voi lisätä, koska toinen tärkeä toiminto on kesken.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="907"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="916"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="923"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="932"/>
       <source>Error during file import</source>
       <translation>Virhe tiedoston tuonnin yhteydessä</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="931"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="947"/>
       <source>Fetching metadata for %n feeds</source>
       <translation>
         <numerusform>Haetaan %n syötteen metatietoja</numerusform>
@@ -12026,7 +12155,7 @@ Lataa oletussyötteet: lataa joitakin kiinnostavia syötteitä.</translation>
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="940"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="956"/>
       <source>Fetched %n feeds...</source>
       <translation>
         <numerusform>%n syöte noudettiin...</numerusform>
@@ -12034,42 +12163,42 @@ Lataa oletussyötteet: lataa joitakin kiinnostavia syötteitä.</translation>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="950"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="966"/>
       <source>Export feeds</source>
       <translation>Vie syötteet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="951"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="967"/>
       <source>Import feeds</source>
       <translation>Tuo syötteet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="953"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="969"/>
       <source>Import from QuiteRSS</source>
       <translation>Tuo QuiteRSS:stä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="955"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="971"/>
       <source>Import from RSS Guard 4.x</source>
       <translation>Tuo RSS Guard 4.x -versiosta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="67"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="68"/>
       <source>This is the obligatory service account for standard RSS/RDF/ATOM feeds.</source>
       <translation>Tämä on pakollinen palvelutili tavallisille RSS-/RDF-/ATOM-syötteille.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="215"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="216"/>
       <source>Cannot add item</source>
       <translation>Tietuetta ei voi lisätä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="216"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="217"/>
       <source>Cannot add feed because another critical operation is ongoing.</source>
       <translation>Syötettä ei voi lisätä, koska toinen tärkeä toiminto on kesken.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="831"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="847"/>
       <source>Import was completely successful.</source>
       <translation>Tuonti onnistui täysin.</translation>
     </message>
@@ -12159,7 +12288,7 @@ Lataa oletussyötteet: lataa joitakin kiinnostavia syötteitä.</translation>
   <context>
     <name>TextBrowserViewer</name>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtextbrowser/textbrowserviewer.cpp" line="674"/>
+      <location filename="../src/librssguard/gui/webviewers/qtextbrowser/textbrowserviewer.cpp" line="678"/>
       <source>The page cannot be loaded with HTTP/%1 error.</source>
       <translation>Sivua ei voi ladata sillä olevan HTTP/%1-virheen vuoksi.</translation>
     </message>
@@ -12810,47 +12939,47 @@ Viimeisin kirjautuminen: %4</translation>
       <translation>Näytä lähde</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="494"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="502"/>
       <source>Save page to PDF file</source>
       <translation>Tallenna sivu PDF-tiedostona</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="497"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="505"/>
       <source>PDF files (*.pdf)</source>
       <translation>PDF-tiedostot (*.pdf)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="513"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="521"/>
       <source>Save complete page to file</source>
       <translation>Tallenna koko sivu tiedostoon</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="516"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="524"/>
       <source>Mime HTML files (*.mhtml)</source>
       <translation>Mime HTML -tiedostot (*.mhtml)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="569"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="577"/>
       <source>Advanced</source>
       <translation>Lisäasetukset</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="572"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="580"/>
       <source>Extra actions</source>
       <translation>Lisätoiminnot</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="575"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="583"/>
       <source>Page actions</source>
       <translation>Sivutoiminnot</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="582"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="590"/>
       <source>Web attributes</source>
       <translation>Web-attribuutit</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="586"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="594"/>
       <source>Diagnostics</source>
       <translation>Diagnostiikka</translation>
     </message>

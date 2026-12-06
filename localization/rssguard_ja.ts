@@ -891,44 +891,44 @@ Item custom ID: %5</source>
       <translation>ファイルにフィルターリストが含まれていません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="267"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="278"/>
       <source>full article content is empty, likely due to required cookies or other problem</source>
       <translation>記事の全文が空です。必要なCookieまたはその他の問題が原因である可能性があります</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="367"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="378"/>
       <source>Cannot start database transaction when removing article filter.</source>
       <translation>記事フィルターの削除時にデータベーストランザクションを開始できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="375"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="386"/>
       <source>Cannot commit database transaction when removing article filter.</source>
       <translation>記事フィルターの削除時にデータベーストランザクションをコミットできません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="565"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="576"/>
       <source>Starting auto-download of some feeds&apos; articles</source>
       <translation>いくつかのフィードの記事の自動ダウンロードを開始</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="566"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="577"/>
       <source>I will auto-download new articles for %n feed(s).</source>
       <translation>
         <numerusform>%n 個のフィードの新しい記事を自動ダウンロードします</numerusform>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="588"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="599"/>
       <source>Show feeds with errors</source>
       <translation>エラーのあるフィードを表示</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="594"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="605"/>
       <source>Some feeds have errors</source>
       <translation>一部のフィードにエラーがあります</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="595"/>
+      <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="606"/>
       <source>Some feeds threw an error when fetching articles.</source>
       <translation>一部のフィードで、記事の取得時にエラーが発生しました</translation>
     </message>
@@ -1597,14 +1597,22 @@ Item custom ID: %5</source>
     </message>
   </context>
   <context>
+    <name>FilterMessage</name>
+    <message>
+      <location filename="../src/librssguard/filtering/filterobjects.cpp" line="269"/>
+      <source>Expected a JSON object for article JSON data.</source>
+      <translation>記事の JSON データには JSON オブジェクトが必要です。</translation>
+    </message>
+  </context>
+  <context>
     <name>FilteringSystem</name>
     <message>
-      <location filename="../src/librssguard/filtering/filteringsystem.cpp" line="133"/>
+      <location filename="../src/librssguard/filtering/filteringsystem.cpp" line="134"/>
       <source>article filter &apos;%1&apos; must return valid FilteringAction value.</source>
       <translation>記事フィルター &apos;%1&apos; は有効な FilteringAction 値を返す必要があります</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/filtering/filteringsystem.cpp" line="242"/>
+      <location filename="../src/librssguard/filtering/filteringsystem.cpp" line="243"/>
       <source>Article filter &apos;%1&apos; does not define a callable filterMessage() function.</source>
       <translation>記事フィルター &apos;%1&apos; には、呼び出し可能な filterMessage() 関数が定義されていません</translation>
     </message>
@@ -4535,77 +4543,77 @@ You have to restart manually.</source>
   <context>
     <name>FormStandardFeedDetails</name>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="40"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="41"/>
       <source>General</source>
       <translation>一般</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="41"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="42"/>
       <source>Network</source>
       <translation>ネットワーク</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="42"/>
-      <source>Experimental</source>
-      <translation>実験的</translation>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="43"/>
+      <source>Additional</source>
+      <translation>追加</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="100"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="110"/>
       <source>Fetching feed icons</source>
       <translation>フィードアイコンを取得中</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="107"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="117"/>
       <source>No usable icon found.</source>
       <translation>使用可能なアイコンが見つかりませんでした。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="117"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="127"/>
       <source>Icon fetching failed.</source>
       <translation>アイコンの取得に失敗しました。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="121"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="131"/>
       <source>Processed %1 of %2 feeds.</source>
       <translation>%2 件中 %1 件のフィードを処理しました。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="137"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="147"/>
       <source>%1: %2</source>
       <translation>%1: %2</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="144"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="154"/>
       <source>Individual icons are ready for %1 feeds.</source>
       <translation>%1 件のフィードの個別アイコンの準備ができました。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="150"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="160"/>
       <source>Fetched %1 of %2 icons. Existing icons will be kept for unsuccessful feeds.</source>
       <translation>%2 件中 %1 件のアイコンを取得しました。取得できなかったフィードには既存のアイコンが維持されます。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="206"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="216"/>
       <source>Select icon for your feed.</source>
       <translation>フィードのアイコンを選択</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="210"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="220"/>
       <source>The selected icon will be applied to all selected feeds.</source>
       <translation>選択したアイコンが、選択中のすべてのフィードに適用されます。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="256"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="266"/>
       <source>Fetch icons again after changing feed settings.</source>
       <translation>フィード設定を変更した後で、再度アイコンを取得してください。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="259"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="269"/>
       <source>Feed settings changed. Fetch icons again to apply individual icons.</source>
       <translation>フィード設定が変更されました。個別のアイコンを適用するには、再度アイコンを取得してください。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="408"/>
+      <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="441"/>
       <source>Fetch icons for each feed</source>
       <translation>フィードごとにアイコンを取得</translation>
     </message>
@@ -5442,9 +5450,9 @@ For all-day events, offsets count back from the all-day time on the first day, i
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="225"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1177"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1194"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1452"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1171"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1188"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1446"/>
       <source>An unexpected error occurred.</source>
       <translation>予期しないエラーが発生しました。</translation>
     </message>
@@ -5535,7 +5543,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="844"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1686"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1678"/>
       <source>This calendar is disabled.</source>
       <translation>このカレンダーは無効になっています。</translation>
     </message>
@@ -5545,149 +5553,149 @@ For all-day events, offsets count back from the all-day time on the first day, i
       <translation>カレンダーの詳細を利用できないか、アクセスが 予定あり／なし 情報のみに制限されています。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="880"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="879"/>
       <source>Invalid cached event; calendar data was preserved.</source>
       <translation>キャッシュされた予定が無効です。カレンダーのデータは保持されました。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="893"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="892"/>
       <source>Duplicate event occurrence in calendar response.</source>
       <translation>カレンダーの応答に重複した予定があります。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="962"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="964"/>
       <source>Invalid cached event; destructive reconciliation was cancelled.</source>
       <translation>キャッシュされた予定が無効です。破壊的な同期調整はキャンセルされました。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1094"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1122"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1088"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1116"/>
       <source>New event</source>
       <translation>新しい予定</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1110"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1104"/>
       <source>Authorize Google Calendar</source>
       <translation>Google カレンダーを認証</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1113"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1107"/>
       <source>Refresh calendar list</source>
       <translation>カレンダーリストを更新</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1141"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1135"/>
       <source>Event details</source>
       <translation>予定の詳細</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1145"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1139"/>
       <source>Edit event</source>
       <translation>予定を編集</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1174"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1177"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1168"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1171"/>
       <source>Cannot create event</source>
       <translation>予定を作成できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1191"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1194"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1185"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1188"/>
       <source>Cannot edit event</source>
       <translation>予定を編集できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1361"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1364"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1355"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1358"/>
       <source>Reminder check failed</source>
       <translation>リマインダーの確認に失敗しました</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1365"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1382"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1359"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1376"/>
       <source>An unexpected error occurred while checking reminders.</source>
       <translation>リマインダーの確認中に予期しないエラーが発生しました。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1422"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1416"/>
       <source>Open</source>
       <translation>開く</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1449"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1452"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1443"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1446"/>
       <source>Cannot open event details</source>
       <translation>予定の詳細を開けません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1516"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1510"/>
       <source>The saved event cannot be stored as an individual occurrence.</source>
       <translation>保存された予定を個別の予定として登録できません。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1530"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1524"/>
       <source>Cached event metadata is invalid; the saved remote event was not applied locally.</source>
       <translation>キャッシュされた予定のメタデータが無効です。保存されたリモートの予定はローカルに適用されませんでした。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1590"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1582"/>
       <source>This Calendar account is stopped.</source>
       <translation>このカレンダーアカウントは停止しています。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1593"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1585"/>
       <source>Wait for the calendar list to finish refreshing.</source>
       <translation>カレンダーリストの更新が完了するまでお待ちください。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1597"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1589"/>
       <source>Select an available calendar.</source>
       <translation>利用可能なカレンダーを選択してください。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1625"/>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1782"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1617"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1774"/>
       <source>An unexpected error occurred while processing the event.</source>
       <translation>予定の処理中に予期しないエラーが発生しました。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1642"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1634"/>
       <source>Saved in Google Calendar, but the local cache could not be refreshed: %1</source>
       <translation>Google カレンダーに保存されましたが、ローカルキャッシュを更新できませんでした: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1648"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1640"/>
       <source>Calendar event operation failed</source>
       <translation>カレンダーの予定の操作に失敗しました</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1665"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1657"/>
       <source>Calendar operation cancelled or account settings changed. The draft was preserved.</source>
       <translation>カレンダー操作がキャンセルされたか、アカウント設定が変更されました。下書きは保持されました。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1680"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1672"/>
       <source>The remote event response is invalid.</source>
       <translation>リモートからの予定の応答が無効です。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1697"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1689"/>
       <source>Unsupported field in event changes.</source>
       <translation>予定の変更内容にサポートされていないフィールドが含まれています。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1703"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1695"/>
       <source>This event or calendar is read-only.</source>
       <translation>この予定またはカレンダーは読み取り専用です。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1721"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1713"/>
       <source>Google accepted the write but returned an invalid event resource. Refresh this calendar.</source>
       <translation>Google 側で書き込みは受理されましたが、無効な予定リソースが返されました。このカレンダーを更新してください。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1748"/>
+      <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1740"/>
       <source>Invalid recurring-event occurrence returned after saving.</source>
       <translation>保存後に無効な繰り返し予定の発生回が返されました。</translation>
     </message>
@@ -6956,12 +6964,12 @@ Login tokens expiration: %2</source>
   <context>
     <name>MessageEnclosure</name>
     <message>
-      <location filename="../src/librssguard/core/message.cpp" line="51"/>
+      <location filename="../src/librssguard/core/message.cpp" line="52"/>
       <source>Attachment %1</source>
       <translation>添付ファイル %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/message.cpp" line="58"/>
+      <location filename="../src/librssguard/core/message.cpp" line="59"/>
       <source>%1 (%2)</source>
       <translation>%1 (%2)</translation>
     </message>
@@ -6969,22 +6977,22 @@ Login tokens expiration: %2</source>
   <context>
     <name>MessagePreviewer</name>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="36"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="37"/>
       <source>Reveal feed</source>
       <translation>フィードを表示</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="44"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="45"/>
       <source>Mark article read</source>
       <translation>記事を既読にする</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="49"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="50"/>
       <source>Mark article unread</source>
       <translation>記事を未読にする</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="54"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="55"/>
       <source>Switch article importance</source>
       <translation>記事の重要を切り替える</translation>
     </message>
@@ -6994,17 +7002,32 @@ Login tokens expiration: %2</source>
       <translation>完全な内容を取得</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="69"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="64"/>
+      <source>Readable HTML</source>
+      <translation>読み取り可能な HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="67"/>
+      <source>Plain text</source>
+      <translation>プレーンテキスト</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="68"/>
+      <source>Full page HTML</source>
+      <translation>ページ全体の HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="78"/>
       <source>Show all labels</source>
       <translation>すべてのラベルを表示</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="306"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="343"/>
       <source>Fetching failed</source>
       <translation>取得に失敗しました</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="307"/>
+      <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="344"/>
       <source>Article cannot be fetched: %1.</source>
       <translation>記事を取得できません: %1</translation>
     </message>
@@ -7287,67 +7310,67 @@ Prediction against the current database. Later changes, script side effects and 
   <context>
     <name>MessagesModel</name>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Id</source>
       <translation>Id</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Read</source>
       <translation>既読</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Deleted</source>
       <translation>削除済み</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Important</source>
       <translation>重要</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Feed</source>
       <translation>フィード</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Title</source>
       <translation>タイトル</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Author</source>
       <translation>投稿者</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Contents</source>
       <translation>内容</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="635"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
       <source>Permanently deleted</source>
       <translation>完全に削除済み</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Account ID</source>
       <translation>アカウントID</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Custom ID</source>
       <translation>カスタムID</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Feed ID</source>
       <translation>フィードID</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Score</source>
       <translation>スコア</translation>
     </message>
@@ -7392,236 +7415,271 @@ Prediction against the current database. Later changes, script side effects and 
       <translation>%1 件の記事を %2 ミリ秒で読み込みました (キャッシュのクリアに %3 ミリ秒、DB データ転送に %4 ミリ秒、動的データの入力に %5 ミリ秒)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="342"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="345"/>
       <source>cannot set model data for column %1</source>
       <translation>列 %1 のモデルデータを設定できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="410"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="413"/>
       <source>Loading of articles failed, maybe articles could not be downloaded.</source>
       <translation>記事の読み込みに失敗しました。記事をダウンロードできなかった可能性があります</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="455"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="458"/>
       <source>Feed not found</source>
       <translation>フィードが見つかりません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="456"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="459"/>
       <source>Feed cannot be edited because it was not found, this is weird.</source>
       <translation>フィードが見つからなかったため編集できません。これは奇妙です</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="462"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="471"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="465"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="474"/>
       <source>Cannot edit feed</source>
       <translation>フィードを編集できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="463"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="466"/>
       <source>The feed cannot be edited because this particular feed (or account) does not support it.</source>
       <translation>この特定のフィード (またはアカウント) はフィード編集をサポートしていないため、フィードを編集できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="472"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="475"/>
       <source>The feed cannot be edited because another critical operation is ongoing.</source>
       <translation>別の重要な操作が実行中であるため、フィードを編集できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="597"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="630"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="600"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="633"/>
       <source>article with row %1 not found</source>
       <translation>行 %1 の記事が見つかりません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>URL</source>
       <translation>URL</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Published</source>
       <translation>公開日時</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="636"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
       <source>Received</source>
       <translation>受信日時</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="637"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Custom data</source>
       <translation>カスタムデータ</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Assigned labels</source>
       <translation>ラベル</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="638"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Has attachments</source>
       <translation>添付ファイルあり</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <source>Content kind</source>
+      <translation>コンテンツの種類</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
       <source>ID of the article.</source>
       <translation>記事のID</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
       <source>Is article read?</source>
       <translation>記事を既読にする?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
       <source>Is article important?</source>
       <translation>記事は重要ですか?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
       <source>Is article deleted?</source>
       <translation>記事は削除されたのか？</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
       <source>Is article permanently deleted from recycle bin?</source>
       <translation>記事はごみ箱から完全に削除されたか?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
       <source>ID of feed which this article belongs to.</source>
       <translation>この記事が属するフィードのID</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
       <source>Title of the article.</source>
       <translation>記事のタイトル</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
       <source>Url of the article.</source>
       <translation>記事のURL</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
       <source>Author of the article.</source>
       <translation>記事の投稿者</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
       <source>Creation date of the article.</source>
       <translation>記事の作成日</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
       <source>Contents of the article.</source>
       <translation>記事の内容</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
       <source>Date and time when the article was received.</source>
       <translation>記事の受信日時</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
       <source>Score of the article.</source>
       <translation>記事のスコア</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
       <source>Account ID of the article.</source>
       <translation>記事のアカウントID</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
       <source>Custom ID of the article.</source>
       <translation>記事のカスタム ID</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="649"/>
       <source>Custom account-specific data of the article.</source>
       <translation>記事のカスタムアカウント固有のデータ</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="649"/>
       <source>Name of feed of the article.</source>
       <translation>記事のフィード名</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="650"/>
       <source>Indication of attachments presence within the article.</source>
       <translation>記事内に添付ファイルが存在するか表示する</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="651"/>
       <source>Labels assigned to the article.</source>
       <translation>記事に割り当てられたラベル</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="796"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="651"/>
+      <source>Kind of content saved for the article.</source>
+      <translation>記事として保存されたコンテンツの種類。</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="657"/>
+      <source>Adjusted</source>
+      <translation>調整済み</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="660"/>
+      <source>Readable HTML</source>
+      <translation>読み取り可能な HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="663"/>
+      <source>Plain text</source>
+      <translation>プレーンテキスト</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="666"/>
+      <source>Full page HTML</source>
+      <translation>ページ全体の HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="670"/>
+      <source>Original</source>
+      <translation>オリジナル</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="822"/>
       <source>article model column %1 is out of range</source>
       <translation>記事モデル列 %1 が範囲外です</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="820"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="846"/>
       <source>%n months ago</source>
       <translation>
         <numerusform>%n ヶ月前</numerusform>
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="824"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="850"/>
       <source>%n weeks ago</source>
       <translation>
         <numerusform>%n 週間前</numerusform>
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="828"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="854"/>
       <source>%n days ago</source>
       <translation>
         <numerusform>%n 日前</numerusform>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="832"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="858"/>
       <source>yesterday</source>
       <translation>昨日</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="836"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="862"/>
       <source>%n hours ago</source>
       <translation>
         <numerusform>%n 時間前</numerusform>
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="840"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="866"/>
       <source>%n minutes ago</source>
       <translation>
         <numerusform>%n 分前</numerusform>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="843"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="869"/>
       <source>just now</source>
       <translation>たった今</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1307"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1344"/>
       <source>Fetch full article contents</source>
       <translation>記事全文を取得</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1320"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1358"/>
       <source>Fetched %n article(s)...</source>
       <translation>
         <numerusform>%n 件の記事を取得しました…</numerusform>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="409"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="412"/>
       <source>Loading of articles from item &apos;%1&apos; failed</source>
       <translation>アイテム &apos;%1&apos; からの記事の読み込みに失敗しました</translation>
     </message>
@@ -7744,18 +7802,28 @@ Prediction against the current database. Later changes, script side effects and 
       <translation>スコアのある記事を表示する</translation>
     </message>
     <message>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="349"/>
+      <source>Content kind: %1</source>
+      <translation>コンテンツの種類: %1</translation>
+    </message>
+    <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="356"/>
-      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="363"/>
+      <source>Fetched (any format)</source>
+      <translation>取得済み (すべての形式)</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="375"/>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="382"/>
       <source>Display all articles</source>
       <translation>すべての記事を表示</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="373"/>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="392"/>
       <source>Article highlighter</source>
       <translation>記事のハイライト表示</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="379"/>
+      <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="398"/>
       <source>Article list filter</source>
       <translation>記事リストフィルター</translation>
     </message>
@@ -7763,84 +7831,84 @@ Prediction against the current database. Later changes, script side effects and 
   <context>
     <name>MessagesView</name>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1055"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1068"/>
       <source>Problem with starting external e-mail client</source>
       <translation>外部 Eメールクライアントの起動に問題があります</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1056"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1069"/>
       <source>External e-mail client could not be started.</source>
       <translation>外部 Eメールクライアントを起動できませんでした</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="672"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="685"/>
       <source>Open with external tool</source>
       <translation>外部ツールで開く</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="424"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="426"/>
       <source>Use source-specific article list columns</source>
       <translation>ソース固有の記事リストの列を使用する</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="722"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="735"/>
       <source>Play attachment</source>
       <translation>添付ファイルを再生</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="857"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="858"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="870"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="871"/>
       <source>%n selected article(s)</source>
       <translation>
         <numerusform>%n 件の記事が選択されました</numerusform>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="989"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1346"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1002"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1359"/>
       <source>Filtering changed</source>
       <translation>フィルタリングが変更されました</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="990"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1347"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1003"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1360"/>
       <source>%n article(s) left after filtering change</source>
       <translation>
         <numerusform>フィルタリングの変更後、%n 件の記事が残っています</numerusform>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1021"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1034"/>
       <source>No URL</source>
       <translation>URL がありません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1022"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1035"/>
       <source>Article cannot be played in media player as it has no URL</source>
       <translation>記事にはURLがないため、メディア プレーヤーで再生できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1379"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1392"/>
       <source>Open external tools settings…</source>
       <translation>外部ツール設定を開く…</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1386"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1399"/>
       <source>Cannot run external tool</source>
       <translation>外部ツールを実行できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1387"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1400"/>
       <source>External tool &apos;%1&apos; could not be started.</source>
       <translation>外部ツール &apos;%1&apos; を開始できませんでした</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="693"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="706"/>
       <source>No external tools activated</source>
       <translation>有効な外部ツールがありません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="647"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="660"/>
       <source>Context menu for articles</source>
       <translation>記事のコンテキストメニュー</translation>
     </message>
@@ -8378,24 +8446,24 @@ Feedly is a secure space where you can privately organize and research the topic
 Feedlyは、あなたにとって重要なトピックやトレンドを個人的に整理し、リサーチできる安全なスペースです。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="97"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="100"/>
       <source>Feed no longer exists in the database.</source>
       <translation>フィードは既にデータベース内に存在しません。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1087"/>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1095"/>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1860"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1116"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1124"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1996"/>
       <source>Could not obtain the inserted article ID.</source>
       <translation>新規追加された記事の ID を取得できませんでした。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="2568"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="2704"/>
       <source>cannot move item of kind %1</source>
       <translation>種類 %1 のアイテムを移動できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="2709"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="2845"/>
       <source>Cannot insert article filter, because current database cannot return last inserted row ID.</source>
       <translation>現在のデータベースは最後に挿入された行の ID を返せないため、記事フィルタを挿入できません</translation>
     </message>
@@ -8452,7 +8520,7 @@ Feedlyは、あなたにとって重要なトピックやトレンドを個人�
       <translation>JSONの問題: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/parsers/feedparser.cpp" line="674"/>
+      <location filename="../src/librssguard-standard/src/parsers/feedparser.cpp" line="653"/>
       <location filename="../src/librssguard-xmpp/src/parsers/feedparser.cpp" line="451"/>
       <source>Comments</source>
       <translation>コメント</translation>
@@ -8478,62 +8546,62 @@ List of supported readers:</source>
       <translation>ログイン失敗</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="704"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="708"/>
       <source>interesting stuff</source>
       <translation>未読記事の色</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="707"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="711"/>
       <source>interesting stuff (highlighted)</source>
       <translation>未読記事の色 (フォーカス時)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="710"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="714"/>
       <source>errored items</source>
       <translation>エラーアイテムの色</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="713"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="717"/>
       <source>errored items (highlighted)</source>
       <translation>エラーアイテムの色 (フォーカス時)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="716"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="720"/>
       <source>items with new articles</source>
       <translation>新しい記事があるアイテムの色</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="719"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="723"/>
       <source>items with new articles (highlighted)</source>
       <translation>新しい記事があるアイテムの色 (フォーカス時)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="722"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="726"/>
       <source>OK-ish color</source>
       <translation>OK 時の色</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="725"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="729"/>
       <source>disabled items</source>
       <translation>無効化されたアイテム</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="728"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="732"/>
       <source>folders background</source>
       <translation>フォルダの背景</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="731"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="735"/>
       <source>folders background (highlighted)</source>
       <translation>フォルダの背景（フォーカス時）</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="734"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="738"/>
       <source>article counts</source>
       <translation>記事数</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="737"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="741"/>
       <source>article counts (highlighted)</source>
       <translation>記事数（フォーカス時）</translation>
     </message>
@@ -9116,48 +9184,48 @@ stack: %3</source>
       <translation>プラグインの API に互換性がありません。このバージョンの RSS Guard に合わせてプラグインを再ビルドしてください。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="73"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="75"/>
       <source>Invalid recurring event identity.</source>
       <translation>繰り返し予定の識別情報が無効です。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="81"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="83"/>
       <source>Missing calendar or event ID.</source>
       <translation>カレンダー ID またはイベント ID がありません。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="108"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="110"/>
       <source>Invalid calendar event time range or time zone.</source>
       <translation>カレンダーの予定の期間またはタイムゾーンが無効です。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="119"/>
-      <source>Invalid or unsupported calendar event metadata.</source>
-      <translation>カレンダーの予定のメタデータが無効またはサポートされていません。</translation>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="127"/>
+      <source>Invalid calendar event metadata.</source>
+      <translation>カレンダーイベントのメタデータが無効です。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="168"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="176"/>
       <location filename="../src/librssguard-gcalendar/src/calendarreminders.cpp" line="36"/>
       <source>Untitled event</source>
       <translation>無題の予定</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="196"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="201"/>
       <source>Time zone: %1</source>
       <translation>タイムゾーン: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="200"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="205"/>
       <source>Organizer: %1</source>
       <translation>主催者: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="204"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="209"/>
       <source>Participants</source>
       <translation>参加者</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="225"/>
+      <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="230"/>
       <source>Meeting link</source>
       <translation>ミーティングリンク</translation>
     </message>
@@ -9298,6 +9366,11 @@ stack: %3</source>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="96"/>
       <source>This calendar no longer exists.</source>
       <translation>このカレンダーは既に存在しません。</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/core/message.cpp" line="169"/>
+      <source>Article JSON data must be a valid JSON object.</source>
+      <translation>記事の JSON データは有効な JSON オブジェクトである必要があります。</translation>
     </message>
   </context>
   <context>
@@ -9711,7 +9784,7 @@ stack: %3</source>
       <translation>記事キャッシュを同期する</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="408"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="412"/>
       <source>Number of feeds: %1
 Number of folders: %2
 Number of disabled feeds: %3</source>
@@ -9720,27 +9793,27 @@ Number of disabled feeds: %3</source>
 無効化されたフィード数: %3</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="722"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="726"/>
       <source>unknown synchronization error</source>
       <translation>不明な同期エラー</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="744"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="748"/>
       <source>no feed tree obtained</source>
       <translation>フィードツリーが取得できませんでした</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="825"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="829"/>
       <source>unknown data returned from sync-in</source>
       <translation>sync-in から返された不明なデータ</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="832"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="836"/>
       <source>Error when fetching list of feeds</source>
       <translation>フィードのリストを取得時にエラーが発生しました</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="833"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="837"/>
       <source>Feeds &amp; folders for account &apos;%1&apos; were not fetched, error: %2</source>
       <translation>アカウント &apos;%1&apos; のフィードとフォルダを取得できませんでした。エラー: %2</translation>
     </message>
@@ -11208,18 +11281,18 @@ Description: %3</source>
   <context>
     <name>SkinFactory</name>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="386"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="390"/>
       <source>Written by </source>
       <translation>投稿者 </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="383"/>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="387"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="391"/>
       <source>unknown author</source>
       <translation>作者不明</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="628"/>
+      <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="632"/>
       <source>file %1 not found</source>
       <translation>ファイル %1 が見つかりません</translation>
     </message>
@@ -11358,97 +11431,123 @@ If that is the case, then you need to set some time gaps when fetching those fee
   <context>
     <name>StandardFeed</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="126"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="127"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="130"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="131"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="133"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="134"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="124"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="125"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="128"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="129"/>
       <source>yes</source>
       <translation>はい</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="126"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="127"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="130"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="131"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="133"/>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="134"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="124"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="125"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="128"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="129"/>
       <source>no</source>
       <translation>いいえ</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="129"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="127"/>
       <source>yes (application setting)</source>
       <translation>はい（アプリケーション設定）</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="132"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="130"/>
       <source>%1 ms</source>
       <translation>%1 ms</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="132"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="130"/>
       <source>application default</source>
       <translation>アプリケーションのデフォルト</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="321"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="327"/>
       <source>Script</source>
       <translation>スクリプト</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="324"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="330"/>
       <source>Local file</source>
       <translation>ローカルファイル</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="599"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="605"/>
       <source>Open application log</source>
       <translation>アプリケーションログを開く</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="600"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="606"/>
       <source>Cannot move feed: %1</source>
       <translation>フィードを移動できません: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="650"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="656"/>
       <source>uses application setting</source>
       <translation>アプリケーションの設定を使用する</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="653"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="659"/>
       <source>enabled</source>
       <translation>有効</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="656"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="662"/>
       <source>disabled</source>
       <translation>無効</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="659"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="665"/>
       <source>unknown state</source>
       <translation>不明なステータス</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="327"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="696"/>
+      <source>Readable HTML</source>
+      <translation>読み取り可能な HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="696"/>
+      <source>readable HTML</source>
+      <translation>読み取り可能な HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="699"/>
+      <source>Full page HTML</source>
+      <translation>ページ全体の HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="699"/>
+      <source>full page HTML</source>
+      <translation>ページ全体の HTML</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="702"/>
+      <source>Plain text</source>
+      <translation>プレーンテキスト</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="702"/>
+      <source>plain text</source>
+      <translation>プレーンテキスト</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="706"/>
+      <source>Original</source>
+      <translation>オリジナル</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="706"/>
+      <source>original</source>
+      <translation>オリジナル</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="333"/>
       <source>Unknown</source>
       <translation>不明</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="594"/>
-      <source>Cannot move feed, detailed information was logged via debug log.</source>
-      <translation>フィードを移動できません。詳細情報はデバッグログに記録されています</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="545"/>
-      <source>feed format not recognized</source>
-      <translation>フィード形式が認識されません</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="113"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="111"/>
       <source>Encoding: %1
 Type: %2
 Post-processing script: %3
@@ -11458,20 +11557,30 @@ HTTP/2: %6
 Ignore cookies: %7
 Report empty feed as broken: %8
 Feed timeout: %9
-Fetch full articles: %10 (plain text only: %11)</source>
+Content format: %10</source>
       <translation>エンコーディング: %1
 タイプ: %2
 後処理スクリプト: %3
 生のXMLとして保存: %4
 記事のコメントを取得: %5
 HTTP/2: %6
-Cookieを無視: %7
+クッキーを無視: %7
 空のフィードを破損として報告: %8
 フィードのタイムアウト: %9
-記事全文を取得: %10 (プレーンテキストのみ: %11)</translation>
+コンテンツ形式: %10</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="593"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="600"/>
+      <source>Cannot move feed, detailed information was logged via debug log.</source>
+      <translation>フィードを移動できません。詳細情報はデバッグログに記録されています</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="551"/>
+      <source>feed format not recognized</source>
+      <translation>フィード形式が認識されません</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="599"/>
       <source>Cannot move feed</source>
       <translation>フィードを移動できません</translation>
     </message>
@@ -11499,67 +11608,92 @@ Cookieを無視: %7
       <translation>フィードの説明を設定</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="88"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="47"/>
+      <source>From feed (original)</source>
+      <translation>フィードから（オリジナル）</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="53"/>
+      <source>During feed refresh</source>
+      <translation>フィードの更新時</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="54"/>
+      <source>When opened</source>
+      <translation>開いたとき</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="57"/>
+      <source>Fetching and storage</source>
+      <translation>取得と保存</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="58"/>
+      <source>Choose When opened to use the feed body until you open the article and RSS Guard downloads the linked page. Full page HTML can use more database space.</source>
+      <translation>開いたとき を選択すると、記事を開くまではフィードの本文が表示され、開いた時点で RSS Guard がリンク先のページをダウンロードします。ページ全体の HTML を保存すると、データベースの容量を多く消費する場合があります。</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="104"/>
       <source>Fetch icon from feed</source>
       <translation>フィードからアイコンを取得</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="97"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="113"/>
       <source>No metadata fetched so far.</source>
       <translation>メタデータは今のところ取得されていません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="186"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="204"/>
       <source>All metadata fetched successfully.</source>
       <translation>すべてのメタデータが正常に取得されました</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="204"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="222"/>
       <source>Feed name is ok.</source>
       <translation>フィード名はOKです</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="207"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="225"/>
       <source>Feed name is too short.</source>
       <translation>フィード名が短すぎます。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="213"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="231"/>
       <source>Description is empty.</source>
       <translation>説明欄が空です。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="216"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="234"/>
       <source>The description is ok.</source>
       <translation>説明はOKです</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="224"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="242"/>
       <source>The URL is ok.</source>
       <translation>URLはOKです</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="228"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="246"/>
       <source>The URL does not meet standard pattern. Does your URL start with &quot;http://&quot; or &quot;https://&quot; prefix.</source>
       <translation>URL は標準パターンに適合していません。URL は &quot;http://&quot; または &quot;https://&quot; の接頭辞で始まります</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="232"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="250"/>
       <source>The URL is empty.</source>
       <translation>URLが空です。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="241"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="259"/>
       <source>Source is ok.</source>
       <translation>ソースはOKです</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="251"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="269"/>
       <source>File exists.</source>
       <translation>ファイルが存在します</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="254"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="272"/>
       <source>File does not exist.</source>
       <translation>ファイルが存在しません</translation>
     </message>
@@ -11584,39 +11718,39 @@ Cookieを無視: %7
       <translation>ここにインタプリタを含む完全なコマンドを入力できます</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="261"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="279"/>
       <source>The source is ok.</source>
       <translation>ソースはOKです。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="268"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="286"/>
       <source>Command is ok.</source>
       <translation>コマンドはOKです</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="192"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="210"/>
       <source>Script failed: %1</source>
       <translation>スクリプトは失敗しました: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="195"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="213"/>
       <source>Network error: %1</source>
       <translation>ネットワーク エラー: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="198"/>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="244"/>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="271"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="216"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="262"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="289"/>
       <source>Error: %1</source>
       <translation>エラー: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="124"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="142"/>
       <source>What is post-processing script?</source>
       <translation>後処理スクリプトとは?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="125"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="143"/>
       <source>You can use URL as a source of your feed or you can produce your feed with custom script.
 
 Also, you can post-process generated feed data with yet another script if you wish. These are advanced features and make sure to read the documentation before your use them.</source>
@@ -11660,22 +11794,22 @@ Also, you can post-process generated feed data with yet another script if you wi
       <translation>説明</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="136"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="179"/>
       <source>Source</source>
       <translation>ソース</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="175"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="218"/>
       <source>Post-processing script</source>
       <translation>後処理スクリプト</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="277"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="320"/>
       <source>Fetch metadata</source>
       <translation>メタデータを取得</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="224"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="267"/>
       <source>Icon</source>
       <translation>アイコン</translation>
     </message>
@@ -11685,7 +11819,17 @@ Also, you can post-process generated feed data with yet another script if you wi
       <translation>親フォルダ</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="248"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="136"/>
+      <source>Article content</source>
+      <translation>記事の内容</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="156"/>
+      <source>Download linked page</source>
+      <translation>リンク先ページをダウンロード</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="291"/>
       <source>Select icon for your feed.</source>
       <translation>フィードのアイコンを選択</translation>
     </message>
@@ -11703,37 +11847,22 @@ Also, you can post-process generated feed data with yet another script if you wi
       <translation>生のXMLデータを抽出するために古いメカニズムを使用する</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="54"/>
-      <source>Fetch full articles</source>
-      <translation>記事全文を取得</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="64"/>
-      <source>Fetch in plain text</source>
-      <translation>プレーンテキストで取得</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="94"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="39"/>
       <source>Fetch comments for articles</source>
       <translation>記事のコメントを取得する</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="108"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="53"/>
       <source>Report feed as broken when it contains no articles</source>
       <translation>記事が含まれていないフィードを破損として報告する</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="125"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.ui" line="70"/>
       <source>Article date preference</source>
       <translation>記事の日付設定</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="24"/>
-      <source>Turning this setting ON will fetch full source articles for this feed. Note that this will slow down feed fetching and also can make your database considerably bigger.</source>
-      <translation>この設定をオンにすると、このフィードの完全なソース記事が取得されます。ただし、これによりフィードの取得速度が低下し、データベースのサイズがかなり大きくなる可能性があることに注意してください。</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="28"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="23"/>
       <source>Turning this setting ON might bring considerable performance boost when fetching this feed, but only in some very specific conditions.
 
 This setting is useful when raw XML parsing of the feed is very slow, this happens for feed which do have very long contents.</source>
@@ -11742,27 +11871,27 @@ This setting is useful when raw XML parsing of the feed is very slow, this happe
 この設定は、フィードの生の XML 解析が非常に遅い場合に役立ちます。これは、非常に長いコンテンツを持つフィードで発生します</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="34"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="29"/>
       <source>This enables fetching of embedded article comments. Note that if the feed has many articles and each of them has comments, then the whole feed fetching can be much much slower with this option enabled.</source>
       <translation>埋め込み記事のコメントの取得を有効にします。ただし、フィードに多数の記事があり、それぞれにコメントが付いている場合、このオプションを有効にするとフィード全体の取得速度が大幅に低下する可能性があることに注意してください</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="40"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="35"/>
       <source>When enabled, a successfully downloaded and parsed feed which contains no articles will be reported as broken. Empty feeds are valid, so keep this disabled for feeds where having no articles is expected.</source>
       <translation>有効にすると、正常にダウンロードおよび解析されたフィードであっても記事が含まれていない場合、破損として報告されます。空のフィードは有効なので、記事が含まれていないことが想定されるフィードでは、この設定を無効にしてください。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="46"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="41"/>
       <source>This decides whether &apos;Published&apos; or &apos;Updated&apos; timestamp is used when deciding the date and time of each article.</source>
       <translation>これは、各記事の日時を決定する際に、&apos;公開日&apos; タイムスタンプと &apos;更新日&apos; タイムスタンプのどちらを使用するかを決定します。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="50"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="45"/>
       <source>Use &apos;Published&apos; date</source>
       <translation>&apos;公開日&apos; を使用</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="52"/>
+      <location filename="../src/librssguard-standard/src/gui/standardfeedexpdetails.cpp" line="47"/>
       <source>Use &apos;Updated&apos; date</source>
       <translation>&apos;更新日&apos; を使用</translation>
     </message>
@@ -11866,27 +11995,27 @@ This feature only works on &quot;web&quot; version of the app, because on &quot;
   <context>
     <name>StandardServiceRoot</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="891"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="907"/>
       <source>Error when loading initial feeds</source>
       <translation>初期フィードの読み込み時のエラー</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="617"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="633"/>
       <source>Fetch metadata</source>
       <translation>メタデータを取得</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="106"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="107"/>
       <source>First steps</source>
       <translation>最初のステップ</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="107"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="108"/>
       <source>This new profile does not include any feeds. What do you want to do?</source>
       <translation>この新しいプロファイルにはフィードが含まれていません。どうしますか？</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="109"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="110"/>
       <source>Import from RSS Guard 4.x: Only standard RSS/ATOM feeds, folders, articles, labels and queries are imported. Article filters are imported too but with old syntax. You have to double check and fix them after the migration. Article filters assignments are NOT migrated. Make sure to assign them again after the migration. Only latest database file version from newest RSS Guard 4.x is supported.
 
 Import from QuiteRSS: All feeds, folders, articles and labels are imported. Only latest database file version from newest available QuiteRSS is supported.
@@ -11903,138 +12032,138 @@ OPMLファイルからの読み込み：標準のOPML 2.0ファイルをイン�
 デフォルトフィードの読み込み：様々な興味深いフィードの小さなセットを読み込みます。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="122"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="123"/>
       <source>Import from &amp;RSS Guard 4.x</source>
       <translation>RSS Guard 4.x からインポート</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="127"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="128"/>
       <source>Import from &amp;QuiteRSS</source>
       <translation>QuiteRSSからインポート</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="132"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="133"/>
       <source>Load from &amp;OPML file</source>
       <translation>OPMLファイルから読み込む</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="137"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="138"/>
       <source>Load &amp;default feeds</source>
       <translation>デフォルトフィードを読み込む</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="388"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="389"/>
       <source>MediaWiki API returned HTTP 304 without the required JSON catalog.</source>
       <translation>MediaWiki API が必要な JSON カタログを含まない HTTP 304 を返しました。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="500"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="501"/>
       <source>Unsupported feed type.</source>
       <translation>サポートされていないフィード形式です。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="548"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="549"/>
       <source>feed is working, but is empty</source>
       <translation>フィードは動作していますが、内容は空です</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="592"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="608"/>
       <source>Clone this</source>
       <translation>これを複製</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="643"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="685"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="659"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="701"/>
       <source>Cannot clone feed</source>
       <translation>フィードを複製できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="644"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="660"/>
       <source>Cannot clone feed because another critical operation is ongoing.</source>
       <translation>別の重要な操作が進行中のため、フィードを複製できません。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="653"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="669"/>
       <source>%1 (copy)</source>
       <translation>%1 (コピー)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="686"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="702"/>
       <source>Cannot save feed: %1</source>
       <translation>フィードを保存できません: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="828"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="844"/>
       <source>Some feeds/folders were not imported due to error, check debug log for more details.</source>
       <translation>エラーのため一部のフィード/フォルダがインポートされませんでした。詳細についてはデバッグログを確認してください。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="851"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="867"/>
       <source>Cannot add folder</source>
       <translation>フォルダを追加できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="852"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="868"/>
       <source>Cannot add folder because another critical operation is ongoing.</source>
       <translation>別の重要な操作が進行中のため、フォルダを追加できません。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="907"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="916"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="923"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="932"/>
       <source>Error during file import</source>
       <translation>ファイルのインポート中にエラーが発生しました</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="931"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="947"/>
       <source>Fetching metadata for %n feeds</source>
       <translation>
         <numerusform>%n 個のフィードのメタデータを取得しています</numerusform>
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="940"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="956"/>
       <source>Fetched %n feeds...</source>
       <translation>
         <numerusform>%n 個のフィードを取得しました…</numerusform>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="950"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="966"/>
       <source>Export feeds</source>
       <translation>フィードをエクスポート</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="951"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="967"/>
       <source>Import feeds</source>
       <translation>フィードをインポート</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="953"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="969"/>
       <source>Import from QuiteRSS</source>
       <translation>QuiteRSSからインポート</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="955"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="971"/>
       <source>Import from RSS Guard 4.x</source>
       <translation>RSS Guard 4.x からインポート</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="67"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="68"/>
       <source>This is the obligatory service account for standard RSS/RDF/ATOM feeds.</source>
       <translation>これは標準的なRSS/RDF/ATOMフィードに必須のサービスアカウントです</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="215"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="216"/>
       <source>Cannot add item</source>
       <translation>アイテムを追加できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="216"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="217"/>
       <source>Cannot add feed because another critical operation is ongoing.</source>
       <translation>別の重要な作業が進行中のため、フィードを追加できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="831"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="847"/>
       <source>Import was completely successful.</source>
       <translation>インポートは完全に成功しました</translation>
     </message>
@@ -12124,7 +12253,7 @@ OPMLファイルからの読み込み：標準のOPML 2.0ファイルをイン�
   <context>
     <name>TextBrowserViewer</name>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtextbrowser/textbrowserviewer.cpp" line="674"/>
+      <location filename="../src/librssguard/gui/webviewers/qtextbrowser/textbrowserviewer.cpp" line="678"/>
       <source>The page cannot be loaded with HTTP/%1 error.</source>
       <translation>HTTP/%1 エラーが発生したため、ページを読み込むことができません</translation>
     </message>
@@ -12771,47 +12900,47 @@ Last login on: %4</source>
       <translation>ソースを表示</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="494"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="502"/>
       <source>Save page to PDF file</source>
       <translation>ページを PDF ファイルに保存</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="497"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="505"/>
       <source>PDF files (*.pdf)</source>
       <translation>PDF ファイル(*.pdf)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="513"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="521"/>
       <source>Save complete page to file</source>
       <translation>ページ全体をファイルに保存</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="516"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="524"/>
       <source>Mime HTML files (*.mhtml)</source>
       <translation>Mime HTMLファイル (*.mhtml)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="569"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="577"/>
       <source>Advanced</source>
       <translation>高度</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="572"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="580"/>
       <source>Extra actions</source>
       <translation>追加アクション</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="575"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="583"/>
       <source>Page actions</source>
       <translation>ページアクション</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="582"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="590"/>
       <source>Web attributes</source>
       <translation>ウェブ属性</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="586"/>
+      <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="594"/>
       <source>Diagnostics</source>
       <translation>診断</translation>
     </message>
