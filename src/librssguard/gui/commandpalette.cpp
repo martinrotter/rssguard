@@ -158,7 +158,8 @@ void CommandPalette::open() {
   auto* toolbar = tabs->feedMessageViewer()->messagesToolBar();
   QWidget* anchor = session.context.feedsTab && toolbar->isVisible() ? static_cast<QWidget*>(toolbar)
                                                                      : tabs->tabBar();
-  const int y = anchor->mapToGlobal(QPoint(0, 0)).y();
+  constexpr int vertical_offset = 12;
+  const int y = anchor->mapToGlobal(QPoint(0, 0)).y() - vertical_offset;
   const QRect bounds(QPoint(m_form.mapToGlobal(QPoint(0, 0)).x(), y), QSize(m_form.width(), anchor->height()));
   QRegion opener_area;
   auto* viewer = tabs->feedMessageViewer();

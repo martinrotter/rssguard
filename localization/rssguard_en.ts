@@ -459,50 +459,50 @@ Number of disabled feeds: %3</source>
 <context>
     <name>CommandPalette</name>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="40"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="41"/>
         <source>Feeds</source>
         <translation type="unfinished">Feeds</translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="42"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="43"/>
         <source>Articles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="44"/>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="481"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="45"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="491"/>
         <source>Accounts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="46"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="47"/>
         <source>View</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="48"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="49"/>
         <source>Tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="50"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="51"/>
         <source>Browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="52"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="53"/>
         <source>Tools</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="54"/>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="491"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="55"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="501"/>
         <source>RSS Guard</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="167"/>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="390"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="177"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="400"/>
         <source>%n selected article(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -510,17 +510,17 @@ Number of disabled feeds: %3</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="172"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="182"/>
         <source>Search commands…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="379"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="389"/>
         <source>%1 (account %2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="385"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="395"/>
         <source>%n selected item(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -528,32 +528,32 @@ Number of disabled feeds: %3</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="401"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="411"/>
         <source>Feed update in progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="404"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="414"/>
         <source>No feed update running</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="408"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="418"/>
         <source>Switch to the Feeds tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="411"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="421"/>
         <source>Unavailable in this context</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="456"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="466"/>
         <source>Recently used</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="467"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="477"/>
         <source>Current selection</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9938,23 +9938,23 @@ stack: %3</source>
 <context>
     <name>SearchListPopup</name>
     <message>
-        <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="90"/>
+        <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="98"/>
         <source>%1, %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="92"/>
+        <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="100"/>
         <source>%1
 %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="249"/>
+        <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="260"/>
         <source>No matching items</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="262"/>
+        <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="273"/>
         <source>Search results</source>
         <translation type="unfinished"></translation>
     </message>
