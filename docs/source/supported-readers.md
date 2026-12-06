@@ -23,3 +23,5 @@ When it comes to online web-based feed readers, these are supported:
 [^4]: Tested services are: Bazqux, FreshRSS, Inoreader, Miniflux, Reedah, TheOldReader.
 
 The **Supported Services** section of this documentation contains setup instructions and a description of each plugin.
+
+RSS Guard also integrates with [Google Calendar](services/google-calendar) to show calendar events and deliver local reminders.
