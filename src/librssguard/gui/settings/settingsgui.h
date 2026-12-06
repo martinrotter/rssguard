@@ -29,6 +29,8 @@ class SettingsGui : public SettingsPanel {
   private:
     void changeFont(QLabel& lbl);
     void updateCustomColoredIconOptions();
+    void updateTrayIconControls();
+    void updateDimmingControls(bool enabled);
 
   private:
     Ui::SettingsGui* m_ui;

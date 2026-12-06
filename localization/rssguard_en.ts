@@ -50,37 +50,37 @@
 <context>
     <name>Application</name>
     <message>
-        <location filename="../src/librssguard/miscellaneous/application.cpp" line="607"/>
+        <location filename="../src/librssguard/miscellaneous/application.cpp" line="617"/>
         <source>Output directory is not writable.</source>
         <translation>Output directory is not writable</translation>
     </message>
     <message>
-        <location filename="../src/librssguard/miscellaneous/application.cpp" line="112"/>
+        <location filename="../src/librssguard/miscellaneous/application.cpp" line="118"/>
         <source>Initializing application...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/miscellaneous/application.cpp" line="137"/>
+        <location filename="../src/librssguard/miscellaneous/application.cpp" line="143"/>
         <source>Initializing application services...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/miscellaneous/application.cpp" line="170"/>
+        <location filename="../src/librssguard/miscellaneous/application.cpp" line="176"/>
         <source>Loading appearance...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/miscellaneous/application.cpp" line="176"/>
+        <location filename="../src/librssguard/miscellaneous/application.cpp" line="182"/>
         <source>Preparing the application...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/miscellaneous/application.cpp" line="615"/>
+        <location filename="../src/librssguard/miscellaneous/application.cpp" line="625"/>
         <source>Settings file not copied to output directory successfully.</source>
         <translation>Settings file not copied to output directory successfully.</translation>
     </message>
     <message>
-        <location filename="../src/librssguard/miscellaneous/application.cpp" line="634"/>
+        <location filename="../src/librssguard/miscellaneous/application.cpp" line="644"/>
         <source>Settings restoration was not initiated. Make sure that output directory is writable.</source>
         <translation>Settings restoration was not initiated. Make sure that output directory is writable.</translation>
     </message>
@@ -401,57 +401,57 @@ Number of disabled feeds: %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="72"/>
+        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="76"/>
         <source>Select new color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="90"/>
+        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="92"/>
         <source>Enter URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="91"/>
+        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="93"/>
         <source>Enter direct URL pointing to the image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="114"/>
+        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="116"/>
         <source>Icon not fetched</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="115"/>
+        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="117"/>
         <source>Icon was not fetched due to network error.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="130"/>
+        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="132"/>
         <source>Select icon file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="133"/>
+        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="135"/>
         <source>Images (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="145"/>
+        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="147"/>
         <source>Select new &amp;color...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="154"/>
+        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="156"/>
         <source>Load icon from &amp;file...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="159"/>
+        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="161"/>
         <source>Download icon from &amp;URL...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="164"/>
+        <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="166"/>
         <source>Use default icon from icon theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -459,50 +459,50 @@ Number of disabled feeds: %3</source>
 <context>
     <name>CommandPalette</name>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="41"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="43"/>
         <source>Feeds</source>
         <translation type="unfinished">Feeds</translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="43"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="45"/>
         <source>Articles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="45"/>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="491"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="47"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="498"/>
         <source>Accounts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="47"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="49"/>
         <source>View</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="49"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="51"/>
         <source>Tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="51"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="53"/>
         <source>Browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="53"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="55"/>
         <source>Tools</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="55"/>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="501"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="57"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="508"/>
         <source>RSS Guard</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="177"/>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="400"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="183"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="407"/>
         <source>%n selected article(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -510,17 +510,17 @@ Number of disabled feeds: %3</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="182"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="189"/>
         <source>Search commands…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="389"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="396"/>
         <source>%1 (account %2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="395"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="402"/>
         <source>%n selected item(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -528,32 +528,32 @@ Number of disabled feeds: %3</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="411"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="418"/>
         <source>Feed update in progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="414"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="421"/>
         <source>No feed update running</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="418"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="425"/>
         <source>Switch to the Feeds tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="421"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="428"/>
         <source>Unavailable in this context</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="466"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="473"/>
         <source>Recently used</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/commandpalette.cpp" line="477"/>
+        <location filename="../src/librssguard/gui/commandpalette.cpp" line="484"/>
         <source>Current selection</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4700,34 +4700,34 @@ Maybe the filter title is not unique. If that&apos;s the case, then change it.</
 <context>
     <name>FormSettings</name>
     <message>
-        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="313"/>
+        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="321"/>
         <source>Critical settings were changed</source>
         <translation>Critical settings were changed</translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="317"/>
-        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="344"/>
+        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="325"/>
+        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="352"/>
         <source>Changed categories of settings:
 %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="341"/>
+        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="349"/>
         <source>Some settings are changed and will be lost</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="342"/>
+        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="350"/>
         <source>Some settings were changed and by cancelling this dialog, you would lose these changes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="343"/>
+        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="351"/>
         <source>Do you really want to close this dialog without saving any settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="314"/>
+        <location filename="../src/librssguard/gui/dialogs/formsettings.cpp" line="322"/>
         <source>Some critical settings were changed and will be applied after the application gets restarted. 
 
 You have to restart manually.</source>
@@ -9131,17 +9131,17 @@ List of supported readers:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/dialogs/filedialog.cpp" line="19"/>
+        <location filename="../src/librssguard/gui/dialogs/filedialog.cpp" line="36"/>
         <source>Select existing folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/dialogs/filedialog.cpp" line="45"/>
+        <location filename="../src/librssguard/gui/dialogs/filedialog.cpp" line="63"/>
         <source>Save file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/dialogs/filedialog.cpp" line="69"/>
+        <location filename="../src/librssguard/gui/dialogs/filedialog.cpp" line="88"/>
         <source>Select existing file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10897,73 +10897,73 @@ This can tremendously speed up the application if you have hundreds of thousands
 <context>
     <name>SettingsGui</name>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="43"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="44"/>
         <source>Name</source>
         <translation type="unfinished">Name</translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="43"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="44"/>
         <source>Author</source>
         <translation type="unfinished">Author</translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="43"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="44"/>
         <source>Forced skin colors</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="52"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="50"/>
         <source>Note that skin colors for dialogs/controls only take effect with some styles, for example with the Fusion style.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="165"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="173"/>
         <source>Select new font</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="296"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="220"/>
+        <source>Your OS does not support tray icons at the moment.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="314"/>
         <source>system style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="298"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="316"/>
         <source>default style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="388"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="406"/>
         <source>Clear color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="229"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="236"/>
         <source>system icon theme</source>
         <extracomment>Label for disabling icon theme.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="231"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="238"/>
         <source>no icon theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="212"/>
-        <source>(Your OS does not support tray icons at the moment.)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="43"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="44"/>
         <source>Forced style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="56"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="54"/>
         <source>You can override some colors defined by your skin here. Some colors are used dynamically throughout the application.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="329"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="347"/>
         <source>%1
 
 Version: %2
@@ -10971,7 +10971,7 @@ Description: %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="385"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="403"/>
         <source>Fetch color from activated skin</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11026,22 +11026,32 @@ Description: %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="379"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="203"/>
+        <source>Window &amp;&amp; desktop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="219"/>
+        <source>Enable tray icon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="338"/>
         <source>Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="215"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="213"/>
         <source>Tray icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="240"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="245"/>
         <source>Use monochrome icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="316"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="351"/>
         <source>Hide main window when it is minimized</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11066,114 +11076,154 @@ Description: %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="203"/>
-        <source>Tray area &amp;&amp; taskbar &amp;&amp; window</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="227"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="232"/>
         <source>Use standard icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="234"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="239"/>
         <source>Monochrome icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="250"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="255"/>
         <source>Use colored icon when there are unread articles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="260"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="265"/>
         <source>Custom-colored icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="266"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="271"/>
         <source>Use custom-colored icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="273"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="278"/>
         <source>Background color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="286"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="291"/>
         <source>Text color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="299"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="304"/>
         <source>Use custom-colored icon also as application icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="309"/>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="332"/>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="385"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="314"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="358"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="466"/>
         <source>Display count of unread articles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="326"/>
-        <source>Taskbar</source>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="365"/>
+        <source>Background dimming</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="339"/>
-        <source>Disable this option if you use StartAllBack. Taskbar thumbnail buttons can cause RSS Guard to crash when StartAllBack is installed. Save the settings and restart RSS Guard.</source>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="381"/>
+        <source>Dim color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="342"/>
-        <source>Display thumbnail buttons</source>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="394"/>
+        <source>Dim opacity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="349"/>
-        <source>Highlight taskbar when feed fetching fails</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="359"/>
-        <source>Start application minimized (or hidden if configured)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="396"/>
-        <source>Tabs</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="408"/>
-        <source>Close tabs with</source>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="404"/>
+        <source>%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="414"/>
+        <source>Fade duration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="424"/>
+        <source>Time to fade the backdrop in and out.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="427"/>
+        <source>Instant</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="430"/>
+        <source> ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="460"/>
+        <source>Taskbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="473"/>
+        <source>Disable this option if you use StartAllBack. Taskbar thumbnail buttons can cause RSS Guard to crash when StartAllBack is installed. Save the settings and restart RSS Guard.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="476"/>
+        <source>Display thumbnail buttons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="483"/>
+        <source>Highlight taskbar when feed fetching fails</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="344"/>
+        <source>Start application minimized (or hidden if configured)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="374"/>
+        <source>Dim behind dialogs and the command palette</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="508"/>
+        <source>Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="520"/>
+        <source>Close tabs with</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="526"/>
         <source>Middle mouse button single-click</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="421"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="533"/>
         <source>Left mouse button double-click</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="431"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="543"/>
         <source>Open new tabs with left mouse button double-click on tab bar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="438"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="550"/>
         <source>Hide tab bar if just one tab is visible</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/librssguard/gui/settings/settingsgui.h" line="38"/>
+        <location filename="../src/librssguard/gui/settings/settingsgui.h" line="40"/>
         <source>User interface</source>
         <translation type="unfinished"></translation>
     </message>

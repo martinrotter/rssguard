@@ -34,7 +34,7 @@ function(add_rssguard_test TEST_TARGET)
            TEST_TARGET STREQUAL "test_articlepreview" OR TEST_TARGET STREQUAL "test_externaltool" OR
            TEST_TARGET STREQUAL "test_externaltoolsettings" OR TEST_TARGET STREQUAL "test_filtermatchmode" OR
            TEST_TARGET STREQUAL "test_articlesorting" OR TEST_TARGET STREQUAL "test_commandsearch" OR
-           TEST_TARGET STREQUAL "test_searchlistpopup")
+           TEST_TARGET STREQUAL "test_searchlistpopup" OR TEST_TARGET STREQUAL "test_windowdimming")
       set(TEST_EXTRA_PATH "${CMAKE_SOURCE_DIR}/resources/scripts/libmpv$<SEMICOLON>")
     endif()
 
@@ -203,6 +203,10 @@ if(ENABLE_TESTING)
     ${CMAKE_SOURCE_DIR}/src/librssguard/gui/commandsearch.cpp
   )
   add_rssguard_test(test_searchlistpopup gui/test_searchlistpopup.cpp)
+  add_rssguard_test(test_windowdimming
+    gui/test_windowdimming.cpp
+    ${CMAKE_SOURCE_DIR}/src/librssguard/gui/windowdimming.cpp
+  )
 
   add_rssguard_test(test_sqlitevacuum database/test_sqlitevacuum.cpp)
   set_tests_properties(test_sqlitevacuum PROPERTIES TIMEOUT 60)

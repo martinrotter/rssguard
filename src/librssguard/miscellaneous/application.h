@@ -50,6 +50,7 @@ class GuiNotificationCoordinator;
 class CommandLineController;
 class MemoryDiagnostics;
 class ShortcutPriority;
+class WindowDimming;
 
 struct GuiMessage {
   public:
@@ -136,6 +137,7 @@ class RSSGUARD_DLLSPEC Application : public SingleApplication {
     ApplicationPaths* applicationPaths() const;
     GuiNotificationCoordinator* guiNotifications() const;
     Settings* settings() const;
+    WindowDimming* windowDimming() const;
     Mutex* feedUpdateLock();
     FormMain* mainForm();
     QWidget* mainFormWidget();
@@ -233,6 +235,7 @@ class RSSGUARD_DLLSPEC Application : public SingleApplication {
     QScopedPointer<CommandLineController> m_commandLine;
     QScopedPointer<MemoryDiagnostics> m_memoryDiagnostics;
     QSharedPointer<ShortcutPriority> m_shortcutPriority;
+    QScopedPointer<WindowDimming> m_windowDimming;
 
     // This read-write lock is used by application on its close.
     // Application locks this lock for WRITING.

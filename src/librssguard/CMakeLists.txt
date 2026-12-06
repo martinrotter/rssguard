@@ -244,6 +244,8 @@ set(SOURCES
   miscellaneous/guinotificationcoordinator.h
   gui/webviewers/webviewer.cpp
   gui/webviewers/webviewer.h
+  gui/windowdimming.cpp
+  gui/windowdimming.h
   miscellaneous/application.cpp
   miscellaneous/application.h
   miscellaneous/windowstaskbar.cpp

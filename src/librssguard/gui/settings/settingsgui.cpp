@@ -10,6 +10,7 @@
 #include "gui/tabwidget.h"
 #include "gui/toolbars/statusbar.h"
 #include "gui/tray/trayicon.h"
+#include "gui/windowdimming.h"
 #include "miscellaneous/application.h"
 #include "miscellaneous/feedreader.h"
 #include "miscellaneous/iconfactory.h"
@@ -42,11 +43,8 @@ void SettingsGui::loadUi() {
   m_ui->m_treeSkins->setHeaderHidden(false);
   m_ui->m_treeSkins->setHeaderLabels({tr("Name"), tr("Author"), tr("Forced style"), tr("Forced skin colors")});
 
-  m_ui->m_grpTaskbar->setVisible(
-#if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)) || defined(Q_OS_WIN)
-    true);
-#else
-    false);
+#if (!defined(Q_OS_UNIX) || defined(Q_OS_MACOS)) && !defined(Q_OS_WIN)
+  m_ui->m_desktopSections->removeItem(m_ui->m_desktopSections->indexOf(m_ui->m_pageTaskbar));
 #endif
 
   m_ui->m_helpSkinColors->setHelpText(tr("Note that skin colors for dialogs/controls only take effect with some "
@@ -73,6 +71,7 @@ void SettingsGui::loadUi() {
 
   m_ui->m_btnCustomColoredIconBackground->setColorOnlyMode(true);
   m_ui->m_btnCustomColoredIconText->setColorOnlyMode(true);
+  m_ui->m_btnDimmingColor->setAlphaChannelEnabled(false);
 
   auto* tray_icon_style_group = new QButtonGroup(this);
 
@@ -91,7 +90,8 @@ void SettingsGui::loadUi() {
           &SettingsGui::dirtifySettings);
   connect(m_ui->m_treeSkins, &QTreeWidget::currentItemChanged, this, &SettingsGui::dirtifySettings);
   connect(m_ui->m_treeSkins, &QTreeWidget::currentItemChanged, this, &SettingsGui::updateSkinOptions);
-  connect(m_ui->m_grpTray, &QGroupBox::toggled, this, &SettingsGui::dirtifySettings);
+  connect(m_ui->m_checkEnableTrayIcon, &QCheckBox::toggled, this, &SettingsGui::dirtifySettings);
+  connect(m_ui->m_checkEnableTrayIcon, &QCheckBox::toggled, this, &SettingsGui::updateTrayIconControls);
   connect(m_ui->m_checkHidden, &QCheckBox::toggled, this, &SettingsGui::dirtifySettings);
   connect(m_ui->m_checkForceAlternativePalette, &QCheckBox::toggled, this, &SettingsGui::dirtifySettings);
   connect(m_ui->m_checkForceAlternativePalette, &QCheckBox::toggled, this, &SettingsGui::requireRestart);
@@ -136,6 +136,14 @@ void SettingsGui::loadUi() {
   connect(m_ui->m_displayTaskbarThumbnailButtons, &QCheckBox::toggled, this, &SettingsGui::dirtifySettings);
   connect(m_ui->m_displayTaskbarErrorProgress, &QCheckBox::toggled, this, &SettingsGui::dirtifySettings);
   connect(m_ui->m_displayUnreadMessageCountOnWindow, &QCheckBox::toggled, this, &SettingsGui::dirtifySettings);
+  connect(m_ui->m_checkDimBlockedWindows, &QCheckBox::toggled, this, &SettingsGui::dirtifySettings);
+  connect(m_ui->m_checkDimBlockedWindows, &QCheckBox::toggled, this, &SettingsGui::updateDimmingControls);
+  connect(m_ui->m_btnDimmingColor, &ColorIconToolButton::colorChanged, this, &SettingsGui::dirtifySettings);
+  connect(m_ui->m_spinDimmingOpacity, QOverload<int>::of(&QSpinBox::valueChanged), this, &SettingsGui::dirtifySettings);
+  connect(m_ui->m_spinDimmingFadeDuration,
+          QOverload<int>::of(&QSpinBox::valueChanged),
+          this,
+          &SettingsGui::dirtifySettings);
   connect(m_ui->m_gbAppFont, &QGroupBox::toggled, this, &SettingsGui::dirtifySettings);
   connect(m_ui->m_gbAppFont, &QGroupBox::toggled, this, &SettingsGui::requireRestart);
   connect(m_ui->m_btnChangeFont, &QPushButton::clicked, this, [&]() {
@@ -205,13 +213,12 @@ void SettingsGui::loadSettings() {
   m_ui->m_checkFontAntialiasing->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::FontAntialiasing)).toBool());
 
   // Load settings of tray icon.
-  m_ui->m_grpTray->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::UseTrayIcon)).toBool());
-
-  if (!qApp->trayIcon()->isAvailable()) {
-    m_ui->m_grpTray->setTitle(m_ui->m_grpTray->title() + QL1C(' ') +
-                              tr("(Your OS does not support tray icons at the moment.)"));
-    m_ui->m_grpTray->setEnabled(false);
-  }
+  const bool tray_available = qApp->trayIcon()->isAvailable();
+  m_ui->m_checkEnableTrayIcon->setEnabled(tray_available);
+  m_ui->m_checkEnableTrayIcon->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::UseTrayIcon)).toBool());
+  m_ui->m_desktopSections->setItemToolTip(m_ui->m_desktopSections->indexOf(m_ui->m_pageTrayIcon),
+                                         tray_available ? QString() : tr("Your OS does not support tray icons at the moment."));
+  updateTrayIconControls();
 
   m_ui->m_checkHidden->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::MainWindowStartsHidden)).toBool());
   m_ui->m_checkHideWhenMinimized
@@ -278,6 +285,17 @@ void SettingsGui::loadSettings() {
 
   m_ui->m_displayUnreadMessageCountOnWindow
     ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersOnWindow)).toBool());
+  const bool dim_enabled = settings()->value(GROUP(GUI), SETTING(GUI::DimBlockedWindows)).toBool();
+  m_ui->m_checkDimBlockedWindows->setChecked(dim_enabled);
+  QColor dim_color(settings()->value(GROUP(GUI), SETTING(GUI::DimmingColor)).toString());
+  if (!dim_color.isValid()) {
+    dim_color = QColor(GUI::DimmingColorDef);
+  }
+  dim_color.setAlpha(255);
+  m_ui->m_btnDimmingColor->setColor(dim_color, false);
+  m_ui->m_spinDimmingOpacity->setValue(settings()->value(GROUP(GUI), SETTING(GUI::DimmingOpacity)).toInt());
+  m_ui->m_spinDimmingFadeDuration->setValue(settings()->value(GROUP(GUI), SETTING(GUI::DimmingFadeDuration)).toInt());
+  updateDimmingControls(dim_enabled);
 
   // Mark active icon theme.
   if (current_icon_theme == QL1S(APP_NO_THEME)) {
@@ -446,6 +464,21 @@ void SettingsGui::clearCustomSkinColor() {
   clr_btn->setColor(QColor());
 }
 
+void SettingsGui::updateTrayIconControls() {
+  const bool enabled = m_ui->m_checkEnableTrayIcon->isEnabled() && m_ui->m_checkEnableTrayIcon->isChecked();
+  m_ui->m_trayIconOptions->setEnabled(enabled);
+  m_ui->m_checkHideWhenMinimized->setEnabled(enabled);
+}
+
+void SettingsGui::updateDimmingControls(bool enabled) {
+  m_ui->m_lblDimmingColor->setEnabled(enabled);
+  m_ui->m_btnDimmingColor->setEnabled(enabled);
+  m_ui->m_lblDimmingOpacity->setEnabled(enabled);
+  m_ui->m_spinDimmingOpacity->setEnabled(enabled);
+  m_ui->m_lblDimmingFadeDuration->setEnabled(enabled);
+  m_ui->m_spinDimmingFadeDuration->setEnabled(enabled);
+}
+
 void SettingsGui::saveSettings() {
   onBeginSaveSettings();
 
@@ -468,9 +501,10 @@ void SettingsGui::saveSettings() {
 
   // Save tray icon.
   if (qApp->trayIcon()->isAvailable()) {
-    settings()->setValue(GROUP(GUI), GUI::UseTrayIcon, m_ui->m_grpTray->isChecked());
+    const bool use_tray = m_ui->m_checkEnableTrayIcon->isChecked();
+    settings()->setValue(GROUP(GUI), GUI::UseTrayIcon, use_tray);
 
-    if (m_ui->m_grpTray->isChecked()) {
+    if (use_tray) {
       qApp->showTrayIcon();
     }
     else {
@@ -516,6 +550,15 @@ void SettingsGui::saveSettings() {
 #endif
 
   settings()->setValue(GROUP(GUI), GUI::UnreadNumbersOnWindow, m_ui->m_displayUnreadMessageCountOnWindow->isChecked());
+  const WindowDimming::Options dimming{m_ui->m_checkDimBlockedWindows->isChecked(),
+                                      m_ui->m_btnDimmingColor->color(),
+                                      m_ui->m_spinDimmingOpacity->value(),
+                                      m_ui->m_spinDimmingFadeDuration->value()};
+  settings()->setValue(GROUP(GUI), GUI::DimBlockedWindows, dimming.enabled);
+  settings()->setValue(GROUP(GUI), GUI::DimmingColor, dimming.color.name());
+  settings()->setValue(GROUP(GUI), GUI::DimmingOpacity, dimming.opacity);
+  settings()->setValue(GROUP(GUI), GUI::DimmingFadeDuration, dimming.fadeDuration);
+  qApp->windowDimming()->setOptions(dimming);
 
   // Make sure that number of unread messages is shown in tray icon as requested.
   qApp->feedReader()->feedsModel()->notifyWithCounts();

@@ -10,7 +10,6 @@
 
 class Settings;
 class SettingsPanel;
-class QTabWidget;
 
 class FormSettings : public QDialog {
     Q_OBJECT
@@ -34,22 +33,22 @@ class FormSettings : public QDialog {
     void cancelSettings();
 
   private:
-    struct SettingsSearchTab {
-        QPointer<QTabWidget> m_tabWidget;
-        int m_tabIndex = -1;
+    struct SettingsSearchPage {
+        QPointer<QWidget> m_container;
+        QPointer<QWidget> m_page;
     };
 
     struct SettingsSearchEntry {
         QString m_text;
         QPointer<SettingsPanel> m_panel;
         QPointer<QWidget> m_widget;
-        QList<SettingsSearchTab> m_tabPath;
+        QList<SettingsSearchPage> m_pagePath;
     };
 
     void addSettingsPanel(SettingsPanel* panel);
     void ensureSearchIndexBuilt();
     void indexSettingsPanel(SettingsPanel* panel);
-    void indexWidget(QWidget* widget, SettingsPanel* panel, QList<SettingsSearchTab> tab_path);
+    void indexWidget(QWidget* widget, SettingsPanel* panel, const QList<SettingsSearchPage>& page_path);
     void applyFirstSearchResult();
     void updateSearchHighlights();
     void clearSearch();

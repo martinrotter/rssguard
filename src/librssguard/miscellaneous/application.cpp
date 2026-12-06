@@ -15,6 +15,7 @@
 #include "gui/toolbars/messagestoolbar.h"
 #include "gui/toolbars/statusbar.h"
 #include "gui/webviewers/qtextbrowser/textbrowserviewer.h"
+#include "gui/windowdimming.h"
 #include "miscellaneous/applicationlifecycle.h"
 #include "miscellaneous/applicationlogmanager.h"
 #include "miscellaneous/applicationpaths.h"
@@ -104,6 +105,11 @@ Application::Application(const QString& id, int& argc, char** argv, const QStrin
 #endif
   m_settings = Settings::setupSettings(m_paths.data(), this);
   m_paths->setSettings(m_settings);
+  m_windowDimming.reset(new WindowDimming(*this,
+                                          {m_settings->value(GROUP(GUI), SETTING(GUI::DimBlockedWindows)).toBool(),
+                                           QColor(m_settings->value(GROUP(GUI), SETTING(GUI::DimmingColor)).toString()),
+                                           m_settings->value(GROUP(GUI), SETTING(GUI::DimmingOpacity)).toInt(),
+                                           m_settings->value(GROUP(GUI), SETTING(GUI::DimmingFadeDuration)).toInt()}));
   updateCliDebugStatus();
 
   TextFactory::initializeSecretEncryptionKey(m_settings->pathName());
@@ -527,6 +533,10 @@ GuiNotificationCoordinator* Application::guiNotifications() const {
 
 Settings* Application::settings() const {
   return m_settings;
+}
+
+WindowDimming* Application::windowDimming() const {
+  return m_windowDimming.data();
 }
 
 Mutex* Application::feedUpdateLock() {

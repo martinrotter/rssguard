@@ -15,6 +15,7 @@
 #include "gui/tabwidget.h"
 #include "gui/toolbars/feedstoolbar.h"
 #include "gui/toolbars/messagestoolbar.h"
+#include "gui/windowdimming.h"
 #include "miscellaneous/application.h"
 #include "miscellaneous/feedreader.h"
 #include "miscellaneous/mutex.h"
@@ -22,6 +23,7 @@
 #include "services/abstract/serviceroot.h"
 
 #include <algorithm>
+#include <optional>
 #include <utility>
 
 #include <QAction>
@@ -102,6 +104,7 @@ struct CommandPalette::Session {
     bool refreshPending = false;
     bool contextualDataChanged = false;
     std::unique_ptr<QObject> observer;
+    std::optional<WindowDimming::Request> dimming;
 };
 
 CommandPalette::CommandPalette(FormMain& form, QAction& opener)
@@ -112,8 +115,11 @@ CommandPalette::CommandPalette(FormMain& form, QAction& opener)
   connect(m_popup, &SearchListPopup::activationRequested, this, &CommandPalette::activate);
   connect(m_popup, &SearchListPopup::dismissed, this, [this](SearchListPopup::Dismissal reason) {
     auto closed = std::move(m_session);
-    if (closed && reason == SearchListPopup::Dismissal::Cancelled) {
-      restoreFocus(closed->previousFocus);
+    if (closed) {
+      closed->dimming.reset();
+      if (reason == SearchListPopup::Dismissal::Cancelled) {
+        restoreFocus(closed->previousFocus);
+      }
     }
   });
 }
@@ -179,6 +185,7 @@ void CommandPalette::open() {
   if (!session.context.feedsTab) {
     context.append(tabs->tabText(tabs->currentIndex()));
   }
+  session.dimming.emplace(qApp->windowDimming(), &m_form);
   m_popup->openAt(bounds, tr("Search commands…"), context.join(QSL("  ·  ")), opener_area);
 }
 
@@ -524,6 +531,7 @@ void CommandPalette::activate(int id) {
   auto active = std::move(m_session);
   QPointer<CommandPalette> guard(this);
   m_popup->closeForActivation();
+  active->dimming.reset();
   restoreFocus(active->previousFocus);
   if (!guard || active->contextualDataChanged || !active->context.matches(captureContext()) || !isAvailable(entry)) {
     return;

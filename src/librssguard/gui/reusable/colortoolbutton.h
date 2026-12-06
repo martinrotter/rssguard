@@ -18,6 +18,7 @@ class RSSGUARD_DLLSPEC ColorIconToolButton : public QToolButton {
 
     bool colorOnlyMode() const;
     void setColorOnlyMode(bool color_only_mode);
+    void setAlphaChannelEnabled(bool enabled);
 
     QColor color() const;
     void setColor(const QColor& color, bool inform_about_changes = true);
@@ -60,6 +61,7 @@ class RSSGUARD_DLLSPEC ColorIconToolButton : public QToolButton {
     QColor m_color;
     QColor m_alternateColor;
     bool m_colorOnlyMode;
+    bool m_alphaChannelEnabled = true;
     std::optional<QIcon> m_defaultIcon;
     QList<QIcon> m_additionalIcons;
     QMenu* m_menu;

@@ -66,12 +66,14 @@ void ColorIconToolButton::setRandomColor() {
   setColor(TextFactory::generateRandomColor());
 }
 
+void ColorIconToolButton::setAlphaChannelEnabled(bool enabled) {
+  m_alphaChannelEnabled = enabled;
+}
+
 void ColorIconToolButton::askForColor() {
-  auto new_color = QColorDialog::getColor(m_color,
-                                          parentWidget(),
-                                          tr("Select new color"),
-                                          QColorDialog::ColorDialogOption::DontUseNativeDialog |
-                                            QColorDialog::ColorDialogOption::ShowAlphaChannel);
+  QColorDialog::ColorDialogOptions options = QColorDialog::DontUseNativeDialog;
+  options.setFlag(QColorDialog::ShowAlphaChannel, m_alphaChannelEnabled);
+  auto new_color = QColorDialog::getColor(m_color, parentWidget(), tr("Select new color"), options);
 
   if (new_color.isValid()) {
     setColor(new_color);
