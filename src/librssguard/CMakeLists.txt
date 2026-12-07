@@ -73,6 +73,12 @@ set(SOURCES
   filtering/messagefilter.h
   filtering/messagesforfiltersmodel.cpp
   filtering/messagesforfiltersmodel.h
+  gui/actionmetadata.cpp
+  gui/actionmetadata.h
+  gui/commandpalette.cpp
+  gui/commandpalette.h
+  gui/commandsearch.cpp
+  gui/commandsearch.h
   gui/dialogs/filedialog.cpp
   gui/dialogs/filedialog.h
   gui/dialogs/formabout.cpp
@@ -164,6 +170,8 @@ set(SOURCES
   gui/reusable/scrollablemenu.h
   gui/reusable/searchlineedit.cpp
   gui/reusable/searchlineedit.h
+  gui/reusable/searchlistpopup.cpp
+  gui/reusable/searchlistpopup.h
   gui/reusable/searchtextwidget.cpp
   gui/reusable/searchtextwidget.h
   gui/reusable/squeezelabel.cpp
@@ -236,6 +244,8 @@ set(SOURCES
   miscellaneous/guinotificationcoordinator.h
   gui/webviewers/webviewer.cpp
   gui/webviewers/webviewer.h
+  gui/windowdimming.cpp
+  gui/windowdimming.h
   miscellaneous/application.cpp
   miscellaneous/application.h
   miscellaneous/windowstaskbar.cpp

@@ -36,6 +36,7 @@
 #include <QScrollBar>
 #include <QSet>
 #include <QTabWidget>
+#include <QToolBox>
 #include <QTimer>
 #include <QVariant>
 
@@ -256,6 +257,7 @@ void FormSettings::searchSettings(const QString& phrase) {
 
   const QStringList terms = normalized_phrase.split(QL1C(' '), SPLIT_BEHAVIOR::SkipEmptyParts);
   QSet<SettingsPanel*> matched_panels;
+  int first_exact_match = -1;
 
   m_searchResults.clear();
 
@@ -271,9 +273,15 @@ void FormSettings::searchSettings(const QString& phrase) {
     });
 
     if (matches) {
+      if (first_exact_match < 0 && entry.m_text == normalized_phrase) {
+        first_exact_match = m_searchResults.size();
+      }
       m_searchResults.append(i);
       matched_panels.insert(entry.m_panel.data());
     }
+  }
+  if (first_exact_match > 0) {
+    m_searchResults.move(first_exact_match, 0);
   }
 
   for (int i = 0; i < m_panels.size(); ++i) {
@@ -414,31 +422,37 @@ void FormSettings::indexSettingsPanel(SettingsPanel* panel) {
   indexWidget(panel, panel, {});
 }
 
-void FormSettings::indexWidget(QWidget* widget, SettingsPanel* panel, QList<SettingsSearchTab> tab_path) {
+void FormSettings::indexWidget(QWidget* widget, SettingsPanel* panel, const QList<SettingsSearchPage>& page_path) {
   if (widget == nullptr || panel == nullptr) {
     return;
   }
 
-  if (auto* tab_widget = qobject_cast<QTabWidget*>(widget); tab_widget != nullptr) {
-    if (!tab_widget->property("settingsSearchConnected").toBool()) {
-      tab_widget->setProperty("settingsSearchConnected", true);
-      connect(tab_widget, &QTabWidget::currentChanged, this, [this]() {
-        updateSearchHighlights();
-      });
-    }
-
-    for (int i = 0; i < tab_widget->count(); ++i) {
-      SettingsSearchEntry tab_entry;
-      tab_entry.m_text = normalizedSearchText(tab_widget->tabText(i) + QL1C(' ') + tab_widget->tabToolTip(i));
-      tab_entry.m_panel = panel;
-      tab_entry.m_widget = tab_widget->widget(i);
-      tab_entry.m_tabPath = tab_path;
-      tab_entry.m_tabPath.append({tab_widget, i});
-
-      if (!tab_entry.m_text.isEmpty()) {
-        m_searchIndex.append(tab_entry);
+  const auto index_pages = [this, panel, &page_path](auto* container, auto label) {
+    for (int i = 0; i < container->count(); ++i) {
+      auto* page = container->widget(i);
+      auto path = page_path;
+      path.append({container, page});
+      const auto text = normalizedSearchText(label(i));
+      if (!text.isEmpty()) {
+        m_searchIndex.append({text, panel, page, path});
       }
+      indexWidget(page, panel, path);
     }
+  };
+
+  if (auto* tabs = qobject_cast<QTabWidget*>(widget); tabs != nullptr) {
+    connect(tabs, &QTabWidget::currentChanged, this, &FormSettings::updateSearchHighlights);
+    index_pages(tabs, [tabs](int index) {
+      return tabs->tabText(index) + QL1C(' ') + tabs->tabToolTip(index);
+    });
+    return;
+  }
+  if (auto* toolbox = qobject_cast<QToolBox*>(widget); toolbox != nullptr) {
+    connect(toolbox, &QToolBox::currentChanged, this, &FormSettings::updateSearchHighlights);
+    index_pages(toolbox, [toolbox](int index) {
+      return toolbox->itemText(index) + QL1C(' ') + toolbox->itemToolTip(index);
+    });
+    return;
   }
 
   const QString widget_text = normalizedSearchText(searchableWidgetText(widget));
@@ -448,7 +462,7 @@ void FormSettings::indexWidget(QWidget* widget, SettingsPanel* panel, QList<Sett
     entry.m_text = widget_text;
     entry.m_panel = panel;
     entry.m_widget = widget;
-    entry.m_tabPath = tab_path;
+    entry.m_pagePath = page_path;
     m_searchIndex.append(entry);
   }
 
@@ -466,7 +480,7 @@ void FormSettings::indexWidget(QWidget* widget, SettingsPanel* panel, QList<Sett
       entry.m_text = combo_items;
       entry.m_panel = panel;
       entry.m_widget = combo;
-      entry.m_tabPath = tab_path;
+      entry.m_pagePath = page_path;
       m_searchIndex.append(entry);
     }
   }
@@ -474,17 +488,7 @@ void FormSettings::indexWidget(QWidget* widget, SettingsPanel* panel, QList<Sett
   const auto children = widget->findChildren<QWidget*>(QString(), Qt::FindChildOption::FindDirectChildrenOnly);
 
   for (QWidget* child : children) {
-    QList<SettingsSearchTab> child_tab_path = tab_path;
-
-    if (auto* tab_widget = qobject_cast<QTabWidget*>(widget); tab_widget != nullptr) {
-      const int tab_index = tab_widget->indexOf(child);
-
-      if (tab_index >= 0) {
-        child_tab_path.append({tab_widget, tab_index});
-      }
-    }
-
-    indexWidget(child, panel, child_tab_path);
+    indexWidget(child, panel, page_path);
   }
 }
 
@@ -511,21 +515,28 @@ void FormSettings::applyFirstSearchResult() {
 
   m_ui.m_stackedSettings->setCurrentIndex(panel_index);
 
-  for (const SettingsSearchTab& tab : entry.m_tabPath) {
-    if (!tab.m_tabWidget.isNull() && tab.m_tabIndex >= 0 && tab.m_tabIndex < tab.m_tabWidget->count()) {
-      tab.m_tabWidget->setCurrentIndex(tab.m_tabIndex);
+  for (const auto& step : entry.m_pagePath) {
+    if (step.m_page.isNull()) {
+      continue;
+    }
+    if (auto* tabs = qobject_cast<QTabWidget*>(step.m_container.data()); tabs != nullptr) {
+      tabs->setCurrentWidget(step.m_page.data());
+    }
+    else if (auto* toolbox = qobject_cast<QToolBox*>(step.m_container.data()); toolbox != nullptr) {
+      toolbox->setCurrentWidget(step.m_page.data());
     }
   }
 
-  auto* scroll_area = qobject_cast<QScrollArea*>(m_ui.m_stackedSettings->currentWidget());
-
-  if (scroll_area != nullptr) {
-    QTimer::singleShot(0, this, [scroll_area, widget = entry.m_widget]() {
-      if (!widget.isNull()) {
+  QTimer::singleShot(0, this, [widget = entry.m_widget]() {
+    if (widget.isNull()) {
+      return;
+    }
+    for (auto* parent = widget->parentWidget(); parent != nullptr; parent = parent->parentWidget()) {
+      if (auto* scroll_area = qobject_cast<QScrollArea*>(parent); scroll_area != nullptr) {
         scroll_area->ensureWidgetVisible(widget.data(), 20, 20);
       }
-    });
-  }
+    }
+  });
 }
 
 void FormSettings::updateSearchHighlights() {
@@ -552,21 +563,10 @@ void FormSettings::updateSearchHighlights() {
   for (int result : std::as_const(m_searchResults)) {
     const SettingsSearchEntry& entry = m_searchIndex.at(result);
 
-    if (!entry.m_panel.isNull() && entry.m_panel.data() == current_panel && !entry.m_widget.isNull() &&
-        entry.m_widget.data() != current_panel) {
-      bool is_on_current_tab_path = true;
-
-      for (const SettingsSearchTab& tab : entry.m_tabPath) {
-        if (tab.m_tabWidget.isNull() || tab.m_tabWidget->currentIndex() != tab.m_tabIndex) {
-          is_on_current_tab_path = false;
-          break;
-        }
-      }
-
-      if (is_on_current_tab_path) {
-        searchHighlightFor(entry.m_widget.data());
-        m_highlightedWidgets.append(entry.m_widget);
-      }
+    if (current_panel != nullptr && entry.m_panel.data() == current_panel && !entry.m_widget.isNull() &&
+        entry.m_widget.data() != current_panel && entry.m_widget->isVisibleTo(current_panel)) {
+      searchHighlightFor(entry.m_widget.data());
+      m_highlightedWidgets.append(entry.m_widget);
     }
   }
 }

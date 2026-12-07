@@ -4,6 +4,9 @@
 
 #include "definitions/definitions.h"
 #include "definitions/globals.h"
+#include "dynamic-shortcuts/shortcutpriority.h"
+#include "gui/actionmetadata.h"
+#include "gui/commandpalette.h"
 #include "gui/dialogs/formabout.h"
 #include "gui/dialogs/formaddaccount.h"
 #include "gui/dialogs/formbackupdatabasesettings.h"
@@ -55,8 +58,9 @@
 #include <QWindow>
 
 #if defined(Q_OS_WIN)
-#include <ShObjIdl.h>
 #include "miscellaneous/windowstaskbar.h"
+
+#include <ShObjIdl.h>
 #endif
 
 namespace {
@@ -75,6 +79,7 @@ FormMain::FormMain(QWidget* parent, Qt::WindowFlags f)
   qDebugNN << LOGSEC_GUI << "Creating main application form in thread:" << QUOTE_W_SPACE_DOT(getThreadID());
   // setAttribute(Qt::WA_WindowPropagation, true);
   m_ui->setupUi(this);
+  setupCommandMetadata();
   qApp->setMainForm(this);
 
   setWindowIcon(qApp->desktopAwareIcon());
@@ -126,6 +131,7 @@ FormMain::FormMain(QWidget* parent, Qt::WindowFlags f)
   tabWidget()->feedMessageViewer()->messagesToolBar()->loadSavedActions();
 
   // Establish connections.
+  m_commandPalette.reset(new CommandPalette(*this, *m_ui->m_actionCommandPalette));
   createConnections();
   updateMessageButtonsAvailability();
   updateFeedButtonsAvailability();
@@ -139,10 +145,7 @@ FormMain::FormMain(QWidget* parent, Qt::WindowFlags f)
 
 FormMain::~FormMain() {
   // Child hide events can arrive after m_ui has been destroyed.
-  disconnect(tabWidget()->feedMessageViewer()->messagesBrowser(),
-             &MessagePreviewer::webBrowserChanged,
-             this,
-             nullptr);
+  disconnect(tabWidget()->feedMessageViewer()->messagesBrowser(), &MessagePreviewer::webBrowserChanged, this, nullptr);
 
   qApp->deactivateShortcutPriority();
   qDebugNN << LOGSEC_GUI << "Destroying FormMain instance.";
@@ -187,9 +190,9 @@ void FormMain::showDbCleanupAssistant() {
     qApp->feedReader()->feedsModel()->reloadCountsOfWholeModel();
 
     tabWidget()
-      ->feedMessageViewer()
-      ->messagesView()
-      ->reactOnExternalDataChange(nullptr, FeedsModel::ExternalDataChange::DatabaseCleaned);
+    ->feedMessageViewer()
+    ->messagesView()
+    ->reactOnExternalDataChange(nullptr, FeedsModel::ExternalDataChange::DatabaseCleaned);
   }
   else {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,
@@ -204,6 +207,7 @@ QList<QAction*> FormMain::allActions() const {
 
   // Add basic actions.
   actions << m_ui->m_actionSettings;
+  actions << m_ui->m_actionCommandPalette;
   actions << m_ui->m_actionRestoreDatabaseSettings;
   actions << m_ui->m_actionBackupDatabaseSettings;
   actions << m_ui->m_actionQuit;
@@ -305,6 +309,128 @@ QList<QAction*> FormMain::allActions() const {
   return actions;
 }
 
+void FormMain::resolveCommandPaletteShortcut(const QList<QAction*>& actions) {
+  auto* opener = m_ui->m_actionCommandPalette;
+
+  if (qApp->settings()->contains(GROUP(Keyboard), opener->objectName())) {
+    return;
+  }
+
+  const QKeySequence shortcut = opener->shortcut();
+
+  for (const auto* action : actions) {
+    if (action != nullptr && action != opener && ShortcutPriority::sequencesConflict(shortcut, action->shortcut())) {
+      opener->setShortcut(QKeySequence());
+      break;
+    }
+  }
+}
+
+void FormMain::setupCommandMetadata() {
+  using Category = ActionCategory;
+  using Scope = ActionScope;
+  const auto tag = [](QAction* action,
+                      Category category,
+                      Scope scope,
+                      const QStringList& keywords = {},
+                      const QString& title = {},
+                      ActionTone tone = ActionTone::Normal) {
+    ActionMetadata::set(*action, {{}, title, keywords, category, scope, tone});
+  };
+
+  tag(m_ui->m_actionSettings, Category::Tools, Scope::Application, {tr("preferences"), tr("options")});
+  tag(m_ui->m_actionUpdateAllItems,
+      Category::Feeds,
+      Scope::Application,
+      {tr("refresh"), tr("update")},
+      tr("Fetch all feeds"));
+  tag(m_ui->m_actionUpdateSelectedItems,
+      Category::Feeds,
+      Scope::FeedSelection,
+      {tr("refresh"), tr("update")},
+      tr("Fetch selected feeds"));
+  tag(m_ui->m_actionStopRunningItemsUpdate, Category::Feeds, Scope::Application, {tr("cancel update")});
+  tag(m_ui->m_actionPauseFeedFetching, Category::Feeds, Scope::Application, {tr("pause updates")});
+  tag(m_ui->m_actionAddFeedIntoSelectedItem, Category::Feeds, Scope::FeedSelection, {tr("subscribe")});
+  tag(m_ui->m_actionServiceAdd, Category::Accounts, Scope::Application, {tr("new account")});
+  tag(m_ui->m_actionFocusSearchArticles, Category::Articles, Scope::Application, {tr("find articles"), tr("filter")});
+  tag(m_ui->m_actionFocusSearchFeeds, Category::Feeds, Scope::Application, {tr("find feeds"), tr("filter")});
+  tag(m_ui->m_actionMarkSelectedMessagesAsRead,
+      Category::Articles,
+      Scope::ArticleSelection,
+      {},
+      tr("Mark selected articles as read"));
+  tag(m_ui->m_actionMarkSelectedMessagesAsUnread,
+      Category::Articles,
+      Scope::ArticleSelection,
+      {},
+      tr("Mark selected articles as unread"));
+
+  for (auto* action : {m_ui->m_actionEditSelectedItem,
+                       m_ui->m_actionMarkSelectedItemsAsRead,
+                       m_ui->m_actionMarkSelectedItemsAsUnread,
+                       m_ui->m_actionCopyUrlSelectedFeed,
+                       m_ui->m_actionAddCategoryIntoSelectedItem,
+                       m_ui->m_actionEnableDisableFeeds,
+                       m_ui->m_actionEditChildFeeds,
+                       m_ui->m_actionEditChildFeedsRecursive,
+                       m_ui->m_actionUpdateSelectedItemsWithCustomTimers}) {
+    tag(action, Category::Feeds, Scope::FeedSelection);
+  }
+
+  for (auto* action : {m_ui->m_actionToggleArticlesReadUnread,
+                       m_ui->m_actionSwitchImportanceOfSelectedMessages,
+                       m_ui->m_actionOpenSelectedSourceArticlesExternally,
+                       m_ui->m_actionOpenSelectedMessagesInternally,
+                       m_ui->m_actionCopyDataOfSelectedArticles,
+                       m_ui->m_actionCopyDataOfSelectedArticlesWithoutDialog,
+                       m_ui->m_actionEditFeedOfSelectedArticle,
+                       m_ui->m_actionFetchFullSelectedArticles,
+                       m_ui->m_actionRestoreSelectedMessages,
+                       m_ui->m_actionPlaySelectedArticlesInMediaPlayer}) {
+    tag(action, Category::Articles, Scope::ArticleSelection);
+  }
+
+  for (auto* action : {m_ui->m_actionSwitchFeedsList,
+                       m_ui->m_actionSwitchToolBars,
+                       m_ui->m_actionSwitchListHeaders,
+                       m_ui->m_actionSwitchStatusBar,
+                       m_ui->m_actionMessagePreviewEnabled,
+                       m_ui->m_actionSwitchMessageListOrientation,
+                       m_ui->m_actionFullscreen}) {
+    tag(action, Category::View, Scope::Application);
+  }
+
+  for (auto* action : {m_ui->m_actionTabsNext,
+                       m_ui->m_actionTabsPrevious,
+                       m_ui->m_actionTabsCloseCurrent,
+                       m_ui->m_actionTabsCloseAllExceptCurrent,
+                       m_ui->m_actionTabsCloseAll}) {
+    tag(action, Category::Tabs, Scope::CurrentTab);
+  }
+
+  tag(m_ui->m_actionTabsNewBrowser, Category::Browser, Scope::Application, {tr("new tab")});
+  tag(m_ui->m_actionBrowserScrollUp, Category::Browser, Scope::CurrentTab);
+  tag(m_ui->m_actionBrowserScrollDown, Category::Browser, Scope::CurrentTab);
+
+  tag(m_ui->m_actionDeleteSelectedMessages,
+      Category::Articles,
+      Scope::ArticleSelection,
+      {},
+      {},
+      ActionTone::Destructive);
+  tag(m_ui->m_actionServiceDelete, Category::Accounts, Scope::FeedSelection, {}, {}, ActionTone::Destructive);
+
+  for (auto* action :
+       {m_ui->m_actionDeleteSelectedItem, m_ui->m_actionClearSelectedItems, m_ui->m_actionPurgeSelectedItems}) {
+    tag(action, Category::Feeds, Scope::FeedSelection, {}, {}, ActionTone::Destructive);
+  }
+
+  for (auto* action : {m_ui->m_actionClearAllItems, m_ui->m_actionEmptyAllRecycleBins}) {
+    tag(action, Category::Feeds, Scope::Application, {}, {}, ActionTone::Destructive);
+  }
+}
+
 #if defined(Q_OS_WIN)
 QList<QAction*> FormMain::taskbarThumbnailActions() const {
   return {m_ui->m_actionPauseFeedFetching, m_ui->m_actionUpdateAllItems, m_ui->m_actionSettings};
@@ -336,25 +462,8 @@ void FormMain::updateAddItemMenu() {
 
     root_menu->setIcon(activated_root->icon());
     root_menu->setToolTip(activated_root->description());
-    QList<QAction*> specific_root_actions = activated_root->addItemMenu();
-
-    if (activated_root->supportsCategoryAdding()) {
-      QAction* action_new_category =
-        root_menu->addAction(qApp->icons()->fromTheme(QSL("folder")), tr("Add new folder"));
-
-      connect(action_new_category, &QAction::triggered, activated_root, [activated_root]() {
-        activated_root->addNewCategory(activated_root);
-      });
-    }
-
-    if (activated_root->supportsFeedAdding()) {
-      QAction* action_new_feed =
-        root_menu->addAction(qApp->icons()->fromTheme(QSL("application-rss+xml")), tr("Add new feed"));
-
-      connect(action_new_feed, &QAction::triggered, activated_root, [activated_root]() {
-        activated_root->addNewFeed(activated_root, QGuiApplication::clipboard()->text(QClipboard::Mode::Clipboard));
-      });
-    }
+    const auto specific_root_actions = activated_root->addItemMenu();
+    root_menu->addActions(createAccountAddActions(*activated_root, *root_menu));
 
     if (!specific_root_actions.isEmpty()) {
       if (!root_menu->isEmpty()) {
@@ -377,6 +486,40 @@ void FormMain::updateAddItemMenu() {
   }
 }
 
+QList<QAction*> FormMain::createAccountAddActions(ServiceRoot& account, QObject& owner) {
+  QList<QAction*> actions;
+
+  if (account.supportsCategoryAdding()) {
+    auto* action = new QAction(qApp->icons()->fromTheme(QSL("folder")), tr("Add new folder"), &owner);
+    ActionMetadata::set(*action,
+                        {QSL("add-folder"),
+                         tr("Add folder"),
+                         {tr("create category")},
+                         ActionCategory::Feeds,
+                         ActionScope::Account});
+    connect(action, &QAction::triggered, &account, [root = &account]() {
+      root->addNewCategory(root);
+    });
+    actions.append(action);
+  }
+
+  if (account.supportsFeedAdding()) {
+    auto* action = new QAction(qApp->icons()->fromTheme(QSL("application-rss+xml")), tr("Add new feed"), &owner);
+    ActionMetadata::set(*action,
+                        {QSL("add-feed"),
+                         tr("Add feed"),
+                         {tr("subscribe")},
+                         ActionCategory::Feeds,
+                         ActionScope::Account});
+    connect(action, &QAction::triggered, &account, [root = &account]() {
+      root->addNewFeed(root, QGuiApplication::clipboard()->text(QClipboard::Mode::Clipboard));
+    });
+    actions.append(action);
+  }
+
+  return actions;
+}
+
 void FormMain::updateRecycleBinMenu() {
   clearAccountMenu(m_ui->m_menuRecycleBin);
 
@@ -391,12 +534,11 @@ void FormMain::updateRecycleBinMenu() {
     QList<QAction*> context_menu;
 
     if (bin == nullptr) {
-      QAction* no_action =
-        root_menu->addAction(qApp->icons()->fromTheme(QSL("dialog-error")), tr("No recycle bin"));
+      QAction* no_action = root_menu->addAction(qApp->icons()->fromTheme(QSL("dialog-error")), tr("No recycle bin"));
 
       no_action->setEnabled(false);
     }
-    else if ((context_menu = activated_root->contextMenuFeedsList({bin}, root_menu)).isEmpty()) {
+    else if ((context_menu = activated_root->feedContextActions({bin}, nullptr, *root_menu)).isEmpty()) {
       QAction* no_action =
         root_menu->addAction(qApp->icons()->fromTheme(QSL("dialog-error")), tr("No actions possible"));
 
@@ -469,9 +611,9 @@ void FormMain::onFeedUpdatesFinished(const FeedDownloadResults& results) {
   m_feedUpdatesStopRequested = false;
   statusBar()->clearProgressFeeds();
   tabWidget()
-    ->feedMessageViewer()
-    ->messagesView()
-    ->reactOnExternalDataChange(nullptr, FeedsModel::ExternalDataChange::FeedFetchFinished);
+  ->feedMessageViewer()
+  ->messagesView()
+  ->reactOnExternalDataChange(nullptr, FeedsModel::ExternalDataChange::FeedFetchFinished);
 }
 
 void FormMain::onFeedUpdatesStarted() {
@@ -635,10 +777,9 @@ void FormMain::editQuery(RootItem* query) {
   display();
 
   auto* feeds = tabWidget()->feedMessageViewer()->feedsView();
-  auto* attached_query = feeds->sourceModel()->rootItem()->getItemFromSubTree(
-    [&guarded_query](const RootItem* item) {
-      return item == guarded_query.data();
-    });
+  auto* attached_query = feeds->sourceModel()->rootItem()->getItemFromSubTree([&guarded_query](const RootItem* item) {
+    return item == guarded_query.data();
+  });
 
   if (attached_query != nullptr) {
     feeds->editItems({attached_query});
@@ -659,6 +800,7 @@ void FormMain::setupIcons() {
   IconFactory* icon_theme_factory = qApp->icons();
 
   // Setup icons of this main window.
+  m_ui->m_actionCommandPalette->setIcon(icon_theme_factory->fromTheme(QSL("system-search")));
   m_ui->m_actionSettings->setIcon(icon_theme_factory->fromTheme(QSL("emblem-system"), QSL("applications-system")));
   m_ui->m_actionQuit->setIcon(icon_theme_factory->fromTheme(QSL("application-exit")));
   m_ui->m_actionAboutGuard->setIcon(icon_theme_factory->fromTheme(QSL("help-about")));
@@ -686,19 +828,17 @@ void FormMain::setupIcons() {
   m_ui->m_actionFocusArticleList->setIcon(icon_theme_factory->fromTheme(QSL("view-list-details")));
   m_ui->m_actionFocusArticlePreview->setIcon(icon_theme_factory->fromTheme(QSL("text-html")));
   m_ui->m_actionFocusFeedList->setIcon(icon_theme_factory->fromTheme(QSL("application-rss+xml")));
-  m_ui->m_actionFocusSearchArticles
-    ->setIcon(icon_theme_factory->fromTheme(QSL("edit-find"), QSL("system-search")));
-  m_ui->m_actionFocusSearchFeeds
-    ->setIcon(icon_theme_factory->fromTheme(QSL("edit-find"), QSL("system-search")));
+  m_ui->m_actionFocusSearchArticles->setIcon(icon_theme_factory->fromTheme(QSL("edit-find"), QSL("system-search")));
+  m_ui->m_actionFocusSearchFeeds->setIcon(icon_theme_factory->fromTheme(QSL("edit-find"), QSL("system-search")));
   m_ui->m_actionMessagePreviewEnabled->setIcon(icon_theme_factory->fromTheme(QSL("view-preview"), QSL("text-html")));
   m_ui->m_actionNoAccounts->setIcon(icon_theme_factory->fromTheme(QSL("dialog-information")));
   m_ui->m_actionNoActions->setIcon(icon_theme_factory->fromTheme(QSL("dialog-information")));
-  m_ui->m_actionShowTreeBranches
-    ->setIcon(icon_theme_factory->fromTheme(QSL("view-list-tree"), QSL("format-indent-more")));
-  m_ui->m_actionAlternateColorsInLists
-    ->setIcon(icon_theme_factory->fromTheme(QSL("format-fill-color"), QSL("view-list-details")));
-  m_ui->m_actionAutoExpandItemsWhenSelected
-    ->setIcon(icon_theme_factory->fromTheme(QSL("expand-all"), QSL("format-indent-more")));
+  m_ui->m_actionShowTreeBranches->setIcon(icon_theme_factory->fromTheme(QSL("view-list-tree"),
+                                                                        QSL("format-indent-more")));
+  m_ui->m_actionAlternateColorsInLists->setIcon(icon_theme_factory->fromTheme(QSL("format-fill-color"),
+                                                                              QSL("view-list-details")));
+  m_ui->m_actionAutoExpandItemsWhenSelected->setIcon(icon_theme_factory->fromTheme(QSL("expand-all"),
+                                                                                   QSL("format-indent-more")));
   m_ui->m_menuShowHide->setIcon(icon_theme_factory->fromTheme(QSL("view-restore")));
 
   // Feeds/messages.
@@ -713,8 +853,8 @@ void FormMain::setupIcons() {
   m_ui->m_actionUpdateAllItems->setIcon(icon_theme_factory->fromTheme(QSL("download-all"), QSL("download")));
   m_ui->m_actionUpdateSelectedItems->setIcon(icon_theme_factory->fromTheme(QSL("download")));
   m_ui->m_actionUpdateSelectedItemsWithCustomTimers->setIcon(icon_theme_factory->fromTheme(QSL("download")));
-  m_ui->m_actionEnableDisableFeeds
-    ->setIcon(icon_theme_factory->fromTheme(QSL("media-playback-start"), QSL("media-playback-pause")));
+  m_ui->m_actionEnableDisableFeeds->setIcon(icon_theme_factory->fromTheme(QSL("media-playback-start"),
+                                                                          QSL("media-playback-pause")));
   m_ui->m_actionClearSelectedItems->setIcon(icon_theme_factory->fromTheme(QSL("mail-mark-junk")));
   m_ui->m_actionPurgeSelectedItems->setIcon(icon_theme_factory->fromTheme(QSL("edit-clear")));
   m_ui->m_actionClearAllItems->setIcon(icon_theme_factory->fromTheme(QSL("mail-mark-junk")));
@@ -826,7 +966,7 @@ void FormMain::loadSize() {
   }
 
   m_ui->m_actionMessagePreviewEnabled
-    ->setChecked(settings->value(GROUP(Messages), SETTING(Messages::EnableMessagePreview)).toBool());
+  ->setChecked(settings->value(GROUP(Messages), SETTING(Messages::EnableMessagePreview)).toBool());
 
   // If user exited the application while in fullsreen mode,
   // then re-enable it now.
@@ -842,19 +982,19 @@ void FormMain::loadSize() {
   m_ui->m_actionSwitchToolBars->setChecked(settings->value(GROUP(GUI), SETTING(GUI::ToolbarsVisible)).toBool());
   m_ui->m_actionSwitchListHeaders->setChecked(settings->value(GROUP(GUI), SETTING(GUI::ListHeadersVisible)).toBool());
   m_ui->m_actionSwitchMessageViewerToolbars
-    ->setChecked(settings->value(GROUP(GUI), SETTING(GUI::MessageViewerToolbarsVisible)).toBool());
+  ->setChecked(settings->value(GROUP(GUI), SETTING(GUI::MessageViewerToolbarsVisible)).toBool());
   m_ui->m_actionSwitchStatusBar->setChecked(settings->value(GROUP(GUI), SETTING(GUI::StatusBarVisible)).toBool());
 
   // Other startup GUI-related or misc settings.
   m_ui->m_actionSortFeedsAlphabetically
-    ->setChecked(settings->value(GROUP(Feeds), SETTING(Feeds::SortAlphabetically)).toBool());
+  ->setChecked(settings->value(GROUP(Feeds), SETTING(Feeds::SortAlphabetically)).toBool());
   m_ui->m_actionShowTreeBranches->setChecked(settings->value(GROUP(Feeds), SETTING(Feeds::ShowTreeBranches)).toBool());
   m_ui->m_actionAutoExpandItemsWhenSelected
-    ->setChecked(settings->value(GROUP(Feeds), SETTING(Feeds::AutoExpandOnSelection)).toBool());
+  ->setChecked(settings->value(GROUP(Feeds), SETTING(Feeds::AutoExpandOnSelection)).toBool());
   m_ui->m_actionAlternateColorsInLists
-    ->setChecked(settings->value(GROUP(GUI), SETTING(GUI::AlternateRowColorsInLists)).toBool());
+  ->setChecked(settings->value(GROUP(GUI), SETTING(GUI::AlternateRowColorsInLists)).toBool());
   m_ui->m_actionPauseFeedFetching
-    ->setChecked(settings->value(GROUP(Feeds), SETTING(Feeds::PauseFeedFetching)).toBool());
+  ->setChecked(settings->value(GROUP(Feeds), SETTING(Feeds::PauseFeedFetching)).toBool());
 }
 
 void FormMain::saveSize() {
@@ -925,6 +1065,7 @@ void FormMain::createConnections() {
   });
 
   // Menu "Tools" connections.
+  connect(m_ui->m_actionCommandPalette, &QAction::triggered, m_commandPalette.data(), &CommandPalette::open);
   connect(m_ui->m_actionSettings, &QAction::triggered, this, [this]() {
     showSettings();
   });
@@ -968,10 +1109,7 @@ void FormMain::createConnections() {
           &QAction::triggered,
           m_ui->m_tabWidget->feedMessageViewer()->messagesBrowser(),
           &MessagePreviewer::cleanupCache);
-  connect(m_ui->m_tabWidget,
-          &TabWidget::emptySpaceDoubleClicked,
-          m_ui->m_actionTabsNewBrowser,
-          &QAction::trigger);
+  connect(m_ui->m_tabWidget, &TabWidget::emptySpaceDoubleClicked, m_ui->m_actionTabsNewBrowser, &QAction::trigger);
   connect(m_ui->m_actionTabsNewBrowser, &QAction::triggered, m_ui->m_tabWidget, &TabWidget::addEmptyBrowser);
   connect(m_ui->m_actionTabsCloseAll, &QAction::triggered, m_ui->m_tabWidget, &TabWidget::closeAllTabs);
   connect(m_ui->m_actionTabsCloseCurrent, &QAction::triggered, m_ui->m_tabWidget, &TabWidget::closeCurrentTab);
@@ -990,12 +1128,9 @@ void FormMain::createConnections() {
           this,
           &FormMain::updateMessageButtonsAvailability);
   connect(tabWidget(), &TabWidget::currentChanged, this, &FormMain::updateTabsButtonsAvailability);
-  connect(tabWidget()->feedMessageViewer()->messagesBrowser(),
-          &MessagePreviewer::webBrowserChanged,
-          this,
-          [this]() {
-            updateTabsButtonsAvailability(tabWidget()->currentIndex());
-          });
+  connect(tabWidget()->feedMessageViewer()->messagesBrowser(), &MessagePreviewer::webBrowserChanged, this, [this]() {
+    updateTabsButtonsAvailability(tabWidget()->currentIndex());
+  });
   connect(qApp->feedReader(), &FeedReader::feedUpdatesStarted, this, &FormMain::onFeedUpdatesStarted);
   connect(qApp->feedReader(), &FeedReader::feedUpdatesStopRequested, this, &FormMain::onFeedUpdatesStopRequested);
   connect(qApp->feedReader(), &FeedReader::feedUpdatesProgress, this, &FormMain::onFeedUpdatesProgress);
@@ -1009,6 +1144,7 @@ void FormMain::createConnections() {
     const QPointer<QWidget> target(widget);
     connect(action, &QAction::triggered, widget, [this, target]() {
       tabWidget()->setCurrentWidget(tabWidget()->feedMessageViewer());
+
       if (!target.isNull()) {
         target->setFocus();
       }
@@ -1111,8 +1247,8 @@ void FormMain::createConnections() {
           &QAction::triggered,
           tabWidget()->feedMessageViewer()->messagesView(),
           [this]() {
-            tabWidget()->feedMessageViewer()->messagesView()->goToMotherFeed(false);
-          });
+    tabWidget()->feedMessageViewer()->messagesView()->goToMotherFeed(false);
+  });
 
   connect(m_ui->m_actionSendMessageViaEmail,
           &QAction::triggered,
@@ -1134,14 +1270,14 @@ void FormMain::createConnections() {
           &QAction::triggered,
           tabWidget()->feedMessageViewer()->feedsView(),
           [this]() {
-            tabWidget()->feedMessageViewer()->feedsView()->expandCollapseCurrentItem(false);
-          });
+    tabWidget()->feedMessageViewer()->feedsView()->expandCollapseCurrentItem(false);
+  });
   connect(m_ui->m_actionExpandCollapseItemRecursively,
           &QAction::triggered,
           tabWidget()->feedMessageViewer()->feedsView(),
           [this]() {
-            tabWidget()->feedMessageViewer()->feedsView()->expandCollapseCurrentItem(true);
-          });
+    tabWidget()->feedMessageViewer()->feedsView()->expandCollapseCurrentItem(true);
+  });
   connect(m_ui->m_actionMarkSelectedItemsAsUnread,
           &QAction::triggered,
           tabWidget()->feedMessageViewer()->feedsView(),
@@ -1276,9 +1412,9 @@ void FormMain::createConnections() {
   connect(m_ui->m_actionMessageFilters, &QAction::triggered, this, [this]() {
     qApp->feedReader()->showMessageFiltersManager();
     tabWidget()
-      ->feedMessageViewer()
-      ->messagesView()
-      ->reactOnExternalDataChange(nullptr, FeedsModel::ExternalDataChange::DatabaseCleaned);
+    ->feedMessageViewer()
+    ->messagesView()
+    ->reactOnExternalDataChange(nullptr, FeedsModel::ExternalDataChange::DatabaseCleaned);
   });
   connect(m_ui->m_actionFeedMoveUp,
           &QAction::triggered,
@@ -1337,7 +1473,7 @@ void FormMain::closeEvent(QCloseEvent* event) {
   if (qApp->quitOnLastWindowClosed()) {
     QMainWindow::closeEvent(event);
   }
-  else /*if (!event->spontaneous())*/ {
+  else { /*if (!event->spontaneous())*/
     event->ignore();
     hide();
   }
@@ -1368,10 +1504,12 @@ bool FormMain::nativeEvent(const QByteArray& event_type, void* message, long* re
     }
   }
   else if (native_message->message == WM_COMMAND && HIWORD(native_message->wParam) == THBN_CLICKED &&
-           qApp->windowsTaskbar() != nullptr && qApp->windowsTaskbar()->triggerThumbnailButton(LOWORD(native_message->wParam))) {
+           qApp->windowsTaskbar() != nullptr &&
+           qApp->windowsTaskbar()->triggerThumbnailButton(LOWORD(native_message->wParam))) {
     *result = 0;
     return true;
   }
+
 #else
   Q_UNUSED(event_type)
   Q_UNUSED(message)

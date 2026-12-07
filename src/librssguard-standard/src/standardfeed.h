@@ -12,6 +12,7 @@
 
 #include <QCoreApplication>
 #include <QDateTime>
+#include <QImage>
 #include <QMetaType>
 #include <QMutex>
 #include <QNetworkProxy>
@@ -20,6 +21,7 @@
 #include <QStringList>
 
 class StandardServiceRoot;
+struct FeedIconRequest;
 
 // Represents BASE class for feeds contained in FeedsModel.
 // NOTE: This class should be derived to create PARTICULAR feed types.
@@ -195,8 +197,18 @@ class StandardFeed : public Feed {
 
     static QList<QPair<QByteArray, QByteArray>> httpHeadersToList(const QVariantHash& headers);
 
-  public slots:
-    void fetchMetadataForItself();
+    struct Metadata {
+        QString m_title;
+        QString m_description;
+        Type m_type;
+        QString m_encoding;
+        QString m_source;
+        QImage m_icon;
+    };
+
+    FeedIconRequest metadataRequest() const;
+    static Metadata fetchMetadata(const FeedIconRequest& request, StandardServiceRoot& account);
+    void applyMetadata(const Metadata& metadata);
 
   private:
     StandardServiceRoot* serviceRoot() const;

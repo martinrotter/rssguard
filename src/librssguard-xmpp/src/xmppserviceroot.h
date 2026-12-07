@@ -24,7 +24,9 @@ class XmppServiceRoot : public ServiceRoot {
     virtual void stop();
     virtual QString code() const;
     virtual QList<QAction*> serviceMenu();
-    virtual QList<QAction*> contextMenuFeedsList(const QList<RootItem*>& selected_items, QMenu* parent_menu);
+    QList<QAction*> feedContextActions(const QList<RootItem*>& selected_items,
+                                      RootItem* focused_item,
+                                      QObject& action_owner) override;
     virtual QString additionalTooltip() const;
     virtual bool supportsFeedAdding() const;
     virtual QVariantHash customDatabaseData() const;

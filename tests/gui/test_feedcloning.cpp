@@ -10,6 +10,7 @@
 #include "gui/feedmessageviewer.h"
 #include "gui/feedsview.h"
 #include "gui/reusable/lineeditwithstatus.h"
+#include "gui/reusable/searchlistpopup.h"
 #include "gui/reusable/texteditwithstatus.h"
 #include "gui/tabwidget.h"
 #include "miscellaneous/application.h"
@@ -26,6 +27,7 @@
 #include <memory>
 
 #include <QAction>
+#include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QContextMenuEvent>
@@ -33,14 +35,21 @@
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QFile>
+#include <QKeySequence>
+#include <QLineEdit>
+#include <QListView>
 #include <QMenu>
 #include <QPluginLoader>
+#include <QPointer>
 #include <QPushButton>
 #include <QScopeGuard>
 #include <QSemaphore>
 #include <QSettings>
 #include <QSignalSpy>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QTemporaryDir>
+#include <QTemporaryFile>
 #include <QTest>
 #include <QThread>
 #include <QTimer>
@@ -51,6 +60,13 @@ namespace {
     public:
       QString code() const override {
         return QSL("clone-test-other");
+      }
+
+      QList<QAction*> serviceMenu() override {
+        if (m_serviceMenu.isEmpty()) {
+          m_serviceMenu.append(new QAction(QSL("Import feeds"), this));
+        }
+        return m_serviceMenu;
       }
 
       QList<Message> obtainNewMessages(Feed*,
@@ -66,6 +82,15 @@ namespace {
     });
     return item == nullptr ? nullptr : item->toFeed();
   }
+
+  QAction* metadataAction(ServiceRoot* account, RootItem* item, QObject& owner) {
+    const auto actions = account->feedContextActions({item}, item, owner);
+    const auto title = QCoreApplication::translate("StandardServiceRoot", "Fetch metadata");
+    const auto action = std::find_if(actions.cbegin(), actions.cend(), [&title](const QAction* candidate) {
+      return candidate->text() == title;
+    });
+    return action == actions.cend() ? nullptr : *action;
+  }
 } // namespace
 
 class TestFeedCloning : public QObject {
@@ -73,13 +98,17 @@ class TestFeedCloning : public QObject {
 
   private slots:
     void initTestCase();
-    void loadedAccountOwnsGuiThreadActions();
+    void loadedAccountCreatesCallerOwnedGuiActions();
     void actionTargetsSingleStandardFeed();
     void cloneAndEdit_data();
     void cloneAndEdit();
     void failedAssignmentRollsBack();
     void busyUpdateRefusesClone();
     void bulkEditArticleDownloadTiming();
+    void commandPaletteUsesActiveAccountActions();
+    void metadataActionsKeepTheirSelection();
+    void metadataActionSurvivesTargetRemoval();
+    void metadataFetchSurvivesTargetRemoval();
     void cleanupTestCase();
 
   private:
@@ -276,7 +305,7 @@ int TestFeedCloning::savedFeedCount() const {
   });
 }
 
-void TestFeedCloning::loadedAccountOwnsGuiThreadActions() {
+void TestFeedCloning::loadedAccountCreatesCallerOwnedGuiActions() {
   QCOMPARE(m_account->thread(), qApp->thread());
   for (auto* item : m_account->childItems()) {
     if (item->kind() != RootItem::Kind::Feed && item->kind() != RootItem::Kind::Category) {
@@ -284,15 +313,16 @@ void TestFeedCloning::loadedAccountOwnsGuiThreadActions() {
     }
   }
 
-  QMenu menu;
-  const auto actions = m_account->contextMenuFeedsList({m_rootFeed}, &menu);
-  const auto metadata_title = QCoreApplication::translate("StandardServiceRoot", "Fetch metadata");
-  const auto metadata = std::find_if(actions.cbegin(), actions.cend(), [&metadata_title](const QAction* action) {
-    return action->text() == metadata_title;
-  });
-  QVERIFY(metadata != actions.cend());
-  QCOMPARE((*metadata)->thread(), qApp->thread());
-  QCOMPARE((*metadata)->parent(), static_cast<QObject*>(m_account));
+  QPointer<QAction> metadata;
+  {
+    QObject owner;
+    metadata = metadataAction(m_account, m_rootFeed, owner);
+    QVERIFY(!metadata.isNull());
+    QCOMPARE(metadata->thread(), qApp->thread());
+    QCOMPARE(metadata->parent(), &owner);
+    QVERIFY(owner.findChild<QAction*>(QSL("m_actionCloneFeed")) != nullptr);
+  }
+  QVERIFY(metadata.isNull());
 }
 
 void TestFeedCloning::actionTargetsSingleStandardFeed() {
@@ -536,6 +566,187 @@ void TestFeedCloning::bulkEditArticleDownloadTiming() {
   apply_timing(1); // Change it back to on open, leaving the Original feed's timing at refresh.
 }
 
+void TestFeedCloning::commandPaletteUsesActiveAccountActions() {
+  select(m_rootFeed);
+  qApp->loadDynamicShortcuts();
+  QApplication::setActiveWindow(m_window.get());
+  view()->setFocus();
+  QTRY_VERIFY(view()->hasFocus());
+  auto* opener = m_window->findChild<QAction*>(QSL("m_actionCommandPalette"));
+  QVERIFY(opener != nullptr);
+  QCOMPARE(opener->shortcut().toString(QKeySequence::PortableText), QSL("Ctrl+Shift+P"));
+  QTest::keyClick(view(), Qt::Key_P, Qt::ControlModifier | Qt::ShiftModifier);
+
+  QPointer<SearchListPopup> popup = m_window->findChild<SearchListPopup*>();
+  const auto close_popup = qScopeGuard([&popup]() {
+    if (popup) {
+      popup->hide();
+    }
+  });
+  QTRY_VERIFY(popup && popup->isVisible());
+  auto* editor = popup->findChild<QLineEdit*>();
+  auto* results = popup->findChild<QListView*>();
+  QVERIFY(editor != nullptr && results != nullptr);
+
+  const auto search = [editor](const QString& query) {
+    editor->clear();
+    QTest::keyClicks(editor, query);
+  };
+  const auto find_rows = [results](const QString& title) {
+    QList<QModelIndex> matches;
+    const auto* model = results->model();
+    for (int row = 0; row < model->rowCount(); ++row) {
+      const auto index = model->index(row, 0);
+      if (index.data(Qt::DisplayRole).toString() == title) {
+        matches.append(index);
+      }
+    }
+    return matches;
+  };
+
+  search(QSL("fetch all feeds"));
+  QCOMPARE(find_rows(QSL("Fetch all feeds")).size(), 1);
+  search(QSL("command palette"));
+  QVERIFY(find_rows(opener->text()).isEmpty());
+  search(QSL("add feed"));
+  const auto add_feed = find_rows(QSL("Add feed"));
+  QCOMPARE(add_feed.size(), 1);
+  QVERIFY(add_feed.first().data(Qt::AccessibleDescriptionRole).toString().contains(m_account->title()));
+
+  search(QSL("import feeds"));
+  const auto imports = find_rows(QSL("Import feeds"));
+  QCOMPARE(imports.size(), 2);
+  auto* other_account = m_otherFeed->account();
+  const auto belongs_to_other = [other_account](const QModelIndex& index) {
+    return index.data(Qt::AccessibleDescriptionRole).toString().contains(other_account->title());
+  };
+  const auto other_result = std::find_if(imports.cbegin(), imports.cend(), belongs_to_other);
+  QVERIFY(other_result != imports.cend());
+  const auto standard_result = other_result == imports.cbegin() ? imports.last() : imports.first();
+  QVERIFY(standard_result.data(Qt::AccessibleDescriptionRole).toString().contains(m_account->title()));
+
+  auto* other_import = other_account->serviceMenu().constFirst();
+  QSignalSpy activation(other_import, &QAction::triggered);
+  results->setCurrentIndex(*other_result);
+  QVERIFY(popup->selectedId().has_value());
+  QTest::keyClick(editor, Qt::Key_Return);
+  QCOMPARE(activation.count(), 1);
+  QVERIFY(!popup->isVisible());
+
+  opener->trigger();
+  QTRY_VERIFY(popup->isVisible());
+  select(m_nestedFeed);
+  QTRY_VERIFY(!popup->isVisible());
+  QCOMPARE(activation.count(), 1);
+
+  // The account hook and the selection hook both provide this action when its root is selected.
+  select(other_account);
+  QCoreApplication::processEvents();
+  opener->trigger();
+  QTRY_VERIFY(popup->isVisible());
+  search(QSL("import feeds"));
+  const auto account_import = [&find_rows, &belongs_to_other]() {
+    const auto rows = find_rows(QSL("Import feeds"));
+    const auto row = std::find_if(rows.cbegin(), rows.cend(), belongs_to_other);
+    return row == rows.cend() ? QModelIndex() : *row;
+  };
+  QVERIFY(account_import().flags().testFlag(Qt::ItemIsEnabled));
+
+  QVERIFY(qApp->feedUpdateLock()->tryLock());
+  const auto unlock = qScopeGuard([]() { qApp->feedUpdateLock()->unlock(); });
+  QTRY_VERIFY(account_import().isValid() && !account_import().flags().testFlag(Qt::ItemIsEnabled));
+  const auto disabled_import = account_import();
+  results->scrollTo(disabled_import);
+  const auto hit = results->visualRect(disabled_import);
+  QVERIFY(hit.isValid());
+  QTest::mouseClick(results->viewport(), Qt::LeftButton, Qt::NoModifier, hit.center());
+  QCOMPARE(activation.count(), 1);
+}
+
+void TestFeedCloning::metadataActionsKeepTheirSelection() {
+  QTemporaryFile source;
+  QVERIFY(source.open());
+  QVERIFY(source.write("<rss version=\"2.0\"><channel><title>Local metadata</title></channel></rss>") > 0);
+  source.close();
+  m_rootFeed->setSource(source.fileName());
+
+  QObject first_owner;
+  QObject second_owner;
+  auto* first = metadataAction(m_account, m_rootFeed, first_owner);
+  auto* second = metadataAction(m_account, m_nestedFeed, second_owner);
+  QVERIFY(first != nullptr && second != nullptr);
+  QVERIFY(first != second);
+
+  const QString nested_title = m_nestedFeed->title();
+  first->trigger();
+  QCOMPARE(m_rootFeed->title(), QSL("Local metadata"));
+  QCOMPARE(m_nestedFeed->title(), nested_title);
+  QVERIFY(!qApp->feedUpdateLock()->isLocked());
+}
+
+void TestFeedCloning::metadataActionSurvivesTargetRemoval() {
+  QObject owner;
+  auto* action = metadataAction(m_account, m_nestedFeed, owner);
+  QVERIFY(action != nullptr);
+
+  const QPointer<Feed> target(m_nestedFeed);
+  qApp->feedReader()->feedsModel()->removeItem(m_nestedFeed, false);
+  m_nestedFeed = nullptr;
+  QVERIFY(target.isNull());
+
+  action->trigger();
+  QVERIFY(!qApp->feedUpdateLock()->isLocked());
+}
+
+void TestFeedCloning::metadataFetchSurvivesTargetRemoval() {
+  QTcpServer server;
+  QVERIFY(server.listen(QHostAddress::LocalHost));
+
+  auto settings = m_rootFeed->customDatabaseData();
+  settings[QSL("source_type")] = 0; // URL
+  m_rootFeed->setCustomDatabaseData(settings);
+  m_rootFeed->setSource(QSL("http://127.0.0.1:%1/feed.xml").arg(server.serverPort()));
+  const QPointer<Feed> target(m_rootFeed);
+  const int feed_id = target->id();
+  const QString original_title = target->title();
+  connect(&server, &QTcpServer::newConnection, &server, [&]() {
+    auto* socket = server.nextPendingConnection();
+    connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
+    connect(socket, &QTcpSocket::readyRead, socket, [&, socket]() {
+      if (!socket->peek(socket->bytesAvailable()).contains("\r\n\r\n")) {
+        return;
+      }
+
+      socket->readAll();
+      if (target != nullptr) {
+        qApp->feedReader()->feedsModel()->removeItem(target, false);
+        m_rootFeed = nullptr;
+      }
+
+      const QByteArray body =
+        "<rss version=\"2.0\"><channel><title>Late metadata</title><description>Test</description>"
+        "<item><title>Test</title><description>Test</description></item></channel></rss>";
+      socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/rss+xml\r\nConnection: close\r\nContent-Length: " +
+                    QByteArray::number(body.size()) + "\r\n\r\n" + body);
+      socket->disconnectFromHost();
+    });
+  });
+
+  QObject owner;
+  auto* action = metadataAction(m_account, target, owner);
+  QVERIFY(action != nullptr);
+  action->trigger();
+  QVERIFY(target.isNull());
+  QVERIFY(!qApp->feedUpdateLock()->isLocked());
+
+  const auto saved_title = qApp->database()->worker()->read<QString>([feed_id](const QSqlDatabase& db) {
+    SqlQuery query(db);
+    query.exec(QSL("SELECT title FROM Feeds WHERE id = %1;").arg(feed_id));
+    return query.next() ? query.value(0).toString() : QString();
+  });
+  QCOMPARE(saved_title, original_title);
+}
+
 void TestFeedCloning::cleanupTestCase() {
   if (m_window != nullptr) {
     m_window->hide();
@@ -555,6 +766,7 @@ int main(int argc, char* argv[]) {
   }
   QDir().mkpath(directory.filePath(QSL(APP_CFG_PATH)));
   QSettings settings(directory.filePath(QSL(APP_CFG_PATH) + QL1C('/') + QSL(APP_CFG_FILE)), QSettings::IniFormat);
+  settings.setValue(GROUP(General) + QL1C('/') + General::Language, QSL("en_US"));
   settings.setValue(GROUP(General) + QL1C('/') + General::ShowSplashScreen, false);
   settings.setValue(GROUP(General) + QL1C('/') + General::UpdateOnStartup, false);
   settings.setValue(GROUP(GUI) + QL1C('/') + GUI::UseTrayIcon, false);

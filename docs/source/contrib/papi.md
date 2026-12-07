@@ -13,7 +13,15 @@ A plugin must be compiled as a separate library, which can then be loaded dynami
 
 Service plugin metadata must include an integer `rssguardPluginApiVersion` matching
 `RSSGUARD_PLUGIN_API_VERSION` in `definitions.h`. RSS Guard checks it before constructing a plugin.
-Rebuild external plugins for version 5.
+Rebuild external plugins for version 6.
+
+Version 6 replaces `contextMenuFeedsList()` and `contextMenuMessagesList()` with
+`feedContextActions(selected_items, focused_item, action_owner)` and
+`messageContextActions(selected_messages, action_owner)`. These hooks run on the
+GUI thread. The focused feed-tree item is passed explicitly and may be null.
+Parent temporary actions to `action_owner` and bind them to the supplied
+selection when creating them. Actions with a fixed target can be borrowed from
+their existing owner.
 
 Services can override `ServiceRoot::modifyArticleOnOpen(Feed&, const Message&)` to return
 a modified copy of a stored article when it is opened in the previewer. The default

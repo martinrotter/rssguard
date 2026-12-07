@@ -405,6 +405,15 @@ namespace GUI {
   KEY MainWindowStartsHidden;
   VALUE(bool) MainWindowStartsHiddenDef;
 
+  KEY DimBlockedWindows;
+  VALUE(bool) DimBlockedWindowsDef;
+  KEY DimmingColor;
+  VALUE(QString) DimmingColorDef;
+  KEY DimmingOpacity;
+  VALUE(int) DimmingOpacityDef;
+  KEY DimmingFadeDuration;
+  VALUE(int) DimmingFadeDurationDef;
+
   KEY MainWindowStartsMaximized;
   VALUE(bool) MainWindowStartsMaximizedDef;
 

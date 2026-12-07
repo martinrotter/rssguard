@@ -15,6 +15,7 @@
 #include <memory>
 #include <librssguard/database/databasequeries.h>
 #include <librssguard/exceptions/sqlexception.h>
+#include <librssguard/gui/actionmetadata.h>
 #include <librssguard/gui/guiutilities.h>
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/feedreader.h>
@@ -30,7 +31,6 @@
 #include <QDialogButtonBox>
 #include <QElapsedTimer>
 #include <QJsonDocument>
-#include <QMenu>
 #include <QMetaType>
 #include <QMutexLocker>
 #include <QScopedPointer>
@@ -1075,17 +1075,24 @@ QSet<int> GCalendarServiceRoot::reconcileSnapshot(int feed_id,
   return changed_ids;
 }
 
-QList<QAction*> GCalendarServiceRoot::contextMenuFeedsList(const QList<RootItem*>& items, QMenu* parent_menu) {
-  auto actions = ServiceRoot::contextMenuFeedsList(items, parent_menu);
-  const auto* calendar = items.size() == 1 ? dynamic_cast<GCalendarFeed*>(items.first()) : nullptr;
+QList<QAction*> GCalendarServiceRoot::feedContextActions(const QList<RootItem*>& selected_items,
+                                                       RootItem* focused_item,
+                                                       QObject& action_owner) {
+  auto actions = ServiceRoot::feedContextActions(selected_items, focused_item, action_owner);
+  const auto* calendar = selected_items.size() == 1 ? dynamic_cast<GCalendarFeed*>(selected_items.first()) : nullptr;
 
   if (calendar == nullptr || calendar->account() != this) {
     return actions;
   }
 
   actions.append(calendarAccountActions());
-  QObject* action_parent = parent_menu != nullptr ? static_cast<QObject*>(parent_menu) : this;
-  auto* create = new QAction(qApp->icons()->fromTheme(QSL("list-add")), tr("New event"), action_parent);
+  auto* create = new QAction(qApp->icons()->fromTheme(QSL("list-add")), tr("New event"), &action_owner);
+  ActionMetadata::set(*create,
+                      {QSL("new-event-in-calendar"),
+                       {},
+                       {tr("create event"), tr("schedule")},
+                       ActionCategory::Accounts,
+                       ActionScope::FeedSelection});
   create->setEnabled(m_started && calendar->canCreateEvent());
   connect(create, &QAction::triggered, this, [this, calendar_id = calendar->customId()]() {
     createEvent(calendar_id);
@@ -1105,6 +1112,12 @@ QList<QAction*> GCalendarServiceRoot::calendarAccountActions() {
     connect(authorize_action, &QAction::triggered, this, &GCalendarServiceRoot::authorize);
     auto* refresh_action =
       new QAction(qApp->icons()->fromTheme(QSL("view-refresh")), tr("Refresh calendar list"), this);
+    ActionMetadata::set(*refresh_action,
+                        {QSL("refresh-calendar-list"),
+                         {},
+                         {tr("sync"), tr("update calendars")},
+                         ActionCategory::Accounts,
+                         ActionScope::Account});
     connect(refresh_action, &QAction::triggered, this, &GCalendarServiceRoot::requestSyncIn);
     m_actions = {authorize_action, refresh_action};
   }
@@ -1114,6 +1127,14 @@ QList<QAction*> GCalendarServiceRoot::calendarAccountActions() {
 QList<QAction*> GCalendarServiceRoot::addItemMenu() {
   if (m_createEventAction == nullptr) {
     m_createEventAction = new QAction(qApp->icons()->fromTheme(QSL("list-add")), tr("New event"), this);
+    ActionMetadata::set(*m_createEventAction,
+                        {QSL("new-event"),
+                         {},
+                         {tr("create event"), tr("schedule")},
+                         ActionCategory::Accounts,
+                         ActionScope::Account,
+                         ActionTone::Normal,
+                         true});
     connect(m_createEventAction, &QAction::triggered, this, [this]() {
       createEvent();
     });
@@ -1127,16 +1148,29 @@ QList<QAction*> GCalendarServiceRoot::addItemMenu() {
   return {m_createEventAction};
 }
 
-QList<QAction*> GCalendarServiceRoot::contextMenuMessagesList(const QList<Message>& messages, QMenu* parent_menu) {
-  if (messages.size() != 1 || messages.first().m_accountId != accountId()) {
+QList<QAction*> GCalendarServiceRoot::messageContextActions(const QList<Message>& selected_messages,
+                                                          QObject& action_owner) {
+  if (selected_messages.size() != 1 || selected_messages.first().m_accountId != accountId()) {
     return {};
   }
-  const auto message = messages.first();
-  auto* details = new QAction(tr("Event details"), parent_menu);
+  const auto message = selected_messages.first();
+  auto* details = new QAction(tr("Event details"), &action_owner);
+  ActionMetadata::set(*details,
+                      {QSL("event-details"),
+                       {},
+                       {tr("calendar")},
+                       ActionCategory::Articles,
+                       ActionScope::ArticleSelection});
   connect(details, &QAction::triggered, this, [this, message]() {
     openCachedEvent(message.m_id);
   });
-  auto* edit = new QAction(tr("Edit event"), parent_menu);
+  auto* edit = new QAction(tr("Edit event"), &action_owner);
+  ActionMetadata::set(*edit,
+                      {QSL("edit-event"),
+                       {},
+                       {tr("calendar"), tr("reschedule")},
+                       ActionCategory::Articles,
+                       ActionScope::ArticleSelection});
   const auto event = CalendarEvent::fromMessage(message);
   auto* calendar = dynamic_cast<GCalendarFeed*>(getHashedSubTreeFeeds().value(event.m_calendarId));
   edit->setEnabled(calendar != nullptr && !calendar->isSwitchedOff() && !message.m_isDeleted && !message.m_isPdeleted &&

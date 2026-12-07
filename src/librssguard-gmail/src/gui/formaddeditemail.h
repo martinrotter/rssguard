@@ -5,11 +5,14 @@
 
 #include "ui_formaddeditemail.h"
 
+#include <librssguard/core/message.h>
+
+#include <optional>
+
 #include <QDialog>
 #include <QStandardItemModel>
 
 class GmailServiceRoot;
-class Message;
 class EmailRecipientControl;
 
 class FormAddEditEmail : public QDialog {
@@ -24,8 +27,7 @@ class FormAddEditEmail : public QDialog {
 
     explicit FormAddEditEmail(GmailServiceRoot* root, QWidget* parent = nullptr);
 
-  public slots:
-    void show(FormAddEditEmail::Mode mode, Message* original_message = nullptr);
+    void show(Mode mode, std::optional<Message> original_message = std::nullopt);
 
   private slots:
     void removeRecipientRow();
@@ -33,7 +35,7 @@ class FormAddEditEmail : public QDialog {
 
   private:
     EmailRecipientControl* addRecipientRow(const QString& recipient = QString());
-    QString messageHeader(Mode mode, Message* original_message);
+    QString messageHeader(Mode mode, const Message& original_message);
     QList<EmailRecipientControl*> recipientControls() const;
     QString recipientAddress(EmailRecipientControl* ctrl);
     void resolveRecipientFromMetadata(EmailRecipientControl* ctrl,
@@ -45,7 +47,7 @@ class FormAddEditEmail : public QDialog {
     GmailServiceRoot* m_root;
     Ui::FormAddEditEmail m_ui;
     QList<EmailRecipientControl*> m_recipientControls;
-    Message* m_originalMessage;
+    std::optional<Message> m_originalMessage;
     QStandardItemModel m_possibleRecipientsModel;
 };
 

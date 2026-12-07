@@ -198,195 +198,307 @@
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="m_tabNotifications">
+     <widget class="QWidget" name="m_tabDesktop">
       <attribute name="title">
-       <string>Tray area &amp;&amp; taskbar &amp;&amp; window</string>
+       <string>Window &amp;&amp; desktop</string>
       </attribute>
-      <layout class="QFormLayout" name="formLayout_3">
-       <item row="1" column="0">
-        <widget class="QGroupBox" name="m_grpTray">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
+      <layout class="QVBoxLayout" name="m_desktopLayout">
+       <item>
+        <widget class="QToolBox" name="m_desktopSections">
+         <property name="currentIndex">
+          <number>0</number>
          </property>
-         <property name="title">
-          <string>Tray icon</string>
-         </property>
-         <property name="checkable">
-          <bool>true</bool>
-         </property>
-         <layout class="QFormLayout" name="formLayout_2">
-          <property name="fieldGrowthPolicy">
-           <enum>QFormLayout::FieldGrowthPolicy::ExpandingFieldsGrow</enum>
-          </property>
-          <item row="0" column="0" colspan="2">
-           <widget class="QRadioButton" name="m_radioStandardIcon">
-            <property name="text">
-             <string>Use standard icon</string>
-            </property>
-           </widget>
-          </item>
-          <item row="1" column="0" colspan="2">
-           <widget class="QGroupBox" name="m_grpMonochromeIconStyle">
-            <property name="title">
-             <string>Monochrome icon</string>
-            </property>
-            <layout class="QVBoxLayout" name="verticalLayout_4">
-             <item>
-              <widget class="QRadioButton" name="m_radioMonochromeIcons">
-               <property name="text">
-                <string>Use monochrome icon</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QCheckBox" name="m_checkColoredIconsWhenArticles">
-               <property name="enabled">
-                <bool>false</bool>
-               </property>
-               <property name="text">
-                <string>Use colored icon when there are unread articles</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </widget>
-          </item>
-          <item row="2" column="0" colspan="2">
-           <widget class="QGroupBox" name="m_grpCustomColoredIconStyle">
-            <property name="title">
-             <string>Custom-colored icon</string>
-            </property>
-            <layout class="QFormLayout" name="formLayout_8">
-             <item row="0" column="0" colspan="2">
-              <widget class="QRadioButton" name="m_radioCustomColoredIcon">
-               <property name="text">
-                <string>Use custom-colored icon</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="0">
-              <widget class="QLabel" name="m_lblCustomColoredIconBackground">
-               <property name="text">
-                <string>Background color</string>
-               </property>
-               <property name="buddy">
-                <cstring>m_btnCustomColoredIconBackground</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1">
-              <widget class="ColorIconToolButton" name="m_btnCustomColoredIconBackground"/>
-             </item>
-             <item row="2" column="0">
-              <widget class="QLabel" name="m_lblCustomColoredIconText">
-               <property name="text">
-                <string>Text color</string>
-               </property>
-               <property name="buddy">
-                <cstring>m_btnCustomColoredIconText</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="1">
-              <widget class="ColorIconToolButton" name="m_btnCustomColoredIconText"/>
-             </item>
-             <item row="3" column="0" colspan="2">
-              <widget class="QCheckBox" name="m_checkCustomColoredIconAsAppIcon">
-               <property name="text">
-                <string>Use custom-colored icon also as application icon</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </widget>
-          </item>
-          <item row="3" column="0">
-           <widget class="QCheckBox" name="m_checkCountUnreadMessages">
-            <property name="text">
-             <string>Display count of unread articles</string>
-            </property>
-           </widget>
-          </item>
-          <item row="4" column="0">
-           <widget class="QCheckBox" name="m_checkHideWhenMinimized">
-            <property name="text">
-             <string>Hide main window when it is minimized</string>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </widget>
-       </item>
-       <item row="3" column="0">
-        <widget class="QGroupBox" name="m_grpTaskbar">
-         <property name="title">
-          <string>Taskbar</string>
-         </property>
-         <layout class="QVBoxLayout" name="verticalLayout_2">
-          <item>
-           <widget class="QCheckBox" name="m_displayUnreadMessageCountOnTaskBar">
-            <property name="text">
-             <string>Display count of unread articles</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QCheckBox" name="m_displayTaskbarThumbnailButtons">
-            <property name="toolTip">
-             <string>Disable this option if you use StartAllBack. Taskbar thumbnail buttons can cause RSS Guard to crash when StartAllBack is installed. Save the settings and restart RSS Guard.</string>
-            </property>
-            <property name="text">
-             <string>Display thumbnail buttons</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QCheckBox" name="m_displayTaskbarErrorProgress">
-            <property name="text">
-             <string>Highlight taskbar when feed fetching fails</string>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </widget>
-       </item>
-       <item row="0" column="0" colspan="2">
-        <widget class="QCheckBox" name="m_checkHidden">
-         <property name="text">
-          <string>Start application minimized (or hidden if configured)</string>
-         </property>
-        </widget>
-       </item>
-       <item row="5" column="0" colspan="2">
-        <spacer name="verticalSpacer_2">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>40</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item row="2" column="0">
-        <widget class="QGroupBox" name="m_grpWindow">
-         <property name="title">
-          <string>Window</string>
-         </property>
-         <layout class="QVBoxLayout" name="verticalLayout_3">
-          <item>
-           <widget class="QCheckBox" name="m_displayUnreadMessageCountOnWindow">
-            <property name="text">
-             <string>Display count of unread articles</string>
-            </property>
-           </widget>
-          </item>
-         </layout>
+         <widget class="QWidget" name="m_pageTrayIcon">
+          <attribute name="label">
+           <string>Tray icon</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="m_trayIconLayout">
+           <item>
+            <widget class="QCheckBox" name="m_checkEnableTrayIcon">
+             <property name="text">
+              <string>Enable tray icon</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QWidget" name="m_trayIconOptions">
+             <layout class="QFormLayout" name="formLayout_2">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::FieldGrowthPolicy::ExpandingFieldsGrow</enum>
+              </property>
+              <item row="0" column="0" colspan="2">
+               <widget class="QRadioButton" name="m_radioStandardIcon">
+                <property name="text">
+                 <string>Use standard icon</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0" colspan="2">
+               <widget class="QGroupBox" name="m_grpMonochromeIconStyle">
+                <property name="title">
+                 <string>Monochrome icon</string>
+                </property>
+                <layout class="QVBoxLayout" name="verticalLayout_4">
+                 <item>
+                  <widget class="QRadioButton" name="m_radioMonochromeIcons">
+                   <property name="text">
+                    <string>Use monochrome icon</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="m_checkColoredIconsWhenArticles">
+                   <property name="enabled">
+                    <bool>false</bool>
+                   </property>
+                   <property name="text">
+                    <string>Use colored icon when there are unread articles</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item row="2" column="0" colspan="2">
+               <widget class="QGroupBox" name="m_grpCustomColoredIconStyle">
+                <property name="title">
+                 <string>Custom-colored icon</string>
+                </property>
+                <layout class="QFormLayout" name="formLayout_8">
+                 <item row="0" column="0" colspan="2">
+                  <widget class="QRadioButton" name="m_radioCustomColoredIcon">
+                   <property name="text">
+                    <string>Use custom-colored icon</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="m_lblCustomColoredIconBackground">
+                   <property name="text">
+                    <string>Background color</string>
+                   </property>
+                   <property name="buddy">
+                    <cstring>m_btnCustomColoredIconBackground</cstring>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="ColorIconToolButton" name="m_btnCustomColoredIconBackground"/>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="m_lblCustomColoredIconText">
+                   <property name="text">
+                    <string>Text color</string>
+                   </property>
+                   <property name="buddy">
+                    <cstring>m_btnCustomColoredIconText</cstring>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="ColorIconToolButton" name="m_btnCustomColoredIconText"/>
+                 </item>
+                 <item row="3" column="0" colspan="2">
+                  <widget class="QCheckBox" name="m_checkCustomColoredIconAsAppIcon">
+                   <property name="text">
+                    <string>Use custom-colored icon also as application icon</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QCheckBox" name="m_checkCountUnreadMessages">
+                <property name="text">
+                 <string>Display count of unread articles</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <spacer name="m_pageTrayIconSpacer">
+             <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="m_pageWindow">
+          <attribute name="label">
+           <string>Window</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="m_windowLayout">
+           <item>
+            <widget class="QCheckBox" name="m_checkHidden">
+             <property name="text">
+              <string>Start application minimized (or hidden if configured)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="m_checkHideWhenMinimized">
+             <property name="text">
+              <string>Hide main window when it is minimized</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="m_displayUnreadMessageCountOnWindow">
+             <property name="text">
+              <string>Display count of unread articles</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="m_grpDimming">
+             <property name="title">
+              <string>Background dimming</string>
+             </property>
+             <layout class="QFormLayout" name="m_dimmingLayout">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::FieldGrowthPolicy::FieldsStayAtSizeHint</enum>
+              </property>
+              <item row="0" column="0" colspan="2">
+               <widget class="QCheckBox" name="m_checkDimBlockedWindows">
+                <property name="text">
+                 <string>Dim behind dialogs and the command palette</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="m_lblDimmingColor">
+                <property name="text">
+                 <string>Dim color</string>
+                </property>
+                <property name="buddy">
+                 <cstring>m_btnDimmingColor</cstring>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="ColorIconToolButton" name="m_btnDimmingColor"/>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="m_lblDimmingOpacity">
+                <property name="text">
+                 <string>Dim opacity</string>
+                </property>
+                <property name="buddy">
+                 <cstring>m_spinDimmingOpacity</cstring>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QSpinBox" name="m_spinDimmingOpacity">
+                <property name="suffix">
+                 <string>%</string>
+                </property>
+                <property name="maximum">
+                 <number>100</number>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="m_lblDimmingFadeDuration">
+                <property name="text">
+                 <string>Fade duration</string>
+                </property>
+                <property name="buddy">
+                 <cstring>m_spinDimmingFadeDuration</cstring>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QSpinBox" name="m_spinDimmingFadeDuration">
+                <property name="toolTip">
+                 <string>Time to fade the backdrop in and out.</string>
+                </property>
+                <property name="specialValueText">
+                 <string>Instant</string>
+                </property>
+                <property name="suffix">
+                 <string> ms</string>
+                </property>
+                <property name="maximum">
+                 <number>1000</number>
+                </property>
+                <property name="singleStep">
+                 <number>25</number>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <spacer name="m_pageWindowSpacer">
+             <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="m_pageTaskbar">
+          <attribute name="label">
+           <string>Taskbar</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="m_taskbarLayout">
+           <item>
+            <widget class="QCheckBox" name="m_displayUnreadMessageCountOnTaskBar">
+             <property name="text">
+              <string>Display count of unread articles</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="m_displayTaskbarThumbnailButtons">
+             <property name="toolTip">
+              <string>Disable this option if you use StartAllBack. Taskbar thumbnail buttons can cause RSS Guard to crash when StartAllBack is installed. Save the settings and restart RSS Guard.</string>
+             </property>
+             <property name="text">
+              <string>Display thumbnail buttons</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="m_displayTaskbarErrorProgress">
+             <property name="text">
+              <string>Highlight taskbar when feed fetching fails</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="m_pageTaskbarSpacer">
+             <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
         </widget>
        </item>
       </layout>
@@ -481,8 +593,7 @@
   <tabstop>m_btnChangeFont</tabstop>
   <tabstop>m_checkFontAntialiasing</tabstop>
   <tabstop>m_gbCustomSkinColors</tabstop>
-  <tabstop>m_checkHidden</tabstop>
-  <tabstop>m_grpTray</tabstop>
+  <tabstop>m_checkEnableTrayIcon</tabstop>
   <tabstop>m_radioStandardIcon</tabstop>
   <tabstop>m_radioMonochromeIcons</tabstop>
   <tabstop>m_checkColoredIconsWhenArticles</tabstop>
@@ -491,11 +602,16 @@
   <tabstop>m_btnCustomColoredIconText</tabstop>
   <tabstop>m_checkCustomColoredIconAsAppIcon</tabstop>
   <tabstop>m_checkCountUnreadMessages</tabstop>
+  <tabstop>m_checkHidden</tabstop>
   <tabstop>m_checkHideWhenMinimized</tabstop>
+  <tabstop>m_displayUnreadMessageCountOnWindow</tabstop>
+  <tabstop>m_checkDimBlockedWindows</tabstop>
+  <tabstop>m_btnDimmingColor</tabstop>
+  <tabstop>m_spinDimmingOpacity</tabstop>
+  <tabstop>m_spinDimmingFadeDuration</tabstop>
   <tabstop>m_displayUnreadMessageCountOnTaskBar</tabstop>
   <tabstop>m_displayTaskbarThumbnailButtons</tabstop>
   <tabstop>m_displayTaskbarErrorProgress</tabstop>
-  <tabstop>m_displayUnreadMessageCountOnWindow</tabstop>
   <tabstop>m_checkCloseTabsMiddleClick</tabstop>
   <tabstop>m_checkCloseTabsDoubleClick</tabstop>
   <tabstop>m_checkNewTabDoubleClick</tabstop>

@@ -6,6 +6,7 @@
 #include "database/databasequeries.h"
 #include "definitions/globals.h"
 #include "exceptions/applicationexception.h"
+#include "gui/actionmetadata.h"
 #include "miscellaneous/application.h"
 #include "miscellaneous/feedreader.h"
 #include "miscellaneous/iconfactory.h"
@@ -176,8 +177,11 @@ RecycleBin* ServiceRoot::recycleBin() const {
   return m_recycleBin;
 }
 
-QList<QAction*> ServiceRoot::contextMenuFeedsList(const QList<RootItem*>& selected_items, QMenu* parent_menu) {
-  Q_UNUSED(parent_menu)
+QList<QAction*> ServiceRoot::feedContextActions(const QList<RootItem*>& selected_items,
+                                              RootItem* focused_item,
+                                              QObject& action_owner) {
+  Q_UNUSED(focused_item)
+  Q_UNUSED(action_owner)
 
   auto items_linq = qlinq::from(selected_items);
   auto kinds = items_linq
@@ -208,6 +212,13 @@ QList<QAction*> ServiceRoot::contextMenuFeedsList(const QList<RootItem*>& select
             new QAction(qApp->icons()->fromTheme(QSL("view-refresh")), tr("Restore recycle bin"), this);
           QAction* empty_action =
             new QAction(qApp->icons()->fromTheme(QSL("edit-clear")), tr("Empty recycle bin"), this);
+          ActionMetadata::set(*empty_action,
+                              {QSL("empty-recycle-bin"),
+                               {},
+                               {tr("trash"), tr("delete permanently")},
+                               ActionCategory::Articles,
+                               ActionScope::FeedSelection,
+                               ActionTone::Destructive});
 
           connect(restore_action, &QAction::triggered, m_recycleBin, &RecycleBin::restore);
           connect(empty_action, &QAction::triggered, m_recycleBin, &RecycleBin::empty);
@@ -238,9 +249,9 @@ QList<QAction*> ServiceRoot::contextMenuFeedsList(const QList<RootItem*>& select
   return {};
 }
 
-QList<QAction*> ServiceRoot::contextMenuMessagesList(const QList<Message>& messages, QMenu* parent_menu) {
-  Q_UNUSED(messages)
-  Q_UNUSED(parent_menu)
+QList<QAction*> ServiceRoot::messageContextActions(const QList<Message>& selected_messages, QObject& action_owner) {
+  Q_UNUSED(selected_messages)
+  Q_UNUSED(action_owner)
 
   return {};
 }
@@ -250,6 +261,12 @@ QList<QAction*> ServiceRoot::serviceMenu() {
     if (isSyncable()) {
       auto* act_sync_tree =
         new QAction(qApp->icons()->fromTheme(QSL("view-refresh")), tr("Synchronize folders && other items"), this);
+      ActionMetadata::set(*act_sync_tree,
+                          {QSL("sync-folders"),
+                           {},
+                           {tr("sync"), tr("refresh folders")},
+                           ActionCategory::Accounts,
+                           ActionScope::Account});
 
       connect(act_sync_tree, &QAction::triggered, this, &ServiceRoot::requestSyncIn);
       m_serviceMenu.append(act_sync_tree);
@@ -259,6 +276,12 @@ QList<QAction*> ServiceRoot::serviceMenu() {
       if (cache != nullptr) {
         auto* act_sync_cache =
           new QAction(qApp->icons()->fromTheme(QSL("view-refresh")), tr("Synchronize article cache"), this);
+        ActionMetadata::set(*act_sync_cache,
+                            {QSL("sync-article-cache"),
+                             {},
+                             {tr("sync"), tr("save cached articles")},
+                             ActionCategory::Accounts,
+                             ActionScope::Account});
 
         connect(act_sync_cache, &QAction::triggered, this, [cache]() {
           cache->saveAllCachedData();

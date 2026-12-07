@@ -37,6 +37,7 @@
 #include <QPointer>
 #include <QProcess>
 #include <QProcessEnvironment>
+#include <QPixmap>
 #include <QScopedPointer>
 #include <QStringLiteral>
 #include <QVariant>
@@ -334,51 +335,75 @@ QString StandardFeed::sourceTypeToString(StandardFeed::SourceType type) {
   }
 }
 
-void StandardFeed::fetchMetadataForItself() {
-  try {
-    auto metadata = guessFeed(sourceType(),
-                              source(),
-                              postProcessScript(),
-                              serviceRoot(),
-                              protection(),
-                              true,
-                              username(),
-                              password(),
-                              httpHeadersToList(httpHeaders()),
-                              useAccountProxy() ? account()->networkProxy() : networkProxy(),
-                              http2Status(),
-                              ignoreCookies());
+FeedIconRequest StandardFeed::metadataRequest() const {
+  FeedIconRequest request;
+  request.m_sourceType = sourceType();
+  request.m_source = source();
+  request.m_postProcessScript = postProcessScript();
+  request.m_protection = protection();
+  request.m_username = username();
+  request.m_password = password();
+  request.m_headers = httpHeadersToList(httpHeaders());
+  request.m_proxy = useAccountProxy() ? account()->networkProxy() : networkProxy();
+  request.m_http2Status = http2Status();
+  request.m_ignoreCookies = ignoreCookies();
+  request.m_timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
+  return request;
+}
 
-    // Copy metadata to our object.
-    const QString previous_source = source();
-    const Type previous_type = type();
-    setTitle(metadata.first->title());
-    setDescription(metadata.first->description());
-    setType(metadata.first->type());
-    setEncoding(metadata.first->encoding());
-    setIcon(metadata.first->icon());
-
-    if (!metadata.first->source().isEmpty()) {
-      setSource(metadata.first->source());
-    }
-    else if (metadata.second.m_url.isValid()) {
-      setSource(metadata.second.m_url.toString());
-    }
-
-    if (source() != previous_source || type() != previous_type) {
-      setLastEtag({});
-    }
-
-    metadata.first->deleteLater();
-
-    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
-      DatabaseQueries::createOverwriteFeed(db, this, account()->accountId(), parent()->id());
-    });
+StandardFeed::Metadata StandardFeed::fetchMetadata(const FeedIconRequest& request, StandardServiceRoot& account) {
+  QList<IconLocation> candidates;
+  const auto guessed = guessFeed(request.m_sourceType,
+                                 request.m_source,
+                                 request.m_postProcessScript,
+                                 &account,
+                                 request.m_protection,
+                                 false,
+                                 request.m_username,
+                                 request.m_password,
+                                 request.m_headers,
+                                 request.m_proxy,
+                                 request.m_http2Status,
+                                 request.m_ignoreCookies,
+                                 &candidates,
+                                 request.m_timeout);
+  const QScopedPointer<StandardFeed> parsed(guessed.first);
+  QString source = parsed->source();
+  if (source.isEmpty() && guessed.second.m_url.isValid()) {
+    source = guessed.second.m_url.toString();
   }
-  catch (const ApplicationException& ex) {
-    setStatus(Feed::Status::OtherError, ex.message());
-    qCriticalNN << LOGSEC_DB << "Cannot save feed after metadata fetch:" << QUOTE_W_SPACE_DOT(ex.message());
+  const QImage icon = FeedParser::fetchFeedIcon(candidates,
+                                               request.m_sourceType,
+                                               request.m_source,
+                                               request.m_headers,
+                                               request.m_proxy,
+                                               nullptr,
+                                               request.m_timeout,
+                                               request.m_http2Status,
+                                               request.m_ignoreCookies);
+  return {parsed->title(), parsed->description(), parsed->type(), parsed->encoding(), source, icon};
+}
+
+void StandardFeed::applyMetadata(const Metadata& metadata) {
+  const QString previous_source = source();
+  const Type previous_type = type();
+  setTitle(metadata.m_title);
+  setDescription(metadata.m_description);
+  setType(metadata.m_type);
+  setEncoding(metadata.m_encoding);
+  setIcon(metadata.m_icon.isNull() ? QIcon() : QIcon(QPixmap::fromImage(metadata.m_icon)));
+
+  if (!metadata.m_source.isEmpty()) {
+    setSource(metadata.m_source);
   }
+
+  if (source() != previous_source || type() != previous_type) {
+    setLastEtag({});
+  }
+
+  qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+    DatabaseQueries::createOverwriteFeed(db, this, account()->accountId(), parent()->id());
+  });
 }
 
 QString StandardFeed::postProcessScript() const {

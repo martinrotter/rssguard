@@ -106,6 +106,7 @@
     </property>
     <addaction name="m_actionSettings"/>
     <addaction name="separator"/>
+    <addaction name="m_actionCommandPalette"/>
     <addaction name="m_actionReloadSkin"/>
     <addaction name="m_actionCleanupDatabase"/>
     <addaction name="m_actionCleanupWebCache"/>
@@ -278,6 +279,20 @@
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::QuitRole</enum>
+   </property>
+  </action>
+  <action name="m_actionCommandPalette">
+   <property name="text">
+    <string>Command palette</string>
+   </property>
+   <property name="toolTip">
+    <string>Search and run commands.</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">Ctrl+Shift+P</string>
+   </property>
+   <property name="autoRepeat">
+    <bool>false</bool>
    </property>
   </action>
   <action name="m_actionSettings">
@@ -1028,7 +1043,7 @@
     <string>Play in &amp;media player</string>
    </property>
    <property name="shortcut">
-    <string notr="true">Ctrl+Shift+P</string>
+    <string notr="true">Ctrl+K, A, P</string>
    </property>
   </action>
   <action name="m_actionPauseFeedFetching">

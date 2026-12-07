@@ -22,7 +22,6 @@
 #include <qtlinq/qtlinq.h>
 
 #include <QAction>
-#include <QMenu>
 #include <QXmppGlobal.h>
 #include <QXmppUtils.h>
 
@@ -210,27 +209,26 @@ QList<QAction*> XmppServiceRoot::serviceMenu() {
   return m_serviceMenu;
 }
 
-QList<QAction*> XmppServiceRoot::contextMenuFeedsList(const QList<RootItem*>& selected_items, QMenu* parent_menu) {
-  auto base_menu = ServiceRoot::contextMenuFeedsList(selected_items, parent_menu);
+QList<QAction*> XmppServiceRoot::feedContextActions(const QList<RootItem*>& selected_items,
+                                                 RootItem* focused_item,
+                                                 QObject& action_owner) {
+  auto actions = ServiceRoot::feedContextActions(selected_items, focused_item, action_owner);
 
   if (selected_items.size() == 1) {
-    RootItem* first = selected_items.first();
-
-    if (first->kind() == RootItem::Kind::Feed) {
-      XmppFeed* feed = qobject_cast<XmppFeed*>(first);
-      QObject* action_parent =
-        parent_menu != nullptr ? static_cast<QObject*>(parent_menu) : static_cast<QObject*>(this);
-      QAction* action_fetch =
-        new QAction(qApp->icons()->fromTheme(QSL("view-refresh")), tr("Trigger async fetch"), action_parent);
+    if (auto* feed = qobject_cast<XmppFeed*>(selected_items.first()); feed != nullptr && !feed->deleting()) {
+      auto* action_fetch =
+        new QAction(qApp->icons()->fromTheme(QSL("view-refresh")), tr("Trigger async fetch"), &action_owner);
 
       connect(action_fetch, &QAction::triggered, feed, [feed]() {
-        feed->obtainArticles(true);
+        if (!feed->deleting()) {
+          feed->obtainArticles(true);
+        }
       });
-      base_menu.append(action_fetch);
+      actions.append(action_fetch);
     }
   }
 
-  return base_menu;
+  return actions;
 }
 
 QString XmppServiceRoot::additionalTooltip() const {

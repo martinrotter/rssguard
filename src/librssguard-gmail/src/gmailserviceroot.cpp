@@ -11,6 +11,7 @@
 
 #include <librssguard/database/databasequeries.h>
 #include <librssguard/exceptions/feedfetchexception.h>
+#include <librssguard/gui/actionmetadata.h>
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/iconfactory.h>
 #include <librssguard/network-web/oauth2service.h>
@@ -19,7 +20,7 @@
 #include <QScopedPointer>
 
 GmailServiceRoot::GmailServiceRoot(RootItem* parent)
-  : ServiceRoot(parent), m_network(new GmailNetworkFactory(this)), m_actionReply(nullptr) {
+  : ServiceRoot(parent), m_network(new GmailNetworkFactory(this)) {
   m_network->setService(this);
   setIcon(GmailEntryPoint().icon());
 }
@@ -57,10 +58,6 @@ QList<GmailRecipient> GmailServiceRoot::getAllGmailRecipients(const QSqlDatabase
   }
 
   return rec;
-}
-
-void GmailServiceRoot::replyToEmail() {
-  FormAddEditEmail(this, qApp->mainFormWidget()).show(FormAddEditEmail::Mode::Reply, &m_replyToMessage);
 }
 
 void GmailServiceRoot::writeNewEmail() {
@@ -155,23 +152,24 @@ void GmailServiceRoot::requestSyncIn() {
   });
 }
 
-QList<QAction*> GmailServiceRoot::contextMenuMessagesList(const QList<Message>& messages, QMenu* parent_menu) {
-  Q_UNUSED(parent_menu)
-
-  if (messages.size() == 1) {
-    m_replyToMessage = messages.at(0);
-
-    if (m_actionReply == nullptr) {
-      m_actionReply =
-        new QAction(qApp->icons()->fromTheme(QSL("mail-reply-sender")), tr("Reply to this e-mail message"), this);
-      connect(m_actionReply, &QAction::triggered, this, &GmailServiceRoot::replyToEmail);
-    }
-
-    return {m_actionReply};
-  }
-  else {
+QList<QAction*> GmailServiceRoot::messageContextActions(const QList<Message>& selected_messages, QObject& action_owner) {
+  if (selected_messages.size() != 1 || selected_messages.first().m_accountId != accountId()) {
     return {};
   }
+
+  auto* reply = new QAction(qApp->icons()->fromTheme(QSL("mail-reply-sender")),
+                            tr("Reply to this e-mail message"),
+                            &action_owner);
+  ActionMetadata::set(*reply,
+                      {QSL("reply-email"),
+                       tr("Reply to email"),
+                       {tr("respond"), tr("reply to message")},
+                       ActionCategory::Articles,
+                       ActionScope::ArticleSelection});
+  connect(reply, &QAction::triggered, this, [this, message = selected_messages.first()]() {
+    FormAddEditEmail(this, qApp->mainFormWidget()).show(FormAddEditEmail::Mode::Reply, message);
+  });
+  return {reply};
 }
 
 QList<QAction*> GmailServiceRoot::serviceMenu() {
@@ -180,6 +178,14 @@ QList<QAction*> GmailServiceRoot::serviceMenu() {
 
     QAction* act_new_email =
       new QAction(qApp->icons()->fromTheme(QSL("mail-message-new")), tr("Write new e-mail message"), this);
+    ActionMetadata::set(*act_new_email,
+                        {QSL("compose-email"),
+                         tr("Compose email"),
+                         {tr("new email"), tr("write email")},
+                         ActionCategory::Accounts,
+                         ActionScope::Account,
+                         ActionTone::Normal,
+                         true});
 
     connect(act_new_email, &QAction::triggered, this, &GmailServiceRoot::writeNewEmail);
     m_serviceMenu.append(act_new_email);

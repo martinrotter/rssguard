@@ -655,6 +655,20 @@ void MessagesView::contextMenuEvent(QContextMenuEvent* event) {
   }
 }
 
+QList<Message> MessagesView::selectedMessages() const {
+  if (m_sourceModel->loadedItem() == nullptr) {
+    return {};
+  }
+
+  const auto mapped_indexes = m_proxyModel->mapListToSource(selectionModel()->selectedRows());
+  QList<int> rows;
+  rows.reserve(mapped_indexes.size());
+  for (const auto& index : mapped_indexes) {
+    rows.append(index.row());
+  }
+  return m_sourceModel->messagesAt(rows);
+}
+
 void MessagesView::initializeContextMenu() {
   if (m_contextMenu == nullptr) {
     m_contextMenu = new QMenu(tr("Context menu for articles"), this);
@@ -667,19 +681,7 @@ void MessagesView::initializeContextMenu() {
     delete submenu;
   }
 
-  QList<Message> selected_messages;
-
-  if (m_sourceModel->loadedItem() != nullptr) {
-    QModelIndexList selected_indexes = selectionModel()->selectedRows();
-    const QModelIndexList mapped_indexes = m_proxyModel->mapListToSource(selected_indexes);
-    auto rows = qlinq::from(mapped_indexes)
-                  .select([](const QModelIndex& idx) {
-                    return idx.row();
-                  })
-                  .toList();
-
-    selected_messages = m_sourceModel->messagesAt(rows);
-  }
+  const auto selected_messages = selectedMessages();
 
   // External tools.
   QMenu* menu_ext_tools = new QMenu(tr("Open with external tool"), m_contextMenu);
@@ -772,7 +774,7 @@ void MessagesView::initializeContextMenu() {
     }
 
     auto extra_context_menu =
-      m_sourceModel->loadedItem()->account()->contextMenuMessagesList(selected_messages, m_contextMenu);
+      m_sourceModel->loadedItem()->account()->messageContextActions(selected_messages, *m_contextMenu);
 
     if (!extra_context_menu.isEmpty()) {
       m_contextMenu->addSeparator();

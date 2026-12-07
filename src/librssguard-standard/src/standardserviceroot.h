@@ -9,12 +9,12 @@
 
 #include <QCoreApplication>
 #include <QMutex>
+#include <QPointer>
 #include <QPair>
 #include <QSet>
 
 class StandardCategory;
 class FeedsImportExportModel;
-class QMenu;
 
 class StandardServiceRoot : public ServiceRoot {
     Q_OBJECT
@@ -52,7 +52,9 @@ class StandardServiceRoot : public ServiceRoot {
     virtual std::optional<Message> modifyArticleOnOpen(Feed& feed, const Message& message) override;
 
     virtual QList<QAction*> serviceMenu();
-    virtual QList<QAction*> contextMenuFeedsList(const QList<RootItem*>& selected_items, QMenu* parent_menu);
+    QList<QAction*> feedContextActions(const QList<RootItem*>& selected_items,
+                                      RootItem* focused_item,
+                                      QObject& action_owner) override;
 
     void spaceHost(const QString& host, const QString& url);
     void resetHostSpacing(const QString& host, const QDateTime& next_dt);
@@ -81,7 +83,7 @@ class StandardServiceRoot : public ServiceRoot {
   private:
     void cloneFeed(const StandardFeed& source);
     QList<Message> obtainNewMessagesImpl(Feed* feed, std::function<void()>* after_messages_stored);
-    void fetchMetadataForAllFeeds(const QList<Feed*>& feeds);
+    void fetchMetadataForSelection(QList<QPointer<RootItem>> selected_items);
     static QString importSourceKey(const Feed& feed);
     static QSet<QString> importSourceKeys(const RootItem& destination);
 
@@ -93,7 +95,6 @@ class StandardServiceRoot : public ServiceRoot {
     int m_spacingSameHostsRequests;
     QHash<QString, QDateTime> m_spacingHosts;
     QMutex m_spacingMutex;
-    QAction* m_actionFetchMetadata;
 };
 
 #endif // STANDARDSERVICEROOT_H

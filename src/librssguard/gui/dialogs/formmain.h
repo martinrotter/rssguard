@@ -9,7 +9,9 @@
 
 #include <QMainWindow>
 
+class CommandPalette;
 class RootItem;
+class ServiceRoot;
 class StatusBar;
 class TrayIconMenu;
 class QWidgetAction;
@@ -21,6 +23,7 @@ class RSSGUARD_DLLSPEC FormMain : public QMainWindow {
     friend class WebBrowser;
     friend class MessagesView;
     friend class FeedsView;
+    friend class CommandPalette;
 
   public:
     explicit FormMain(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowType::Widget);
@@ -39,6 +42,7 @@ class RSSGUARD_DLLSPEC FormMain : public QMainWindow {
     // NOTE: This is used for setting dynamic shortcuts
     // for given actions.
     QList<QAction*> allActions() const;
+    void resolveCommandPaletteShortcut(const QList<QAction*>& actions);
 
 #if defined(Q_OS_WIN)
     // Returns actions mirrored by the Windows taskbar thumbnail toolbar.
@@ -101,10 +105,13 @@ class RSSGUARD_DLLSPEC FormMain : public QMainWindow {
   private:
     void createConnections();
     void setupIcons();
+    void setupCommandMetadata();
+    QList<QAction*> createAccountAddActions(ServiceRoot& account, QObject& owner);
 
     QScopedPointer<Ui::FormMain> m_ui;
     QWidgetAction* m_actionToolbarMainMenu;
     StatusBar* m_statusBar;
+    QScopedPointer<CommandPalette> m_commandPalette;
     bool m_feedUpdatesStopRequested = false;
 };
 

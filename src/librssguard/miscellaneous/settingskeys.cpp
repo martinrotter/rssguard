@@ -368,6 +368,18 @@ DVALUE(bool) GUI::MainWindowStartsFullscreenDef = false;
 DKEY GUI::MainWindowStartsHidden = QSL("start_hidden");
 DVALUE(bool) GUI::MainWindowStartsHiddenDef = false;
 
+DKEY GUI::DimBlockedWindows = QSL("dim_blocked_windows");
+DVALUE(bool) GUI::DimBlockedWindowsDef = false;
+
+DKEY GUI::DimmingColor = QSL("dimming_color");
+DVALUE(QString) GUI::DimmingColorDef = QSL("#000000");
+
+DKEY GUI::DimmingOpacity = QSL("dimming_opacity");
+DVALUE(int) GUI::DimmingOpacityDef = 30;
+
+DKEY GUI::DimmingFadeDuration = QSL("dimming_fade_duration");
+DVALUE(int) GUI::DimmingFadeDurationDef = 0;
+
 DKEY GUI::MainWindowStartsMaximized = QSL("window_is_maximized");
 DVALUE(bool) GUI::MainWindowStartsMaximizedDef = false;
 
@@ -486,7 +498,7 @@ DVALUE(int) GUI::MessagesFilterMatchModeDef = 0;
 DVALUE(char*)
 GUI::MessagesToolbarDefaultButtonsDef =
   "m_actionMarkSelectedMessagesAsRead,m_actionMarkSelectedMessagesAsUnread,m_actionSwitchImportanceOfSelectedMessages,"
-  "separator,highlighter,filter,m_actionLoadAllArticles,spacer,search";
+  "separator,highlighter,filter,m_actionLoadAllArticles,spacer,m_actionCommandPalette,search";
 
 DKEY GUI::DefaultSortColumnFeeds = QSL("default_sort_column_feeds");
 DVALUE(int) GUI::DefaultSortColumnFeedsDef = FDS_MODEL_TITLE_INDEX;
