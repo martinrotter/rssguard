@@ -3530,12 +3530,12 @@ Attachments supplied by the feed are separate from the webpage and might not app
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="955"/>
       <source>Clear feed search box</source>
-      <translation type="unfinished">Clear feed search box</translation>
+      <translation>清除订阅源搜索框</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="960"/>
       <source>Clear article search box</source>
-      <translation type="unfinished">Clear article search box</translation>
+      <translation>清除文章搜索框</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="965"/>
@@ -13106,7 +13106,7 @@ Last login on: %4</source>
     <message>
       <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="424"/>
       <source>Download as…</source>
-      <translation type="unfinished">Download as…</translation>
+      <translation>下载为……</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="427"/>
