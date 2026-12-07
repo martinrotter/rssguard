@@ -92,13 +92,15 @@ class MessagesModel : public QAbstractTableModel, public MessagesModelSqlLayer {
     void switchMessageImportance(int row_index);
     void switchMessageReadUnread(int row_index);
     void setMessageRead(int row_index, RootItem::ReadStatus read);
+    bool canDeleteMessage(const QModelIndex& message) const;
+    bool canRestoreMessage(const QModelIndex& message) const;
 
     // BATCH messages manipulators.
     void switchBatchMessageImportance(const QModelIndexList& messages);
-    void setBatchMessagesDeleted(const QModelIndexList& messages);
+    bool setBatchMessagesDeleted(const QModelIndexList& messages);
     void switchBatchMessagesRead(const QModelIndexList& messages);
     void setBatchMessagesRead(const QModelIndexList& messages, RootItem::ReadStatus read);
-    void setBatchMessagesRestored(const QModelIndexList& messages);
+    bool setBatchMessagesRestored(const QModelIndexList& messages);
 
     // DATA only manipulators.
     // NOTE: These only edit model data and do not make any DB writes.
@@ -123,6 +125,9 @@ class MessagesModel : public QAbstractTableModel, public MessagesModelSqlLayer {
     static QString contentsKindLabel(Message::ContentsKind kind);
 
     bool lazyLoading() const;
+
+  signals:
+    void messageDeletionStateChanged();
 
   public slots:
     void fetchAllArticles();

@@ -636,19 +636,33 @@ void FormMain::onFeedUpdatesProgress(const Feed* feed, int current, int total) {
 }
 
 void FormMain::updateMessageButtonsAvailability() {
-  const bool one_message_selected =
-    tabWidget()->feedMessageViewer()->messagesView()->selectionModel()->selectedRows().size() == 1;
-  const bool atleast_one_message_selected =
-    !tabWidget()->feedMessageViewer()->messagesView()->selectionModel()->selectedRows().isEmpty();
+  const auto* messages_view = tabWidget()->feedMessageViewer()->messagesView();
+  const auto selected_rows = messages_view->selectionModel()->selectedRows();
+  const bool one_message_selected = selected_rows.size() == 1;
+  const bool atleast_one_message_selected = !selected_rows.isEmpty();
   const RootItem* selected_feed_item = tabWidget()->feedMessageViewer()->feedsView()->selectedItem();
   const bool one_feed_selected = selected_feed_item != nullptr && selected_feed_item->kind() == RootItem::Kind::Feed;
+
+  const auto* messages_model = messages_view->sourceModel();
+  bool can_delete = false;
+  bool can_restore = false;
+
+  for (const auto& row : selected_rows) {
+    const auto source_row = messages_view->model()->mapToSource(row);
+    can_delete = can_delete || messages_model->canDeleteMessage(source_row);
+    can_restore = can_restore || messages_model->canRestoreMessage(source_row);
+
+    if (can_delete && can_restore) {
+      break;
+    }
+  }
 
   m_ui->m_actionMarkArticlesBelowUnread->setEnabled(one_message_selected);
   m_ui->m_actionMarkArticlesAboveUnread->setEnabled(one_message_selected);
   m_ui->m_actionMarkArticlesBelowRead->setEnabled(one_message_selected);
   m_ui->m_actionMarkArticlesAboveRead->setEnabled(one_message_selected);
-  m_ui->m_actionDeleteSelectedMessages->setEnabled(atleast_one_message_selected);
-  m_ui->m_actionRestoreSelectedMessages->setEnabled(atleast_one_message_selected);
+  m_ui->m_actionDeleteSelectedMessages->setEnabled(can_delete);
+  m_ui->m_actionRestoreSelectedMessages->setEnabled(can_restore);
   m_ui->m_actionMarkSelectedMessagesAsRead->setEnabled(atleast_one_message_selected);
   m_ui->m_actionMarkSelectedMessagesAsUnread->setEnabled(atleast_one_message_selected);
   m_ui->m_actionToggleArticlesReadUnread->setEnabled(atleast_one_message_selected);
@@ -1125,6 +1139,14 @@ void FormMain::createConnections() {
           &FormMain::updateMessageButtonsAvailability);
   connect(tabWidget()->feedMessageViewer()->messagesView(),
           &MessagesView::currentMessageChanged,
+          this,
+          &FormMain::updateMessageButtonsAvailability);
+  connect(tabWidget()->feedMessageViewer()->messagesView()->sourceModel(),
+          &MessagesModel::messageDeletionStateChanged,
+          this,
+          &FormMain::updateMessageButtonsAvailability);
+  connect(tabWidget()->feedMessageViewer()->messagesView()->model(),
+          &QAbstractItemModel::modelReset,
           this,
           &FormMain::updateMessageButtonsAvailability);
   connect(tabWidget(), &TabWidget::currentChanged, this, &FormMain::updateTabsButtonsAvailability);

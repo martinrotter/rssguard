@@ -1181,8 +1181,15 @@ void MessagesModel::updateSourceArticle(const Message& msg) {
     return;
   }
 
+  const auto& previous = messageForRow(row);
+  const bool deletion_state_changed =
+    previous.m_isDeleted != saved.m_isDeleted || previous.m_isPdeleted != saved.m_isPdeleted;
   m_messages[row] = saved;
   reloadChangedLayout({indexForMessage(saved.m_id)}, true);
+
+  if (deletion_state_changed) {
+    emit messageDeletionStateChanged();
+  }
 }
 
 QString MessagesModel::formatLabels(const QList<Label*>& labels) const {
@@ -1278,7 +1285,27 @@ void MessagesModel::switchBatchMessageImportance(const QModelIndexList& messages
   m_selectedItem->account()->onAfterSwitchMessageImportance(m_selectedItem, message_states);
 }
 
-void MessagesModel::setBatchMessagesDeleted(const QModelIndexList& messages) {
+bool MessagesModel::canDeleteMessage(const QModelIndex& message) const {
+  if (!message.isValid() || m_selectedItem == nullptr) {
+    return false;
+  }
+
+  const auto& article = messageForRow(message.row());
+  const bool in_recycle_bin = m_selectedItem->kind() == RootItem::Kind::Bin;
+  return !article.m_isPdeleted && (article.m_isDeleted == in_recycle_bin);
+}
+
+bool MessagesModel::canRestoreMessage(const QModelIndex& message) const {
+  if (!message.isValid() || m_selectedItem == nullptr) {
+    return false;
+  }
+
+  const auto& article = messageForRow(message.row());
+  // A row just deleted from the recycle bin can still be restored while it is visible.
+  return article.m_isDeleted || article.m_isPdeleted;
+}
+
+bool MessagesModel::setBatchMessagesDeleted(const QModelIndexList& messages) {
   QStringList message_ids;
   message_ids.reserve(messages.size());
 
@@ -1292,6 +1319,10 @@ void MessagesModel::setBatchMessagesDeleted(const QModelIndexList& messages) {
 
   // Obtain IDs of all desired messages.
   for (const QModelIndex& message : messages) {
+    if (!canDeleteMessage(message)) {
+      continue;
+    }
+
     const Message& msg = messageForRow(message.row());
 
     msgs.append(msg);
@@ -1311,6 +1342,11 @@ void MessagesModel::setBatchMessagesDeleted(const QModelIndexList& messages) {
   }
 
   blockSignals(false);
+
+  if (message_ids.isEmpty()) {
+    return false;
+  }
+
   reloadChangedLayout(changed_indices, true);
 
   m_selectedItem->account()->onBeforeMessagesDelete(m_selectedItem, msgs);
@@ -1327,6 +1363,8 @@ void MessagesModel::setBatchMessagesDeleted(const QModelIndexList& messages) {
   }
 
   m_selectedItem->account()->onAfterMessagesDelete(m_selectedItem, msgs);
+  emit messageDeletionStateChanged();
+  return true;
 }
 
 void MessagesModel::fetchFullArticleContents(const QModelIndexList& articles) {
@@ -1457,7 +1495,7 @@ void MessagesModel::setBatchMessagesRead(const QModelIndexList& messages, RootIt
   m_selectedItem->account()->onAfterSetMessagesRead(m_selectedItem, msgs, read);
 }
 
-void MessagesModel::setBatchMessagesRestored(const QModelIndexList& messages) {
+bool MessagesModel::setBatchMessagesRestored(const QModelIndexList& messages) {
   QStringList message_ids;
   message_ids.reserve(messages.size());
 
@@ -1471,6 +1509,10 @@ void MessagesModel::setBatchMessagesRestored(const QModelIndexList& messages) {
 
   // Obtain IDs of all desired messages.
   for (const QModelIndex& message : messages) {
+    if (!canRestoreMessage(message)) {
+      continue;
+    }
+
     const Message& msg = messageForRow(message.row());
 
     msgs.append(msg);
@@ -1486,6 +1528,11 @@ void MessagesModel::setBatchMessagesRestored(const QModelIndexList& messages) {
   }
 
   blockSignals(false);
+
+  if (message_ids.isEmpty()) {
+    return false;
+  }
+
   reloadChangedLayout(changed_indices, true);
 
   m_selectedItem->account()->onBeforeMessagesRestoredFromBin(m_selectedItem, msgs);
@@ -1495,6 +1542,8 @@ void MessagesModel::setBatchMessagesRestored(const QModelIndexList& messages) {
   });
 
   m_selectedItem->account()->onAfterMessagesRestoredFromBin(m_selectedItem, msgs);
+  emit messageDeletionStateChanged();
+  return true;
 }
 
 void MessagesModel::markArticleDataReadUnread(bool read) {

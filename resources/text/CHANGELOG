@@ -11,6 +11,7 @@ Added:
 * Article filters can read and write freeform custom data and per-article JSON metadata.
 * The "Clone this" feed menu action copies a Standard RSS feed's settings and filter assignments into a new feed in the same folder, then opens it for editing. (#2535)
 * The Feeds and Articles menus offer separate commands for clearing their search boxes. Each command has a configurable shortcut, and Esc clears the focused search box. (#2521)
+* The article context menu always shows "Delete articles" and "Restore articles" and enables each command when it applies to the selection. You can restore a just-deleted article directly from its feed. (#2421)
 
 Fixed:
 * The text viewer now offers downloads for attachments and binary links. Both viewers offer "Download as…" and "Copy file URL" from the download notification. Downloads ask for a destination before transferring and can be canceled from the progress dialog. (#2520)

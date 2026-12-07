@@ -766,13 +766,10 @@ void MessagesView::initializeContextMenu() {
                              qApp->mainForm()->m_ui->m_actionMarkSelectedMessagesAsRead,
                              qApp->mainForm()->m_ui->m_actionMarkSelectedMessagesAsUnread,
                              qApp->mainForm()->m_ui->m_actionSwitchImportanceOfSelectedMessages,
-                             qApp->mainForm()->m_ui->m_actionDeleteSelectedMessages});
+                             qApp->mainForm()->m_ui->m_actionDeleteSelectedMessages,
+                             qApp->mainForm()->m_ui->m_actionRestoreSelectedMessages});
 
   if (m_sourceModel->loadedItem() != nullptr) {
-    if (m_sourceModel->loadedItem()->kind() == RootItem::Kind::Bin) {
-      m_contextMenu->addAction(qApp->mainForm()->m_ui->m_actionRestoreSelectedMessages);
-    }
-
     auto extra_context_menu =
       m_sourceModel->loadedItem()->account()->messageContextActions(selected_messages, *m_contextMenu);
 
@@ -1192,7 +1189,10 @@ void MessagesView::deleteSelectedMessages() {
 
   const QModelIndexList mapped_indexes = m_proxyModel->mapListToSource(selected_indexes);
 
-  m_sourceModel->setBatchMessagesDeleted(mapped_indexes);
+  if (!m_sourceModel->setBatchMessagesDeleted(mapped_indexes)) {
+    return;
+  }
+
   QModelIndex current_index =
     currentIndex().isValid() ? moveCursor(QAbstractItemView::CursorAction::MoveDown, Qt::KeyboardModifier::NoModifier)
                              : currentIndex();
@@ -1215,7 +1215,10 @@ void MessagesView::restoreSelectedMessages() {
   const QModelIndexList selected_indexes = selectionModel()->selectedRows();
   const QModelIndexList mapped_indexes = m_proxyModel->mapListToSource(selected_indexes);
 
-  m_sourceModel->setBatchMessagesRestored(mapped_indexes);
+  if (!m_sourceModel->setBatchMessagesRestored(mapped_indexes)) {
+    return;
+  }
+
   current_index = m_proxyModel->index(current_index.row(), current_index.column());
 
   if (current_index.isValid()) {
