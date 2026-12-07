@@ -3161,27 +3161,27 @@ Les pièces jointes fournies par le flux sont séparées de la page Web et peuve
   <context>
     <name>FormMain</name>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="431"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="434"/>
       <source>No possible actions</source>
       <translation>Pas d&apos;actions possibles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="392"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="395"/>
       <source>No recycle bin</source>
       <translation>Pas de corbeille</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="82"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="83"/>
       <source>Main menu</source>
       <translation>Le menu principal</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="99"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="100"/>
       <source>Open main menu</source>
       <translation>Ouvrir le menu principal</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="107"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="108"/>
       <source>Open &amp;main menu</source>
       <translation>Ouvrir le &amp;menu principal</translation>
     </message>
@@ -3226,114 +3226,114 @@ Les pièces jointes fournies par le flux sont séparées de la page Web et peuve
       <translation>&amp;Déplacer</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="192"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="193"/>
       <source>Art&amp;icles</source>
       <translation>Art&amp;icles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="234"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="236"/>
       <source>&amp;Accounts</source>
       <translation>Comptes</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="269"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="271"/>
       <source>&amp;Quit</source>
       <translation>&amp;Quitter</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="272"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="274"/>
       <source>Quit the application.</source>
       <translation>Quitter RSS Guard</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="283"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="285"/>
       <source>&amp;Settings</source>
       <translation>&amp;Paramètres</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="286"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="288"/>
       <source>Display settings of the application.</source>
       <translation>Afficher les paramètres du logiciel</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="294"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="296"/>
       <source>&amp;About application</source>
       <translation>&amp;À propos d&apos;RSS Guard</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="297"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="299"/>
       <source>Displays extra info about this application.</source>
       <translation>Afficher des informations supplémentaires à propos de RSS Guard</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="311"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="313"/>
       <source>&amp;Fullscreen</source>
       <translation>&amp;Plein écran</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="314"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="316"/>
       <source>Switch fullscreen mode.</source>
       <translation>Alterner le mode plein écran</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="322"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="324"/>
       <source>&amp;Fetch all</source>
       <translation>&amp;Obtenir des articles
 de tous les flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="325"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="327"/>
       <source>Fetch all feeds</source>
       <translation>Obtenir des articles de tous les flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="333"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="335"/>
       <source>Fetch &amp;selected</source>
       <translation>Obtenir des &amp;articles du flux séléctionné</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="336"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="338"/>
       <source>Fetch selected feeds</source>
       <translation>Obtenir des articles des flux séléctionnés.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="360"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="362"/>
       <source>Mark articles &amp;read</source>
       <translation>Marquer les articles
 comme &amp;lus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="363"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="365"/>
       <source>Mark selected articles read</source>
       <translation>Marquer les articles sélectionnés comme lus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="371"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="373"/>
       <source>Mark articles &amp;unread</source>
       <translation>Marquer les articles comme &amp;non lus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="374"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="376"/>
       <source>Mark selected articles unread</source>
       <translation>Marquer les articles sélectionnés comme non lus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="382"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="384"/>
       <source>Switch &amp;importance</source>
       <translation>Changer l&apos;&amp;importance</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="385"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="387"/>
       <source>Switch importance of selected articles</source>
       <translation>Changer l&apos;importance des articles sélectionnés</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="415"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="417"/>
       <source>&amp;Delete articles</source>
       <translation>&amp;Supprimer les articles sélectionnés</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="344"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="346"/>
       <source>&amp;Edit selected items</source>
       <translation>&amp;Modifier les flux sélectionnés</translation>
     </message>
@@ -3358,631 +3358,641 @@ comme &amp;lus</translation>
       <translation>&amp;Editer les flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="227"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="229"/>
       <source>&amp;Recycle bins</source>
       <translation>&amp;Corbeilles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="242"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="244"/>
       <source>Tabs</source>
       <translation>Onglets</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="352"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="354"/>
       <source>&amp;Delete selected items</source>
       <translation>&amp;Supprimer les flux sélectionnés</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="393"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="395"/>
       <source>Mark selected items &amp;read</source>
       <translation>Marquer les flux sélectionnés comme &amp;lus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="404"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="406"/>
       <source>Mark selected items &amp;unread</source>
       <translation>Marquer les flux sélectionnés comme &amp;non lus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="423"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="425"/>
       <source>&amp;Clean selected items</source>
       <translation>&amp;Nettoyer les flux sélectionnés</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="434"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="436"/>
       <source>Open in &amp;external browser</source>
       <translation>Ouvrir dans le navigateur &amp;externe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="437"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="439"/>
       <source>Open selected articles in external browser</source>
       <translation>Ouvrir les articles sélectionnés dans le navigateur externe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="445"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="447"/>
       <source>Open in &amp;internal browser</source>
       <translation>Ouvrir dans le navigateur &amp;interne</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="448"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="450"/>
       <source>Open selected articles in internal browser</source>
       <translation>Ouvrir les articles sélectionnés dans le navigateur interne</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="459"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="461"/>
       <source>No actions available</source>
       <translation>Aucune actions disponibles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="462"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="464"/>
       <source>No actions are available right now.</source>
       <translation>Aucune actions disponibles pour le moment.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="470"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="472"/>
       <source>&amp;Mark all read</source>
       <translation>&amp;Tout marquer
 comme lu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="484"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="486"/>
       <source>Switch main window visibility</source>
       <translation>Changer la visibilité
 de la fenêtre principale</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="487"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="489"/>
       <source>Hides main window if it is visible and shows it if it is hidden.</source>
       <translation>Minimiser la fenêtre principale si elle est au premier plan et la montrer si elle est minimisée</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="501"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="503"/>
       <source>&amp;Feed list</source>
       <translation>La liste des &amp;flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="512"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="514"/>
       <source>&amp;Clean all</source>
       <translation>&amp;Tout nettoyer</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="523"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="525"/>
       <source>&amp;Next item</source>
       <translation>Flux &amp;suivant</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="531"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="533"/>
       <source>&amp;Previous item</source>
       <translation>Flux &amp;précédent</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="539"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="541"/>
       <source>&amp;Next article</source>
       <translation>Article &amp;suivant</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="547"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="549"/>
       <source>&amp;Previous article</source>
       <translation>&amp;Article précédent</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="555"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="557"/>
       <source>Check for &amp;updates</source>
       <translation>Vérifier si une &amp;mise à jour est disponible</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="558"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="560"/>
       <source>Check if new update for the application is available for download.</source>
       <translation>Vérifier si une nouvelle mise à jour pour le logiciel est disponible au téléchargement.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="572"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="574"/>
       <source>&amp;Main menu</source>
       <translation>Menu &amp;principal</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="575"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="577"/>
       <source>Hides or displays the main menu.</source>
       <translation>Cacher ou montrer le menu principal</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="583"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="585"/>
       <source>Report a &amp;bug...</source>
       <translation>Signaler un &amp;bug (⧉)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="594"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="596"/>
       <source>&amp;Toolbars</source>
       <translation>&amp;Les barres d&apos;outils</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="597"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="599"/>
       <source>Switch visibility of main toolbars.</source>
       <translation>Changer la visibilité des barres d’outils principales</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="611"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="613"/>
       <source>&amp;List headers</source>
       <translation>Les types de liste</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="619"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="621"/>
       <source>&amp;Donate...</source>
       <translation>&amp;Faire un don ♥ (⧉)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="627"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="629"/>
       <source>Display &amp;documentation</source>
       <translation>Afficher &amp;la documentation (⧉)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="635"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="637"/>
       <source>&amp;Restore settings</source>
       <translation>&amp;Restaurer les paramètres</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="643"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="645"/>
       <source>&amp;Backup settings</source>
       <translation>&amp;Faire une sauvegarde des paramètres</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="651"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="653"/>
       <source>Switch layout</source>
       <translation>Changer de disposition</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="764"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="340"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="766"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="343"/>
       <source>Add new folder</source>
       <translation>Ajouter un nouveau dossier</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="877"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="879"/>
       <source>Article viewer toolbars</source>
       <translation>Barres d’outils du visualiseur d’articles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="953"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="955"/>
+      <source>Clear feed search box</source>
+      <translation type="unfinished">Clear feed search box</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="960"/>
+      <source>Clear article search box</source>
+      <translation type="unfinished">Clear article search box</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="965"/>
       <source>Focus feed search box</source>
       <translation>Mettre en focus la barre de recherche des flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="961"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="973"/>
       <source>Focus article search box</source>
       <translation>Mettre en focus la barre de recherche</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="969"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="981"/>
       <source>Scroll &amp;up preview</source>
       <translation>&amp;Défiler l’aperçu vers le haut</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="977"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="989"/>
       <source>Scroll &amp;down preview</source>
       <translation>&amp;Défiler l'aperçu vers le bas</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="985"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="997"/>
       <source>Rearrange &amp;subfolders alphabetically</source>
       <translation>Réorganiser les sous-catégories par ordre alphabétique</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1040"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1052"/>
       <source>Reload &amp;skin</source>
       <translation>Recharger le thème</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1045"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1057"/>
       <source>Focus &amp;feed list</source>
       <translation>Mettre en focus la &amp;liste de flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1053"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1065"/>
       <source>Focus &amp;article list</source>
       <translation>Mettre en focus la &amp;liste d’articles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1061"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1073"/>
       <source>Focus article &amp;preview</source>
       <translation>Mettre en focus la &amp;prévisualisation d’article</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1069"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1081"/>
       <source>&amp;Load all remaining articles</source>
       <translation>&amp;Charger tous les articles restants</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1077"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1089"/>
       <source>Reveal &amp;feed</source>
       <translation>Révéler le &amp;flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1085"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1097"/>
       <source>Open feed &amp;homepage</source>
       <translation>Ouvrir la &amp;page d’accueil</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1088"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1100"/>
       <source>Open homepage of feed belonging to current article</source>
       <translation>Ouvrir la page d’accueil du flux appartenant à larticle actuel</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1096"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1108"/>
       <source>&amp;Enable/disable selected feeds</source>
       <translation>Activer / désactiver les flux sélectionnés</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1104"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1116"/>
       <source>Edit &amp;feed of selected article</source>
       <translation>Modifier le &amp;flux de l’article sélectionné</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1112"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1124"/>
       <source>Mark articles &amp;above read</source>
       <translation>Marquer les articles &amp;au-dessus comme lus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1117"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1129"/>
       <source>Mark articles &amp;below read</source>
       <translation>Marquer les articles &amp;en-dessous comme lus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1122"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1134"/>
       <source>Mark articles &amp;above unread</source>
       <translation>Marquer les articles &amp;au-dessus comme lus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1127"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1139"/>
       <source>Mark articles &amp;below unread</source>
       <translation>Marquer les articles &amp;en-dessous comme lus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1132"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1144"/>
       <source>&amp;Fetch full contents</source>
       <translation>&amp;Récupérer le contenu complet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1140"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1152"/>
       <source>New &amp;web browser tab</source>
       <translation>Nouvel onglet &amp;navigateur web</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1148"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1160"/>
       <source>Cleanup &amp;web cache</source>
       <translation>Nettoyer le &amp;cache web</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1153"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1165"/>
       <source>Delete stored &amp;cookies</source>
       <translation>Supprimer les &amp;cookies enregistrés</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1158"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1170"/>
       <source>Toggle ar&amp;ticles read/unread</source>
       <translation>Activer/désactiver ar&amp;ticles lues/non lues</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="659"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="661"/>
       <source>Send via e-mail</source>
       <translation>Envoyer par courriel</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="396"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="398"/>
       <source>Mark all articles (without article filters) from selected items as read.</source>
       <translation>Marquer tous les articles (sans filtres de messages) des flux sélectionnés comme lus.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="407"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="409"/>
       <source>Mark all articles (without article filters) from selected items as unread.</source>
       <translation>Marquer tous les articles (sans filtres de messages) des flux sélectionnés comme non lus.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="426"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="428"/>
       <source>Deletes all articles from selected items.</source>
       <translation>Supprime tous les articles des flux sélectionnés.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="473"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="475"/>
       <source>Marks all articles in all items read. This does not take article filters into account.</source>
       <translation>Marquer tous les articles de tous les flux comme lus. Cela ne prend pas les filtres d’articles en compte.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="504"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="506"/>
       <source>Hides or shows the list of feeds/folders.</source>
       <translation>Cacher ou montrer la liste des flux / catégories.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="515"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="517"/>
       <source>Deletes all articles from all items.</source>
       <translation>Supprime tous les articles de tous les flux.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="662"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="664"/>
       <source>Send selected articles via e-mail</source>
       <translation>Envoyer les articles sélectionnés par courriel</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="670"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="672"/>
       <source>&amp;Cleanup database</source>
       <translation>&amp;Nettoyer la base de données</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="678"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="680"/>
       <source>&amp;Expand/collapse selected item</source>
       <translation>&amp;Étendre / rétracter le groupe sélectionné</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="686"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="688"/>
       <source>&amp;Add account</source>
       <translation>&amp;Ajouter un compte</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="694"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="696"/>
       <source>&amp;Restore articles</source>
       <translation>&amp;Restaurer les articles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="702"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="704"/>
       <source>&amp;Restore all recycle bins</source>
       <translation>&amp;Restaurer toutes les corbeilles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="710"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="712"/>
       <source>&amp;Empty all recycle bins</source>
       <translation>&amp;Vider toutes les corbeilles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="718"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="720"/>
       <source>Next &amp;unread article</source>
       <translation>Article &amp;non-lu suivant</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="732"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="734"/>
       <source>Status bar</source>
       <translation>La barre de statut</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="740"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="742"/>
       <source>&amp;Edit selected account</source>
       <translation>&amp;Modifier le compte sélectionné</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="748"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="750"/>
       <source>&amp;Delete selected account</source>
       <translation>&amp;Supprimer le compte
 sélectionné</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="772"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="774"/>
       <source>Stop ongoing fetching</source>
       <translation>Arrêter l’obtention en cours</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="780"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="782"/>
       <source>Close all tabs</source>
       <translation>Fermer tous les onglets</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="788"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="790"/>
       <source>Close all tabs except current</source>
       <translation>Fermer les autres onglets</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="796"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="798"/>
       <source>Go to &amp;next tab</source>
       <translation>Aller à l&apos;onglet &amp;suivant</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="804"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="806"/>
       <source>Go to &amp;previous tab</source>
       <translation>Aller à l&apos;onglet &amp;précédent</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="815"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="817"/>
       <source>&amp;Enable article preview</source>
       <translation>&amp;Activer l&apos;aperçu d&apos;articles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="823"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="825"/>
       <source>&amp;Copy URL of selected item</source>
       <translation>&amp;Copier le lien du flux sélectionné</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="831"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="833"/>
       <source>Article &amp;filters</source>
       <translation>Filtres &amp;d&apos;articles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="842"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="844"/>
       <source>&amp;Show tree expanders</source>
       <translation>&amp;Montrer les agrandisseurs de catégories</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="847"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="849"/>
       <source>Fetch feeds with &amp;custom auto-download policy</source>
       <translation>Obtenir les flux avec une politique de
 téléchargement automatique &amp;personnalisée</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="858"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="860"/>
       <source>Alternate row colors in lists</source>
       <translation>Alterner les couleurs
 de rangs dans les listes</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="866"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="868"/>
       <source>Automatically &amp;expand item when selected</source>
       <translation>Élargir l’élément automatiquement
 lorsqu’il est sélectionné</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="882"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="884"/>
       <source>Expand/collapse selected item &amp;recursively</source>
       <translation>Étendre / rétracter &amp;récursivement le groupe sélectionné</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="890"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="892"/>
       <source>Close &amp;current tab</source>
       <translation>Fermer &amp;l&apos;onglet actif</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="898"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="900"/>
       <source>&amp;Copy article data...</source>
       <translation>&amp;Copier les données de l’article…</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="901"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="903"/>
       <source>Choose the format and copy selected article data to the clipboard</source>
       <translation>Choisissez le format et copiez les données d’articles sélectionnées dans le presse‐papiers</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="909"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="911"/>
       <source>Copy article data (&amp;no dialog)</source>
       <translation>Copier les données de l’article (&amp;sans dialogue)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="912"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="914"/>
       <source>Copy selected article data using the saved format without opening the dialog</source>
       <translation>Copier les données d’articles sélectionnées en utilisant le format enregistré sans ouvrir la boîte de dialogue</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="923"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="925"/>
       <source>&amp;Sort alphabetically</source>
       <translation>&amp;Trier alphabétiquement</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="928"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="930"/>
       <source>Move &amp;up</source>
       <translation>Déplacer &amp;vers le haut</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="933"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="935"/>
       <source>Move to &amp;top</source>
       <translation>Déplacer &amp;tout en haut</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="938"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="940"/>
       <source>Move &amp;down</source>
       <translation>Déplacer &amp;vers le bas</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="943"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="945"/>
       <source>Move to &amp;bottom</source>
       <translation>Déplacer &amp;tout en bas</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="948"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="950"/>
       <source>Display application &amp;log</source>
       <translation>Afficher le &amp;journal de bord du logiciel</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="990"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1002"/>
       <source>Rearrange &amp;feeds alphabetically</source>
       <translation>Réarranger &amp;les flux alphabétiquement</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="998"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1010"/>
       <source>You must add new account first</source>
       <translation>Vous devez d’abord ajouter un nouveau compte</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1001"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1013"/>
       <source>You must add new account first.</source>
       <translation>Vous devez d’abord ajouter un nouveau compte.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1006"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1018"/>
       <source>Edit &amp;child feeds</source>
       <translation>Modifier les &amp;flux enfants</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1011"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1023"/>
       <source>Edit child feeds (&amp;recursive)</source>
       <translation>Modifier les flux enfants (&amp;récursifs)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1016"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1028"/>
       <source>Play in &amp;media player</source>
       <translation>Lire dans le lecteur &amp;multimédia</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1027"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1039"/>
       <source>&amp;Pause automatic feed fetching</source>
       <translation>Mettre en pause la cherche automatique de flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1035"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="1047"/>
       <source>&amp;Purge selected feeds</source>
       <translation>&amp;Purger les flux sélectionnés</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="756"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="349"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="758"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="352"/>
       <source>Add new feed</source>
       <translation>Ajouter un
 nouveau flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="398"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="401"/>
       <source>No actions possible</source>
       <translation>Aucunes actions possibles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="195"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="196"/>
       <source>Cannot cleanup database</source>
       <translation>Nettoyage de la base de données impossible</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="196"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="197"/>
       <source>Cannot cleanup database, because another critical action is running.</source>
       <translation>Impossible de nettoyer la base de données car une autre opération critique est en cours.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="482"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="485"/>
       <source>Stopping feed fetching</source>
       <translation>Arrêt de la récupération de flux en cours</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="512"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="515"/>
       <source>Play in media player</source>
       <translation>Lire dans le lecteur multimédia</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="513"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="516"/>
       <source>(not supported)</source>
       <translation>(non supporté)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="589"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="592"/>
       <source>Close opened modal dialogs first.</source>
       <translation>Fermer en premier les fenêtres modales ouvertes.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="932"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="935"/>
       <source>Cookies deleted</source>
       <translation>Cookies supprimés</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="932"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="935"/>
       <source>Stored cookies were deleted.</source>
       <translation>Les cookies enregistrés ont été supprimés.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="938"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="941"/>
       <source>Skin reloaded</source>
       <translation>Skin rechargé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="939"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="942"/>
       <source>Note that this feature is only for skin debugging. Restart the application to have everything loaded correctly.</source>
       <translation>Notez que cette fonctionnalité est uniquement pour le débugging des skins. Redémarrez le logiciel pour que tout soit chargé correctement.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="477"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="480"/>
       <source>Fetching common data</source>
       <translation>Obtention de données communes en cours</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="588"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="591"/>
       <source>Close dialogs</source>
       <translation>Fermer les boîtes de dialogue</translation>
     </message>
@@ -8749,137 +8759,137 @@ Liste d’agrégateurs compatibles :</translation>
       <translation>n’est pas une carte‐site</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="611"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="626"/>
       <source>Copy text</source>
       <translation>Copier le texte</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="612"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="627"/>
       <source>Copy link</source>
       <translation>Copier le lien</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="617"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="632"/>
       <source>Copy image link</source>
       <translation>Copier le lien de l’image</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="615"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="630"/>
       <source>Copy image</source>
       <translation>Copier l’image</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="442"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="457"/>
       <source>Context menu for article viewer</source>
       <translation>Menu contextuel pour le visionneur d’articles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="619"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="634"/>
       <source>Save image</source>
       <translation>Enregistrer l’image</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="392"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="393"/>
       <source>Image not decoded</source>
       <translation>Image non décodée</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="393"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="394"/>
       <source>Failed to decode image &apos;%1&apos;.</source>
       <translation>Échec du décodage de l’image ’%1’.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="400"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="401"/>
       <source>Image not downloaded</source>
       <translation>Image non téléchargée</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="401"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="402"/>
       <source>Failed to download image &apos;%1&apos; with error &apos;%2&apos;.</source>
       <translation>Échec du téléchargement de l’image ’%1’ avec l’erreur ’%2’.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="601"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="616"/>
       <source>Print...</source>
       <translation>Imprimer…</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="603"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="618"/>
       <source>Load external images</source>
       <translation>Charger les images externes</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="604"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="619"/>
       <source>Save as...</source>
       <translation>Enregistrer sous…</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="606"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="621"/>
       <source>Open in new tab</source>
       <translation>Ouvrir dans un nouvel onglet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="610"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="625"/>
       <source>Play link in media player</source>
       <translation>Lire le lien dans le lecteur multimédia</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="613"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="628"/>
       <source>Download</source>
       <translation>Téléchargement</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="686"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="701"/>
       <source>Done</source>
       <translation>Terminé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="687"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="702"/>
       <source>Printing is finished on printer %1.</source>
       <translation>L’impression est terminée sur l’imprimante %1.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="693"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="708"/>
       <source>Error</source>
       <translation>Erreur</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="694"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="709"/>
       <source>Printing failed.</source>
       <translation>L’impression a échoué.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="455"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="470"/>
       <source>Open with external tool</source>
       <translation>Ouvrir avec l&apos;outil externe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="478"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="493"/>
       <source>No external tools activated</source>
       <translation>Aucun outil externe est activé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="521"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="536"/>
       <source>HTML files (*.htm *.html)</source>
       <translation>Fichiers HTML (*.htm *.html)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="522"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="537"/>
       <source>Plain text files (*.txt)</source>
       <translation>Fichiers texte brut (*.txt)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="531"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="546"/>
       <source>Save contents in HTML or TXT format</source>
       <translation>Enregistrer les contenus au format HTML ou TXT</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="608"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="623"/>
       <source>Open in external browser</source>
       <translation>Ouvrir dans le navigateur externe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="622"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="637"/>
       <source>(not supported)</source>
       <translation>(non pris en compte)</translation>
     </message>
@@ -8963,7 +8973,7 @@ stack: %3</translation>
       <translation>erreur: &apos;%1&apos;.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="183"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="184"/>
       <source>image</source>
       <translation>Image</translation>
     </message>
@@ -8973,69 +8983,58 @@ stack: %3</translation>
       <translation>Connexion réussie</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="79"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="80"/>
       <source>All files (*)</source>
       <translation>Tous les fichiers (*)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="94"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="95"/>
       <source>%1 files (%2)</source>
       <translation>%1 fichiers (%2)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="193"/>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="200"/>
-      <source>Cannot read downloaded file data.</source>
-      <translation>Impossible de lire les données du fichier téléchargé.</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="204"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1015"/>
       <source>Cannot write downloaded file data.</source>
       <translation>Impossible d’écrire les données du fichier téléchargé.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="931"/>
-      <source>Cannot create temporary file for download.</source>
-      <translation>Impossible de créer un fichier temporaire pour le téléchargement.</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="935"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="942"/>
       <source>Download file</source>
       <translation>Télécharger le fichier</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="971"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1002"/>
       <source>Downloaded %1 kB...</source>
       <translation>%1 ko téléchargés…</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="975"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1012"/>
       <source>Failed to download file &apos;%1&apos;.</source>
       <translation>Échec du téléchargement du fichier &apos;%1&apos;.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="994"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="920"/>
       <source>Select file destination</source>
       <translation>Sélectionner la destination du fichier</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1008"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="948"/>
       <source>Cannot open file &apos;%1&apos; for writing.</source>
       <translation>Impossible d&apos;ouvrir le fichier &apos;%1&apos; pour écriture.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1017"/>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1025"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1022"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1030"/>
       <source>Cannot download file</source>
       <translation>Impossible de télécharger le fichier</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1018"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1023"/>
       <source>File cannot be downloaded because some network error happened.</source>
       <translation>Le fichier ne peut pas être téléchargé car une erreur réseau s'est produite.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1026"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1031"/>
       <source>File cannot be downloaded because some general error happened.</source>
       <translation>Le fichier ne peut pas être téléchargé car une erreur générique s'est produite.</translation>
     </message>
@@ -9691,32 +9690,32 @@ stack: %3</translation>
   <context>
     <name>SearchLineEdit</name>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="44"/>
+      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="45"/>
       <source>Case-sensitive</source>
       <translation>Sensible à la casse</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="48"/>
+      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="49"/>
       <source>Search while typing</source>
       <translation>Rechercher tout en écrivant</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="105"/>
+      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="106"/>
       <source>Some items are hidden by current search or filtering.</source>
       <translation>Certains flux sont cachés par la recherche ou le filtrage en cours.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="204"/>
+      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="215"/>
       <source>Fixed text</source>
       <translation>Texte fixe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="207"/>
+      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="218"/>
       <source>Wildcard</source>
       <translation>Caractère de remplacement</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="210"/>
+      <location filename="../src/librssguard/gui/reusable/searchlineedit.cpp" line="221"/>
       <source>Regular expression</source>
       <translation>Expression rationnelle</translation>
     </message>
@@ -12285,7 +12284,7 @@ Charger les flux par défaut : Un petit ensemble de différents flux intéressan
       <translation>Lecteur multimédia</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/tabwidget.cpp" line="359"/>
+      <location filename="../src/librssguard/gui/tabwidget.cpp" line="362"/>
       <source>Web browser</source>
       <translation>Navigateur web</translation>
     </message>
@@ -12298,7 +12297,7 @@ Charger les flux par défaut : Un petit ensemble de différents flux intéressan
   <context>
     <name>TextBrowserViewer</name>
     <message>
-      <location filename="../src/librssguard/gui/webviewers/qtextbrowser/textbrowserviewer.cpp" line="678"/>
+      <location filename="../src/librssguard/gui/webviewers/qtextbrowser/textbrowserviewer.cpp" line="716"/>
       <source>The page cannot be loaded with HTTP/%1 error.</source>
       <translation>La page ne peut pas être chargée avec l'erreur HTTP/%1.</translation>
     </message>
@@ -12857,13 +12856,13 @@ Dernière connexion le : %4</translation>
       <translation>Lire l'URL actuelle dans le lecteur multimédia</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webbrowser.cpp" line="364"/>
+      <location filename="../src/librssguard/gui/webbrowser.cpp" line="368"/>
       <source>No title</source>
       <extracomment>Webbrowser tab title when no title is available.</extracomment>
       <translation>Pas de titre</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/webbrowser.cpp" line="426"/>
+      <location filename="../src/librssguard/gui/webbrowser.cpp" line="430"/>
       <source>Enter URL or search phrase here</source>
       <translation>Entrez l'URL ou la phrase de recherche ici</translation>
     </message>
@@ -12997,177 +12996,182 @@ Dernière connexion le : %4</translation>
   <context>
     <name>WebFactory</name>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="400"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="383"/>
       <source>JS enabled</source>
       <translation>JavaScript activé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="403"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="386"/>
       <source>JS can open popup windows</source>
       <translation>JavaScript peut ouvrir des fenêtres pop-up</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="407"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="390"/>
       <source>JS can access clipboard</source>
       <translation>JavaScript peut accéder au presse-papier</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="411"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="394"/>
       <source>Hyperlinks can get focus</source>
       <translation>Les hyperliens peuvent être focalisés</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="414"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="397"/>
       <source>Local storage enabled</source>
       <translation>Stockage local activé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="418"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="401"/>
       <source>Local content can access remote URLs</source>
       <translation>Le contenu local peut accéder aux URL distantes</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="421"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="404"/>
       <source>XSS auditing enabled</source>
       <translation>L&apos;audit XSS est activé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="424"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="407"/>
       <source>Spatial navigation enabled</source>
       <translation>Navigation spatiale activée</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="428"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="411"/>
       <source>Local content can access local files</source>
       <translation>Le contenu local peut accéder les fichiers locaux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="431"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="414"/>
       <source>Hyperlink auditing enabled</source>
       <translation>Audit de lien hypertexte activé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="434"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="417"/>
       <source>Animate scrolling</source>
       <translation>Animer les défilements</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="437"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="420"/>
       <source>Error pages enabled</source>
       <translation>Pages d’erreurs activées</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="440"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="423"/>
       <source>Plugins enabled</source>
       <translation>Plugins activés</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="445"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="428"/>
       <source>Screen capture enabled</source>
       <translation>Capture d’écran activée</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="448"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="431"/>
       <source>WebGL enabled</source>
       <translation>WebGL activé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="452"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="435"/>
       <source>Accelerate 2D canvas</source>
       <translation>Accélérer le canevas 2D</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="455"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="438"/>
       <source>Print element backgrounds</source>
       <translation>Imprimer l’arrière‐plan des éléments</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="459"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="442"/>
       <source>Allow running insecure content</source>
       <translation>Autoriser l’exécution de contenu insécurisé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="463"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="446"/>
       <source>Allow geolocation on insecure origins</source>
       <translation>Autoriser la géo‐localisation d’origines non sécurisées</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="469"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="452"/>
       <source>JS can activate windows</source>
       <translation>JavaScript peut activer des fenêtres</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="472"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="455"/>
       <source>Show scrollbars</source>
       <translation>Afficher les barres de défilement</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="476"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="459"/>
       <source>Media playback with gestures</source>
       <translation>Lecture media avec gestes</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="480"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="463"/>
       <source>WebRTC uses only public interfaces</source>
       <translation>WebRTC utilise uniquement des interfaces publiques</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="483"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="466"/>
       <source>JS can paste from clipboard</source>
       <translation>JavaScript peut coller depuis le presse-papiers</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="486"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="469"/>
       <source>DNS prefetch enabled</source>
       <translation>Pre-obtention DNS activée</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="491"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="474"/>
       <source>PDF viewer enabled</source>
       <translation>Lecteur PDF activé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="497"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="480"/>
       <source>Force dark mode</source>
       <translation>Forcer le mode sombre</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="503"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="486"/>
       <source>Printing - print headers/footers.</source>
       <translation>Impression - imprimer en-têtes/pieds de pages.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="545"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="528"/>
       <source>Web cache cleared</source>
       <translation>Cache Web supprimé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="546"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="529"/>
       <source>Web cache was cleared. List of visited links was cleared too.</source>
       <translation>Le cache Web a été vidé. La liste des liens visités a également été vidé.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="563"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="421"/>
       <source>File download</source>
       <translation>Téléchargement de fichier</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="564"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="422"/>
       <source>Download of file &apos;%1&apos; was offered.</source>
       <translation>Le téléchargement du fichier &apos;%1&apos; a été proposé.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="566"/>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="424"/>
+      <source>Download as…</source>
+      <translation type="unfinished">Download as…</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="427"/>
       <source>Copy file URL</source>
       <translation>Copier l'URL du fichier</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1120"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1125"/>
       <source>Navigate to website(s) manually</source>
       <translation>Naviguer vers le(s) site(s) web manuellement</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1121"/>
+      <location filename="../src/librssguard/network-web/webfactory.cpp" line="1126"/>
       <source>%1 was unable to launch your web browser with the given URL, you need to open the below website URLs in your web browser manually.</source>
       <translation>%1 n&apos;a pas pu lancer votre navigateur web avec le lien fourni, vous devez ouvrir le lien ci-dessous dans votre navigateur manuellement.</translation>
     </message>
