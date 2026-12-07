@@ -9,6 +9,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListView>
+#include <QMetaType>
 #include <QMouseEvent>
 #include <QRegion>
 #include <QScreen>
@@ -35,6 +36,7 @@ class TestSearchListPopup : public QObject {
     Q_OBJECT
 
   private slots:
+    void initTestCase();
     void activatesEnabledRowsWithKeyboardAndMouse();
     void revealsHeadingWhenReturningToFirstResult();
     void suppressesMouseReplayOnlyAtTheOpener();
@@ -43,6 +45,11 @@ class TestSearchListPopup : public QObject {
     void doesNotActivateDuringInputMethodComposition();
     void fitsOnScreen();
 };
+
+void TestSearchListPopup::initTestCase() {
+  // Qt 5's QSignalSpy uses the unqualified type name from the signal.
+  qRegisterMetaType<SearchListPopup::Dismissal>("Dismissal");
+}
 
 void TestSearchListPopup::activatesEnabledRowsWithKeyboardAndMouse() {
   SearchListPopup popup;
@@ -54,12 +61,12 @@ void TestSearchListPopup::activatesEnabledRowsWithKeyboardAndMouse() {
   QSignalSpy dismissed(&popup, &SearchListPopup::dismissed);
   connect(&popup, &SearchListPopup::activationRequested, &popup, &SearchListPopup::closeForActivation);
 
-  popup.openAt(anchorAt(), QStringLiteral("Search"), QStringLiteral("Current selection"));
+  popup.openAt(anchorAt(), QStringLiteral("Search"), QStringLiteral("Selection"));
   auto* edit = popup.findChild<QLineEdit*>();
   auto* context = popup.findChild<QLabel*>();
   auto* view = popup.findChild<QListView*>();
   QVERIFY(edit != nullptr && context != nullptr && view != nullptr);
-  QCOMPARE(context->text(), QStringLiteral("Current selection"));
+  QCOMPARE(context->text(), QStringLiteral("Selection"));
   QVERIFY(edit->geometry().bottom() < context->geometry().top());
   QCOMPARE(view->model()->rowCount(), 5);
   QCOMPARE(popup.selectedId().value_or(-1), 1);
