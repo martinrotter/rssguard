@@ -426,6 +426,9 @@ add_subdirectory(resources/scripts/standalone/article-extractor)
 # GUI executable.
 add_subdirectory(src/rssguard)
 
+# Make the formatter configuration available in Qt Creator's project files.
+target_sources(app PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/uncrustify.cfg")
+
 # Tests and benchmarks.
 if(ENABLE_TESTING OR ENABLE_BENCHMARKS)
   add_subdirectory(tests)

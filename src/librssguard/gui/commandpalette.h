@@ -13,7 +13,7 @@ class QAction;
 class SearchListPopup;
 
 class CommandPalette : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     CommandPalette(FormMain& form, QAction& opener);

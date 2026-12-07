@@ -283,7 +283,7 @@
   </action>
   <action name="m_actionCommandPalette">
    <property name="text">
-    <string>Command Palette…</string>
+    <string>Command palette</string>
    </property>
    <property name="toolTip">
     <string>Search and run commands.</string>
