@@ -125,7 +125,7 @@ struct CommandPalette::Session {
 
 CommandPalette::CommandPalette(FormMain& form, QAction& opener)
   : m_form(form), m_opener(opener), m_popup(new SearchListPopup(&form)) {
-ok   m_popup->layout()->setContentsMargins(6, 6, 6, 6);
+  m_popup->layout()->setContentsMargins(6, 6, 6, 6);
 
   connect(m_popup, &SearchListPopup::queryChanged, this, [this](const QString& query) {
     showResults(query);
