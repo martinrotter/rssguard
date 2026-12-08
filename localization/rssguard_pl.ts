@@ -468,50 +468,50 @@ Number of disabled feeds: %3</translation>
   <context>
     <name>CommandPalette</name>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="50"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="52"/>
       <source>Feeds</source>
       <translation>Kanały</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="53"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="55"/>
       <source>Articles</source>
       <translation>Artykuły</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="56"/>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="579"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="58"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="607"/>
       <source>Accounts</source>
       <translation type="unfinished">Accounts</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="59"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="61"/>
       <source>View</source>
       <translation type="unfinished">View</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="62"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="64"/>
       <source>Tabs</source>
       <translation>Karty</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="65"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="67"/>
       <source>Browser</source>
       <translation type="unfinished">Browser</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="68"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="70"/>
       <source>Tools</source>
       <translation type="unfinished">Tools</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="71"/>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="592"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="73"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="620"/>
       <source>RSS Guard</source>
       <translation type="unfinished">RSS Guard</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="207"/>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="471"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="210"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="481"/>
       <source>%n selected article(s)</source>
       <translation type="unfinished">
         <numerusform>%n selected article(s)</numerusform>
@@ -521,17 +521,17 @@ Number of disabled feeds: %3</translation>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="215"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="225"/>
       <source>Search commands…</source>
       <translation type="unfinished">Search commands…</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="458"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="468"/>
       <source>%1 (account %2)</source>
       <translation type="unfinished">%1 (account %2)</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="465"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="475"/>
       <source>%n selected item(s)</source>
       <translation type="unfinished">
         <numerusform>%n selected item(s)</numerusform>
@@ -541,32 +541,37 @@ Number of disabled feeds: %3</translation>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="485"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="495"/>
       <source>Feed update in progress</source>
       <translation type="unfinished">Feed update in progress</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="488"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="498"/>
       <source>No feed update running</source>
       <translation type="unfinished">No feed update running</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="492"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="502"/>
       <source>Switch to the Feeds tab</source>
       <translation type="unfinished">Switch to the Feeds tab</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="495"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="505"/>
       <source>Unavailable in this context</source>
       <translation type="unfinished">Unavailable in this context</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="549"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="560"/>
+      <source>Pinned</source>
+      <translation type="unfinished">Pinned</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="577"/>
       <source>Recently used</source>
       <translation type="unfinished">Recently used</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="563"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="591"/>
       <source>Current selection</source>
       <translation type="unfinished">Current selection</translation>
     </message>
@@ -1322,12 +1327,12 @@ Item custom ID: %5</translation>
   <context>
     <name>FeedsProxyModel</name>
     <message>
-      <location filename="../src/librssguard/core/feedsproxymodel.cpp" line="302"/>
+      <location filename="../src/librssguard/core/feedsproxymodel.cpp" line="303"/>
       <source>Cannot perform drag &amp; drop operation</source>
       <translation>Nie można wykonać operacji przeciągnij i upuść</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/feedsproxymodel.cpp" line="303"/>
+      <location filename="../src/librssguard/core/feedsproxymodel.cpp" line="304"/>
       <source>You can&apos;t transfer dragged item into different account, this is not supported.</source>
       <translation>Nie możesz przenieść elementów do innego konta, nie jest to wspierane.</translation>
     </message>
@@ -3286,12 +3291,12 @@ Attachments supplied by the feed are separate from the webpage and might not app
   <context>
     <name>FormMain</name>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="568"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="576"/>
       <source>No possible actions</source>
       <translation>Akcje nie możliwe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="529"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="537"/>
       <source>No recycle bin</source>
       <translation>Nie ma kosza</translation>
     </message>
@@ -3407,7 +3412,7 @@ Attachments supplied by the feed are separate from the webpage and might not app
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="342"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="344"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="346"/>
       <source>Fetch all feeds</source>
       <translation>Pobierz wszystkie kanały</translation>
     </message>
@@ -3418,7 +3423,7 @@ Attachments supplied by the feed are separate from the webpage and might not app
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="353"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="349"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="351"/>
       <source>Fetch selected feeds</source>
       <translation>Pobierz zaznaczone kanały</translation>
     </message>
@@ -3664,7 +3669,7 @@ Attachments supplied by the feed are separate from the webpage and might not app
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="781"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="485"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="493"/>
       <source>Add new folder</source>
       <translation type="unfinished">Add new folder</translation>
     </message>
@@ -4055,12 +4060,12 @@ Attachments supplied by the feed are separate from the webpage and might not app
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="773"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="499"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="507"/>
       <source>Add new feed</source>
       <translation>Dodaj nowy kanał</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="535"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="543"/>
       <source>No actions possible</source>
       <translation>Brak możliwych akcji</translation>
     </message>
@@ -4075,141 +4080,141 @@ Attachments supplied by the feed are separate from the webpage and might not app
       <translation>Nie można wyczyścić bazy danych, ponieważ inne krytyczne działanie jest w trakcie.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="339"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="341"/>
       <source>preferences</source>
       <translation type="unfinished">preferences</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="339"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="341"/>
       <source>options</source>
       <translation type="unfinished">options</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="343"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="348"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="345"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="350"/>
       <source>refresh</source>
       <translation type="unfinished">refresh</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="343"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="348"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="345"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="350"/>
       <source>update</source>
       <translation type="unfinished">update</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="350"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="352"/>
       <source>cancel update</source>
       <translation type="unfinished">cancel update</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="351"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="353"/>
       <source>pause updates</source>
       <translation type="unfinished">pause updates</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="352"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="503"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="354"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="511"/>
       <source>subscribe</source>
       <translation type="unfinished">subscribe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="353"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="355"/>
       <source>new account</source>
       <translation type="unfinished">new account</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="354"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="356"/>
       <source>find articles</source>
       <translation type="unfinished">find articles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="354"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="355"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="356"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="357"/>
       <source>filter</source>
       <translation type="unfinished">filter</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="355"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="357"/>
       <source>find feeds</source>
       <translation type="unfinished">find feeds</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="360"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="362"/>
       <source>Mark selected articles as read</source>
       <translation type="unfinished">Mark selected articles as read</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="365"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="367"/>
       <source>Mark selected articles as unread</source>
       <translation type="unfinished">Mark selected articles as unread</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="406"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="412"/>
       <source>new tab</source>
       <translation type="unfinished">new tab</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="488"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="496"/>
       <source>Add folder</source>
       <translation type="unfinished">Add folder</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="489"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="497"/>
       <source>create category</source>
       <translation type="unfinished">create category</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="502"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="510"/>
       <source>Add feed</source>
       <translation type="unfinished">Add feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="619"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="627"/>
       <source>Stopping feed fetching</source>
       <translation type="unfinished">Stopping feed fetching</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="649"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="671"/>
       <source>Play in media player</source>
       <translation>Odtwarzaj w odtwarzaczu multimediów</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="650"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="672"/>
       <source>(not supported)</source>
       <translation>(nie obsługiwane)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="726"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="748"/>
       <source>Close opened modal dialogs first.</source>
       <translation>Najpierw zamknij otwarte okna dialogowe.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1068"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1090"/>
       <source>Cookies deleted</source>
       <translation type="unfinished">Cookies deleted</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1068"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1090"/>
       <source>Stored cookies were deleted.</source>
       <translation type="unfinished">Stored cookies were deleted.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1074"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1096"/>
       <source>Skin reloaded</source>
       <translation type="unfinished">Skin reloaded</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1075"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1097"/>
       <source>Note that this feature is only for skin debugging. Restart the application to have everything loaded correctly.</source>
       <translation type="unfinished">Note that this feature is only for skin debugging. Restart the application to have everything loaded correctly.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="614"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="622"/>
       <source>Fetching common data</source>
       <translation>Pobieranie wspólnych danych</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="725"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="747"/>
       <source>Close dialogs</source>
       <translation>Zamknij okna dialogowe</translation>
     </message>
@@ -8017,12 +8022,12 @@ Prediction against the current database. Later changes, script side effects and 
       <translation>właśnie teraz</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1344"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1382"/>
       <source>Fetch full article contents</source>
       <translation type="unfinished">Fetch full article contents</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1358"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1396"/>
       <source>Fetched %n article(s)...</source>
       <translation type="unfinished">
         <numerusform>Fetched %n article(s)...</numerusform>
@@ -8184,12 +8189,12 @@ Prediction against the current database. Later changes, script side effects and 
   <context>
     <name>MessagesView</name>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1070"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1067"/>
       <source>Problem with starting external e-mail client</source>
       <translation>Problem z uruchomieniem zewnętrznego klienta e-mail</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1071"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1068"/>
       <source>External e-mail client could not be started.</source>
       <translation>Zewnętrzny klient e-mail nie może zostać uruchomiony.</translation>
     </message>
@@ -8209,8 +8214,8 @@ Prediction against the current database. Later changes, script side effects and 
       <translation type="unfinished">Play attachment</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="872"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="873"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="869"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="870"/>
       <source>%n selected article(s)</source>
       <translation type="unfinished">
         <numerusform>%n selected article(s)</numerusform>
@@ -8220,14 +8225,14 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1004"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1361"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1001"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1364"/>
       <source>Filtering changed</source>
       <translation type="unfinished">Filtering changed</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1005"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1362"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1002"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1365"/>
       <source>%n article(s) left after filtering change</source>
       <translation type="unfinished">
         <numerusform>%n article(s) left after filtering change</numerusform>
@@ -8237,27 +8242,27 @@ Prediction against the current database. Later changes, script side effects and 
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1036"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1033"/>
       <source>No URL</source>
       <translation>Brak adresu URL</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1037"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1034"/>
       <source>Article cannot be played in media player as it has no URL</source>
       <translation>Artykuł nie może być odtworzony w odtwarzaczu mediów, ponieważ nie ma adresu URL</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1394"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1397"/>
       <source>Open external tools settings…</source>
       <translation type="unfinished">Open external tools settings…</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1401"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1404"/>
       <source>Cannot run external tool</source>
       <translation>Nie można uruchomić zewnętrznego narzędzia</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1402"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1405"/>
       <source>External tool &apos;%1&apos; could not be started.</source>
       <translation>Zewnętrzne narzędzie „%1” nie może zostać uruchomione.</translation>
     </message>
@@ -10046,24 +10051,34 @@ stack: %3</translation>
   <context>
     <name>SearchListPopup</name>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="98"/>
-      <source>%1, %2</source>
-      <translation type="unfinished">%1, %2</translation>
+      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="113"/>
+      <source>Pinned</source>
+      <translation type="unfinished">Pinned</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="100"/>
+      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="120"/>
       <source>%1
 %2</source>
       <translation type="unfinished">%1
 %2</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="260"/>
+      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="261"/>
+      <source>Unpin command (Shift+Enter)</source>
+      <translation type="unfinished">Unpin command (Shift+Enter)</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="261"/>
+      <source>Pin command (Shift+Enter)</source>
+      <translation type="unfinished">Pin command (Shift+Enter)</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="331"/>
       <source>No matching items</source>
       <translation type="unfinished">No matching items</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="273"/>
+      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="344"/>
       <source>Search results</source>
       <translation type="unfinished">Search results</translation>
     </message>
@@ -10112,93 +10127,93 @@ stack: %3</translation>
   <context>
     <name>ServiceRoot</name>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="120"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="135"/>
       <source>Cannot update label</source>
       <translation type="unfinished">Cannot update label</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="121"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="136"/>
       <source>Failed to update label with new information: %1.</source>
       <translation type="unfinished">Failed to update label with new information: %1.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="148"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="163"/>
       <source>Cannot update probe item</source>
       <translation type="unfinished">Cannot update probe item</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="149"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="164"/>
       <source>Failed to update selected probe: %1.</source>
       <translation type="unfinished">Failed to update selected probe: %1.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="159"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="174"/>
       <source>Unsupported</source>
       <translation>Nieobsługiwane</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="159"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="174"/>
       <source>This is not supported (yet).</source>
       <translation type="unfinished">This is not supported (yet).</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="200"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="215"/>
       <source>New query</source>
       <translation type="unfinished">New query</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="212"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="227"/>
       <source>Restore recycle bin</source>
       <translation type="unfinished">Restore recycle bin</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="214"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="229"/>
       <source>Empty recycle bin</source>
       <translation type="unfinished">Empty recycle bin</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="218"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="233"/>
       <source>trash</source>
       <translation type="unfinished">trash</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="218"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="233"/>
       <source>delete permanently</source>
       <translation type="unfinished">delete permanently</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="235"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="250"/>
       <source>New label</source>
       <translation type="unfinished">New label</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="263"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="278"/>
       <source>Synchronize folders &amp;&amp; other items</source>
       <translation>Synchronizuj folder i inne elementy</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="267"/>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="282"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="297"/>
       <source>sync</source>
       <translation type="unfinished">sync</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="267"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="282"/>
       <source>refresh folders</source>
       <translation type="unfinished">refresh folders</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="278"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="293"/>
       <source>Synchronize article cache</source>
       <translation>Synchronizuj cache artykułów</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="282"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="297"/>
       <source>save cached articles</source>
       <translation type="unfinished">save cached articles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="435"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="450"/>
       <source>Number of feeds: %1
 Number of folders: %2
 Number of disabled feeds: %3</source>
@@ -10207,27 +10222,27 @@ Number of folders: %2
 Number of disabled feeds: %3</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="749"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="764"/>
       <source>unknown synchronization error</source>
       <translation type="unfinished">unknown synchronization error</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="771"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="786"/>
       <source>no feed tree obtained</source>
       <translation type="unfinished">no feed tree obtained</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="852"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="867"/>
       <source>unknown data returned from sync-in</source>
       <translation type="unfinished">unknown data returned from sync-in</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="859"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="874"/>
       <source>Error when fetching list of feeds</source>
       <translation>Błąd pobierania listy kanałów</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="860"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="875"/>
       <source>Feeds &amp; folders for account &apos;%1&apos; were not fetched, error: %2</source>
       <translation type="unfinished">Feeds &amp; folders for account &apos;%1&apos; were not fetched, error: %2</translation>
     </message>
@@ -11034,38 +11049,38 @@ This can tremendously speed up the application if you have hundreds of thousands
       <translation type="unfinished">Note that skin colors for dialogs/controls only take effect with some styles, for example with the Fusion style.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="173"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="177"/>
       <source>Select new font</source>
       <translation>Wybierz nową czcionkę</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="220"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="224"/>
       <source>Your OS does not support tray icons at the moment.</source>
       <translation type="unfinished">Your OS does not support tray icons at the moment.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="314"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="320"/>
       <source>system style</source>
       <translation>styl systemowy</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="316"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="322"/>
       <source>default style</source>
       <translation>styl domyślny</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="406"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="412"/>
       <source>Clear color</source>
       <translation type="unfinished">Clear color</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="236"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="240"/>
       <source>system icon theme</source>
       <extracomment>Label for disabling icon theme.</extracomment>
       <translation>motyw ikon systemu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="238"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="242"/>
       <source>no icon theme</source>
       <translation>brak motywu ikon</translation>
     </message>
@@ -11080,7 +11095,7 @@ This can tremendously speed up the application if you have hundreds of thousands
       <translation>Możesz nadpisać niektóre kolory zdefiniowane przez skórkę. Niektóre kolory są używane dynamicznie w całej aplikacji.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="347"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="353"/>
       <source>%1
 
 Version: %2
@@ -11091,7 +11106,7 @@ Wersja: %2
 Opis: %3</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="403"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="409"/>
       <source>Fetch color from activated skin</source>
       <translation>Pobierz kolor z aktywnej skórki</translation>
     </message>
@@ -11238,7 +11253,7 @@ Opis: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="314"/>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="358"/>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="466"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="499"/>
       <source>Display count of unread articles</source>
       <translation type="unfinished">Display count of unread articles</translation>
     </message>
@@ -11259,6 +11274,7 @@ Opis: %3</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="404"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="461"/>
       <source>%</source>
       <translation type="unfinished">%</translation>
     </message>
@@ -11283,22 +11299,27 @@ Opis: %3</translation>
       <translation> ms</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="460"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="451"/>
+      <source>Command palette opacity</source>
+      <translation type="unfinished">Command palette opacity</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="493"/>
       <source>Taskbar</source>
       <translation type="unfinished">Taskbar</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="473"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="506"/>
       <source>Disable this option if you use StartAllBack. Taskbar thumbnail buttons can cause RSS Guard to crash when StartAllBack is installed. Save the settings and restart RSS Guard.</source>
       <translation type="unfinished">Disable this option if you use StartAllBack. Taskbar thumbnail buttons can cause RSS Guard to crash when StartAllBack is installed. Save the settings and restart RSS Guard.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="476"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="509"/>
       <source>Display thumbnail buttons</source>
       <translation type="unfinished">Display thumbnail buttons</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="483"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="516"/>
       <source>Highlight taskbar when feed fetching fails</source>
       <translation type="unfinished">Highlight taskbar when feed fetching fails</translation>
     </message>
@@ -11313,32 +11334,32 @@ Opis: %3</translation>
       <translation type="unfinished">Dim behind dialogs and the command palette</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="508"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="541"/>
       <source>Tabs</source>
       <translation>Karty</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="520"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="553"/>
       <source>Close tabs with</source>
       <translation>Zamknij karty przez</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="526"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="559"/>
       <source>Middle mouse button single-click</source>
       <translation>Pojedyncze kliknięcie środkowym przyciskiem myszy</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="533"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="566"/>
       <source>Left mouse button double-click</source>
       <translation>Dwukrotne kliknięcie lewym przyciskiem myszy</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="543"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="576"/>
       <source>Open new tabs with left mouse button double-click on tab bar</source>
       <translation>Otwieraj nowe karty przez podwójne kliknięcie lewym przyciskiem myszy na pasku kart</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="550"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="583"/>
       <source>Hide tab bar if just one tab is visible</source>
       <translation>Ukryj pasek kart, jeśli tylko jedna karta jest widoczna</translation>
     </message>
