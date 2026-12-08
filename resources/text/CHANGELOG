@@ -19,6 +19,7 @@ Fixed:
 * Added a Qt WebEngine workaround for a reported crash when switching between Slashdot articles. (#2529)
 * Large fetch batches update feed counts once at completion. Feed preparation failures retain their status and message, and stopping an unfinished fetch restores its previous status and last-update time.
 * Delayed feed-tree expansion handles items moved or removed before its timer fires. Feed copies preserve status and article counts.
+* Changing a feed's parent folder in Edit Feed keeps neighboring feeds visible and opens the correct articles when you select them. (#2434)
 * Article sorting ignores unmapped columns. Invalid article dates use the same fallback in database writes and filter previews.
 * Standard RSS refreshes keep deleted articles in the recycle bin when their content changes. Article filters can still restore them explicitly. (#2545)
 * "Next unread article" advances after toggling the selected article back to unread and continues to another feed when needed. (#2522)

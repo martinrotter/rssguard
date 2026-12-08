@@ -15,6 +15,7 @@
 #include "services/abstract/rootitem.h"
 
 #include <QMimeData>
+#include <QPointer>
 #include <QTimer>
 
 using RootItemPtr = RootItem*;
@@ -621,16 +622,25 @@ void FeedsProxyModel::setSelectedItem(const RootItem* selected_item) {
     return;
   }
 
-  auto* previous_selected_item = m_selectedItem;
+  const QPointer<const RootItem> previous_selected_item(m_selectedItem);
   m_selectedItem = selected_item;
 
-  if (previous_selected_item != nullptr && !previous_selected_item->isAboutToBeDeleted()) {
-    auto source_idx = m_sourceModel->indexForItem(previous_selected_item);
+  if (previous_selected_item.isNull()) {
+    return;
+  }
 
+  // Selection can change during row removal. Refresh after the proxy finishes updating its row mappings.
+  QTimer::singleShot(0, this, [this, previous_selected_item]() {
+    const auto* item = previous_selected_item.data();
+    if (item == nullptr || item == m_selectedItem || item->isAboutToBeDeleted()) {
+      return;
+    }
+
+    const auto source_idx = m_sourceModel->indexForItem(item);
     if (source_idx.isValid()) {
       m_sourceModel->reloadChangedLayout({source_idx});
     }
-  }
+  });
 }
 
 void FeedsProxyModel::setSortAlphabetically(bool sort_alphabetically) {

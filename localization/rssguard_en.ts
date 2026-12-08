@@ -1296,12 +1296,12 @@ Item custom ID: %5</source>
 <context>
     <name>FeedsProxyModel</name>
     <message>
-        <location filename="../src/librssguard/core/feedsproxymodel.cpp" line="302"/>
+        <location filename="../src/librssguard/core/feedsproxymodel.cpp" line="303"/>
         <source>Cannot perform drag &amp; drop operation</source>
         <translation type="unfinished">Cannot perform drag &amp; drop operation</translation>
     </message>
     <message>
-        <location filename="../src/librssguard/core/feedsproxymodel.cpp" line="303"/>
+        <location filename="../src/librssguard/core/feedsproxymodel.cpp" line="304"/>
         <source>You can&apos;t transfer dragged item into different account, this is not supported.</source>
         <translation type="unfinished">You can&apos;t transfer dragged item into different account, this is not supported.</translation>
     </message>

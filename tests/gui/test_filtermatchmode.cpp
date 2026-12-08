@@ -431,7 +431,7 @@ void TestFilterMatchMode::foldersAndSelectedFeedRemainVisible() {
   QVERIFY(visible(m_folder));
   QVERIFY(visible(m_account));
   viewer()->feedsView()->selectionModel()->clear();
-  QVERIFY(!visible(m_disabledUnread));
+  QTRY_VERIFY(!visible(m_disabledUnread));
   trigger(toolbar, QSL("filter_match_any"));
   QVERIFY(visible(m_enabledUnread));
 }

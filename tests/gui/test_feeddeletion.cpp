@@ -19,15 +19,20 @@
 #include <atomic>
 #include <memory>
 
+#include <QComboBox>
+#include <QDialog>
+#include <QDialogButtonBox>
 #include <QDir>
 #include <QMenu>
 #include <QPixmap>
 #include <QPluginLoader>
 #include <QPointer>
+#include <QPushButton>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTimer>
 
 namespace {
   std::atomic<int> inconsistentModelWarnings{0};
@@ -68,6 +73,7 @@ class TestFeedDeletion : public QObject {
     void copiedFeedPreservesStatusAndCounts();
     void deleteMultipleFeeds_data();
     void deleteMultipleFeeds();
+    void changingFeedParentPreservesSiblingRows();
     void delayedExpansionIgnoresRemovedItem();
     void cleanupTestCase();
 
@@ -84,11 +90,10 @@ void TestFeedDeletion::initTestCase() {
   auto* service = qobject_cast<ServiceEntryPoint*>(m_plugin.instance());
   QVERIFY2(service != nullptr, qPrintable(m_plugin.errorString()));
 
-  // Each data row has its own account. Load the fixtures through the real RSS plugin,
-  // so deletion exercises the database, source model, proxy, selection, and article list.
+  // Give each deletion case and the move case its own account. Load the fixtures through the real RSS plugin.
   qApp->database()->worker()->write([](const QSqlDatabase& db) {
     SqlQuery query(db);
-    for (int account = 1; account <= 4; ++account) {
+    for (int account = 1; account <= 5; ++account) {
       query.exec(QSL("INSERT INTO Accounts (id,ordr,type) VALUES (%1,%2,'std-rss');").arg(account).arg(account - 1));
       query.exec(QSL("INSERT INTO Categories (id,ordr,parent_id,title,account_id,custom_id) "
                      "VALUES (%1,0,-1,'Deletion test folder',%1,'folder');")
@@ -115,7 +120,7 @@ void TestFeedDeletion::initTestCase() {
     m_accounts.insert(account->accountId(), account);
     QVERIFY(source->addServiceAccount(account, false));
   }
-  QCOMPARE(m_accounts.size(), 4);
+  QCOMPARE(m_accounts.size(), 5);
   m_window = std::make_unique<FormMain>();
   m_window->resize(1000, 700);
   m_window->show();
@@ -244,6 +249,60 @@ void TestFeedDeletion::deleteMultipleFeeds() {
   QPixmap image(m_window->size());
   m_window->render(&image);
   QCOMPARE(inconsistentModelWarnings.load(), 0);
+}
+
+void TestFeedDeletion::changingFeedParentPreservesSiblingRows() {
+  auto* view = m_window->tabWidget()->feedMessageViewer()->feedsView();
+  auto* source = view->sourceModel();
+  auto* proxy = view->model();
+  RootItem* account = m_accounts.value(5);
+  QVERIFY(account != nullptr);
+  auto* folder = account->getSubTree(RootItem::Kind::Category).value(0);
+  QVERIFY(folder != nullptr);
+
+  view->sortByColumn(FDS_MODEL_TITLE_INDEX, Qt::AscendingOrder);
+  const auto folder_index = proxy->mapFromSource(source->indexForItem(folder));
+  QVERIFY(folder_index.isValid());
+  const auto moving_index = proxy->index(1, FDS_MODEL_TITLE_INDEX, folder_index);
+  QVERIFY(moving_index.isValid());
+  auto* moving_feed = source->itemForIndex(proxy->mapToSource(moving_index));
+  QCOMPARE(moving_feed->id(), 51);
+  view->selectionModel()->setCurrentIndex(moving_index,
+                                         QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+  QCOMPARE(view->selectedItem(), moving_feed);
+
+  QTimer::singleShot(0, view, [account]() {
+    auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+    QVERIFY(dialog != nullptr);
+    auto* parent = dialog->findChild<QComboBox*>(QSL("m_cmbParentCategory"));
+    auto* buttons = dialog->findChild<QDialogButtonBox*>(QSL("m_buttonBox"));
+    const int destination = parent == nullptr ? -1 : parent->findData(QVariant::fromValue(account));
+    if (destination < 0 || buttons == nullptr) {
+      dialog->reject();
+      return;
+    }
+
+    parent->setCurrentIndex(destination);
+    buttons->button(QDialogButtonBox::Ok)->click();
+    if (dialog->result() != QDialog::Accepted) {
+      dialog->reject();
+    }
+  });
+  view->editSelectedItems();
+
+  QCOMPARE(moving_feed->parent(), account);
+  const auto sibling_ids = [&]() {
+    const auto parent = proxy->mapFromSource(source->indexForItem(folder));
+    QList<int> ids;
+    for (int row = 0; row < proxy->rowCount(parent); ++row) {
+      ids.append(source->itemForIndex(proxy->mapToSource(proxy->index(row, FDS_MODEL_TITLE_INDEX, parent)))->id());
+    }
+    return ids;
+  };
+  const QList<int> expected_ids{50, 52, 53};
+  QCOMPARE(sibling_ids(), expected_ids);
+  QCoreApplication::processEvents();
+  QCOMPARE(sibling_ids(), expected_ids);
 }
 
 void TestFeedDeletion::delayedExpansionIgnoresRemovedItem() {
