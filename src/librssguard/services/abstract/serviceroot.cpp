@@ -72,7 +72,7 @@ void ServiceRoot::deleteItem() {
 
   auto* settings = qApp->settings();
   auto pins = settings->value(GROUP(GUI), GUI::CommandPalettePins).toStringList();
-  const auto prefix = code() + QLatin1Char('/') + QString::number(accountId()) + QLatin1Char('/');
+  const QString prefix = code() + QLatin1Char('/') + QString::number(accountId()) + QLatin1Char('/');
   const auto removed = std::remove_if(pins.begin(), pins.end(), [&prefix](const QString& pin) {
     return pin.startsWith(prefix);
   });

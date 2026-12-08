@@ -748,7 +748,6 @@ void TestFeedCloning::commandPaletteKeepsPinsInOrder() {
   QVERIFY(results->currentIndex().data(Qt::AccessibleDescriptionRole).toString().endsWith(QSL(", Pinned")));
 
   const QStringList expected{QSL("m_actionUpdateAllItems"), QSL("std-rss/1/import-feeds")};
-  const auto key = GROUP(GUI) + QL1C('/') + GUI::CommandPalettePins;
   QFile profile(qApp->settings()->fileName());
   QVERIFY(profile.open(QIODevice::ReadOnly));
   QTemporaryFile snapshot;
@@ -756,8 +755,9 @@ void TestFeedCloning::commandPaletteKeepsPinsInOrder() {
   QVERIFY(snapshot.write(profile.readAll()) > 0);
   snapshot.close();
   profile.close();
-  const QSettings saved(snapshot.fileName(), QSettings::IniFormat);
-  QCOMPARE(saved.value(key).toStringList(), expected);
+  QSettings saved(snapshot.fileName(), QSettings::IniFormat);
+  saved.beginGroup(GROUP(GUI));
+  QCOMPARE(saved.value(GUI::CommandPalettePins).toStringList(), expected);
 
   popup->hide();
   opener->trigger();
