@@ -264,5 +264,17 @@ if ($use_libmpv -eq "ON") {
 }
 
 # Remove unneeded files.
-Remove-Item -Verbose ".\app\sqldrivers\qsqlodbc.dll" -ErrorAction SilentlyContinue
-Remove-Item -Verbose ".\app\sqldrivers\qsqlpsql.dll" -ErrorAction SilentlyContinue
+$unneeded_files = @(
+  ".\app\imageformats\qpdf.dll"
+  ".\app\sqldrivers\qsqlibase.dll"
+  ".\app\sqldrivers\qsqlmimer.dll"
+  ".\app\sqldrivers\qsqloci.dll"
+  ".\app\sqldrivers\qsqlodbc.dll"
+  ".\app\sqldrivers\qsqlpsql.dll"
+)
+
+foreach ($file in $unneeded_files) {
+  if (Test-Path -LiteralPath $file -PathType Leaf) {
+    Remove-Item -LiteralPath $file -Verbose
+  }
+}

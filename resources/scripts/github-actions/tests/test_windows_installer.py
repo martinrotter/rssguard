@@ -217,7 +217,7 @@ class InstallerTests(unittest.TestCase):
             '  FileWrite $9 "${Message}"\n  FileClose $9\n  SetErrorLevel 2')
         cls.old = cls.build("5.2.0", legacy=True)
         cls.new = cls.build("5.3.0", xmpp=True)
-        cls.minimal = cls.build("5.3.0", disabled=("PluginFeedly", "PluginGmail", "PluginGreader",
+        cls.minimal = cls.build("5.3.0", disabled=("PluginFeedly", "PluginGmail", "PluginGcalendar", "PluginGreader",
                                                   "PluginNextcloud", "PluginTtrss"))
         cls.failing = cls.helper("failing.exe", "SetErrorLevel 7\nQuit")
         cls.noop = cls.helper("noop.exe", "SetErrorLevel 0\nQuit")
@@ -372,7 +372,8 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(self.registration("DisplayVersion"), "5.3.0")
         self.assertEqual(self.registration("NoRepair"), 1)
         self.assertGreater(self.registration("EstimatedSize"), 0)
-        self.assertTrue((self.target / "plugins/rssguard-xmpp.dll").exists())
+        expected_plugins = sorted(f"rssguard-{plugin}.dll" for plugin in (*package.PLUGINS, "xmpp"))
+        self.assertEqual(sorted(path.name for path in (self.target / "plugins").iterdir()), expected_plugins)
         self.assertTrue((self.target / "rssguard-extra$helper.exe").exists())
         self.assertTrue((self.target / "resources/žluťoučký.txt").exists())
         self.assertFalse((self.target / "rssguard.pdb").exists())

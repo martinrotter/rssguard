@@ -186,6 +186,9 @@ SectionGroup /e Plugins
   Section Gmail PluginGmail
     !insertmacro InstallPlugin "${PLUGIN_GMAIL}" Gmail
   SectionEnd
+  Section "Google Calendar" PluginGcalendar
+    !insertmacro InstallPlugin "${PLUGIN_GCALENDAR}" "Google Calendar"
+  SectionEnd
   Section "Google Reader API" PluginGreader
     !insertmacro InstallPlugin "${PLUGIN_GREADER}" "Google Reader"
   SectionEnd
@@ -228,6 +231,7 @@ Section -Finalize Finalize
   !insertmacro AddSectionSize ${Core}
   !insertmacro AddSectionSize ${PluginFeedly}
   !insertmacro AddSectionSize ${PluginGmail}
+  !insertmacro AddSectionSize ${PluginGcalendar}
   !insertmacro AddSectionSize ${PluginGreader}
   !insertmacro AddSectionSize ${PluginNextcloud}
   !insertmacro AddSectionSize ${PluginStandard}
