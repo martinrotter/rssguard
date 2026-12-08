@@ -120,6 +120,7 @@ class GCalendarServiceRoot : public ServiceRoot {
         bool m_recoveredCreation = false;
     };
 
+    bool stopBackgroundWork();
     void ensureOAuth();
     void requestAccessToken();
     void authenticationFinished(const QString& error);

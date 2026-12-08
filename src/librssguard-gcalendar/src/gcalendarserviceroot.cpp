@@ -175,7 +175,7 @@ GCalendarServiceRoot::GCalendarServiceRoot(RootItem* parent, GCalendarNetworkFac
 }
 
 GCalendarServiceRoot::~GCalendarServiceRoot() {
-  stop();
+  stopBackgroundWork();
   delete m_previewer;
 }
 
@@ -691,8 +691,23 @@ void GCalendarServiceRoot::start(bool freshly_activated) {
 }
 
 void GCalendarServiceRoot::stop() {
+  const bool was_started = stopBackgroundWork();
+  if (m_previewer != nullptr) {
+    if (const auto* reader = qApp->feedReader(); reader != nullptr && reader->isQuitting()) {
+      // The WebEngine profile must outlive the preview page.
+      delete m_previewer;
+    }
+  }
+  if (was_started) {
+    emit accountStopped();
+  }
+}
+
+bool GCalendarServiceRoot::stopBackgroundWork() {
+  if (!m_started.exchange(false)) {
+    return false;
+  }
   invalidateAuthorization(false);
-  m_started = false;
   m_discoveryPending = false;
   waitForSyncInFinished();
   if (m_discoveryHasFeedLock) {
@@ -718,7 +733,7 @@ void GCalendarServiceRoot::stop() {
     m_oauth->logout();
     delete m_oauth;
   }
-  emit accountStopped();
+  return true;
 }
 
 GCalendarNetworkFactory::Context GCalendarServiceRoot::requestContext() {
