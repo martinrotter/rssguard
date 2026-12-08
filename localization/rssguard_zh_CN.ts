@@ -5791,7 +5791,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1093"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1133"/>
       <source>schedule</source>
-      <translation type="unfinished">schedule</translation>
+      <translation>日程安排</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1111"/>
@@ -5806,12 +5806,12 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1118"/>
       <source>sync</source>
-      <translation type="unfinished">sync</translation>
+      <translation>同步</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1118"/>
       <source>update calendars</source>
-      <translation type="unfinished">update calendars</translation>
+      <translation>更新日历</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1157"/>
@@ -5822,7 +5822,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1161"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1171"/>
       <source>calendar</source>
-      <translation type="unfinished">calendar</translation>
+      <translation>日历</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1167"/>
@@ -5832,7 +5832,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1171"/>
       <source>reschedule</source>
-      <translation type="unfinished">reschedule</translation>
+      <translation>改期</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1202"/>
@@ -6189,32 +6189,32 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="165"/>
       <source>Reply to email</source>
-      <translation type="unfinished">Reply to email</translation>
+      <translation>回复邮件</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="166"/>
       <source>respond</source>
-      <translation type="unfinished">respond</translation>
+      <translation>回应</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="166"/>
       <source>reply to message</source>
-      <translation type="unfinished">reply to message</translation>
+      <translation>回复消息</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="183"/>
       <source>Compose email</source>
-      <translation type="unfinished">Compose email</translation>
+      <translation>撰写邮件</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="184"/>
       <source>new email</source>
-      <translation type="unfinished">new email</translation>
+      <translation>新邮件</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="184"/>
       <source>write email</source>
-      <translation type="unfinished">write email</translation>
+      <translation>写邮件</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="258"/>
@@ -9945,24 +9945,24 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="98"/>
       <source>%1, %2</source>
-      <translation type="unfinished">%1, %2</translation>
+      <translation>%1, %2</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="100"/>
       <source>%1
 %2</source>
-      <translation type="unfinished">%1
+      <translation>%1
 %2</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="260"/>
       <source>No matching items</source>
-      <translation type="unfinished">No matching items</translation>
+      <translation>没有匹配项</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="273"/>
       <source>Search results</source>
-      <translation type="unfinished">Search results</translation>
+      <translation>搜索结果</translation>
     </message>
   </context>
   <context>
@@ -10056,12 +10056,12 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="218"/>
       <source>trash</source>
-      <translation type="unfinished">trash</translation>
+      <translation>回收站</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="218"/>
       <source>delete permanently</source>
-      <translation type="unfinished">delete permanently</translation>
+      <translation>永久删除</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="235"/>
@@ -10077,12 +10077,12 @@ stack: %3</source>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="267"/>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="282"/>
       <source>sync</source>
-      <translation type="unfinished">sync</translation>
+      <translation>同步</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="267"/>
       <source>refresh folders</source>
-      <translation type="unfinished">refresh folders</translation>
+      <translation>刷新文件夹</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="278"/>
@@ -10092,7 +10092,7 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="282"/>
       <source>save cached articles</source>
-      <translation type="unfinished">save cached articles</translation>
+      <translation>保存缓存的文章</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="435"/>
@@ -10935,7 +10935,7 @@ This can tremendously speed up the application if you have hundreds of thousands
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="220"/>
       <source>Your OS does not support tray icons at the moment.</source>
-      <translation type="unfinished">Your OS does not support tray icons at the moment.</translation>
+      <translation>您的操作系统目前不支持托盘图标。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="314"/>
@@ -11042,12 +11042,12 @@ Description: %3</source>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="203"/>
       <source>Window &amp;&amp; desktop</source>
-      <translation type="unfinished">Window &amp;&amp; desktop</translation>
+      <translation>窗口和桌面</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="219"/>
       <source>Enable tray icon</source>
-      <translation type="unfinished">Enable tray icon</translation>
+      <translation>启用托盘图标</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="338"/>
@@ -11139,37 +11139,37 @@ Description: %3</source>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="365"/>
       <source>Background dimming</source>
-      <translation type="unfinished">Background dimming</translation>
+      <translation>背景变暗</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="381"/>
       <source>Dim color</source>
-      <translation type="unfinished">Dim color</translation>
+      <translation>颜色变暗</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="394"/>
       <source>Dim opacity</source>
-      <translation type="unfinished">Dim opacity</translation>
+      <translation>不透明度变暗</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="404"/>
       <source>%</source>
-      <translation type="unfinished">%</translation>
+      <translation>%</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="414"/>
       <source>Fade duration</source>
-      <translation type="unfinished">Fade duration</translation>
+      <translation>淡出持续时间</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="424"/>
       <source>Time to fade the backdrop in and out.</source>
-      <translation type="unfinished">Time to fade the backdrop in and out.</translation>
+      <translation>背景淡入淡出的时间。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="427"/>
       <source>Instant</source>
-      <translation type="unfinished">Instant</translation>
+      <translation>即时</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="430"/>
@@ -11204,7 +11204,7 @@ Description: %3</source>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="374"/>
       <source>Dim behind dialogs and the command palette</source>
-      <translation type="unfinished">Dim behind dialogs and the command palette</translation>
+      <translation>使对话框和命令面板背后的区域变暗</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="508"/>
@@ -12435,17 +12435,17 @@ Load default feeds: Will load small set of various interesting feeds.</source>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="625"/>
       <source>Clone feed</source>
-      <translation type="unfinished">Clone feed</translation>
+      <translation>克隆源</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="626"/>
       <source>duplicate feed</source>
-      <translation type="unfinished">duplicate feed</translation>
+      <translation>重复源</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="626"/>
       <source>copy feed</source>
-      <translation type="unfinished">copy feed</translation>
+      <translation>复制源</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="653"/>
@@ -12455,7 +12455,7 @@ Load default feeds: Will load small set of various interesting feeds.</source>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="653"/>
       <source>update feed details</source>
-      <translation type="unfinished">update feed details</translation>
+      <translation>更新源详情</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="675"/>
@@ -12502,12 +12502,12 @@ Load default feeds: Will load small set of various interesting feeds.</source>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="962"/>
       <source>Cannot fetch feed metadata</source>
-      <translation type="unfinished">Cannot fetch feed metadata</translation>
+      <translation>无法获取源的元数据</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="963"/>
       <source>Feed metadata cannot be fetched because another critical operation is ongoing.</source>
-      <translation type="unfinished">Feed metadata cannot be fetched because another critical operation is ongoing.</translation>
+      <translation>另一项关键操作正在进行，无法获取源的元数据。</translation>
     </message>
     <message numerus="yes">
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1008"/>
