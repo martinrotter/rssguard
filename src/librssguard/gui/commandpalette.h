@@ -33,6 +33,7 @@ class CommandPalette : public QObject {
     void refresh();
     void showResults(const QString& query, bool preserve_selection = false);
     void activate(int id);
+    void togglePin(int id);
 
     FormMain& m_form;
     QAction& m_opener;

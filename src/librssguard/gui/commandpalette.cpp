@@ -19,6 +19,8 @@
 #include "miscellaneous/application.h"
 #include "miscellaneous/feedreader.h"
 #include "miscellaneous/mutex.h"
+#include "miscellaneous/settings.h"
+#include "miscellaneous/settingskeys.h"
 #include "miscellaneous/skinfactory.h"
 #include "services/abstract/serviceroot.h"
 
@@ -131,6 +133,7 @@ CommandPalette::CommandPalette(FormMain& form, QAction& opener)
     showResults(query);
   });
   connect(m_popup, &SearchListPopup::activationRequested, this, &CommandPalette::activate);
+  connect(m_popup, &SearchListPopup::pinRequested, this, &CommandPalette::togglePin);
   connect(m_popup, &SearchListPopup::dismissed, this, [this](SearchListPopup::Dismissal reason) {
     auto closed = std::move(m_session);
 
@@ -212,6 +215,13 @@ void CommandPalette::open() {
   }
 
   session.dimming.emplace(qApp->windowDimming(), &m_form);
+  const int saved_opacity = qApp->settings()->value(GROUP(GUI), SETTING(GUI::CommandPaletteOpacity)).toInt();
+  const int opacity_percent = saved_opacity > 0 ? qMin(saved_opacity, 100) : GUI::CommandPaletteOpacityDef;
+
+  if (opacity_percent != qRound(m_popup->windowOpacity() * 100.0)) {
+    m_popup->setWindowOpacity(opacity_percent / 100.0);
+  }
+
   m_popup->openAt(bounds, tr("Search commands…"), context.join(QSL("  ·  ")), opener_area);
 }
 
@@ -521,6 +531,7 @@ void CommandPalette::showResults(const QString& query, bool preserve_selection) 
 
   const auto& session = *m_session;
   const auto matches = session.index.matching(query);
+  const auto pins = qApp->settings()->value(GROUP(GUI), GUI::CommandPalettePins).toStringList();
   QVector<SearchListPopup::Row> rows;
 
   if (!query.trimmed().isEmpty()) {
@@ -537,8 +548,25 @@ void CommandPalette::showResults(const QString& query, bool preserve_selection) 
       rows.last().section = section;
       added.insert(entry.row.id);
     };
-    const auto eligible = [&added](const Entry& entry) {
-      return entry.row.enabled && entry.metadata.tone != ActionTone::Destructive && !added.contains(entry.row.id);
+    QSet<QString> shown_pins;
+    for (const auto& pin : pins) {
+      if (pin.isEmpty() || shown_pins.contains(pin)) {
+        continue;
+      }
+
+      for (int id : matches) {
+        const auto& entry = session.entries[id];
+        if (entry.stableKey == pin && entry.row.enabled) {
+          append(entry, tr("Pinned"));
+          shown_pins.insert(pin);
+          break;
+        }
+      }
+    }
+
+    const auto eligible = [&added, &shown_pins](const Entry& entry) {
+      return entry.row.enabled && entry.metadata.tone != ActionTone::Destructive && !added.contains(entry.row.id) &&
+             !shown_pins.contains(entry.stableKey);
     };
 
     for (const auto& recent : std::as_const(m_recent)) {
@@ -596,7 +624,36 @@ void CommandPalette::showResults(const QString& query, bool preserve_selection) 
     }
   }
 
-  m_popup->setRows(std::move(rows), preserve_selection ? m_popup->selectedId() : std::nullopt);
+  QHash<int, bool> pin_states;
+  for (const auto& row : std::as_const(rows)) {
+    const auto& key = session.entries[row.id].stableKey;
+    if (!key.isEmpty()) {
+      pin_states.insert(row.id, pins.contains(key));
+    }
+  }
+
+  m_popup->setRows(std::move(rows), preserve_selection ? m_popup->selectedId() : std::nullopt, pin_states);
+}
+
+void CommandPalette::togglePin(int id) {
+  if (!m_session || id < 0 || id >= m_session->entries.size()) {
+    return;
+  }
+
+  const auto& key = m_session->entries[id].stableKey;
+  if (key.isEmpty()) {
+    return;
+  }
+
+  auto* settings = qApp->settings();
+  auto pins = settings->value(GROUP(GUI), GUI::CommandPalettePins).toStringList();
+  if (pins.removeAll(key) == 0) {
+    pins.append(key);
+  }
+
+  settings->setValue(GROUP(GUI), GUI::CommandPalettePins, pins);
+  settings->sync();
+  showResults(m_popup->query(), true);
 }
 
 void CommandPalette::activate(int id) {

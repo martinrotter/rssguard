@@ -38,6 +38,7 @@ class TestSearchListPopup : public QObject {
   private slots:
     void initTestCase();
     void activatesEnabledRowsWithKeyboardAndMouse();
+    void pinGesturesKeepThePopupOpen();
     void revealsHeadingWhenReturningToFirstResult();
     void suppressesMouseReplayOnlyAtTheOpener();
     void tooltipsDisplayLiteralText();
@@ -96,6 +97,48 @@ void TestSearchListPopup::activatesEnabledRowsWithKeyboardAndMouse() {
   QTest::mouseClick(view->viewport(), Qt::LeftButton, Qt::NoModifier, view->visualRect(enabled_item).center());
   QCOMPARE(activated.count(), 1);
   QCOMPARE(activated.takeFirst().first().toInt(), 3);
+}
+
+void TestSearchListPopup::pinGesturesKeepThePopupOpen() {
+  SearchListPopup popup;
+  popup.setRows({row(1, QStringLiteral("Fetch feed")), row(2, QStringLiteral("Read article"))},
+                std::nullopt,
+                {{1, false}, {2, true}});
+  QSignalSpy pin_requests(&popup, &SearchListPopup::pinRequested);
+  QSignalSpy activations(&popup, &SearchListPopup::activationRequested);
+  popup.openAt(anchorAt(), QStringLiteral("Search"), {});
+
+  auto* edit = popup.findChild<QLineEdit*>();
+  auto* view = popup.findChild<QListView*>();
+  QVERIFY(edit != nullptr && view != nullptr);
+  QTest::keyClick(edit, Qt::Key_Return, Qt::ShiftModifier);
+  QCOMPARE(pin_requests.count(), 1);
+  QCOMPARE(pin_requests.takeFirst().first().toInt(), 1);
+
+  const auto second = view->model()->index(1, 0);
+  const auto second_rect = view->visualRect(second);
+  const QPoint trailing_pin(second_rect.right() - 8, second_rect.center().y());
+  QTest::mousePress(view->viewport(), Qt::LeftButton, Qt::NoModifier, trailing_pin);
+  QTest::mouseRelease(view->viewport(), Qt::LeftButton, Qt::NoModifier, second_rect.center());
+  QCOMPARE(pin_requests.count(), 0);
+  QCOMPARE(activations.count(), 0);
+
+  QTest::mouseClick(view->viewport(), Qt::LeftButton, Qt::NoModifier, trailing_pin);
+  QCOMPARE(pin_requests.count(), 1);
+  QCOMPARE(pin_requests.takeFirst().first().toInt(), 2);
+  QCOMPARE(popup.selectedId().value_or(-1), 2);
+  QVERIFY(popup.isVisible());
+  QCOMPARE(activations.count(), 0);
+
+  popup.setLayoutDirection(Qt::RightToLeft);
+  const auto rtl_rect = view->visualRect(second);
+  QTest::mouseClick(view->viewport(), Qt::LeftButton, Qt::NoModifier, QPoint(rtl_rect.left() + 8, rtl_rect.center().y()));
+  QCOMPARE(pin_requests.count(), 1);
+  QCOMPARE(pin_requests.takeFirst().first().toInt(), 2);
+
+  QTest::keyClick(edit, Qt::Key_Return);
+  QCOMPARE(activations.count(), 1);
+  QCOMPARE(activations.takeFirst().first().toInt(), 2);
 }
 
 void TestSearchListPopup::revealsHeadingWhenReturningToFirstResult() {

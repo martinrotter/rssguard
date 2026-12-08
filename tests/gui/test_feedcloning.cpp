@@ -38,6 +38,7 @@
 #include <QKeySequence>
 #include <QLineEdit>
 #include <QListView>
+#include <QListWidget>
 #include <QMenu>
 #include <QPluginLoader>
 #include <QPointer>
@@ -46,6 +47,7 @@
 #include <QSemaphore>
 #include <QSettings>
 #include <QSignalSpy>
+#include <QSpinBox>
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTemporaryDir>
@@ -106,9 +108,12 @@ class TestFeedCloning : public QObject {
     void busyUpdateRefusesClone();
     void bulkEditArticleDownloadTiming();
     void commandPaletteUsesActiveAccountActions();
+    void commandPaletteUsesSavedOpacity();
+    void commandPaletteKeepsPinsInOrder();
     void metadataActionsKeepTheirSelection();
     void metadataActionSurvivesTargetRemoval();
     void metadataFetchSurvivesTargetRemoval();
+    void deletingAccountRemovesItsPalettePins();
     void cleanupTestCase();
 
   private:
@@ -663,6 +668,122 @@ void TestFeedCloning::commandPaletteUsesActiveAccountActions() {
   QCOMPARE(activation.count(), 1);
 }
 
+void TestFeedCloning::commandPaletteUsesSavedOpacity() {
+  auto* opener = m_window->findChild<QAction*>(QSL("m_actionCommandPalette"));
+  auto* settings_action = m_window->findChild<QAction*>(QSL("m_actionSettings"));
+  auto* popup = m_window->findChild<SearchListPopup*>();
+  QVERIFY(opener != nullptr && settings_action != nullptr && popup != nullptr);
+  const auto restore = qScopeGuard([popup]() {
+    popup->hide();
+    qApp->settings()->remove(GROUP(GUI), GUI::CommandPaletteOpacity);
+  });
+
+  opener->trigger();
+  QTRY_VERIFY(popup->isVisible());
+  QCOMPARE(popup->windowOpacity(), 1.0);
+  popup->hide();
+
+  QTimer::singleShot(0, m_window.get(), []() {
+    auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+    QVERIFY(dialog != nullptr);
+    const auto dismiss = qScopeGuard([dialog]() {
+      if (dialog->isVisible()) {
+        dialog->done(QDialog::Rejected);
+      }
+    });
+    auto* sections = dialog->findChild<QListWidget*>(QSL("m_listSettings"));
+    auto* buttons = dialog->findChild<QDialogButtonBox*>(QSL("m_buttonBox"));
+    QVERIFY(sections != nullptr && buttons != nullptr);
+    const auto interface_sections = sections->findItems(QSL("User interface"), Qt::MatchExactly);
+    QCOMPARE(interface_sections.size(), 1);
+    sections->setCurrentItem(interface_sections.constFirst());
+    auto* opacity = dialog->findChild<QSpinBox*>(QSL("m_spinCommandPaletteOpacity"));
+    QVERIFY(opacity != nullptr && opacity->isEnabled());
+    QCOMPARE(opacity->value(), 100);
+    opacity->setValue(80);
+    buttons->button(QDialogButtonBox::Ok)->click();
+  });
+  settings_action->trigger();
+  QCOMPARE(qApp->settings()->value(GROUP(GUI), GUI::CommandPaletteOpacity).toInt(), 80);
+
+  opener->trigger();
+  QTRY_VERIFY(popup->isVisible());
+  QCOMPARE(popup->windowOpacity(), 0.8);
+  popup->hide();
+
+  qApp->settings()->setValue(GROUP(GUI), GUI::CommandPaletteOpacity, 100);
+  opener->trigger();
+  QTRY_VERIFY(popup->isVisible());
+  QCOMPARE(popup->windowOpacity(), 1.0);
+}
+
+void TestFeedCloning::commandPaletteKeepsPinsInOrder() {
+  auto* opener = m_window->findChild<QAction*>(QSL("m_actionCommandPalette"));
+  auto* popup = m_window->findChild<SearchListPopup*>();
+  QVERIFY(opener != nullptr && popup != nullptr);
+  auto* editor = popup->findChild<QLineEdit*>();
+  auto* results = popup->findChild<QListView*>();
+  QVERIFY(editor != nullptr && results != nullptr);
+  const auto cleanup = qScopeGuard([popup]() {
+    popup->hide();
+    qApp->settings()->remove(GROUP(GUI), GUI::CommandPalettePins);
+  });
+  opener->trigger();
+  QTRY_VERIFY(popup->isVisible());
+
+  editor->setText(QSL("fetch all feeds"));
+  QCOMPARE(results->currentIndex().data().toString(), QSL("Fetch all feeds"));
+  QTest::keyClick(editor, Qt::Key_Return, Qt::ShiftModifier);
+  QVERIFY(popup->isVisible());
+
+  editor->setText(QSL("import feeds"));
+  const auto* model = results->model();
+  QCOMPARE(model->rowCount(), 2);
+  const auto first = model->index(0, 0);
+  const auto standard_import = first.data(Qt::AccessibleDescriptionRole).toString().contains(m_account->title())
+    ? first : model->index(1, 0);
+  results->setCurrentIndex(standard_import);
+  QTest::keyClick(editor, Qt::Key_Return, Qt::ShiftModifier);
+  QVERIFY(popup->isVisible());
+  QVERIFY(results->currentIndex().data(Qt::AccessibleDescriptionRole).toString().endsWith(QSL(", Pinned")));
+
+  const QStringList expected{QSL("m_actionUpdateAllItems"), QSL("std-rss/1/import-feeds")};
+  const auto key = GROUP(GUI) + QL1C('/') + GUI::CommandPalettePins;
+  QFile profile(qApp->settings()->fileName());
+  QVERIFY(profile.open(QIODevice::ReadOnly));
+  QTemporaryFile snapshot;
+  QVERIFY(snapshot.open());
+  QVERIFY(snapshot.write(profile.readAll()) > 0);
+  snapshot.close();
+  profile.close();
+  const QSettings saved(snapshot.fileName(), QSettings::IniFormat);
+  QCOMPARE(saved.value(key).toStringList(), expected);
+
+  popup->hide();
+  opener->trigger();
+  QTRY_VERIFY(popup->isVisible());
+  QCOMPARE(model->index(0, 0).data().toString(), QSL("Pinned"));
+  QCOMPARE(model->index(1, 0).data().toString(), QSL("Fetch all feeds"));
+  QCOMPARE(model->index(2, 0).data().toString(), QSL("Import feeds"));
+  QCOMPARE(model->match(model->index(0, 0), Qt::DisplayRole, QSL("Fetch all feeds"), -1, Qt::MatchExactly).size(), 1);
+
+  {
+    QVERIFY(qApp->feedUpdateLock()->tryLock());
+    const auto unlock = qScopeGuard([]() { qApp->feedUpdateLock()->unlock(); });
+    QTRY_VERIFY(model->match(model->index(0, 0), Qt::DisplayRole, QSL("Import feeds"), -1, Qt::MatchExactly).isEmpty());
+    QCOMPARE(qApp->settings()->value(GROUP(GUI), GUI::CommandPalettePins).toStringList(), expected);
+  }
+  QTRY_COMPARE(model->index(2, 0).data().toString(), QSL("Import feeds"));
+
+  const QRect pin_row = results->visualRect(model->index(2, 0));
+  QTest::mouseClick(results->viewport(),
+                    Qt::LeftButton,
+                    Qt::NoModifier,
+                    QPoint(pin_row.right() - 8, pin_row.center().y()));
+  QVERIFY(popup->isVisible());
+  QCOMPARE(qApp->settings()->value(GROUP(GUI), GUI::CommandPalettePins).toStringList(), QStringList{expected.first()});
+}
+
 void TestFeedCloning::metadataActionsKeepTheirSelection() {
   QTemporaryFile source;
   QVERIFY(source.open());
@@ -745,6 +866,16 @@ void TestFeedCloning::metadataFetchSurvivesTargetRemoval() {
     return query.next() ? query.value(0).toString() : QString();
   });
   QCOMPARE(saved_title, original_title);
+}
+
+void TestFeedCloning::deletingAccountRemovesItsPalettePins() {
+  auto* settings = qApp->settings();
+  const QStringList remaining{QSL("m_actionSettings"), QSL("std-rss/11/import-feeds")};
+  settings->setValue(GROUP(GUI), GUI::CommandPalettePins, remaining + QStringList{QSL("std-rss/1/import-feeds")});
+  const QPointer<ServiceRoot> account(m_account);
+  m_account->deleteItem();
+  QVERIFY(account.isNull());
+  QCOMPARE(settings->value(GROUP(GUI), GUI::CommandPalettePins).toStringList(), remaining);
 }
 
 void TestFeedCloning::cleanupTestCase() {

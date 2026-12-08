@@ -380,6 +380,10 @@ DVALUE(int) GUI::DimmingOpacityDef = 30;
 DKEY GUI::DimmingFadeDuration = QSL("dimming_fade_duration");
 DVALUE(int) GUI::DimmingFadeDurationDef = 0;
 
+DKEY GUI::CommandPaletteOpacity = QSL("command_palette_opacity");
+DVALUE(int) GUI::CommandPaletteOpacityDef = 100;
+DKEY GUI::CommandPalettePins = QSL("command_palette_pins");
+
 DKEY GUI::MainWindowStartsMaximized = QSL("window_is_maximized");
 DVALUE(bool) GUI::MainWindowStartsMaximizedDef = false;
 

@@ -413,6 +413,9 @@ namespace GUI {
   VALUE(int) DimmingOpacityDef;
   KEY DimmingFadeDuration;
   VALUE(int) DimmingFadeDurationDef;
+  KEY CommandPaletteOpacity;
+  VALUE(int) CommandPaletteOpacityDef;
+  KEY CommandPalettePins;
 
   KEY MainWindowStartsMaximized;
   VALUE(bool) MainWindowStartsMaximizedDef;

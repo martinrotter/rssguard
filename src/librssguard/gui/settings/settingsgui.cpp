@@ -144,6 +144,10 @@ void SettingsGui::loadUi() {
           QOverload<int>::of(&QSpinBox::valueChanged),
           this,
           &SettingsGui::dirtifySettings);
+  connect(m_ui->m_spinCommandPaletteOpacity,
+          QOverload<int>::of(&QSpinBox::valueChanged),
+          this,
+          &SettingsGui::dirtifySettings);
   connect(m_ui->m_gbAppFont, &QGroupBox::toggled, this, &SettingsGui::dirtifySettings);
   connect(m_ui->m_gbAppFont, &QGroupBox::toggled, this, &SettingsGui::requireRestart);
   connect(m_ui->m_btnChangeFont, &QPushButton::clicked, this, [&]() {
@@ -296,6 +300,8 @@ void SettingsGui::loadSettings() {
   m_ui->m_spinDimmingOpacity->setValue(settings()->value(GROUP(GUI), SETTING(GUI::DimmingOpacity)).toInt());
   m_ui->m_spinDimmingFadeDuration->setValue(settings()->value(GROUP(GUI), SETTING(GUI::DimmingFadeDuration)).toInt());
   updateDimmingControls(dim_enabled);
+  const int palette_opacity = settings()->value(GROUP(GUI), SETTING(GUI::CommandPaletteOpacity)).toInt();
+  m_ui->m_spinCommandPaletteOpacity->setValue(palette_opacity > 0 ? palette_opacity : GUI::CommandPaletteOpacityDef);
 
   // Mark active icon theme.
   if (current_icon_theme == QL1S(APP_NO_THEME)) {
@@ -559,6 +565,7 @@ void SettingsGui::saveSettings() {
   settings()->setValue(GROUP(GUI), GUI::DimmingOpacity, dimming.opacity);
   settings()->setValue(GROUP(GUI), GUI::DimmingFadeDuration, dimming.fadeDuration);
   qApp->windowDimming()->setOptions(dimming);
+  settings()->setValue(GROUP(GUI), GUI::CommandPaletteOpacity, m_ui->m_spinCommandPaletteOpacity->value());
 
   // Make sure that number of unread messages is shown in tray icon as requested.
   qApp->feedReader()->feedsModel()->notifyWithCounts();

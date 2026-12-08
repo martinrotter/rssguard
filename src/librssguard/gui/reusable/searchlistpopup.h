@@ -7,6 +7,7 @@
 
 #include <QColor>
 #include <QFrame>
+#include <QHash>
 #include <QIcon>
 #include <QRect>
 #include <QString>
@@ -52,6 +53,7 @@ class RSSGUARD_DLLSPEC SearchListPopup : public QFrame {
                 const QString& context_text,
                 const QRegion& no_mouse_replay_area);
     void setRows(QVector<Row> rows, std::optional<int> preferred_id = std::nullopt);
+    void setRows(QVector<Row> rows, std::optional<int> preferred_id, const QHash<int, bool>& pin_states);
     QString query() const;
     std::optional<int> selectedId() const;
     void closeForActivation();
@@ -59,6 +61,7 @@ class RSSGUARD_DLLSPEC SearchListPopup : public QFrame {
   signals:
     void queryChanged(const QString& query);
     void activationRequested(int id);
+    void pinRequested(int id);
     void dismissed(Dismissal reason);
 
   protected:
@@ -71,6 +74,7 @@ class RSSGUARD_DLLSPEC SearchListPopup : public QFrame {
     class RowModel;
     class RowDelegate;
 
+    bool handlePinMouse(QEvent* event);
     void activate(const QModelIndex& index);
     void moveSelection(int direction, int steps = 1);
     void scrollToResult(const QModelIndex& index);

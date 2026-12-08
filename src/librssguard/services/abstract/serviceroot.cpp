@@ -10,6 +10,8 @@
 #include "miscellaneous/application.h"
 #include "miscellaneous/feedreader.h"
 #include "miscellaneous/iconfactory.h"
+#include "miscellaneous/settings.h"
+#include "miscellaneous/settingskeys.h"
 #include "qtlinq/qtlinq.h"
 #include "services/abstract/cacheforserviceroot.h"
 #include "services/abstract/category.h"
@@ -27,6 +29,7 @@
 #include "services/abstract/searchsnode.h"
 #include "services/abstract/unreadnode.h"
 
+#include <algorithm>
 #include <exception>
 #include <utility>
 
@@ -66,6 +69,18 @@ void ServiceRoot::deleteItem() {
   qApp->database()->worker()->write([&](const QSqlDatabase& db) {
     DatabaseQueries::deleteAccount(db, this);
   });
+
+  auto* settings = qApp->settings();
+  auto pins = settings->value(GROUP(GUI), GUI::CommandPalettePins).toStringList();
+  const auto prefix = code() + QLatin1Char('/') + QString::number(accountId()) + QLatin1Char('/');
+  const auto removed = std::remove_if(pins.begin(), pins.end(), [&prefix](const QString& pin) {
+    return pin.startsWith(prefix);
+  });
+  if (removed != pins.end()) {
+    pins.erase(removed, pins.end());
+    settings->setValue(GROUP(GUI), GUI::CommandPalettePins, pins);
+    settings->sync();
+  }
 
   if (CacheForServiceRoot* cache = toCache(); cache != nullptr) {
     cache->clearCachedData();
