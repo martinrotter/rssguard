@@ -551,7 +551,7 @@ Number of disabled feeds: %3</source>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="560"/>
       <source>Pinned</source>
-      <translation type="unfinished">Pinned</translation>
+      <translation>固定済み</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="577"/>
@@ -9953,7 +9953,7 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="113"/>
       <source>Pinned</source>
-      <translation type="unfinished">Pinned</translation>
+      <translation>固定済み</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="120"/>
@@ -9965,12 +9965,12 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="261"/>
       <source>Unpin command (Shift+Enter)</source>
-      <translation type="unfinished">Unpin command (Shift+Enter)</translation>
+      <translation>固定解除コマンド (Shift+Enter)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="261"/>
       <source>Pin command (Shift+Enter)</source>
-      <translation type="unfinished">Pin command (Shift+Enter)</translation>
+      <translation>固定コマンド (Shift+Enter)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="331"/>
@@ -11198,7 +11198,7 @@ Description: %3</source>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="451"/>
       <source>Command palette opacity</source>
-      <translation type="unfinished">Command palette opacity</translation>
+      <translation>コマンドパレットの不透明度</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="493"/>
