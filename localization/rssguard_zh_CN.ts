@@ -474,12 +474,12 @@ Number of disabled feeds: %3</source>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="56"/>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="579"/>
       <source>Accounts</source>
-      <translation type="unfinished">Accounts</translation>
+      <translation>账号</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="59"/>
       <source>View</source>
-      <translation type="unfinished">View</translation>
+      <translation>查看</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="62"/>
@@ -489,18 +489,18 @@ Number of disabled feeds: %3</source>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="65"/>
       <source>Browser</source>
-      <translation type="unfinished">Browser</translation>
+      <translation>浏览器</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="68"/>
       <source>Tools</source>
-      <translation type="unfinished">Tools</translation>
+      <translation>工具</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="71"/>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="592"/>
       <source>RSS Guard</source>
-      <translation type="unfinished">RSS Guard</translation>
+      <translation>RSS Guard</translation>
     </message>
     <message numerus="yes">
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="207"/>
@@ -513,49 +513,49 @@ Number of disabled feeds: %3</source>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="215"/>
       <source>Search commands…</source>
-      <translation type="unfinished">Search commands…</translation>
+      <translation>搜索命令……</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="458"/>
       <source>%1 (account %2)</source>
-      <translation type="unfinished">%1 (account %2)</translation>
+      <translation>%1 (账户 %2)</translation>
     </message>
     <message numerus="yes">
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="465"/>
       <source>%n selected item(s)</source>
-      <translation type="unfinished">
-        <numerusform>%n selected item(s)</numerusform>
+      <translation>
+        <numerusform>%n 个选中项</numerusform>
       </translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="485"/>
       <source>Feed update in progress</source>
-      <translation type="unfinished">Feed update in progress</translation>
+      <translation>源更新中</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="488"/>
       <source>No feed update running</source>
-      <translation type="unfinished">No feed update running</translation>
+      <translation>没有正在运行的源更新</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="492"/>
       <source>Switch to the Feeds tab</source>
-      <translation type="unfinished">Switch to the Feeds tab</translation>
+      <translation>切换到源选项卡</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="495"/>
       <source>Unavailable in this context</source>
-      <translation type="unfinished">Unavailable in this context</translation>
+      <translation>在此上下文中不可用</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="549"/>
       <source>Recently used</source>
-      <translation type="unfinished">Recently used</translation>
+      <translation>最近使用</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="563"/>
       <source>Current selection</source>
-      <translation type="unfinished">Current selection</translation>
+      <translation>当前选择</translation>
     </message>
   </context>
   <context>
@@ -3252,12 +3252,12 @@ Attachments supplied by the feed are separate from the webpage and might not app
   <context>
     <name>FormMain</name>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="568"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="576"/>
       <source>No possible actions</source>
       <translation>无可用操作</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="529"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="537"/>
       <source>No recycle bin</source>
       <translation>无回收站</translation>
     </message>
@@ -3373,7 +3373,7 @@ Attachments supplied by the feed are separate from the webpage and might not app
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="342"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="344"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="346"/>
       <source>Fetch all feeds</source>
       <translation>获取所有订阅源</translation>
     </message>
@@ -3384,7 +3384,7 @@ Attachments supplied by the feed are separate from the webpage and might not app
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="353"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="349"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="351"/>
       <source>Fetch selected feeds</source>
       <translation>获取所选的订阅源</translation>
     </message>
@@ -3461,12 +3461,12 @@ Attachments supplied by the feed are separate from the webpage and might not app
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="286"/>
       <source>Command palette</source>
-      <translation type="unfinished">Command palette</translation>
+      <translation>命令面板</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="289"/>
       <source>Search and run commands.</source>
-      <translation type="unfinished">Search and run commands.</translation>
+      <translation>搜索并运行命令。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="369"/>
@@ -3630,7 +3630,7 @@ Attachments supplied by the feed are separate from the webpage and might not app
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="781"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="485"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="493"/>
       <source>Add new folder</source>
       <translation>添加新文件夹</translation>
     </message>
@@ -4021,12 +4021,12 @@ Attachments supplied by the feed are separate from the webpage and might not app
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="773"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="499"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="507"/>
       <source>Add new feed</source>
       <translation>添加新订阅源</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="535"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="543"/>
       <source>No actions possible</source>
       <translation>无可用操作</translation>
     </message>
@@ -4041,141 +4041,141 @@ Attachments supplied by the feed are separate from the webpage and might not app
       <translation>由于另一项关键操作正在执行，无法清理数据库。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="339"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="341"/>
       <source>preferences</source>
-      <translation type="unfinished">preferences</translation>
+      <translation>偏好设置</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="339"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="341"/>
       <source>options</source>
-      <translation type="unfinished">options</translation>
+      <translation>选项</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="343"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="348"/>
-      <source>refresh</source>
-      <translation type="unfinished">refresh</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="343"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="348"/>
-      <source>update</source>
-      <translation type="unfinished">update</translation>
-    </message>
-    <message>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="345"/>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="350"/>
-      <source>cancel update</source>
-      <translation type="unfinished">cancel update</translation>
+      <source>refresh</source>
+      <translation>刷新</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="351"/>
-      <source>pause updates</source>
-      <translation type="unfinished">pause updates</translation>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="345"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="350"/>
+      <source>update</source>
+      <translation>更新</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="352"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="503"/>
-      <source>subscribe</source>
-      <translation type="unfinished">subscribe</translation>
+      <source>cancel update</source>
+      <translation>取消更新</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="353"/>
+      <source>pause updates</source>
+      <translation>暂停更新</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="354"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="511"/>
+      <source>subscribe</source>
+      <translation>订阅</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="355"/>
       <source>new account</source>
-      <translation type="unfinished">new account</translation>
+      <translation>新账户</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="354"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="356"/>
       <source>find articles</source>
-      <translation type="unfinished">find articles</translation>
+      <translation>查找文章</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="354"/>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="355"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="356"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="357"/>
       <source>filter</source>
-      <translation type="unfinished">filter</translation>
+      <translation>筛选器</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="355"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="357"/>
       <source>find feeds</source>
-      <translation type="unfinished">find feeds</translation>
+      <translation>查找源</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="360"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="362"/>
       <source>Mark selected articles as read</source>
-      <translation type="unfinished">Mark selected articles as read</translation>
+      <translation>将选中文章标为已读</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="365"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="367"/>
       <source>Mark selected articles as unread</source>
-      <translation type="unfinished">Mark selected articles as unread</translation>
+      <translation>将选中文章标为未读</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="406"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="412"/>
       <source>new tab</source>
-      <translation type="unfinished">new tab</translation>
+      <translation>新标签页</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="488"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="496"/>
       <source>Add folder</source>
-      <translation type="unfinished">Add folder</translation>
+      <translation>添加文件夹</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="489"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="497"/>
       <source>create category</source>
-      <translation type="unfinished">create category</translation>
+      <translation>创建分类</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="502"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="510"/>
       <source>Add feed</source>
-      <translation type="unfinished">Add feed</translation>
+      <translation>添加源</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="619"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="627"/>
       <source>Stopping feed fetching</source>
       <translation>正在停止订阅源获取</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="649"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="671"/>
       <source>Play in media player</source>
       <translation>在媒体播放器中播放</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="650"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="672"/>
       <source>(not supported)</source>
       <translation>(不支持)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="726"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="748"/>
       <source>Close opened modal dialogs first.</source>
       <translation>请先关闭已打开的模态对话框。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1068"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1090"/>
       <source>Cookies deleted</source>
       <translation>Cookies 已删除</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1068"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1090"/>
       <source>Stored cookies were deleted.</source>
       <translation>存储的 cookie 已被删除。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1074"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1096"/>
       <source>Skin reloaded</source>
       <translation>重新加载了皮肤</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1075"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1097"/>
       <source>Note that this feature is only for skin debugging. Restart the application to have everything loaded correctly.</source>
       <translation>注意此功能只是为了皮肤调试目的。重启程序让一切正确加载。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="614"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="622"/>
       <source>Fetching common data</source>
       <translation>获取通用数据</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="725"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="747"/>
       <source>Close dialogs</source>
       <translation>关闭对话框</translation>
     </message>
@@ -5785,13 +5785,13 @@ For all-day events, offsets count back from the all-day time on the first day, i
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1093"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1133"/>
       <source>create event</source>
-      <translation type="unfinished">create event</translation>
+      <translation>创建活动</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1093"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1133"/>
       <source>schedule</source>
-      <translation type="unfinished">schedule</translation>
+      <translation>日程安排</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1111"/>
@@ -5806,12 +5806,12 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1118"/>
       <source>sync</source>
-      <translation type="unfinished">sync</translation>
+      <translation>同步</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1118"/>
       <source>update calendars</source>
-      <translation type="unfinished">update calendars</translation>
+      <translation>更新日历</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1157"/>
@@ -5822,7 +5822,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1161"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1171"/>
       <source>calendar</source>
-      <translation type="unfinished">calendar</translation>
+      <translation>日历</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1167"/>
@@ -5832,7 +5832,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1171"/>
       <source>reschedule</source>
-      <translation type="unfinished">reschedule</translation>
+      <translation>改期</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1202"/>
@@ -6189,32 +6189,32 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="165"/>
       <source>Reply to email</source>
-      <translation type="unfinished">Reply to email</translation>
+      <translation>回复邮件</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="166"/>
       <source>respond</source>
-      <translation type="unfinished">respond</translation>
+      <translation>回应</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="166"/>
       <source>reply to message</source>
-      <translation type="unfinished">reply to message</translation>
+      <translation>回复消息</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="183"/>
       <source>Compose email</source>
-      <translation type="unfinished">Compose email</translation>
+      <translation>撰写邮件</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="184"/>
       <source>new email</source>
-      <translation type="unfinished">new email</translation>
+      <translation>新邮件</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="184"/>
       <source>write email</source>
-      <translation type="unfinished">write email</translation>
+      <translation>写邮件</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="258"/>
@@ -7938,12 +7938,12 @@ Prediction against the current database. Later changes, script side effects and 
       <translation>刚刚</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1344"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1382"/>
       <source>Fetch full article contents</source>
       <translation>获取完整文章内容</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1358"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1396"/>
       <source>Fetched %n article(s)...</source>
       <translation>
         <numerusform>已获取 %n 篇文章……</numerusform>
@@ -8102,12 +8102,12 @@ Prediction against the current database. Later changes, script side effects and 
   <context>
     <name>MessagesView</name>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1070"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1067"/>
       <source>Problem with starting external e-mail client</source>
       <translation>启动外部邮件客户端时出错</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1071"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1068"/>
       <source>External e-mail client could not be started.</source>
       <translation>外部邮件客户端无法启动。</translation>
     </message>
@@ -8127,49 +8127,49 @@ Prediction against the current database. Later changes, script side effects and 
       <translation>播放附件</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="872"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="873"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="869"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="870"/>
       <source>%n selected article(s)</source>
       <translation>
         <numerusform>选中了 %n 篇文章</numerusform>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1004"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1361"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1001"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1364"/>
       <source>Filtering changed</source>
       <translation>筛选已更改</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1005"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1362"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1002"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1365"/>
       <source>%n article(s) left after filtering change</source>
       <translation>
         <numerusform>筛选更改后剩下 %n 篇文章</numerusform>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1036"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1033"/>
       <source>No URL</source>
       <translation>没有 URL</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1037"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1034"/>
       <source>Article cannot be played in media player as it has no URL</source>
       <translation>因为没有URL无法在媒体播放器中播放</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1394"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1397"/>
       <source>Open external tools settings…</source>
       <translation>打开外部工具设置……</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1401"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1404"/>
       <source>Cannot run external tool</source>
       <translation>无法运行外部工具</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1402"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1405"/>
       <source>External tool &apos;%1&apos; could not be started.</source>
       <translation>外部工具 &apos;%1&apos; 无法启动。</translation>
     </message>
@@ -9945,24 +9945,24 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="98"/>
       <source>%1, %2</source>
-      <translation type="unfinished">%1, %2</translation>
+      <translation>%1, %2</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="100"/>
       <source>%1
 %2</source>
-      <translation type="unfinished">%1
+      <translation>%1
 %2</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="260"/>
       <source>No matching items</source>
-      <translation type="unfinished">No matching items</translation>
+      <translation>没有匹配项</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="273"/>
       <source>Search results</source>
-      <translation type="unfinished">Search results</translation>
+      <translation>搜索结果</translation>
     </message>
   </context>
   <context>
@@ -10056,12 +10056,12 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="218"/>
       <source>trash</source>
-      <translation type="unfinished">trash</translation>
+      <translation>回收站</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="218"/>
       <source>delete permanently</source>
-      <translation type="unfinished">delete permanently</translation>
+      <translation>永久删除</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="235"/>
@@ -10077,12 +10077,12 @@ stack: %3</source>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="267"/>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="282"/>
       <source>sync</source>
-      <translation type="unfinished">sync</translation>
+      <translation>同步</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="267"/>
       <source>refresh folders</source>
-      <translation type="unfinished">refresh folders</translation>
+      <translation>刷新文件夹</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="278"/>
@@ -10092,7 +10092,7 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="282"/>
       <source>save cached articles</source>
-      <translation type="unfinished">save cached articles</translation>
+      <translation>保存缓存的文章</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="435"/>
@@ -10935,7 +10935,7 @@ This can tremendously speed up the application if you have hundreds of thousands
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="220"/>
       <source>Your OS does not support tray icons at the moment.</source>
-      <translation type="unfinished">Your OS does not support tray icons at the moment.</translation>
+      <translation>您的操作系统目前不支持托盘图标。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="314"/>
@@ -11042,12 +11042,12 @@ Description: %3</source>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="203"/>
       <source>Window &amp;&amp; desktop</source>
-      <translation type="unfinished">Window &amp;&amp; desktop</translation>
+      <translation>窗口和桌面</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="219"/>
       <source>Enable tray icon</source>
-      <translation type="unfinished">Enable tray icon</translation>
+      <translation>启用托盘图标</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="338"/>
@@ -11139,37 +11139,37 @@ Description: %3</source>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="365"/>
       <source>Background dimming</source>
-      <translation type="unfinished">Background dimming</translation>
+      <translation>背景变暗</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="381"/>
       <source>Dim color</source>
-      <translation type="unfinished">Dim color</translation>
+      <translation>颜色变暗</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="394"/>
       <source>Dim opacity</source>
-      <translation type="unfinished">Dim opacity</translation>
+      <translation>不透明度变暗</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="404"/>
       <source>%</source>
-      <translation type="unfinished">%</translation>
+      <translation>%</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="414"/>
       <source>Fade duration</source>
-      <translation type="unfinished">Fade duration</translation>
+      <translation>淡出持续时间</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="424"/>
       <source>Time to fade the backdrop in and out.</source>
-      <translation type="unfinished">Time to fade the backdrop in and out.</translation>
+      <translation>背景淡入淡出的时间。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="427"/>
       <source>Instant</source>
-      <translation type="unfinished">Instant</translation>
+      <translation>即时</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="430"/>
@@ -11204,7 +11204,7 @@ Description: %3</source>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="374"/>
       <source>Dim behind dialogs and the command palette</source>
-      <translation type="unfinished">Dim behind dialogs and the command palette</translation>
+      <translation>使对话框和命令面板背后的区域变暗</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="508"/>
@@ -12435,27 +12435,27 @@ Load default feeds: Will load small set of various interesting feeds.</source>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="625"/>
       <source>Clone feed</source>
-      <translation type="unfinished">Clone feed</translation>
+      <translation>克隆源</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="626"/>
       <source>duplicate feed</source>
-      <translation type="unfinished">duplicate feed</translation>
+      <translation>重复源</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="626"/>
       <source>copy feed</source>
-      <translation type="unfinished">copy feed</translation>
+      <translation>复制源</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="653"/>
       <source>refresh</source>
-      <translation type="unfinished">refresh</translation>
+      <translation>刷新</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="653"/>
       <source>update feed details</source>
-      <translation type="unfinished">update feed details</translation>
+      <translation>更新源详情</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="675"/>
@@ -12502,12 +12502,12 @@ Load default feeds: Will load small set of various interesting feeds.</source>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="962"/>
       <source>Cannot fetch feed metadata</source>
-      <translation type="unfinished">Cannot fetch feed metadata</translation>
+      <translation>无法获取源的元数据</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="963"/>
       <source>Feed metadata cannot be fetched because another critical operation is ongoing.</source>
-      <translation type="unfinished">Feed metadata cannot be fetched because another critical operation is ongoing.</translation>
+      <translation>另一项关键操作正在进行，无法获取源的元数据。</translation>
     </message>
     <message numerus="yes">
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1008"/>
