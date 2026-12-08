@@ -69,10 +69,6 @@ if(WIN32 AND NOT BUILD_MSYS2)
   install(FILES ${CMAKE_SOURCE_DIR}/resources/graphics/${CMAKE_PROJECT_NAME}.ico
     DESTINATION .
   )
-  install(DIRECTORY ${CMAKE_SOURCE_DIR}/resources/scripts/redist/
-    DESTINATION .
-    FILES_MATCHING PATTERN "*.dll"
-  )
   install(FILES ${CMAKE_SOURCE_DIR}/resources/scripts/clang-format/clang-format.exe
     DESTINATION .
   )

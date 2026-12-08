@@ -23,7 +23,7 @@ Choose `web` for the most complete rendering, or `text` for a lighter package. S
 
 ```{note}
 Windows package names also identify the supported system:
-* `win7` - intended for maximum compatibility, including older Windows systems. It is also fine to use on newer Windows versions.
+* `win7` - the Qt 5 build for Windows 7 SP1 and later. On Windows 7, 8 and 8.1, install all applicable Windows updates, including the [Universal CRT update](https://support.microsoft.com/en-us/servicing/os/windows/2020/06/update-for-universal-c-runtime-in-windows). Full-article fetching requires Windows 10 or later.
 * `win10` - intended for modern Windows systems. It includes the newer Qt 6-based build.
 
 If you are unsure which one to choose, start with the `web` + `win10` package on Windows 10 or newer. Use `text` if you prefer a lighter build or you have RSS Guard crashing, and use `win7` when compatibility with older Windows matters more. See more [here](features/article-display).
@@ -53,7 +53,7 @@ RSS Guard binaries provided via the official [download page](https://github.com/
 ```
 
 ```{attention}
-Most required runtime files are bundled with official packages, but if Windows still reports a missing runtime DLL, installing the current Microsoft Visual C++ redistributables usually fixes it. If you want a broader package, this [All-in-One runtime DLL pack](https://github.com/abbodi1406/vcredist/releases) is also a practical option.
+The official Windows packages bundle the MSVC runtime. Windows supplies the Universal CRT. If Windows 7 SP1 reports a missing `api-ms-win-crt-*` DLL, check that the [Universal CRT update](https://support.microsoft.com/en-us/servicing/os/windows/2020/06/update-for-universal-c-runtime-in-windows) is installed.
 
 Also, if your RSS Guard crashes on Windows upon article selection or when starting, then you might have some DirectX libraries missing. Install them with the below command or use dedicated DirectX installers from Microsoft. You can see more information about the crashes if you run RSS Guard with file [logging](contrib/bugs.md#debug-log) enabled.
 

@@ -25,6 +25,7 @@
 #include "services/abstract/serviceentrypoint.h"
 #include "services/abstract/serviceroot.h"
 
+#include <mutex>
 #include <utility>
 
 #include <QApplication>
@@ -33,6 +34,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QOperatingSystemVersion>
 #include <QThread>
 #include <QTimer>
 
@@ -249,7 +251,25 @@ void FeedReader::showMessageFiltersManager() {
   m_messagesModel->reloadWholeLayout();
 }
 
+QString FeedReader::fullArticleExtractionUnavailableReason() {
+#if defined(Q_OS_WIN)
+  if (QOperatingSystemVersion::current() < QOperatingSystemVersion::Windows10) {
+    const auto reason = tr("Full-article fetching requires Windows 10 or later.");
+    static std::once_flag warning;
+    std::call_once(warning, [&reason]() {
+      qWarningNN << LOGSEC_CORE << reason;
+    });
+    return reason;
+  }
+#endif
+  return {};
+}
+
 QString FeedReader::getFullArticle(Feed* feed, const QUrl& url, ArticleFetchFormat format) {
+  if (const auto reason = fullArticleExtractionUnavailableReason(); !reason.isEmpty()) {
+    throw ApplicationException(reason);
+  }
+
   static QString article_extractor =
     QCoreApplication::applicationDirPath() + QDir::separator() + QSL(ARTICLE_EXTRACTOR_NAME);
 

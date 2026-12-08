@@ -34,10 +34,84 @@ function Fetch-Latest-Release([string]$OrgRepo, [string]$NameRegex) {
   }
 }
 
+function Test-MsvcRuntimeImports([string]$Stage, [string[]]$RuntimeFiles) {
+  $exports = @{}
+  foreach ($runtime in $RuntimeFiles) {
+    $symbols = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    $export_table = $false
+    foreach ($line in (& dumpbin.exe /nologo /exports (Join-Path $Stage $runtime))) {
+      if ($line -match '^\s+ordinal\s+hint\s+RVA\s+name\s*$') {
+        $export_table = $true
+      }
+      elseif ($export_table -and $line -match '^\s+(\d+)\s+(?:[0-9a-f]+\s+)?(?:[0-9a-f]{8}\s+)?(\S+)(?:\s|$)') {
+        [void]$symbols.Add("#$($Matches[1])")
+        [void]$symbols.Add($Matches[2])
+      }
+    }
+    if ($symbols.Count -eq 0) {
+      throw "No exports found in staged MSVC runtime '$runtime'."
+    }
+    $exports[$runtime] = $symbols
+  }
+
+  $binaries = Get-ChildItem -LiteralPath $Stage -File -Recurse |
+    Where-Object { $_.Extension -in @('.dll', '.exe') }
+  foreach ($binary in $binaries) {
+    $runtime = $null
+    foreach ($line in (& dumpbin.exe /nologo /imports $binary.FullName)) {
+      if ($line -match '^\s+Summary\s*$') {
+        break
+      }
+      elseif ($line -match '^ {4}(\S+\.dll)\s*$') {
+        $dependency = $Matches[1]
+        $runtime = $null
+        if ($dependency -match '^(msvcp|msvcr|vcruntime|concrt|vccorlib|vcomp)\d[\w]*\.dll$') {
+          if (!$exports.ContainsKey($dependency)) {
+            throw "'$($binary.FullName)' requires MSVC runtime '$dependency', which is missing from '$Stage'."
+          }
+          $runtime = $dependency
+        }
+      }
+      elseif ($runtime) {
+        $symbol = $null
+        if ($line -match '^\s+(?:[0-9a-f]+\s+)?Ordinal\s+(\d+)\s*$') {
+          $symbol = "#$($Matches[1])"
+        }
+        elseif ($line -match '^\s+[0-9a-f]+\s+(\S+)\s*$') {
+          $symbol = $Matches[1]
+        }
+        if ($symbol -and !$exports[$runtime].Contains($symbol)) {
+          throw "'$($binary.FullName)' imports '$symbol' from '$runtime', but the staged DLL does not export it."
+        }
+      }
+    }
+  }
+}
+
 # Prepare environment.
 Install-Module Pscx -Scope CurrentUser -AllowClobber -Force
 Install-Module VSSetup -Scope CurrentUser -AllowClobber -Force
-Import-VisualStudioVars -Architecture x64
+$vs2022 = Get-VSSetupInstance | Select-VSSetupInstance -Version '[17.0,18.0)' -Latest -Product '*' `
+  -Require 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+if (!$vs2022) {
+  throw 'Visual Studio 2022 with the x64 C++ tools is required.'
+}
+Invoke-BatchFile -Path (Join-Path $vs2022.InstallationPath 'VC\Auxiliary\Build\vcvars64.bat')
+if (!$env:VCToolsVersion -or $env:VSCMD_ARG_TGT_ARCH -ne 'x64') {
+  throw "Expected an x64 MSVC toolset, found '$env:VCToolsVersion' for '$env:VSCMD_ARG_TGT_ARCH'."
+}
+if (!$env:VCToolsRedistDir) {
+  throw 'The selected Visual Studio toolset did not provide VCToolsRedistDir.'
+}
+$msvc_toolset = [version]$env:VCToolsVersion.TrimEnd('\')
+$msvc_redist_x64 = Join-Path $env:VCToolsRedistDir 'x64'
+$msvc_crt_dirs = @(Get-ChildItem -LiteralPath $msvc_redist_x64 -Directory -Filter 'Microsoft.VC*.CRT')
+if ($msvc_crt_dirs.Count -ne 1) {
+  throw "Expected one release MSVC CRT directory in '$msvc_redist_x64', found $($msvc_crt_dirs.Count)."
+}
+$msvc_crt_dir = $msvc_crt_dirs[0].FullName
+$msvc_runtime_files = @('msvcp140.dll', 'msvcp140_1.dll', 'msvcp140_2.dll', 'vcruntime140.dll', 'vcruntime140_1.dll')
+Write-Host "MSVC toolset: $msvc_toolset. MSVC runtime source: $msvc_crt_dir"
 
 $AllProtocols = [System.Net.SecurityProtocolType]'Tls11,Tls12'
 [System.Net.ServicePointManager]::SecurityProtocol = $AllProtocols
@@ -201,6 +275,18 @@ cd "rssguard-build"
 & "$cmake_path" --build .
 & "$cmake_path" --install . --prefix app
 
+# Stage the app-local release runtime from the selected toolset.
+foreach ($file in $msvc_runtime_files) {
+  $runtime = Get-Item -LiteralPath (Join-Path $msvc_crt_dir $file)
+  $version = $runtime.VersionInfo
+  if ($version.FileMajorPart -ne $msvc_toolset.Major -or $version.FileMinorPart -ne $msvc_toolset.Minor -or
+      !(& dumpbin.exe /nologo /headers $runtime.FullName | Select-String '8664 machine \(x64\)' -Quiet)) {
+    throw "Expected an x64 MSVC runtime for toolset $msvc_toolset at '$($runtime.FullName)', found '$($version.FileVersion)'."
+  }
+  Copy-Item -LiteralPath $runtime.FullName -Destination '.\app\'
+  Write-Host "Staged $file $($version.FileVersion)"
+}
+
 cd "app"
 windeployqt.exe --verbose 1 --no-compiler-runtime --no-translations --release "rssguard.exe" "rssguard.dll" "." ".\\plugins"
 cd ".."
@@ -278,3 +364,5 @@ foreach ($file in $unneeded_files) {
     Remove-Item -LiteralPath $file -Verbose
   }
 }
+
+Test-MsvcRuntimeImports -Stage '.\app' -RuntimeFiles $msvc_runtime_files

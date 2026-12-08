@@ -1368,6 +1368,12 @@ bool MessagesModel::setBatchMessagesDeleted(const QModelIndexList& messages) {
 }
 
 void MessagesModel::fetchFullArticleContents(const QModelIndexList& articles) {
+  if (const auto reason = FeedReader::fullArticleExtractionUnavailableReason(); !reason.isEmpty()) {
+    qApp->showGuiMessage(Notification::Event::GeneralEvent,
+                         GuiMessage(tr("Fetch full article contents"), reason, QSystemTrayIcon::MessageIcon::Warning));
+    return;
+  }
+
   FormProgressWorker d(qApp->mainFormWidget());
   QList<Message> msgs = qlinq::from(articles)
                           .where([this](const QModelIndex& idx) {

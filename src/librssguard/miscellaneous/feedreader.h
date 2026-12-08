@@ -70,6 +70,8 @@ class RSSGUARD_DLLSPEC FeedReader : public QObject {
     void assignMessageFilterToFeed(Feed* feed, MessageFilter* filter);
     void removeMessageFilterToFeedAssignment(Feed* feed, MessageFilter* filter);
 
+    // Returns the reason when full-article extraction is unavailable and logs it once per session.
+    static QString fullArticleExtractionUnavailableReason();
     static QString getFullArticle(Feed* feed, const QUrl& url, ArticleFetchFormat format);
 
   public slots:
