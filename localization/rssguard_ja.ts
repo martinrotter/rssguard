@@ -462,99 +462,104 @@ Number of disabled feeds: %3</source>
   <context>
     <name>CommandPalette</name>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="50"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="52"/>
       <source>Feeds</source>
       <translation>フィード</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="53"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="55"/>
       <source>Articles</source>
       <translation>記事</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="56"/>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="579"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="58"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="607"/>
       <source>Accounts</source>
       <translation>アカウント</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="59"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="61"/>
       <source>View</source>
       <translation>表示</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="62"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="64"/>
       <source>Tabs</source>
       <translation>タブ</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="65"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="67"/>
       <source>Browser</source>
       <translation>ブラウザ</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="68"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="70"/>
       <source>Tools</source>
       <translation>ツール</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="71"/>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="592"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="73"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="620"/>
       <source>RSS Guard</source>
       <translation>RSS Guard</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="207"/>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="471"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="210"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="481"/>
       <source>%n selected article(s)</source>
       <translation>
         <numerusform>%n 件の記事が選択されました</numerusform>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="215"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="225"/>
       <source>Search commands…</source>
       <translation>コマンドを検索…</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="458"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="468"/>
       <source>%1 (account %2)</source>
       <translation>%1 (アカウント %2)</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="465"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="475"/>
       <source>%n selected item(s)</source>
       <translation>
         <numerusform>%n 件のアイテムを選択中</numerusform>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="485"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="495"/>
       <source>Feed update in progress</source>
       <translation>フィードを更新中</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="488"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="498"/>
       <source>No feed update running</source>
       <translation>フィードの更新は実行されていません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="492"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="502"/>
       <source>Switch to the Feeds tab</source>
       <translation>フィードタブに切り替え</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="495"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="505"/>
       <source>Unavailable in this context</source>
       <translation>このコンテキストでは利用できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="549"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="560"/>
+      <source>Pinned</source>
+      <translation type="unfinished">Pinned</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="577"/>
       <source>Recently used</source>
       <translation>最近使用したもの</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/commandpalette.cpp" line="563"/>
+      <location filename="../src/librssguard/gui/commandpalette.cpp" line="591"/>
       <source>Current selection</source>
       <translation>現在の選択</translation>
     </message>
@@ -1301,12 +1306,12 @@ Item custom ID: %5</source>
   <context>
     <name>FeedsProxyModel</name>
     <message>
-      <location filename="../src/librssguard/core/feedsproxymodel.cpp" line="302"/>
+      <location filename="../src/librssguard/core/feedsproxymodel.cpp" line="303"/>
       <source>Cannot perform drag &amp; drop operation</source>
       <translation>ドラッグ＆ドロップ操作ができません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/feedsproxymodel.cpp" line="303"/>
+      <location filename="../src/librssguard/core/feedsproxymodel.cpp" line="304"/>
       <source>You can&apos;t transfer dragged item into different account, this is not supported.</source>
       <translation>ドラッグしたアイテムを別のアカウントに移すことはできません。これはサポートされていません</translation>
     </message>
@@ -9946,24 +9951,34 @@ stack: %3</source>
   <context>
     <name>SearchListPopup</name>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="98"/>
-      <source>%1, %2</source>
-      <translation>%1, %2</translation>
+      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="113"/>
+      <source>Pinned</source>
+      <translation type="unfinished">Pinned</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="100"/>
+      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="120"/>
       <source>%1
 %2</source>
       <translation>%1
 %2</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="260"/>
+      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="261"/>
+      <source>Unpin command (Shift+Enter)</source>
+      <translation type="unfinished">Unpin command (Shift+Enter)</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="261"/>
+      <source>Pin command (Shift+Enter)</source>
+      <translation type="unfinished">Pin command (Shift+Enter)</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="331"/>
       <source>No matching items</source>
       <translation>一致するアイテムがありません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="273"/>
+      <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="344"/>
       <source>Search results</source>
       <translation>検索結果</translation>
     </message>
@@ -10012,93 +10027,93 @@ stack: %3</source>
   <context>
     <name>ServiceRoot</name>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="120"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="135"/>
       <source>Cannot update label</source>
       <translation>ラベルを更新できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="121"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="136"/>
       <source>Failed to update label with new information: %1.</source>
       <translation>新しい情報でラベルを更新できませんでした: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="148"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="163"/>
       <source>Cannot update probe item</source>
       <translation>プローブアイテムを更新できません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="149"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="164"/>
       <source>Failed to update selected probe: %1.</source>
       <translation>選択したプローブの更新ができませんでした: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="159"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="174"/>
       <source>Unsupported</source>
       <translation>サポートされていません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="159"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="174"/>
       <source>This is not supported (yet).</source>
       <translation>これは (まだ) サポートされていません</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="200"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="215"/>
       <source>New query</source>
       <translation>新しいクエリ</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="212"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="227"/>
       <source>Restore recycle bin</source>
       <translation>ゴミ箱を復元</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="214"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="229"/>
       <source>Empty recycle bin</source>
       <translation>ごみ箱を空にする</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="218"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="233"/>
       <source>trash</source>
       <translation>ゴミ箱</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="218"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="233"/>
       <source>delete permanently</source>
       <translation>完全に削除</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="235"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="250"/>
       <source>New label</source>
       <translation>新しいラベル</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="263"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="278"/>
       <source>Synchronize folders &amp;&amp; other items</source>
       <translation>フォルダとその他のアイテムを同期する</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="267"/>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="282"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="297"/>
       <source>sync</source>
       <translation>同期</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="267"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="282"/>
       <source>refresh folders</source>
       <translation>フォルダを更新</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="278"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="293"/>
       <source>Synchronize article cache</source>
       <translation>記事キャッシュを同期する</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="282"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="297"/>
       <source>save cached articles</source>
       <translation>キャッシュされた記事を保存</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="435"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="450"/>
       <source>Number of feeds: %1
 Number of folders: %2
 Number of disabled feeds: %3</source>
@@ -10107,27 +10122,27 @@ Number of disabled feeds: %3</source>
 無効化されたフィード数: %3</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="749"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="764"/>
       <source>unknown synchronization error</source>
       <translation>不明な同期エラー</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="771"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="786"/>
       <source>no feed tree obtained</source>
       <translation>フィードツリーが取得できませんでした</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="852"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="867"/>
       <source>unknown data returned from sync-in</source>
       <translation>sync-in から返された不明なデータ</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="859"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="874"/>
       <source>Error when fetching list of feeds</source>
       <translation>フィードのリストを取得時にエラーが発生しました</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="860"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="875"/>
       <source>Feeds &amp; folders for account &apos;%1&apos; were not fetched, error: %2</source>
       <translation>アカウント &apos;%1&apos; のフィードとフォルダを取得できませんでした。エラー: %2</translation>
     </message>
@@ -10931,38 +10946,38 @@ This can tremendously speed up the application if you have hundreds of thousands
       <translation>ダイアログ/コントロールのスキンカラーは、Fusionスタイルなど一部のスタイルでのみ有効になることに注意してください</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="173"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="177"/>
       <source>Select new font</source>
       <translation>新しいフォントを選択</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="220"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="224"/>
       <source>Your OS does not support tray icons at the moment.</source>
       <translation>お使いのOSは現在トレイアイコンに対応していません。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="314"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="320"/>
       <source>system style</source>
       <translation>システムのスタイル</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="316"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="322"/>
       <source>default style</source>
       <translation>デフォルトのスタイル</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="406"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="412"/>
       <source>Clear color</source>
       <translation>色をクリア</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="236"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="240"/>
       <source>system icon theme</source>
       <extracomment>Label for disabling icon theme.</extracomment>
       <translation>システムアイコンのテーマ</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="238"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="242"/>
       <source>no icon theme</source>
       <translation>アイコンテーマなし</translation>
     </message>
@@ -10977,7 +10992,7 @@ This can tremendously speed up the application if you have hundreds of thousands
       <translation>スキンによって定義されたいくつかの色は、ここでオーバーライドすることができます。いくつかの色はアプリケーション全体で動的に使用されます。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="347"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="353"/>
       <source>%1
 
 Version: %2
@@ -10988,7 +11003,7 @@ Description: %3</source>
 説明: %3</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="403"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="409"/>
       <source>Fetch color from activated skin</source>
       <translation>デフォルトの色に戻す</translation>
     </message>
@@ -11135,7 +11150,7 @@ Description: %3</source>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="314"/>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="358"/>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="466"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="499"/>
       <source>Display count of unread articles</source>
       <translation>未読記事数を表示</translation>
     </message>
@@ -11156,6 +11171,7 @@ Description: %3</source>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="404"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="461"/>
       <source>%</source>
       <translation>%</translation>
     </message>
@@ -11180,22 +11196,27 @@ Description: %3</source>
       <translation>ミリ秒</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="460"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="451"/>
+      <source>Command palette opacity</source>
+      <translation type="unfinished">Command palette opacity</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="493"/>
       <source>Taskbar</source>
       <translation>タスクバー</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="473"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="506"/>
       <source>Disable this option if you use StartAllBack. Taskbar thumbnail buttons can cause RSS Guard to crash when StartAllBack is installed. Save the settings and restart RSS Guard.</source>
       <translation>StartAllBack を使用している場合は、このオプションを無効にしてください。StartAllBack がインストールされている環境では、タスクバーのサムネイルボタンが原因で RSS Guard がクラッシュすることがあります。設定を保存してから RSS Guard を再起動してください。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="476"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="509"/>
       <source>Display thumbnail buttons</source>
       <translation>サムネイルボタンを表示</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="483"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="516"/>
       <source>Highlight taskbar when feed fetching fails</source>
       <translation>フィードの取得に失敗したときにタスクバーをハイライト表示する</translation>
     </message>
@@ -11210,32 +11231,32 @@ Description: %3</source>
       <translation>ダイアログとコマンドパレットの後ろを暗くする</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="508"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="541"/>
       <source>Tabs</source>
       <translation>タブ</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="520"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="553"/>
       <source>Close tabs with</source>
       <translation>次の設定でタブを閉じる</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="526"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="559"/>
       <source>Middle mouse button single-click</source>
       <translation>マウスの中ボタンをシングルクリック</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="533"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="566"/>
       <source>Left mouse button double-click</source>
       <translation>マウスの左ボタンをダブルクリック</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="543"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="576"/>
       <source>Open new tabs with left mouse button double-click on tab bar</source>
       <translation>マウスの左ボタンでタブバーをダブルクリックして新しいタブを開く</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="550"/>
+      <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="583"/>
       <source>Hide tab bar if just one tab is visible</source>
       <translation>タブが1つしか表示されていない場合はタブバーを非表示にする</translation>
     </message>
