@@ -514,7 +514,7 @@ Número de fuentes inhabilitadas: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="225"/>
       <source>Search commands…</source>
-      <translation type="unfinished">Search commands…</translation>
+      <translation>Buscar comandos...</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="468"/>
