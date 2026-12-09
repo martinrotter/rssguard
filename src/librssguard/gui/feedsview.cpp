@@ -12,6 +12,7 @@
 #include "miscellaneous/mutex.h"
 #include "miscellaneous/settings.h"
 #include "miscellaneous/settingskeys.h"
+#include "miscellaneous/skinfactory.h"
 #include "miscellaneous/textfactory.h"
 #include "qtlinq/qtlinq.h"
 #include "services/abstract/feed.h"
@@ -1044,16 +1045,14 @@ void FeedsView::revealItem(RootItem* item) {
              qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::KeepCursorInCenter)).toBool()
                ? QAbstractItemView::ScrollHint::PositionAtCenter
                : QAbstractItemView::ScrollHint::EnsureVisible);
-    // selectionModel()->setCurrentIndex(idx, QItemSelectionModel::SelectionFlag::NoUpdate);
-    // setFocus();
-    m_delegate->flashItem(idx, this);
-
     m_ignoreItemSelectionChange = true;
     setCurrentIndex(idx);
     selectionModel()->select(idx,
                              QItemSelectionModel::SelectionFlag::Rows |
                                QItemSelectionModel::SelectionFlag::ClearAndSelect);
     m_ignoreItemSelectionChange = false;
+
+    flashRow(idx, qApp->skins()->colorForModel(SkinEnums::PaletteColors::FgInteresting).value<QColor>());
   }
   else {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,

@@ -16,10 +16,24 @@ namespace {
   }
 } // namespace
 
-CalendarEventPreviewer::CalendarEventPreviewer(GCalendarServiceRoot* account, QWidget* parent)
+CalendarEventPreviewer::CalendarEventPreviewer(GCalendarServiceRoot* account,
+                                               QFrame::Shape web_frame_shape,
+                                               QWidget* parent)
   : CustomMessagePreviewer(parent), m_account(account), m_webView(new WebBrowser(nullptr, this)) {
   m_ui.setupUi(this);
-  m_ui.m_layout->addWidget(m_webView.data(), 1);
+  if (web_frame_shape == QFrame::Shape::NoFrame) {
+    m_ui.m_layout->addWidget(m_webView.data(), 1);
+  }
+  else {
+    auto* frame = new QFrame(this);
+    frame->setFrameShape(web_frame_shape);
+    frame->setFrameShadow(QFrame::Shadow::Plain);
+
+    auto* frame_layout = new QVBoxLayout(frame);
+    frame_layout->setContentsMargins(0, 0, 0, 0);
+    frame_layout->addWidget(m_webView.data());
+    m_ui.m_layout->addWidget(frame, 1);
+  }
   m_webView->setToolBarVisible(false);
   m_ui.m_lblState->label()->setWordWrap(true);
   m_ui.m_lblState->label()->setTextFormat(Qt::PlainText);

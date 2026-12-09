@@ -12,6 +12,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QKeyEvent>
+#include <QPainter>
 #include <QScrollBar>
 #include <QSet>
 #include <QSignalBlocker>
@@ -27,6 +28,19 @@ BaseTreeView::BaseTreeView(QWidget* parent) : QTreeView(parent), m_lastWheelTime
     displayColumnsContextMenu(header()->mapToGlobal(point), header()->logicalIndexAt(point));
   });
 
+  m_flashAnimation.setStartValue(1.0);
+  m_flashAnimation.setEndValue(0.0);
+  m_flashAnimation.setDuration(1000);
+  m_flashAnimation.setEasingCurve(QEasingCurve::Type::OutBounce);
+  connect(&m_flashAnimation, &QVariantAnimation::valueChanged, this, &BaseTreeView::updateFlashRow);
+  connect(&m_flashAnimation, &QVariantAnimation::stateChanged, this, [this](QAbstractAnimation::State state) {
+    updateFlashRow();
+
+    if (state == QAbstractAnimation::State::Stopped) {
+      m_flashIndex = QModelIndex();
+    }
+  });
+
   m_allowedKeyboardKeys = {Qt::Key::Key_Back,
                            Qt::Key::Key_Select,
                            Qt::Key::Key_Copy,
@@ -40,6 +54,64 @@ BaseTreeView::BaseTreeView(QWidget* parent) : QTreeView(parent), m_lastWheelTime
                            Qt::Key::Key_End,
                            Qt::Key::Key_PageUp,
                            Qt::Key::Key_PageDown};
+}
+
+void BaseTreeView::setModel(QAbstractItemModel* new_model) {
+  auto* old_model = model();
+
+  if (old_model == new_model) {
+    return;
+  }
+
+  m_flashAnimation.stop();
+
+  if (old_model != nullptr) {
+    disconnect(old_model, nullptr, &m_flashAnimation, nullptr);
+  }
+
+  QTreeView::setModel(new_model);
+
+  if (new_model != nullptr) {
+    connect(new_model, &QAbstractItemModel::layoutAboutToBeChanged, &m_flashAnimation, &QVariantAnimation::stop);
+    connect(new_model, &QAbstractItemModel::modelAboutToBeReset, &m_flashAnimation, &QVariantAnimation::stop);
+  }
+}
+
+void BaseTreeView::flashRow(const QModelIndex& index, const QColor& color) {
+  if (!index.isValid() || index.model() != model()) {
+    return;
+  }
+
+  m_flashAnimation.stop();
+  m_flashIndex = index.sibling(index.row(), 0);
+  m_flashColor = color.isValid() ? color : QColor(Qt::red);
+  m_flashAnimation.start();
+}
+
+void BaseTreeView::drawRow(QPainter* painter, const QStyleOptionViewItem& options, const QModelIndex& index) const {
+  QTreeView::drawRow(painter, options, index);
+
+  if (index == m_flashIndex) {
+    QColor color = m_flashColor;
+    color.setAlpha(180 * m_flashAnimation.currentValue().toReal());
+
+    painter->fillRect(QRect(0, options.rect.top(), viewport()->width(), options.rect.height()), color);
+  }
+}
+
+void BaseTreeView::updateFlashRow() {
+  if (!m_flashIndex.isValid()) {
+    return;
+  }
+
+  for (int column = 0; column < header()->count(); ++column) {
+    const QRect cell_rect = visualRect(m_flashIndex.sibling(m_flashIndex.row(), column));
+
+    if (cell_rect.isValid()) {
+      viewport()->update(0, cell_rect.top(), viewport()->width(), cell_rect.height());
+      return;
+    }
+  }
 }
 
 bool BaseTreeView::isIndexHidden(const QModelIndex& idx) const {

@@ -4,16 +4,12 @@
 
 #include "definitions/definitions.h"
 #include "definitions/globals.h"
-#include "miscellaneous/application.h"
-#include "miscellaneous/skinfactory.h"
 
-#include <QPainter>
-#include <QPropertyAnimation>
+#include <QColor>
 #include <QTreeView>
 
 StyledItemDelegate::StyledItemDelegate(int height_row, int padding_row, QObject* parent, int wrapped_column)
-  : QStyledItemDelegate(parent), m_flashProgress(0.0), m_rowHeight(height_row), m_rowPadding(padding_row),
-    m_wrappedColumn(wrapped_column) {}
+  : QStyledItemDelegate(parent), m_rowHeight(height_row), m_rowPadding(padding_row), m_wrappedColumn(wrapped_column) {}
 
 void StyledItemDelegate::paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const {
   QStyleOptionViewItem item_option(option);
@@ -44,23 +40,6 @@ void StyledItemDelegate::paint(QPainter* painter, const QStyleOptionViewItem& op
   }
 
   QStyledItemDelegate::paint(painter, item_option, index);
-
-  if (m_flashProgress > 0.0 && m_flashIndex.isValid() && index == m_flashIndex) {
-    const QTreeView* tree = qobject_cast<const QTreeView*>(option.widget);
-    QRect row_rect(0, option.rect.top(), tree->viewport()->width(), option.rect.height());
-
-    QColor c = m_flashColor;
-
-    if (!c.isValid()) {
-      c = Qt::GlobalColor::red;
-    }
-
-    c.setAlpha(180 * m_flashProgress);
-
-    painter->save();
-    painter->fillRect(row_rect, c);
-    painter->restore();
-  }
 }
 
 QSize StyledItemDelegate::sizeHint(const QStyleOptionViewItem& option, const QModelIndex& index) const {
@@ -91,55 +70,4 @@ QSize StyledItemDelegate::sizeHint(const QStyleOptionViewItem& option, const QMo
   }
 
   return new_hint;
-}
-
-void StyledItemDelegate::flashItem(const QModelIndex& index, QTreeView* view) {
-  m_flashColor = qApp->skins()->colorForModel(SkinEnums::PaletteColors::FgInteresting).value<QColor>();
-  m_flashIndex = index;
-
-  QPropertyAnimation* anim = new QPropertyAnimation(this, "flashProgress");
-
-  anim->setStartValue(1.0);
-  anim->setEndValue(0.0);
-  anim->setDuration(1000);
-  anim->setEasingCurve(QEasingCurve::Type::OutBounce);
-
-  connect(qApp, &QApplication::aboutToQuit, anim, &QPropertyAnimation::stop);
-  connect(view->model(), &QAbstractItemModel::layoutAboutToBeChanged, anim, &QPropertyAnimation::stop);
-  connect(anim,
-          &QPropertyAnimation::stateChanged,
-          this,
-          [view, this](QAbstractAnimation::State new_state, QAbstractAnimation::State old_state) {
-            if (new_state == QAbstractAnimation::State::Stopped) {
-              m_flashIndex = QModelIndex();
-              view->viewport()->update();
-            }
-          });
-  connect(anim, &QPropertyAnimation::valueChanged, view, [view, this]() {
-    if (m_flashIndex.isValid()) {
-      view->viewport()->update(rowRectForIndex(view, m_flashIndex));
-    }
-  });
-
-  anim->start(QAbstractAnimation::DeletionPolicy::DeleteWhenStopped);
-}
-
-qreal StyledItemDelegate::flashProgress() const {
-  return m_flashProgress;
-}
-
-void StyledItemDelegate::setFlashProgress(qreal v) {
-  m_flashProgress = v;
-  emit flashProgressChanged();
-}
-
-QRect StyledItemDelegate::rowRectForIndex(QTreeView* view, const QModelIndex& idx) const {
-  const QRect cell_rect = view->visualRect(idx);
-
-  if (!cell_rect.isValid()) {
-    return QRect();
-  }
-
-  QRect row_rect(0, cell_rect.top(), view->viewport()->width(), cell_rect.height());
-  return row_rect;
 }

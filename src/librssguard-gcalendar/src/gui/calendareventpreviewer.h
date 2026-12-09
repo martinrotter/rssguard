@@ -8,6 +8,7 @@
 #include <librssguard/gui/webbrowser.h>
 #include <librssguard/services/abstract/gui/custommessagepreviewer.h>
 
+#include <QFrame>
 #include <QPointer>
 
 class GCalendarServiceRoot;
@@ -16,7 +17,9 @@ class CalendarEventPreviewer : public CustomMessagePreviewer {
     Q_OBJECT
 
   public:
-    explicit CalendarEventPreviewer(GCalendarServiceRoot* account, QWidget* parent = nullptr);
+    explicit CalendarEventPreviewer(GCalendarServiceRoot* account,
+                                    QFrame::Shape web_frame_shape = QFrame::Shape::NoFrame,
+                                    QWidget* parent = nullptr);
     virtual WebBrowser* webBrowser() const override;
     virtual void clear() override;
     virtual void loadMessage(const Message& message, RootItem* selected_item, Feed* feed) override;

@@ -1480,7 +1480,7 @@ void GCalendarServiceRoot::openCachedEvent(int message_id) {
     Ui::FormCalendarEventDetails ui;
     ui.setupUi(dialog.get());
     GuiUtilities::applyDialogProperties(*dialog, icon(), message.m_title);
-    auto* preview = new CalendarEventPreviewer(this, dialog.get());
+    auto* preview = new CalendarEventPreviewer(this, QFrame::Shape::StyledPanel, dialog.get());
     ui.m_layoutPreview->addWidget(preview);
     preview->loadMessage(message, this, nullptr);
     connect(ui.m_buttonBox, &QDialogButtonBox::rejected, dialog.get(), &QDialog::reject);
