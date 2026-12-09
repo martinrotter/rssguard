@@ -87,7 +87,7 @@
     <message>
       <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="186"/>
       <source>Welcome</source>
-      <translation type="unfinished">Welcome</translation>
+      <translation>Bienvenido</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="187"/>
@@ -95,20 +95,17 @@
 
 Please, check NEW stuff included in this
 version by clicking this popup notification.</source>
-      <translation type="unfinished">Welcome to %1.
-
-Please, check NEW stuff included in this
-version by clicking this popup notification.</translation>
+      <translation>Bienvenido a %1.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="192"/>
       <source>Go to changelog</source>
-      <translation type="unfinished">Go to changelog</translation>
+      <translation>Ir al registro de cambios</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="383"/>
       <source>Unread articles fetched</source>
-      <translation type="unfinished">Unread articles fetched</translation>
+      <translation>Artículos sin leer recuperados</translation>
     </message>
   </context>
   <context>
@@ -345,12 +342,12 @@ version by clicking this popup notification.</translation>
     <message>
       <location filename="../src/librssguard/gui/toolbars/basetoolbar.cpp" line="34"/>
       <source>Match any selected filter (OR)</source>
-      <translation type="unfinished">Match any selected filter (OR)</translation>
+      <translation>Coincidir con cualquier filtro seleccionado (OR)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/toolbars/basetoolbar.cpp" line="40"/>
       <source>Match all selected filters (AND)</source>
-      <translation type="unfinished">Match all selected filters (AND)</translation>
+      <translation>Cumplir con todos los filtros seleccionados (Y)</translation>
     </message>
   </context>
   <context>
@@ -358,32 +355,32 @@ version by clicking this popup notification.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.ui" line="19"/>
       <source>New event</source>
-      <translation type="unfinished">New event</translation>
+      <translation>Nuevo evento</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.ui" line="26"/>
       <source>Edit event</source>
-      <translation type="unfinished">Edit event</translation>
+      <translation>Editar evento</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.ui" line="46"/>
       <source>Open in Google Calendar</source>
-      <translation type="unfinished">Open in Google Calendar</translation>
+      <translation>Abrir con Google Calendar</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.ui" line="53"/>
       <source>Join meeting</source>
-      <translation type="unfinished">Join meeting</translation>
+      <translation>Unirse a la reunión</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.cpp" line="110"/>
       <source>This event is cancelled.</source>
-      <translation type="unfinished">This event is cancelled.</translation>
+      <translation>Este evento fue cancelado.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.cpp" line="113"/>
       <source>This event is read-only.</source>
-      <translation type="unfinished">This event is read-only.</translation>
+      <translation>Este evento es de solo lectura.</translation>
     </message>
   </context>
   <context>
@@ -477,12 +474,12 @@ Número de fuentes inhabilitadas: %3</translation>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="58"/>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="607"/>
       <source>Accounts</source>
-      <translation type="unfinished">Accounts</translation>
+      <translation>Cuentas</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="61"/>
       <source>View</source>
-      <translation type="unfinished">View</translation>
+      <translation>Ver</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="64"/>
@@ -492,26 +489,26 @@ Número de fuentes inhabilitadas: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="67"/>
       <source>Browser</source>
-      <translation type="unfinished">Browser</translation>
+      <translation>Navegador</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="70"/>
       <source>Tools</source>
-      <translation type="unfinished">Tools</translation>
+      <translation>Herramientas</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="73"/>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="620"/>
       <source>RSS Guard</source>
-      <translation type="unfinished">RSS Guard</translation>
+      <translation>Guardia RSS</translation>
     </message>
     <message numerus="yes">
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="210"/>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="481"/>
       <source>%n selected article(s)</source>
-      <translation type="unfinished">
-        <numerusform>%n selected article(s)</numerusform>
-        <numerusform>%n selected article(s)</numerusform>
+      <translation>
+        <numerusform>%n Artículo seleccionado</numerusform>
+        <numerusform>%n Artículos seleccionados</numerusform>
       </translation>
     </message>
     <message>
@@ -2575,12 +2572,12 @@ Carpeta base de temas de iconos -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="36"/>
       <source>New event</source>
-      <translation type="unfinished">New event</translation>
+      <translation>Nuevo evento</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="36"/>
       <source>Edit event</source>
-      <translation type="unfinished">Edit event</translation>
+      <translation>Editar evento</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="52"/>
@@ -2590,7 +2587,7 @@ Carpeta base de temas de iconos -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="69"/>
       <source>This event is read-only.</source>
-      <translation type="unfinished">This event is read-only.</translation>
+      <translation>Este evento es de solo lectura.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="217"/>
@@ -5803,7 +5800,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1089"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1129"/>
       <source>New event</source>
-      <translation type="unfinished">New event</translation>
+      <translation>Nuevo evento</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1093"/>
@@ -5851,7 +5848,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1167"/>
       <source>Edit event</source>
-      <translation type="unfinished">Edit event</translation>
+      <translation>Editar evento</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1171"/>
