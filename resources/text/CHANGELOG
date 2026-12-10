@@ -1,106 +1,46 @@
 5.3.1
 -----
-Released on: 2026-12-XX
+Released on: 2026-12-11
+
+RSS Guard 5.3.1 brings Google Calendar into your feed list, adds a searchable Command Palette for your favorite actions, and lets you fetch full articles when you open them. It also improves OPML imports, fixes unread-article navigation, and makes file downloads easier in both viewers.
 
 Added:
-* Added a Google Calendar plugin for viewing and editing events and scheduling local reminders. Calendar always checks for changes to event details when fetching.
-* OAuth service plugins can opt into PKCE with S256 and use an OS-assigned loopback redirect port.
-* Service plugin metadata now declares the plugin API version. Rebuild external plugins for version 5. Plugins can opt in to modifying an article when it opens in the previewer.
-* Standard feeds can fetch readable HTML, full page HTML, or plain text during refresh or when opening an article with original content. The article previewer's full-article fetch menu offers all three formats and saves the fetched copy. (#2118, #2136)
-* The Content kind column and article list filters distinguish original, adjusted, and fetched content.
-* Article filters can read and write freeform custom data and per-article JSON metadata.
-* The "Clone this" feed menu action copies a Standard RSS feed's settings and filter assignments into a new feed in the same folder, then opens it for editing. (#2535)
-* The Feeds and Articles menus offer separate commands for clearing their search boxes. Each command has a configurable shortcut, and Esc clears the focused search box. (#2521)
-* The article context menu always shows "Delete articles" and "Restore articles" and enables each command when it applies to the selection. You can restore a just-deleted article directly from its feed. (#2421)
-* The command palette has an opacity setting under User interface → Window & desktop → Window.
-* Pin commands in the command palette with the pin icon or Shift+Enter. Pinned commands appear first and are saved across restarts.
+* Connect Google Calendar to view events alongside your feeds, read cached events offline, create and edit events on writable calendars, and set local reminders. Recurring events can be edited one occurrence at a time or as a series.
+* Open the Command Palette from the Tools menu or with Ctrl+Shift+P to search and run app and account commands. Pin favorites with Shift+Enter or the pin icon to keep them at the top across restarts. The default shortcut for "Play in media player" is now Ctrl+K, A, P. (#2548)
+* Choose readable HTML, full page HTML, or plain text for Standard feeds, and download the linked page during refresh or when you open the article. The preview's "Fetch full contents" menu can fetch and save any of these formats on demand. The Content kind column and filters identify the version you're reading. (#2118, #2136)
+* The text viewer can download attachments and other file links. Both viewers offer "Download as…" and "Copy file URL" in download prompts. Choose where to save the file before downloading, and cancel from the progress dialog. (#2520)
+* Notifications can offer multiple actions, including opening the folder for a PDF export, copying its path, or choosing a different save location if the export fails. Error notifications also offer shortcuts to failed feeds, external tool settings, and the downloaded Windows installer when it cannot launch.
+* Use "Clone this" to copy a Standard feed's settings and article filters into a new feed in the same folder and open it for editing. (#2535)
+* Clear feed and article searches separately from the Feeds and Articles menus or assign each command a shortcut. Press Esc to clear the focused search box. (#2521)
+* Customize the Command Palette's opacity and the background dimming behind dialogs and the palette in Settings under User interface → Window & desktop.
+* Article filters can save custom text and read or update an article's JSON data.
 
 Fixed:
-* The text viewer now offers downloads for attachments and binary links. Both viewers offer "Download as…" and "Copy file URL" from the download notification. Downloads ask for a destination before transferring and can be canceled from the progress dialog. (#2520)
-* Preview scrolling follows the active browser, including Gmail's preview. Startup browser initialization and cache cleanup work regardless of the selected preview. Closing the window disconnects preview visibility notifications before destroying the UI.
-* Added a Qt WebEngine workaround for a reported crash when switching between Slashdot articles. (#2529)
-* Large fetch batches update feed counts once at completion. Feed preparation failures retain their status and message, and stopping an unfinished fetch restores its previous status and last-update time.
-* Delayed feed-tree expansion handles items moved or removed before its timer fires. Feed copies preserve status and article counts.
-* Changing a feed's parent folder in Edit Feed keeps neighboring feeds visible and opens the correct articles when you select them. (#2434)
-* Article sorting ignores unmapped columns. Invalid article dates use the same fallback in database writes and filter previews.
-* Standard RSS refreshes keep deleted articles in the recycle bin when their content changes. Article filters can still restore them explicitly. (#2545)
-* "Next unread article" advances after toggling the selected article back to unread and continues to another feed when needed. (#2522)
-* Malformed OAuth token replies report a login error and preserve existing credentials. The HTTP downloader handles replies that are already finished, and Retry-After accepts HTTP dates.
-* OPML import uses the feed URL as its name when the file and available online metadata provide an empty or missing name. (#2540)
-* OPML import restores folders from `category` paths for feeds listed at the top level.
-* OPML import reuses same-named folders under the same parent, including when importing the same file again.
-* The OPML import preview disables feeds already present in the selected account or folder and updates when the destination changes. Repeat imports also skip folders that contain only existing feeds.
-* The OPML import destination list shows folder icons and includes newly imported folders immediately, while keeping the selected destination.
-* A clean profile now saves its encryption key on first startup so saved passwords remain readable after restarting.
-* Removing a feed just after opening one of its articles closes the loading tab safely.
-* XML feeds with consecutive unescaped ampersands can now load, and cleanup for malformed feeds is faster.
-* Large XML feeds with extra whitespace load faster when RSS Guard detects their text encoding.
-* Pinned feeds and folders follow the selected sort order within the pinned group.
-* Searching backward in the text viewer wraps to the last match after reaching the first.
-* Article filters that check for exact duplicates stop as soon as they find a match.
-* Improved reliability when reading event details from iCalendar feeds.
-* Large refreshes start faster when many feeds share the same website.
-* Clearing a wildcard search shows feeds that match the other active filters again.
-* Article filters that look for similar titles now compare the beginnings of those titles correctly.
-* Article previews handle missing feeds safely and use the online feed address for relative links when an article has no link of its own.
-* Large feeds with many entries that have neither a title nor a link are processed faster.
-* Reopened database connections now restore their settings, including checks that keep related records consistent.
-* Article counts work on MariaDB servers that enforce stricter query rules.
-* Keyboard shortcut handling does less work when checking which action should run.
-* SQLite backups include recently saved changes even while the database is being read.
-* The text article viewer prepares pages with many resized images faster.
-* Feeds with many attachments are processed faster, including when the same attachment appears more than once.
-* iCalendar feeds saved with Unix line endings now load correctly.
-* Reopening the Accounts, Add item, and Recycle bins menus now frees the old account submenus.
-* Everywhere searches do less work when a feed or folder already matches.
-* TXT export now includes only the feeds you selected.
-* Reopening the article list menu now frees old submenus and the article data they held.
-* Deep feed discovery prepares links from large web pages faster.
-* Fixed a startup issue that could leave Standard account menu actions unresponsive.
-* Feed discovery skips repeat requests when several pages advertise the same feed link.
-* Routine redirects and proxy use appear in debug logs, keeping warnings focused on failures.
-* Feed refresh notifications show and count only feeds that have notifications enabled.
-* Intelligent synchronization uses fewer database queries to check which articles are read, unread, or starred.
-* Google Reader accounts spend less time preparing requests when many articles need downloading.
-* SQLite backups made before a database upgrade include the latest saved changes, even while the database is being read.
-* Large OPML files with many feeds in one folder import faster.
-* Keyboard shortcuts do less work once their action has been matched.
-* Fixed a startup issue for saved Feedly, Google Calendar, Gmail, Google Reader, Nextcloud, and Tiny Tiny RSS accounts that could affect menu actions and Google Calendar reminders.
-* Large iCalendar feeds take less time to read event details.
-* The text article viewer skips image checks on text-only pages and handles pages with many images faster.
-* Case-insensitive feed searches do less work and keep matching feeds visible while the list updates.
-* Importing an OPML export keeps sitemap feeds as sitemaps.
-* Article filters reject invalid action numbers that could be mistaken for an action such as permanent deletion.
-* Clearing a feed search restores the saved folder layout without briefly opening unrelated folders.
-* JSON feeds show the article text when the HTML version is blank.
-* Article filters update their duplicate-match list faster when they permanently delete many articles.
-* Fixed QtLinq queries that could use the wrong result type or reject grouping and duplicate keys returned by reference.
-* QtLinq removes duplicates with fewer lookups while keeping the first match.
-* Article lists now look up labels in one pass.
-* QtLinq keeps the original order of items with equal sort keys.
-* Atom feed discovery preserves query parameters when checking common feed paths.
-* Article filters skip similarity calculations when two values are identical.
-* Atom articles use their own links when the feed also includes source links.
-* Looking up a feed in a large folder tree uses less temporary memory.
-* Feed and article searches use the default option when a saved choice is unavailable.
-* The text viewer waits for a Markdown page's images before marking the page as loaded.
-* Feed refreshes honor a site's requested wait even when another request to the same site succeeds.
-* Atom articles use the article's authors when listed, with source and feed authors as fallbacks.
-* iCalendar feeds look up event details faster, especially when optional fields are missing.
-* Closing an article link menu frees the placeholder shown when no external tools are set up.
-* Loading more unread articles keeps the full list when a selected article stays visible after being marked read.
-* The article viewer's right-click menu opens faster on long articles.
-* The Updated date option recognizes modification dates in RSS feeds that use Dublin Core metadata.
-* Sync keeps the latest star or unstar change for newly downloaded articles.
-* Articles without a link show their saved content when "Open articles directly" is enabled.
-* Links with a full address now open from articles that have no address of their own.
-* Discover Feeds checks for duplicate addresses faster when it finds many feeds.
-* JSON feeds use the newer author list when both old and new author information are available.
-* Plain titles and author names take less time to process during refresh.
-* Renaming a feed from the article list refreshes all rows in the Feed column.
-* iCalendar recognizes event date fields with time-zone names such as America/New_York.
-* Calendar feeds use the event's time zone when reading its start and end times.
-* Large refreshes spend less time cleaning up article text.
+* OPML imports restore folder paths, reuse existing folders, and show which feeds are already present in the chosen destination. The destination picker shows newly created folders immediately. Unnamed feeds fall back to their URLs, and sitemap feeds keep their type when imported from an export. TXT exports include only the selected feeds. (#2540)
+* "Next unread article" advances correctly after you mark the selected article unread again and moves to the next feed when needed. Loading more unread articles keeps the list intact when a just-read article stays visible. (#2522)
+* The article menu always shows "Delete articles" and "Restore articles" and enables them when they apply. You can restore a just-deleted article from its feed. Standard feed refreshes keep updated articles in the recycle bin, and filters can still restore them explicitly. (#2421, #2545)
+* Moving a feed to another folder keeps neighboring feeds visible and opens the correct articles when you select them. Renaming a feed from the article list updates the Feed column immediately. (#2434)
+* Pinned feeds and folders follow the selected sort order, and "Reveal feed" highlights the entire row. The feed tree also handles moving or removing folders while they are opening.
+* Clearing a feed search restores the saved folder layout and respects the other active filters. Feed and article searches fall back to their default options if a saved option is unavailable.
+* Worked around a reported web viewer crash when switching between Slashdot articles. Removing a feed while one of its articles is opening now closes the loading tab safely. (#2529)
+* Preview scrolling works in the active viewer, including Gmail. Backward text search wraps around, and the text viewer waits for images in Markdown pages to finish loading.
+* Articles without a link show their saved content with "Open articles directly" enabled. Full URLs in those articles still open, and relative links can use the feed's web address.
+* Fixed passwords becoming unreadable after restarting a newly created profile. Bad sign-in responses show an error and preserve existing credentials. Saved accounts' menu actions also initialize correctly at startup.
+* Stopping a refresh preserves the previous status and last-update time for feeds that were still updating. Refreshes report the original account error, respect a site's request to retry later, and count only feeds with notifications enabled in the notification summary.
+* XMPP discovery reports timeouts and keeps existing subscriptions when it cannot verify them. Sync keeps the latest star or unstar change for newly downloaded articles.
+* Atom feeds use the article's own link and authors when available. JSON feeds use the article text if the HTML is blank and prefer the newer author list. RSS feeds using Dublin Core modification dates work with the "Updated" date preference.
+* iCalendar feeds read event details and time zones more reliably and accept files with Unix line endings. Feeds with consecutive unescaped ampersands also load correctly.
+* Feed discovery preserves query parameters when looking for Atom feeds and avoids repeated requests for the same feed.
+* SQLite backups include recent changes while the database is in use, including backups made before an upgrade. Article counts work on MariaDB servers with strict query settings.
+* Article filters compare similar titles correctly and reject invalid filter actions. Filter previews use the same fallback for invalid article dates as saved articles.
+* Improved performance for large feed refreshes and OPML imports, feed discovery and search, duplicate checks in article filters, and opening long or image-heavy articles.
+* Updated interface translations.
+
+Compatibility:
+* If you enabled full-article fetching in an earlier release, select the desired format again under General → Article content in the feed settings. On Windows, full-article fetching requires Windows 10 or later. The legacy builds still support Windows 7 SP1, 8, and 8.1 with the Universal CRT update.
+* If you call the standalone article extractor in a script, use `--format=text` for plain text in place of `-t`.
+* Generated feeds that used the RSS Guard custom-data extension can use an article filter to save that data instead.
+* Third-party service plugins need a build compatible with RSS Guard 5.3.1.
 
 5.3.0
 -----
