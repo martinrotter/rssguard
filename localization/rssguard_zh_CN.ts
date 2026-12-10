@@ -997,7 +997,7 @@ Item custom ID: %5</source>
     <message>
       <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="257"/>
       <source>Full-article fetching requires Windows 10 or later.</source>
-      <translation type="unfinished">Full-article fetching requires Windows 10 or later.</translation>
+      <translation>获取全篇文章需要Windows 10或更高版本。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="298"/>
