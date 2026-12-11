@@ -94,7 +94,7 @@ else
   QTVERSION="6.11.2"
   QTBIN="$QTPATH/$QTVERSION/$QTOS/bin"
 
-  brew install aqtinstall go icu4c
+  brew install icu4c
   icu_root="$(bash "$script_directory/prepare-macos-icu.sh" "$MACOS_ARCHITECTURE" "$MACOSX_DEPLOYMENT_TARGET")"
   platform_options+=("-DICU_ROOT=$icu_root")
 
@@ -102,9 +102,9 @@ else
   echo "Qt will be installed to: $QTPATH"
 
   # Install Qt.
-  aqt install-qt -O "$QTPATH" "$QTTARGET" "desktop" "$QTVERSION" "$QTARCH" -m "qtimageformats" "qtmultimedia" "qt5compat" "qtpositioning" "qtserialport" "qtwebengine" "qtwebchannel"
-  aqt install-tool -O "$QTPATH" "$QTTARGET" "desktop" "tools_cmake"
-  aqt install-tool -O "$QTPATH" "$QTTARGET" "desktop" "tools_ninja"
+  python -m aqt install-qt -O "$QTPATH" "$QTTARGET" "desktop" "$QTVERSION" "$QTARCH" -m "qtimageformats" "qtmultimedia" "qt5compat" "qtpositioning" "qtserialport" "qtwebengine" "qtwebchannel"
+  python -m aqt install-tool -O "$QTPATH" "$QTTARGET" "desktop" "tools_cmake"
+  python -m aqt install-tool -O "$QTPATH" "$QTTARGET" "desktop" "tools_ninja"
 
   # clang_64 is Qt's macOS SDK name; check the actual CPU slices it contains.
   lipo "$QTPATH/$QTVERSION/$QTOS/lib/QtCore.framework/Versions/A/QtCore" -verify_arch "$MACOS_ARCHITECTURE"
