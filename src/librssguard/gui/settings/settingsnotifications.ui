@@ -104,20 +104,44 @@
            <property name="text">
             <string>Margins</string>
            </property>
-           <property name="buddy">
-            <cstring>m_sbMargin</cstring>
-           </property>
           </widget>
          </item>
          <item row="2" column="1">
-          <widget class="QSpinBox" name="m_sbMargin">
-           <property name="suffix">
-            <string notr="true"> px</string>
-           </property>
-           <property name="maximum">
-            <number>100</number>
-           </property>
-          </widget>
+          <layout class="QHBoxLayout" name="m_layoutMargins">
+           <item>
+            <widget class="QSpinBox" name="m_sbHorizontalMargin">
+             <property name="accessibleName">
+              <string>Horizontal margin</string>
+             </property>
+             <property name="suffix">
+              <string extracomment="Spin box suffix. Keep the leading space."> px (horizontal)</string>
+             </property>
+             <property name="maximum">
+              <number>100</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QSpinBox" name="m_sbVerticalMargin">
+             <property name="accessibleName">
+              <string>Vertical margin</string>
+             </property>
+             <property name="suffix">
+              <string extracomment="Spin box suffix. Keep the leading space."> px (vertical)</string>
+             </property>
+             <property name="maximum">
+              <number>100</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="m_marginSpacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+            </spacer>
+           </item>
+          </layout>
          </item>
          <item row="5" column="0">
           <widget class="QLabel" name="label_2">
@@ -220,7 +244,8 @@
   <tabstop>m_rbCustomNotifications</tabstop>
   <tabstop>m_cbCustomNotificationsPosition</tabstop>
   <tabstop>m_sbWidth</tabstop>
-  <tabstop>m_sbMargin</tabstop>
+  <tabstop>m_sbHorizontalMargin</tabstop>
+  <tabstop>m_sbVerticalMargin</tabstop>
   <tabstop>m_sbOpacity</tabstop>
   <tabstop>m_sbDuration</tabstop>
   <tabstop>m_sbScreen</tabstop>

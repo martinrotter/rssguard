@@ -60,21 +60,20 @@ class ToastNotificationsManager : public QObject {
     void oneArticleSetReadUnreadById(int article_id, RootItem::ReadStatus read);
 
   private:
-    QScreen* activeScreen() const;
     QScreen* moveToProperScreen(BaseToastNotification* notif);
-    QPoint cornerForNewNotification(QRect screen_rect);
 
     void processNotification(BaseToastNotification* notif);
     void initializeArticleListNotification();
     void hookNotification(BaseToastNotification* notif);
-    void moveNotificationToCorner(BaseToastNotification* notif, QPoint corner);
-    void makeSpaceForNotification(int height_to_make_space, bool reverse = false, int stard_idx = 0);
-    void removeOutOfBoundsNotifications(int height_to_reserve);
+    void moveNotificationToCorner(BaseToastNotification* notif, const QRect& screen_area);
+    void makeSpaceForNotification(int height_to_make_space, bool reverse = false, int start_index = 0);
+    void removeOutOfBoundsNotifications(int height_to_reserve, int available_height);
 
   private:
     NotificationPosition m_position;
     int m_screen;
-    int m_margins;
+    int m_horizontalMargin;
+    int m_verticalMargin;
     int m_width;
     double m_opacity;
 

@@ -10,6 +10,7 @@ Added:
 * Choose readable HTML, full page HTML, or plain text for Standard feeds, and download the linked page during refresh or when you open the article. The preview's "Fetch full contents" menu can fetch and save any of these formats on demand. The Content kind column and filters identify the version you're reading. (#2118, #2136)
 * The text viewer can download attachments and other file links. Both viewers offer "Download as…" and "Copy file URL" in download prompts. Choose where to save the file before downloading, and cancel from the progress dialog. (#2520)
 * Notifications can offer multiple actions, including opening the folder for a PDF export, copying its path, or choosing a different save location if the export fails. Error notifications also offer shortcuts to failed feeds, external tool settings, and the downloaded Windows installer when it cannot launch.
+* Set horizontal and vertical margins independently for custom notification balloons in Settings → Notifications. Both margins default to 16 px on upgrade. (#2552)
 * Use "Clone this" to copy a Standard feed's settings and article filters into a new feed in the same folder and open it for editing. (#2535)
 * Clear feed and article searches separately from the Feeds and Articles menus or assign each command a shortcut. Press Esc to clear the focused search box. (#2521)
 * Customize the Command Palette's opacity and the background dimming behind dialogs and the palette in Settings under User interface → Window & desktop.

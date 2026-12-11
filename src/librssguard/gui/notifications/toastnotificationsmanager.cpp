@@ -7,11 +7,16 @@
 #include "gui/notifications/toastnotification.h"
 #include "miscellaneous/settings.h"
 #include "miscellaneous/settingskeys.h"
-#include "qtlinq/qtlinq.h"
 
 #include <QRect>
 #include <QScreen>
 #include <QWindow>
+
+#include <utility>
+
+namespace {
+  constexpr int NOTIFICATION_SPACING = 16;
+} // namespace
 
 QString ToastNotificationsManager::textForPosition(ToastNotificationsManager::NotificationPosition pos) {
   switch (pos) {
@@ -31,8 +36,8 @@ QString ToastNotificationsManager::textForPosition(ToastNotificationsManager::No
 }
 
 ToastNotificationsManager::ToastNotificationsManager(QObject* parent)
-  : QObject(parent), m_position(ToastNotificationsManager::NotificationPosition::TopRight), m_screen(0), m_margins(0),
-    m_width(0), m_opacity(0.0), m_articleListNotification(nullptr) {
+  : QObject(parent), m_position(ToastNotificationsManager::NotificationPosition::TopRight), m_screen(0),
+    m_horizontalMargin(0), m_verticalMargin(0), m_width(0), m_opacity(0.0), m_articleListNotification(nullptr) {
   resetNotifications(false);
 }
 
@@ -61,7 +66,9 @@ void ToastNotificationsManager::resetNotifications(bool reload_existing_notifica
                  ->value(GROUP(GUI), SETTING(GUI::ToastNotificationsPosition))
                  .value<ToastNotificationsManager::NotificationPosition>();
   m_screen = qApp->settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsScreen)).toInt();
-  m_margins = qApp->settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsMargin)).toInt();
+  m_horizontalMargin =
+    qApp->settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsHorizontalMargin)).toInt();
+  m_verticalMargin = qApp->settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsVerticalMargin)).toInt();
   m_opacity = qApp->settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsOpacity)).toDouble();
   m_width = qApp->settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsWidth)).toInt();
 
@@ -90,19 +97,18 @@ void ToastNotificationsManager::processNotification(BaseToastNotification* notif
 
   notif->show();
 
-  auto* screen = moveToProperScreen(notif);
-  auto notif_new_pos = cornerForNewNotification(screen->availableGeometry());
+  const QRect screen_area = moveToProperScreen(notif)->availableGeometry();
 
   // Make sure notification is finally resized.
   notif->adjustSize();
   QCoreApplication::processEvents();
 
   // Move notification, at this point we already need to know its precise size.
-  moveNotificationToCorner(notif, notif_new_pos);
+  moveNotificationToCorner(notif, screen_area);
 
   // Remove out-of-bounds old notifications and shift existing
   // ones to make space for new notifications.
-  removeOutOfBoundsNotifications(notif->height());
+  removeOutOfBoundsNotifications(notif->height(), screen_area.height());
   makeSpaceForNotification(notif->height());
 
   m_activeNotifications.prepend(notif);
@@ -154,35 +160,6 @@ void ToastNotificationsManager::closeNotification(BaseToastNotification* notif, 
   makeSpaceForNotification(notif->height(), true, notif_idx);
 }
 
-QScreen* ToastNotificationsManager::activeScreen() const {
-  if (m_screen >= 0) {
-    auto all_screens = QGuiApplication::screens();
-
-    if (m_screen < all_screens.size()) {
-      return all_screens.at(m_screen);
-    }
-  }
-
-  return QGuiApplication::primaryScreen();
-}
-
-QPoint ToastNotificationsManager::cornerForNewNotification(QRect screen_rect) {
-  switch (m_position) {
-    case ToastNotificationsManager::TopLeft:
-      return screen_rect.topLeft() + QPoint(m_margins, m_margins);
-
-    case ToastNotificationsManager::TopRight:
-      return screen_rect.topRight() - QPoint(m_margins, -m_margins);
-
-    case ToastNotificationsManager::BottomLeft:
-      return screen_rect.bottomLeft() - QPoint(-m_margins, m_margins);
-
-    case ToastNotificationsManager::BottomRight:
-    default:
-      return screen_rect.bottomRight() - QPoint(m_margins, m_margins);
-  }
-}
-
 void ToastNotificationsManager::initializeArticleListNotification() {
   m_articleListNotification = new ArticleListNotification(qApp->mainFormWidget());
   m_articleListNotification->hide();
@@ -213,92 +190,38 @@ void ToastNotificationsManager::hookNotification(BaseToastNotification* notif) {
           });
 }
 
-void ToastNotificationsManager::moveNotificationToCorner(BaseToastNotification* notif, QPoint corner) {
-  switch (m_position) {
-    case ToastNotificationsManager::TopLeft:
-      notif->move(corner);
-      break;
+void ToastNotificationsManager::moveNotificationToCorner(BaseToastNotification* notif, const QRect& screen_area) {
+  const QRect frame = notif->frameGeometry();
+  const bool right_aligned = m_position == TopRight || m_position == BottomRight;
+  const bool bottom_aligned = m_position == BottomLeft || m_position == BottomRight;
+  const int x = right_aligned ? screen_area.x() + screen_area.width() - m_horizontalMargin - frame.width()
+                              : screen_area.x() + m_horizontalMargin;
+  const int y = bottom_aligned ? screen_area.y() + screen_area.height() - m_verticalMargin - frame.height()
+                               : screen_area.y() + m_verticalMargin;
+  notif->move(x, y);
+}
 
-    case ToastNotificationsManager::TopRight:
-      notif->move(corner.x() - notif->frameGeometry().width(), corner.y());
-      break;
+void ToastNotificationsManager::makeSpaceForNotification(int height_to_make_space, bool reverse, int start_index) {
+  const int distance = height_to_make_space + NOTIFICATION_SPACING;
+  const bool grows_down = m_position == TopLeft || m_position == TopRight;
+  const int offset = grows_down != reverse ? distance : -distance;
 
-    case ToastNotificationsManager::BottomLeft:
-      notif->move(corner.x(), corner.y() - notif->frameGeometry().height());
-      break;
-
-    case ToastNotificationsManager::BottomRight:
-      notif->move(corner.x() - notif->frameGeometry().width(), corner.y() - notif->frameGeometry().height());
-      break;
+  for (int i = start_index; i < m_activeNotifications.size(); ++i) {
+    auto* notif = m_activeNotifications.at(i);
+    notif->move(notif->x(), notif->y() + offset);
   }
 }
 
-void ToastNotificationsManager::makeSpaceForNotification(int height_to_make_space, bool reverse, int stard_idx) {
-  for (int i = stard_idx; i < m_activeNotifications.size(); i++) {
-    BaseToastNotification* notif = m_activeNotifications.at(i);
-
-    switch (m_position) {
-      case ToastNotificationsManager::TopLeft:
-      case ToastNotificationsManager::TopRight: {
-        std::function<int(int, int)> shift_down;
-
-        if (reverse) {
-          shift_down = [](int x, int y) {
-            return x - y;
-          };
-        }
-        else {
-          shift_down = [](int x, int y) {
-            return x + y;
-          };
-        }
-
-        // Move it all down.
-        notif->move(notif->pos().x(), shift_down(notif->pos().y(), (height_to_make_space + m_margins)));
-        break;
-      }
-
-      case ToastNotificationsManager::BottomLeft:
-      case ToastNotificationsManager::BottomRight: {
-        std::function<int(int, int)> shift_up;
-
-        if (reverse) {
-          shift_up = [](int x, int y) {
-            return x + y;
-          };
-        }
-        else {
-          shift_up = [](int x, int y) {
-            return x - y;
-          };
-        }
-
-        // Move it all up.
-        notif->move(notif->pos().x(), shift_up(notif->pos().y(), height_to_make_space + m_margins));
-        break;
-      }
-    }
+void ToastNotificationsManager::removeOutOfBoundsNotifications(int height_to_reserve, int available_height) {
+  int stack_height = m_verticalMargin + height_to_reserve;
+  for (const auto* notification : std::as_const(m_activeNotifications)) {
+    stack_height += notification->height() + NOTIFICATION_SPACING;
   }
-}
 
-void ToastNotificationsManager::removeOutOfBoundsNotifications(int height_to_reserve) {
-  auto* screen = activeScreen();
-
-  int available_height = screen->availableSize().height();
-
-  while (qlinq::from(m_activeNotifications).sum([this](BaseToastNotification* notif) {
-    return notif->height() + m_margins;
-  }) + height_to_reserve >
-         available_height) {
-    if (!m_activeNotifications.isEmpty()) {
-      BaseToastNotification* oldest_notification = m_activeNotifications.constLast();
-      const bool is_article_list_notification = oldest_notification == m_articleListNotification.data();
-
-      closeNotification(oldest_notification, !is_article_list_notification);
-    }
-    else {
-      break;
-    }
+  while (stack_height > available_height && !m_activeNotifications.isEmpty()) {
+    auto* oldest_notification = m_activeNotifications.constLast();
+    stack_height -= oldest_notification->height() + NOTIFICATION_SPACING;
+    closeNotification(oldest_notification, oldest_notification != m_articleListNotification.data());
   }
 }
 

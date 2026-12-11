@@ -421,8 +421,11 @@ DVALUE(int) GUI::ToastNotificationsDurationDef = NOTIFICATIONS_TIMEOUT;
 DKEY GUI::ToastNotificationsScreen = QSL("toast_notifications_screen");
 DVALUE(int) GUI::ToastNotificationsScreenDef = -1;
 
-DKEY GUI::ToastNotificationsMargin = QSL("toast_notifications_margin");
-DVALUE(int) GUI::ToastNotificationsMarginDef = NOTIFICATIONS_MARGIN;
+DKEY GUI::ToastNotificationsHorizontalMargin = QSL("toast_notifications_horizontal_margin");
+DVALUE(int) GUI::ToastNotificationsHorizontalMarginDef = NOTIFICATIONS_MARGIN;
+
+DKEY GUI::ToastNotificationsVerticalMargin = QSL("toast_notifications_vertical_margin");
+DVALUE(int) GUI::ToastNotificationsVerticalMarginDef = NOTIFICATIONS_MARGIN;
 
 DKEY GUI::ToastNotificationsOpacity = QSL("toast_notifications_opacity");
 DVALUE(double) GUI::ToastNotificationsOpacityDef = 0.9;

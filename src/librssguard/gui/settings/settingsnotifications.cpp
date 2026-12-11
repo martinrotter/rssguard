@@ -50,7 +50,14 @@ void SettingsNotifications::loadUi() {
           this,
           &SettingsNotifications::dirtifySettings);
   connect(m_ui->m_sbScreen, QOverload<int>::of(&QSpinBox::valueChanged), this, &SettingsNotifications::dirtifySettings);
-  connect(m_ui->m_sbMargin, QOverload<int>::of(&QSpinBox::valueChanged), this, &SettingsNotifications::dirtifySettings);
+  connect(m_ui->m_sbHorizontalMargin,
+          QOverload<int>::of(&QSpinBox::valueChanged),
+          this,
+          &SettingsNotifications::dirtifySettings);
+  connect(m_ui->m_sbVerticalMargin,
+          QOverload<int>::of(&QSpinBox::valueChanged),
+          this,
+          &SettingsNotifications::dirtifySettings);
   connect(m_ui->m_sbWidth, QOverload<int>::of(&QSpinBox::valueChanged), this, &SettingsNotifications::dirtifySettings);
   connect(m_ui->m_sbOpacity,
           QOverload<int>::of(&QSpinBox::valueChanged),
@@ -103,7 +110,10 @@ void SettingsNotifications::loadSettings() {
   m_ui->m_sbDuration->setValue(settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsDuration)).toInt());
   m_ui->m_sbScreen->setValue(settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsScreen)).toInt());
   m_ui->m_sbWidth->setValue(settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsWidth)).toInt());
-  m_ui->m_sbMargin->setValue(settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsMargin)).toInt());
+  m_ui->m_sbHorizontalMargin
+    ->setValue(settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsHorizontalMargin)).toInt());
+  m_ui->m_sbVerticalMargin
+    ->setValue(settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsVerticalMargin)).toInt());
   m_ui->m_sbOpacity->setValue(settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsOpacity)).toDouble() * 100);
 
   m_ui->m_cbCustomNotificationsPosition
@@ -126,7 +136,8 @@ void SettingsNotifications::saveSettings() {
   settings()->setValue(GROUP(GUI), GUI::ToastNotificationsDuration, m_ui->m_sbDuration->value());
   settings()->setValue(GROUP(GUI), GUI::ToastNotificationsScreen, m_ui->m_sbScreen->value());
   settings()->setValue(GROUP(GUI), GUI::ToastNotificationsWidth, m_ui->m_sbWidth->value());
-  settings()->setValue(GROUP(GUI), GUI::ToastNotificationsMargin, m_ui->m_sbMargin->value());
+  settings()->setValue(GROUP(GUI), GUI::ToastNotificationsHorizontalMargin, m_ui->m_sbHorizontalMargin->value());
+  settings()->setValue(GROUP(GUI), GUI::ToastNotificationsVerticalMargin, m_ui->m_sbVerticalMargin->value());
   settings()->setValue(GROUP(GUI), GUI::ToastNotificationsOpacity, m_ui->m_sbOpacity->value() / 100.0);
 
   settings()->setValue(GROUP(GUI),

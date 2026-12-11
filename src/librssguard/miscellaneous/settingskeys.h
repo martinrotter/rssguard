@@ -321,8 +321,11 @@ namespace GUI {
   KEY ToastNotificationsScreen;
   VALUE(int) ToastNotificationsScreenDef;
 
-  KEY ToastNotificationsMargin;
-  VALUE(int) ToastNotificationsMarginDef;
+  KEY ToastNotificationsHorizontalMargin;
+  VALUE(int) ToastNotificationsHorizontalMarginDef;
+
+  KEY ToastNotificationsVerticalMargin;
+  VALUE(int) ToastNotificationsVerticalMarginDef;
 
   KEY ToastNotificationsOpacity;
   VALUE(double) ToastNotificationsOpacityDef;
