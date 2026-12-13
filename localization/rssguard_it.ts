@@ -181,7 +181,7 @@ version by clicking this popup notification.</translation>
     <message>
       <location filename="../src/librssguard/gui/reusable/articleamountcontrol.cpp" line="18"/>
       <source>All excess articles are removed automatically by the application, usually after a particular feed is fetched. Articles are either completely purged (including articles from the recycle bin) from the internal database or are just moved to recycle bin.</source>
-      <translation type="unfinished">All excess articles are removed automatically by the application, usually after a particular feed is fetched. Articles are either completely purged (including articles from the recycle bin) from the internal database or are just moved to recycle bin.</translation>
+      <translation>Tutti gli articoli in eccesso sono cancellati automaticamente dall'applicazione, di solito dopo che una fonte particolare è stata recuperata. Gli articoli sono cancellati completamente (includendo gli articoli nel Cestino) dal database dell'applicazione, oppure, vengono semplicemente spostati nel Cestino.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/articleamountcontrol.cpp" line="24"/>
@@ -986,7 +986,7 @@ ID personalizzato elemento: %5</translation>
     <message>
       <location filename="../src/librssguard/gui/feedmessageviewer.cpp" line="375"/>
       <source>Some articles are hidden by current search or filtering.</source>
-      <translation type="unfinished">Some articles are hidden by current search or filtering.</translation>
+      <translation>Alcuni articoli sono stati nascosti dalla ricerca corrente o dai filtri.</translation>
     </message>
   </context>
   <context>
@@ -1062,7 +1062,7 @@ ID personalizzato elemento: %5</translation>
     <message>
       <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="86"/>
       <source>Fetching of feeds on app startup was skipped because auto-fetching is paused.</source>
-      <translation type="unfinished">Fetching of feeds on app startup was skipped because auto-fetching is paused.</translation>
+      <translation>Il recupero delle fonti all'avvio dell'applicazione non è avvenuto perché il recupero automatico è in pausa.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="140"/>
@@ -1215,7 +1215,7 @@ ID personalizzato elemento: %5</translation>
     <message>
       <location filename="../src/librssguard-feedly/src/feedlynetwork.cpp" line="543"/>
       <source>Cannot parse Feedly collections JSON response: %1</source>
-      <translation type="unfinished">Cannot parse Feedly collections JSON response: %1</translation>
+      <translation>Impossibile analizzare la risposta JSON di collezioni Feedly: %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard-feedly/src/feedlynetwork.cpp" line="548"/>
@@ -1457,7 +1457,7 @@ ID personalizzato elemento: %5</translation>
     <message>
       <location filename="../src/librssguard/gui/feedsview.cpp" line="291"/>
       <source>Do you really want to purge all non-important articles from selected feeds?</source>
-      <translation type="unfinished">Do you really want to purge all non-important articles from selected feeds?</translation>
+      <translation>Vuoi davvero eliminare tutti gli articoli non contrassegnati come importanti dalle fonti selezionate?</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/feedsview.cpp" line="500"/>
@@ -1565,7 +1565,7 @@ ID personalizzato elemento: %5</translation>
     <message>
       <location filename="../src/librssguard/gui/feedsview.cpp" line="536"/>
       <source>feed</source>
-      <translation type="unfinished">feed</translation>
+      <translation>fonte</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/feedsview.cpp" line="538"/>
@@ -2288,7 +2288,7 @@ Cartella base delle icone -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formarticlefiltergenerator.cpp" line="536"/>
       <source>&lt;p&gt;&lt;b&gt;Build common article filters without writing JavaScript.&lt;/b&gt; Choose actions and results for both matching and non-matching articles.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;All conditions&lt;/b&gt; requires every condition to match; &lt;b&gt;at least one condition&lt;/b&gt; matches any of them.&lt;/li&gt;&lt;li&gt;Each outcome can change article properties or labels before its result is applied.&lt;/li&gt;&lt;li&gt;For newly downloaded articles, both &lt;b&gt;Ignore&lt;/b&gt; and &lt;b&gt;Purge&lt;/b&gt; discard the article. Purge additionally deletes an article which is already stored.&lt;/li&gt;&lt;li&gt;The generated script remains editable, testable, and can be expanded with advanced JavaScript features.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;See the &lt;a href=&quot;https://rssguard.readthedocs.io/en/stable/features/filters.html&quot;&gt;article-filter documentation&lt;/a&gt; for the complete scripting reference.&lt;/p&gt;</source>
-      <translation type="unfinished">&lt;p&gt;&lt;b&gt;Build common article filters without writing JavaScript.&lt;/b&gt; Choose actions and results for both matching and non-matching articles.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;All conditions&lt;/b&gt; requires every condition to match; &lt;b&gt;at least one condition&lt;/b&gt; matches any of them.&lt;/li&gt;&lt;li&gt;Each outcome can change article properties or labels before its result is applied.&lt;/li&gt;&lt;li&gt;For newly downloaded articles, both &lt;b&gt;Ignore&lt;/b&gt; and &lt;b&gt;Purge&lt;/b&gt; discard the article. Purge additionally deletes an article which is already stored.&lt;/li&gt;&lt;li&gt;The generated script remains editable, testable, and can be expanded with advanced JavaScript features.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;See the &lt;a href=&quot;https://rssguard.readthedocs.io/en/stable/features/filters.html&quot;&gt;article-filter documentation&lt;/a&gt; for the complete scripting reference.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;&lt;b&gt;Costruisci filtri comuni per articoli senza scrivere codice JavaScript.&lt;/b&gt; Scegli azioni e i suoi risultati per gli articoli corrispondenti e non corrispondenti.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Tutte le condizioni&lt;/b&gt; richiede che ogni condizione corrisponda; &lt;b&gt;Almeno una condizione&lt;/b&gt; corrisponde a uno di essi.&lt;/li&gt;&lt;li&gt;Ogni azione può cambiare le proprietà o le etichette degli articoli prima che il suo risultato venga applicato ad essi.&lt;/li&gt;&lt;li&gt;Per gli articoli recentemente recuperati, sia &lt;b&gt;Ignora&lt;/b&gt; and &lt;b&gt;Epura&lt;/b&gt; scartano l'articolo. In aggiunta, Epura cancella un articolo già presente nel database.&lt;/li&gt;&lt;li&gt;Lo script generato rimane modificabile, testabile, e si può sviluppare ulteriormente con le funzioni avanzate del linguaggio di programmazione JavaScript.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Vedi la &lt;a href=&quot;https://rssguard.readthedocs.io/en/stable/features/filters.html&quot;&gt;article-filter documentazione&lt;/a&gt; per la referenza completa sul sviluppo di script.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formarticlefiltergenerator.cpp" line="660"/>
@@ -2615,7 +2615,7 @@ Cartella base delle icone -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="310"/>
       <source>Loading the whole series...</source>
-      <translation type="unfinished">Loading the whole series...</translation>
+      <translation>Caricando l'intera serie...</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="369"/>
@@ -2861,7 +2861,7 @@ Cartella base delle icone -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formdatabasecleanup.ui" line="111"/>
       <source>Run the selected cleanup operations automatically. Close this dialog to save the choices without running cleanup now.</source>
-      <translation type="unfinished">Run the selected cleanup operations automatically. Close this dialog to save the choices without running cleanup now.</translation>
+      <translation>Esegui automaticamente le operazioni di pulizia selezionate. Chiudi questa finestra per salvare le scelte senza eseguire la pulizia adesso.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formdatabasecleanup.ui" line="115"/>
@@ -3045,7 +3045,7 @@ Cartella base delle icone -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formeditgcalendaraccount.cpp" line="55"/>
       <source>Wait for the setup test to finish before saving.</source>
-      <translation type="unfinished">Wait for the setup test to finish before saving.</translation>
+      <translation>Attendere che il setup test finisca prima di salvare.</translation>
     </message>
   </context>
   <context>
@@ -3124,7 +3124,7 @@ Cartella base delle icone -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard/services/abstract/gui/formfeeddetails.cpp" line="210"/>
       <source>About source webpages</source>
-      <translation type="unfinished">About source webpages</translation>
+      <translation>Informazioni sulle pagine web di origine</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/gui/formfeeddetails.cpp" line="211"/>
@@ -4489,7 +4489,7 @@ Maybe the filter title is not unique. If that&apos;s the case, then change it.</
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmessagefiltersmanager.ui" line="274"/>
       <source>Request a full overwrite for every article the filter accepts, including its read and starred states. Test previews the result. Process checked feeds applies it and clears this option.</source>
-      <translation type="unfinished">Request a full overwrite for every article the filter accepts, including its read and starred states. Test previews the result. Process checked feeds applies it and clears this option.</translation>
+      <translation>Richiedi una sovrascrittura completa per ogni articolo che il filtro accetta, comprendendo modifiche sul l'articolo come se è stato letto o non letto e se è contrassegnato con una stella. Verifica l'anteprima del risultato. Processa le fonti sbarrate lo applica e cancella questa opzione.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmessagefiltersmanager.ui" line="277"/>
@@ -4679,7 +4679,7 @@ Maybe the filter title is not unique. If that&apos;s the case, then change it.</
     <message>
       <location filename="../src/librssguard/gui/dialogs/formrestoredatabasesettings.cpp" line="51"/>
       <source>You need to restart the application for restoration process to finish.</source>
-      <translation type="unfinished">You need to restart the application for restoration process to finish.</translation>
+      <translation>E' necessario riavviare l'applicazione affinchè il processo di ripristino si completi.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formrestoredatabasesettings.cpp" line="56"/>
@@ -4812,7 +4812,7 @@ Dovrai riavviare manualmente.</translation>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="131"/>
       <source>Processed %1 of %2 feeds.</source>
-      <translation type="unfinished">Processed %1 of %2 feeds.</translation>
+      <translation>Processando fonti %1 di %2.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="147"/>
@@ -5210,7 +5210,7 @@ attualmente installato.</translation>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="256"/>
       <source>Show downloaded installer</source>
-      <translation type="unfinished">Show downloaded installer</translation>
+      <translation>Mostra il programma di installazione scaricato</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formupdate.cpp" line="265"/>
@@ -5528,9 +5528,9 @@ Ora lo puoi installare.</translation>
       <source>Enter comma-separated offsets in minutes. For timed events, offsets count back from the event start. An offset of 0 means at the start.
 
 For all-day events, offsets count back from the all-day time on the first day, in the calendar&apos;s time zone. For example, with an all-day time of 09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00.</source>
-      <translation type="unfinished">Enter comma-separated offsets in minutes. For timed events, offsets count back from the event start. An offset of 0 means at the start.
+      <translation>Inserisci dei offset espressi in minuti, separati da una virgola. Per gli eventi temporizzati, gli offset vengono contati all&apos;incontrario dall'inizio dell'evento. L'offset 0 indica l'inizio del evento.
 
-For all-day events, offsets count back from the all-day time on the first day, in the calendar&apos;s time zone. For example, with an all-day time of 09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00.</translation>
+Per gli eventi giornalieri, gli offset vengono contati all'indietro dal tempo giornaliero e dal primo giorno, nel fuso orario del calendario. Per esempio, con un tempo giornaliero di 09:00, offset di 30 e 0 impostano promemoria alle 08:30 e 09:00.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="131"/>
@@ -5654,7 +5654,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="307"/>
       <source>Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}.</source>
-      <translation type="unfinished">Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}.</translation>
+      <translation>Segnaposti di testo: {title}, {start}, {end}, {calendar}, {location}, {url}.</translation>
     </message>
   </context>
   <context>
@@ -5662,7 +5662,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="56"/>
       <source>Events starting before 1970 cannot be cached by RSS Guard. Manage these events in Google Calendar.</source>
-      <translation type="unfinished">Events starting before 1970 cannot be cached by RSS Guard. Manage these events in Google Calendar.</translation>
+      <translation>Gli eventi con data d'inizio precedente al 1970 non possono essere memorizzati nella cache di RSS Guard. Gestisci questi eventi in Google Calendar.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="122"/>
@@ -5917,7 +5917,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1634"/>
       <source>Wait for the calendar list to finish refreshing.</source>
-      <translation type="unfinished">Wait for the calendar list to finish refreshing.</translation>
+      <translation>Attendi che l'elenco del calendario finisca di aggiornarsi.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1638"/>
@@ -6219,7 +6219,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="165"/>
       <source>Reply to email</source>
-      <translation type="unfinished">Reply to email</translation>
+      <translation>Rispondi all'e-mail</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="166"/>
@@ -6359,7 +6359,7 @@ Scadenza dei token di accesso: %2</translation>
     <message>
       <location filename="../src/librssguard-greader/src/gui/greaderaccountdetails.cpp" line="59"/>
       <source>There are some preconfigured OAuth tokens so you do not have to fill in your client ID/secret, but it is strongly recommended to obtain your own as preconfigured tokens have limited global usage quota. If you wish to use preconfigured tokens, simply leave all above fields to their default values even if they are empty.</source>
-      <translation type="unfinished">There are some preconfigured OAuth tokens so you do not have to fill in your client ID/secret, but it is strongly recommended to obtain your own as preconfigured tokens have limited global usage quota. If you wish to use preconfigured tokens, simply leave all above fields to their default values even if they are empty.</translation>
+      <translation>Ci sono alcuni token OAuth preconfigurati in modo da non dover inserire il tuo ID client/secret, ma si raccomanda vivamente di avere il proprio, perchè i token preconfigurati hanno una quota di utilizzo globale limitata. Se si desidera utilizzare i token preconfigurati, basta lasciare tutti i campi sopra ai loro valori predefiniti, anche se sono vuoti.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-greader/src/gui/greaderaccountdetails.cpp" line="66"/>
@@ -6562,7 +6562,7 @@ Scadenza dei token di accesso: %2</translation>
     <message>
       <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="750"/>
       <source>Cannot parse GReader labels JSON response: %1</source>
-      <translation type="unfinished">Cannot parse GReader labels JSON response: %1</translation>
+      <translation>Impossibile analizzare la risposta JSON di etichette GReader: %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard-greader/src/greadernetwork.cpp" line="756"/>
@@ -7315,7 +7315,7 @@ Scadenza dei token di accesso: %2</translation>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="68"/>
       <source>Full page HTML</source>
-      <translation type="unfinished">Full page HTML</translation>
+      <translation>Pagina HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="78"/>
@@ -7396,14 +7396,14 @@ Scadenza dei token di accesso: %2</translation>
     <message>
       <location filename="../src/librssguard/filtering/messagesforfiltersmodel.cpp" line="68"/>
       <source>Purge</source>
-      <translation type="unfinished">Purge</translation>
+      <translation>Rimuovere</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/messagesforfiltersmodel.cpp" line="70"/>
       <location filename="../src/librssguard/filtering/messagesforfiltersmodel.cpp" line="260"/>
       <location filename="../src/librssguard/filtering/messagesforfiltersmodel.cpp" line="303"/>
       <source>Not processed</source>
-      <translation type="unfinished">Not processed</translation>
+      <translation>Non elaborato</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/messagesforfiltersmodel.cpp" line="80"/>
@@ -7547,7 +7547,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/filtering/messagesforfiltersmodel.cpp" line="751"/>
       <source>Processing results for %1 articles in %2 of %3 feeds: %4 updated, %5 inserted, %6 skipped, %7 ignored, %8 purged.</source>
-      <translation type="unfinished">Processing results for %1 articles in %2 of %3 feeds: %4 updated, %5 inserted, %6 skipped, %7 ignored, %8 purged.</translation>
+      <translation>Processando risultati per %1 articoli in %2 della fonte %3: %4 aggiornati, %5 inseriti, %6 saltati, %7 ignorati, %8 epurati.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/messagesforfiltersmodel.cpp" line="761"/>
@@ -7779,7 +7779,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Custom data</source>
-      <translation>Dati personalizzati</translation>
+      <translation>Dati custom</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
@@ -7914,7 +7914,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="666"/>
       <source>Full page HTML</source>
-      <translation type="unfinished">Full page HTML</translation>
+      <translation>Pagina HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="670"/>
@@ -8615,7 +8615,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard-nextcloud/src/nextcloudnetworkfactory.cpp" line="174"/>
       <source>Cannot parse Nextcloud folders JSON response: %1</source>
-      <translation type="unfinished">Cannot parse Nextcloud folders JSON response: %1</translation>
+      <translation>Impossibile analizzare la risposta JSON di cartelle Nextcloud: %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard-nextcloud/src/nextcloudnetworkfactory.cpp" line="182"/>
@@ -8808,7 +8808,7 @@ Feedly is a secure space where you can privately organize and research the topic
     <message>
       <location filename="../src/librssguard/miscellaneous/notification.cpp" line="158"/>
       <source>You were logged out or disconnected</source>
-      <translation type="unfinished">You were logged out or disconnected</translation>
+      <translation>Sei stato disconnesso dal tuo account o dalla rete</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/notification.cpp" line="161"/>
@@ -9409,13 +9409,13 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="706"/>
       <source>MediaWiki catalog exceeded the requested page size.</source>
-      <translation type="unfinished">MediaWiki catalog exceeded the requested page size.</translation>
+      <translation>Il catalogo MediaWiki ha superato la dimensione della pagina che è stata richiesta.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="729"/>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="790"/>
       <source>MediaWiki API repeated a continuation token.</source>
-      <translation type="unfinished">MediaWiki API repeated a continuation token.</translation>
+      <translation>L'API MediaWiki ha ripetuto un token di continuazione.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="735"/>
@@ -9445,7 +9445,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="908"/>
       <source>Invalid MediaWiki feed source URL.</source>
-      <translation type="unfinished">Invalid MediaWiki feed source URL.</translation>
+      <translation>URL sorgente di fonte MediaWiki non valido.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="968"/>
@@ -9455,7 +9455,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="980"/>
       <source>MediaWiki API rate limit reached while fetching article %1.</source>
-      <translation type="unfinished">MediaWiki API rate limit reached while fetching article %1.</translation>
+      <translation>Limite di frequenza raggiunto dalla MediaWiki API durante il recupero del articolo %1.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="989"/>
@@ -10004,7 +10004,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="261"/>
       <source>Pin command (Shift+Enter)</source>
-      <translation type="unfinished">Pin command (Shift+Enter)</translation>
+      <translation>Fissa comando (Shift+Enter)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="331"/>
@@ -10088,7 +10088,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="174"/>
       <source>This is not supported (yet).</source>
-      <translation type="unfinished">This is not supported (yet).</translation>
+      <translation>Non (ancora) supportato.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="215"/>
@@ -10377,7 +10377,7 @@ File filter for external e-mail selection dialog.</extracomment>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsbrowsermail.ui" line="328"/>
       <source>Choose an image for the selected tool, or restore its automatic icon.</source>
-      <translation type="unfinished">Choose an image for the selected tool, or restore its automatic icon.</translation>
+      <translation>Scegli un'immagine per lo strumento selezionato o ripristina automaticamente la sua icona.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsbrowsermail.ui" line="331"/>
@@ -10460,7 +10460,7 @@ File filter for external e-mail selection dialog.</extracomment>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsdatabase.cpp" line="156"/>
       <source>You did not execute any connection test yet.</source>
-      <translation type="unfinished">You did not execute any connection test yet.</translation>
+      <translation>Non hai ancora eseguito alcun prova di connessione.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsdatabase.cpp" line="175"/>
@@ -10557,7 +10557,7 @@ This can tremendously speed up the application if you have hundreds of thousands
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.cpp" line="57"/>
       <source>Enter format for count of articles displayed next to each feed/folder in feed list. Use &quot;%all&quot; and &quot;%unread&quot; strings which are placeholders for the actual count of all (or unread) articles.</source>
-      <translation type="unfinished">Enter format for count of articles displayed next to each feed/folder in feed list. Use &quot;%all&quot; and &quot;%unread&quot; strings which are placeholders for the actual count of all (or unread) articles.</translation>
+      <translation>Inserisci il formato per il numero degli articoli visualizzati accanto a ogni fonte/cartella nella lista delle fonti. Usa le stringhe &quot;%all&quot; e &quot;%unread&quot; come segnaposti per il numero effettivo di tutti gli articoli e gli articoli non letti (rispettivamente).</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.cpp" line="61"/>
@@ -10650,7 +10650,7 @@ This can tremendously speed up the application if you have hundreds of thousands
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="138"/>
       <source>Only auto-fetch articles if Game Mode is not active</source>
-      <translation type="unfinished">Only auto-fetch articles if Game Mode is not active</translation>
+      <translation>Scarica automaticamente gli articoli solo se la modalità Game Mode non è attiva</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="146"/>
@@ -10772,7 +10772,7 @@ This can tremendously speed up the application if you have hundreds of thousands
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="438"/>
       <source>Limit height of embedded attachment images</source>
-      <translation type="unfinished">Limit height of embedded attachment images</translation>
+      <translation>Limita l'altezza delle immagini degli allegati incorporati</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="481"/>
@@ -10787,7 +10787,7 @@ This can tremendously speed up the application if you have hundreds of thousands
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="568"/>
       <source>Preserve read state on feed updates</source>
-      <translation type="unfinished">Preserve read state on feed updates</translation>
+      <translation>Preserva lo stato di lettura sugli aggiornamenti delle fonti</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="602"/>
@@ -11957,7 +11957,7 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="724"/>
       <source>Full page HTML</source>
-      <translation type="unfinished">Full page HTML</translation>
+      <translation>Pagina HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="724"/>

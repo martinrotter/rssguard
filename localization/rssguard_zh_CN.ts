@@ -11470,24 +11470,24 @@ Description: %3</source>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="114"/>
       <source>Horizontal margin</source>
-      <translation type="unfinished">Horizontal margin</translation>
+      <translation>水平边距</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="117"/>
       <source> px (horizontal)</source>
       <extracomment>Spin box suffix. Keep the leading space.</extracomment>
-      <translation type="unfinished"> px (horizontal)</translation>
+      <translation> px (横向)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="127"/>
       <source>Vertical margin</source>
-      <translation type="unfinished">Vertical margin</translation>
+      <translation>垂直边距</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="130"/>
       <source> px (vertical)</source>
       <extracomment>Spin box suffix. Keep the leading space.</extracomment>
-      <translation type="unfinished"> px (vertical)</translation>
+      <translation> px (纵向)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="149"/>
