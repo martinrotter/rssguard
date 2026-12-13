@@ -10004,7 +10004,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="261"/>
       <source>Pin command (Shift+Enter)</source>
-      <translation type="unfinished">Pin command (Shift+Enter)</translation>
+      <translation>Fissa comando (Shift+Enter)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="331"/>
@@ -10088,7 +10088,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="174"/>
       <source>This is not supported (yet).</source>
-      <translation type="unfinished">This is not supported (yet).</translation>
+      <translation>Non (ancora) supportato.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="215"/>
