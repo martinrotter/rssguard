@@ -10762,7 +10762,7 @@ This can tremendously speed up the application if you have hundreds of thousands
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="399"/>
       <source>Body differences alone do not trigger an article update during fetching or manual filter processing. If another change triggers an update, the new body is saved too. Article filters can request an update explicitly with msg.overwrite = true.</source>
-      <translation type="unfinished">Body differences alone do not trigger an article update during fetching or manual filter processing. If another change triggers an update, the new body is saved too. Article filters can request an update explicitly with msg.overwrite = true.</translation>
+      <translation>Le differenze nel corpo degli articoli da sole non causano un aggiornamento articolo durante il recupero o l'elaborazione manuale del filtro. Se un'altra modifica causa un aggiornamento, viene salvato anche il nuovo corpo. I filtri articolo possono richiedere esplicitamente un aggiornamento con msg.overwrite = true.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="402"/>
@@ -10988,7 +10988,7 @@ This can tremendously speed up the application if you have hundreds of thousands
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="224"/>
       <source>Your OS does not support tray icons at the moment.</source>
-      <translation type="unfinished">Your OS does not support tray icons at the moment.</translation>
+      <translation>Il tuo sistema operativo non supporta le icone nella tray al momento.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="320"/>
