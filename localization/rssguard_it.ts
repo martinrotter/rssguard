@@ -4679,7 +4679,7 @@ Maybe the filter title is not unique. If that&apos;s the case, then change it.</
     <message>
       <location filename="../src/librssguard/gui/dialogs/formrestoredatabasesettings.cpp" line="51"/>
       <source>You need to restart the application for restoration process to finish.</source>
-      <translation type="unfinished">You need to restart the application for restoration process to finish.</translation>
+      <translation>E' necessario riavviare l'applicazione affinchè il processo di ripristino si completi.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formrestoredatabasesettings.cpp" line="56"/>
@@ -5528,9 +5528,9 @@ Ora lo puoi installare.</translation>
       <source>Enter comma-separated offsets in minutes. For timed events, offsets count back from the event start. An offset of 0 means at the start.
 
 For all-day events, offsets count back from the all-day time on the first day, in the calendar&apos;s time zone. For example, with an all-day time of 09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00.</source>
-      <translation type="unfinished">Enter comma-separated offsets in minutes. For timed events, offsets count back from the event start. An offset of 0 means at the start.
+      <translation>Inserisci dei offset espressi in minuti, separati da una virgola. Per gli eventi temporizzati, gli offset vengono contati all&apos;incontrario dall'inizio dell'evento. L'offset 0 indica l'inizio del evento.
 
-For all-day events, offsets count back from the all-day time on the first day, in the calendar&apos;s time zone. For example, with an all-day time of 09:00, offsets of 30, 0 schedule reminders at 08:30 and 09:00.</translation>
+Per gli eventi giornalieri, gli offset vengono contati all'indietro dal tempo giornaliero e dal primo giorno, nel fuso orario del calendario. Per esempio, con un tempo giornaliero di 09:00, offset di 30 e 0 impostano promemoria alle 08:30 e 09:00.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarreminderdetails.cpp" line="131"/>
@@ -5654,7 +5654,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="307"/>
       <source>Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}.</source>
-      <translation type="unfinished">Text placeholders: {title}, {start}, {end}, {calendar}, {location}, {url}.</translation>
+      <translation>Segnaposti di testo: {title}, {start}, {end}, {calendar}, {location}, {url}.</translation>
     </message>
   </context>
   <context>
@@ -5662,7 +5662,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="56"/>
       <source>Events starting before 1970 cannot be cached by RSS Guard. Manage these events in Google Calendar.</source>
-      <translation type="unfinished">Events starting before 1970 cannot be cached by RSS Guard. Manage these events in Google Calendar.</translation>
+      <translation>Gli eventi con data d'inizio precedente al 1970 non possono essere memorizzati nella cache di RSS Guard. Gestisci questi eventi in Google Calendar.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="122"/>
@@ -7779,7 +7779,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
       <source>Custom data</source>
-      <translation>Dati personalizzati</translation>
+      <translation>Dati custom</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
@@ -9415,7 +9415,7 @@ stack: %3</translation>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="729"/>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="790"/>
       <source>MediaWiki API repeated a continuation token.</source>
-      <translation type="unfinished">MediaWiki API repeated a continuation token.</translation>
+      <translation>L'API MediaWiki ha ripetuto un token di continuazione.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="735"/>
@@ -9455,7 +9455,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="980"/>
       <source>MediaWiki API rate limit reached while fetching article %1.</source>
-      <translation type="unfinished">MediaWiki API rate limit reached while fetching article %1.</translation>
+      <translation>Limite di frequenza raggiunto dalla MediaWiki API durante il recupero del articolo %1.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/parsers/mediawikiparser.cpp" line="989"/>
@@ -10377,7 +10377,7 @@ File filter for external e-mail selection dialog.</extracomment>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsbrowsermail.ui" line="328"/>
       <source>Choose an image for the selected tool, or restore its automatic icon.</source>
-      <translation type="unfinished">Choose an image for the selected tool, or restore its automatic icon.</translation>
+      <translation>Scegli un'immagine per lo strumento selezionato o ripristina automaticamente la sua icona.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsbrowsermail.ui" line="331"/>
