@@ -4488,7 +4488,7 @@ Forse il titolo del filtro non è unico. Se quello&apos;s è il caso, allora è 
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmessagefiltersmanager.ui" line="274"/>
       <source>Request a full overwrite for every article the filter accepts, including its read and starred states. Test previews the result. Process checked feeds applies it and clears this option.</source>
-      <translation>Richiedi una sovrascrittura completa per ogni articolo che il filtro accetta, comprendendo modifiche sul l'articolo come se è stato letto o non letto e se è contrassegnato con una stella. Verifica l'anteprima del risultato. Processa le fonti sbarrate lo applica e cancella questa opzione.</translation>
+      <translation>Richiedi una sovrascrittura completa per ogni articolo che il filtro accetta, comprendendo modifiche sul l'articolo come se è stato letto o non letto e se è contrassegnato con una stella. Test visualizza l'anteprima del risultato. Elabora le fonti selezionate lo applica e cancella questa opzione.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmessagefiltersmanager.ui" line="277"/>
@@ -4594,7 +4594,7 @@ Forse il titolo del filtro non è unico. Se quello&apos;s è il caso, allora è 
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmessagefiltersmanager.ui" line="299"/>
       <source>Process checked feeds</source>
-      <translation>Elabora i feed selezionati</translation>
+      <translation>Elabora le fonti selezionate</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmessagefiltersmanager.ui" line="306"/>
