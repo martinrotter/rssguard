@@ -2347,7 +2347,7 @@ Cartella base delle icone -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formaskauth.cpp" line="55"/>
       <source>Password should not be empty.</source>
-      <translation>La password non deve essere vuota.</translation>
+      <translation>La password non può essere vuota.</translation>
     </message>
   </context>
   <context>
@@ -4550,7 +4550,7 @@ Maybe the filter title is not unique. If that&apos;s the case, then change it.</
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmessagefiltersmanager.ui" line="551"/>
       <source>DB ID &amp; Custom ID</source>
-      <translation>ID DB &amp; Id Personalizzato</translation>
+      <translation>ID DB &amp; ID Personalizzato</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmessagefiltersmanager.ui" line="592"/>
@@ -4812,7 +4812,7 @@ Dovrai riavviare manualmente.</translation>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="131"/>
       <source>Processed %1 of %2 feeds.</source>
-      <translation>Processando fonti %1 di %2.</translation>
+      <translation>Processando %1 fonti di %2.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="147"/>
@@ -8592,7 +8592,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard-nextcloud/src/gui/nextcloudfeeddetails.cpp" line="12"/>
       <source>Provide URL for your feed.</source>
-      <translation>Fornisci URL per il tuo feed.</translation>
+      <translation>Fornisci URL per la tua fonte.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-nextcloud/src/gui/nextcloudfeeddetails.cpp" line="21"/>
