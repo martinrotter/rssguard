@@ -8903,22 +8903,22 @@ List of supported readers:</source>
       <translation>發布的文章</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/notifications/toastnotificationsmanager.cpp" line="19"/>
+      <location filename="../src/librssguard/gui/notifications/toastnotificationsmanager.cpp" line="24"/>
       <source>top-left</source>
       <translation>頂左</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/notifications/toastnotificationsmanager.cpp" line="22"/>
+      <location filename="../src/librssguard/gui/notifications/toastnotificationsmanager.cpp" line="27"/>
       <source>top-right</source>
       <translation>頂右</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/notifications/toastnotificationsmanager.cpp" line="25"/>
+      <location filename="../src/librssguard/gui/notifications/toastnotificationsmanager.cpp" line="30"/>
       <source>bottom-left</source>
       <translation>底左</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/notifications/toastnotificationsmanager.cpp" line="29"/>
+      <location filename="../src/librssguard/gui/notifications/toastnotificationsmanager.cpp" line="34"/>
       <source>bottom-right</source>
       <translation>底右</translation>
     </message>
@@ -11473,30 +11473,47 @@ Description: %3</source>
       <translation>邊距</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="125"/>
+      <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="114"/>
+      <source>Horizontal margin</source>
+      <translation type="unfinished">Horizontal margin</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="117"/>
+      <source> px (horizontal)</source>
+      <extracomment>Spin box suffix. Keep the leading space.</extracomment>
+      <translation type="unfinished"> px (horizontal)</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="127"/>
+      <source>Vertical margin</source>
+      <translation type="unfinished">Vertical margin</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="130"/>
+      <source> px (vertical)</source>
+      <extracomment>Spin box suffix. Keep the leading space.</extracomment>
+      <translation type="unfinished"> px (vertical)</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="149"/>
       <source>Screen</source>
       <translation>螢幕</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="159"/>
+      <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="183"/>
       <source>Opacity</source>
       <translation>不透明度</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="169"/>
+      <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="193"/>
       <source> s</source>
       <extracomment>Seconds.</extracomment>
       <translation> 秒</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="182"/>
+      <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="206"/>
       <source>Duration</source>
       <translation>片長</translation>
-    </message>
-    <message>
-      <location filename="../src/librssguard/gui/settings/settingsnotifications.h" line="33"/>
-      <source>Notifications</source>
-      <translation>通知</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.cpp" line="31"/>
@@ -11509,19 +11526,24 @@ Description: %3</source>
       <translation>注意，本機的通知可能會有來自 OS 的限制。例如已知 Windows OS 會限制應用程式於短時間內跳出的通知量。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsnotifications.cpp" line="96"/>
+      <location filename="../src/librssguard/gui/settings/settingsnotifications.cpp" line="103"/>
       <source>%1 (not supported on Wayland)</source>
       <translation>%1 (於 Wayland 不支援)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsnotifications.cpp" line="143"/>
+      <location filename="../src/librssguard/gui/settings/settingsnotifications.cpp" line="154"/>
       <source>How do I look?</source>
       <translation>看來如何？</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/settings/settingsnotifications.cpp" line="144"/>
+      <location filename="../src/librssguard/gui/settings/settingsnotifications.cpp" line="155"/>
       <source>Just testing new notifications settings. That&apos;s all.</source>
       <translation>只是測試新的通知設定而已。</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/gui/settings/settingsnotifications.h" line="33"/>
+      <source>Notifications</source>
+      <translation>通知</translation>
     </message>
   </context>
   <context>
