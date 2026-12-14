@@ -77,12 +77,12 @@
     <message>
       <location filename="../src/librssguard/miscellaneous/application.cpp" line="625"/>
       <source>Settings file not copied to output directory successfully.</source>
-      <translation>File impostazioni non copiato con successo nella cartella di destinazione.</translation>
+      <translation>Il file impostazioni non è stato copiato con successo nella cartella di destinazione.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/application.cpp" line="644"/>
       <source>Settings restoration was not initiated. Make sure that output directory is writable.</source>
-      <translation>Ripristino impostazioni non iniziato. Assicurati che la cartella di destinazione sia scrivibile.</translation>
+      <translation>Il ripristino impostazioni non è iniziato. Assicurati che la cartella di destinazione sia scrivibile.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/guinotificationcoordinator.cpp" line="186"/>
@@ -146,7 +146,7 @@ version by clicking this popup notification.</translation>
     <message>
       <location filename="../src/librssguard/gui/reusable/articleamountcontrol.ui" line="170"/>
       <source>Limiting amount of articles in feeds</source>
-      <translation>Limitare la quantità di articoli nei feeds</translation>
+      <translation>Limitare la quantità di articoli nelle fonti</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/articleamountcontrol.ui" line="181"/>
@@ -171,12 +171,12 @@ version by clicking this popup notification.</translation>
     <message>
       <location filename="../src/librssguard/gui/reusable/articleamountcontrol.ui" line="238"/>
       <source>Just move articles to recycle bin, do not purge them</source>
-      <translation>Basta spostare gli articoli per riciclare il cestino, non pulirli</translation>
+      <translation>Basta spostare gli articoli per riciclare il cestino, senza pulirli</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/articleamountcontrol.cpp" line="12"/>
       <source>Setting any limitations here will instruct %1 to ignore some incoming articles. The logic runs AFTER any article filters so even if your article filter accepts a particular article, it can still be subsequently ignored and not added to the database.</source>
-      <translation>Impostare qualsiasi limitazione qui istruirà %1 a ignorare alcuni articoli in arrivo. La logica si innesca DOPO qualsiasi filtraggio degli articoli per cui anche se il filtraggio articoli accetta un articolo in particolare, può essere comunque successivamente ignorato e non aggiunto al database.</translation>
+      <translation>Impostare qualsiasi limitazione qui istruirà %1 a ignorare alcuni articoli in arrivo. La logica si applica DOPO qualsiasi filtraggio degli articoli, per cui, anche se il filtro articoli accetta un articolo in particolare, può essere comunque successivamente ignorato e non aggiunto al database.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/articleamountcontrol.cpp" line="18"/>
@@ -418,7 +418,7 @@ Numero di feed disattivati: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="93"/>
       <source>Enter direct URL pointing to the image</source>
-      <translation>Inserire URL diretto che punta all'immagine</translation>
+      <translation>Inserire URL diretto puntando all'immagine</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/colortoolbutton.cpp" line="116"/>
@@ -684,7 +684,7 @@ Provare a cambiare il nome del database usato nelle impostazioni e riprovare. Ri
     <message>
       <location filename="../src/librssguard/database/databasefactory.cpp" line="69"/>
       <source>Connection to your database was not established with error: %1.</source>
-      <translation>Connessione al tuo database non stabilita con errore: %1.</translation>
+      <translation>Connessione al tuo database non riuscita con errore: %1.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/database/databasefactory.cpp" line="86"/>
@@ -843,7 +843,7 @@ Provare a cambiare il nome del database usato nelle impostazioni e riprovare. Ri
       <location filename="../src/librssguard/services/abstract/feed.cpp" line="367"/>
       <source>uses global settings, but global auto-fetching of articles is disabled</source>
       <extracomment>Describes feed auto-update status.</extracomment>
-      <translation>usa le impostazioni globali, ma l'auto-recupero globale degli articoli è disabilitato</translation>
+      <translation>usa le impostazioni globali, ma il recupero automatico globale degli articoli è disabilitato</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/feed.cpp" line="391"/>
@@ -1643,7 +1643,7 @@ ID personalizzato elemento: %5</translation>
     <message>
       <location filename="../src/librssguard/gui/feedsview.cpp" line="734"/>
       <source>Rearrange subfolders alphabetically</source>
-      <translation>Riordina sotto-cartelle alfabeticamente</translation>
+      <translation>Riordina alfabeticamente le sotto-cartelle</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/feedsview.cpp" line="735"/>
@@ -1658,7 +1658,7 @@ ID personalizzato elemento: %5</translation>
     <message>
       <location filename="../src/librssguard/gui/feedsview.cpp" line="755"/>
       <source>Do you really want to rearrange the feeds of selected items alphabetically? This action cannot be undone.</source>
-      <translation>Vuoi davvero riordinare i feed degli elementi selezionati alfabeticamente? Questa azione non può essere revocata.</translation>
+      <translation>Vuoi davvero riordinare alfabeticamente le fonti degli elementi selezionati? Questa azione non può essere revocata.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/feedsview.cpp" line="780"/>
@@ -11449,7 +11449,7 @@ Description: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnetwork.ui" line="75"/>
       <source>Flags</source>
-      <translation type="unfinished">Flags</translation>
+      <translation>Opzioni</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnetwork.cpp" line="28"/>
@@ -12001,16 +12001,16 @@ Ignore cookies: %7
 Report empty feed as broken: %8
 Feed timeout: %9
 Content format: %10</source>
-      <translation type="unfinished">Encoding: %1
-Type: %2
-Post-processing script: %3
-Use raw XML saving: %4
-Fetch article comments: %5
+      <translation>Codifica: %1
+Tipo: %2
+Script post-elaborazione: %3
+Usa salvataggio XML raw: %4
+Recupera commenti articolo: %5
 HTTP/2: %6
-Ignore cookies: %7
-Report empty feed as broken: %8
-Feed timeout: %9
-Content format: %10</translation>
+Ignora cookie: %7
+Segnala fonti vuote come malfunzionanti: %8
+Latenza recupero feed: %9
+Formato del contenuto: %10</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="625"/>
@@ -12073,7 +12073,7 @@ Content format: %10</translation>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="58"/>
       <source>Choose When opened to use the feed body until you open the article and RSS Guard downloads the linked page. Full page HTML can use more database space.</source>
-      <translation type="unfinished">Choose When opened to use the feed body until you open the article and RSS Guard downloads the linked page. Full page HTML can use more database space.</translation>
+      <translation>Scegliere Quando viene aperto, il corpo della fonte verrà mostrato fino a quando si apre l'articolo e RSS Guard scarica la pagina collegata. L'HTML della pagina completa può utilizzare comparativamente più spazio nel database.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="104"/>
@@ -12399,7 +12399,7 @@ This setting is useful when raw XML parsing of the feed is very slow, this happe
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeednetworkdetails.cpp" line="24"/>
       <source>Enter each key/value HTTP header pair on separate line. Note that all spaces are significant and that header names are case-sensitive. Also, make sure to separate key from value with &apos;=&apos;, like the example below:</source>
-      <translation type="unfinished">Enter each key/value HTTP header pair on separate line. Note that all spaces are significant and that header names are case-sensitive. Also, make sure to separate key from value with &apos;=&apos;, like the example below:</translation>
+      <translation>Immettere ogni coppia di intestazioni HTTP chiave/valore su una linea separata. Da notare che tutti gli spazi sono significativi, e che i nomi della chiave di intestazione sono differenti da altri nomi con un diverso uso del maiuscolo e del minuscolo. Inoltre, assicurati di separare la chiave dal valore con &apos;=&apos;, come mostrato nell'esempio qui sotto:</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeednetworkdetails.cpp" line="35"/>
@@ -12537,7 +12537,7 @@ Load default feeds: Will load small set of various interesting feeds.</translati
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="654"/>
       <source>update feed details</source>
-      <translation type="unfinished">update feed details</translation>
+      <translation>aggiorna i dettagli della fonte</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="676"/>
@@ -12584,7 +12584,7 @@ Load default feeds: Will load small set of various interesting feeds.</translati
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="963"/>
       <source>Cannot fetch feed metadata</source>
-      <translation type="unfinished">Cannot fetch feed metadata</translation>
+      <translation>Impossibile recuperare i metadati della fonte</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="964"/>
@@ -12727,7 +12727,7 @@ Load default feeds: Will load small set of various interesting feeds.</translati
     <message>
       <location filename="../src/librssguard/gui/tabwidget.cpp" line="160"/>
       <source>Browse your feeds and articles</source>
-      <translation type="unfinished">Browse your feeds and articles</translation>
+      <translation>Sfoglia le tue fonti e articoli</translation>
     </message>
   </context>
   <context>
@@ -12904,7 +12904,7 @@ Load default feeds: Will load small set of various interesting feeds.</translati
     <message>
       <location filename="../src/librssguard/gui/reusable/treeviewcolumnsmenu.cpp" line="139"/>
       <source>Visible</source>
-      <translation type="unfinished">Visible</translation>
+      <translation>Visibile</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/treeviewcolumnsmenu.cpp" line="148"/>
@@ -13308,7 +13308,7 @@ Last login on: %4</translation>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="104"/>
       <source>Proxy &apos;%1&apos; authentication</source>
-      <translation type="unfinished">Proxy &apos;%1&apos; authentication</translation>
+      <translation>Autenticazione via proxy &apos;%1&apos;</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webenginepage.cpp" line="154"/>
@@ -13371,7 +13371,7 @@ Last login on: %4</translation>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="48"/>
       <source>GPU</source>
-      <translation type="unfinished">GPU</translation>
+      <translation>GPU</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/webviewers/qtwebengine/webengineviewer.cpp" line="106"/>
@@ -13589,7 +13589,7 @@ Last login on: %4</translation>
     <message>
       <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="422"/>
       <source>Download of file &apos;%1&apos; was offered.</source>
-      <translation type="unfinished">Download of file &apos;%1&apos; was offered.</translation>
+      <translation>Il download del file &apos;%1&apos; è stato proposto.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="424"/>
@@ -13798,7 +13798,7 @@ Last login on: %4</translation>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppcategory.cpp" line="45"/>
       <source>Multi-user chats</source>
-      <translation type="unfinished">Multi-user chats</translation>
+      <translation>Chats multiutente</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppcategory.cpp" line="48"/>
@@ -13925,7 +13925,7 @@ Service: %2</translation>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="203"/>
       <source>&amp;Reconnect</source>
-      <translation type="unfinished">&amp;Reconnect</translation>
+      <translation>Riconnettiti</translation>
     </message>
     <message>
       <location filename="../src/librssguard-xmpp/src/xmppserviceroot.cpp" line="220"/>
@@ -13937,9 +13937,9 @@ Service: %2</translation>
       <source>User: %1
 Status: %2
 Supported XEPs: %3</source>
-      <translation type="unfinished">User: %1
-Status: %2
-Supported XEPs: %3</translation>
+      <translation>Utente: %1
+Stato: %2
+XEP supportati: %3</translation>
     </message>
   </context>
 </TS>
