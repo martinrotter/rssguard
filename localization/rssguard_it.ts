@@ -869,9 +869,9 @@ Provare a cambiare il nome del database usato nelle impostazioni e riprovare. Ri
       <location filename="../src/librssguard/services/abstract/feed.cpp" line="363"/>
       <source>uses global settings (%n minute(s) to next auto-fetch of articles)</source>
       <extracomment>Describes feed auto-update status.</extracomment>
-      <translation type="unfinished">
-        <numerusform>utilizza le impostazioni globali (%n minuto/i al prossimo recupero automatico degli articoli)</numerusform>
-        <numerusform>uses global settings (%n minute(s) to next auto-fetch of articles)</numerusform>
+      <translation>
+        <numerusform>utilizza le impostazioni globali (%n minuto al prossimo recupero automatico degli articoli)</numerusform>
+        <numerusform>utilizza le impostazioni globali (%n minuti al prossimo recupero automatico degli articoli)</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -4948,12 +4948,12 @@ Dovrai riavviare manualmente.</translation>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardimportexport.cpp" line="91"/>
       <source>Source feeds &amp;&amp; folders</source>
-      <translation>Feed sorgente &amp;&amp; cartelle</translation>
+      <translation>Fonte sorgente &amp;&amp; cartelle</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardimportexport.cpp" line="102"/>
       <source>Target feeds &amp;&amp; folders</source>
-      <translation>Feed di destinazione &amp;&amp; cartelle</translation>
+      <translation>Fonte di destinazione &amp;&amp; cartelle</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardimportexport.cpp" line="151"/>
@@ -7964,9 +7964,9 @@ Predizione contro il database corrente. Successivamente le modifiche, gli effett
     <message numerus="yes">
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="866"/>
       <source>%n minutes ago</source>
-      <translation type="unfinished">
+      <translation>
+        <numerusform>%n minuto fa</numerusform>
         <numerusform>%n minuti fa</numerusform>
-        <numerusform>%n minutes ago</numerusform>
       </translation>
     </message>
     <message>
@@ -10056,7 +10056,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard/services/abstract/searchsnode.cpp" line="71"/>
       <source>Problem when creating probe: %1.</source>
-      <translation type="unfinished">Problem when creating probe: %1.</translation>
+      <translation>Problema durante la creazione della probe: %1.</translation>
     </message>
   </context>
   <context>
@@ -10074,12 +10074,12 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="163"/>
       <source>Cannot update probe item</source>
-      <translation type="unfinished">Cannot update probe item</translation>
+      <translation>Impossibile aggiornare l'elemento probe</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="164"/>
       <source>Failed to update selected probe: %1.</source>
-      <translation type="unfinished">Failed to update selected probe: %1.</translation>
+      <translation>Impossibile aggiornare la probe selezionata: %1.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="174"/>
@@ -11219,7 +11219,7 @@ Descrizione: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="424"/>
       <source>Time to fade the backdrop in and out.</source>
-      <translation type="unfinished">Time to fade the backdrop in and out.</translation>
+      <translation>Tempo per dissolvenza dello sfondo in e out.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="427"/>
@@ -11244,12 +11244,12 @@ Descrizione: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="506"/>
       <source>Disable this option if you use StartAllBack. Taskbar thumbnail buttons can cause RSS Guard to crash when StartAllBack is installed. Save the settings and restart RSS Guard.</source>
-      <translation>Disabilita questa opzione se usi StartAllBack. I pulsanti dei thumbnail nella barra delle applicazioni possono causare il crash di RSS Guard quando StartAllBack è installato. Salva le impostazioni e riavvia RSS Guard.</translation>
+      <translation>Disabilita questa opzione se usi StartAllBack. I pulsanti delle miniature nella barra delle applicazioni possono causare il crash di RSS Guard quando StartAllBack è installato. Salva le impostazioni e riavvia RSS Guard.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="509"/>
       <source>Display thumbnail buttons</source>
-      <translation>Mostra pulsanti con thumbnail</translation>
+      <translation>Mostra pulsanti sulle miniature</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="516"/>
@@ -11536,7 +11536,7 @@ Descrizione: %3</translation>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="193"/>
       <source> s</source>
       <extracomment>Seconds.</extracomment>
-      <translation type="unfinished"> s</translation>
+      <translation> s</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="206"/>
@@ -12603,9 +12603,9 @@ Load default feeds: Will load small set of various interesting feeds.</translati
     <message numerus="yes">
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1021"/>
       <source>Fetched %n feeds...</source>
-      <translation type="unfinished">
+      <translation>
+        <numerusform>Recuperato %n fonte...</numerusform>
         <numerusform>Recuperato %n fonti...</numerusform>
-        <numerusform>Fetched %n feeds...</numerusform>
       </translation>
     </message>
     <message>
