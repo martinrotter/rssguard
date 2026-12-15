@@ -405,6 +405,9 @@ DVALUE(bool) GUI::MessageViewerToolbarsVisibleDef = true;
 DKEY GUI::StatusBarVisible = QSL("enable_status_bar");
 DVALUE(bool) GUI::StatusBarVisibleDef = true;
 
+DKEY GUI::FeedListVisible = QSL("enable_feed_list");
+DVALUE(bool) GUI::FeedListVisibleDef = true;
+
 DKEY GUI::EnableNotifications = QSL("enable_notifications");
 DVALUE(bool) GUI::EnableNotificationsDef = true;
 
