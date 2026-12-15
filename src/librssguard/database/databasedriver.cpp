@@ -102,7 +102,7 @@ void DatabaseDriver::ensureConnectionUsable(QSqlDatabase& database) {
   }
 
   if (!database.open()) {
-    qFatal("Database was NOT opened. Delivered error message: %s.", qPrintable(database.lastError().text()));
+    THROW_EX(SqlException, database.lastError());
   }
 
   SqlQuery query_db(database);

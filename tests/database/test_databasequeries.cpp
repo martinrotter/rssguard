@@ -13,7 +13,9 @@
 #include "services/abstract/serviceroot.h"
 
 #include <algorithm>
+#include <array>
 #include <cstdlib>
+#include <future>
 #include <memory>
 #include <utility>
 
@@ -23,6 +25,7 @@
 #include <QIcon>
 #include <QLoggingCategory>
 #include <QScopeGuard>
+#include <QSemaphore>
 #include <QSettings>
 #include <QSqlDatabase>
 #include <QSqlQuery>
@@ -121,6 +124,7 @@ class TestDatabaseQueries : public QObject {
     void initTestCase();
     void cleanupTestCase();
     void sqliteSaveLooksUpArticlesOnReaderPool();
+    void ordinaryReadsWaitForBusyReaderPool();
     void nestedPooledReadReusesConnectionAndPropagatesErrors();
     void updatesMixedArticleBatch();
     void anonymousMatchesKeepEarliestExactArticle_data();
@@ -229,6 +233,59 @@ void TestDatabaseQueries::sqliteSaveLooksUpArticlesOnReaderPool() {
   QCOMPARE(report.count(MessageWriteOutcome::Skipped), 1);
   QCOMPARE(report.m_results.first().m_id, stored_id);
   QVERIFY(!QSqlDatabase::contains(CONNECTION_READ));
+}
+
+void TestDatabaseQueries::ordinaryReadsWaitForBusyReaderPool() {
+  // Match the reader pool size configured by DatabaseWorker.
+  constexpr int reader_count = 8;
+  auto* worker = m_database.worker();
+  QSemaphore occupied;
+  QSemaphore release_readers;
+  QSemaphore callers_ready;
+  QSemaphore read_started;
+  std::array<QThread*, reader_count> reader_threads{};
+  const auto on_reader_thread = [&](const QSqlDatabase&) {
+    read_started.release();
+    return std::find(reader_threads.begin(), reader_threads.end(), QThread::currentThread()) != reader_threads.end();
+  };
+
+  std::array<std::future<void>, reader_count> blockers;
+  std::future<bool> typed_read;
+  std::future<bool> void_read;
+  auto release_on_exit = qScopeGuard([&] { release_readers.release(reader_count); });
+
+  for (int i = 0; i < reader_count; ++i) {
+    blockers[i] = std::async(std::launch::async, [&, i] {
+      worker->readForArticleUpdate([&](const QSqlDatabase&) {
+        reader_threads[i] = QThread::currentThread();
+        occupied.release();
+        release_readers.acquire();
+      });
+    });
+  }
+  QVERIFY2(occupied.tryAcquire(reader_count, 5000), "Could not occupy every database reader thread.");
+
+  typed_read = std::async(std::launch::async, [&] {
+    callers_ready.release();
+    return worker->read<bool>(on_reader_thread);
+  });
+  void_read = std::async(std::launch::async, [&] {
+    bool on_reader = false;
+    callers_ready.release();
+    worker->read([&](const QSqlDatabase& db) { on_reader = on_reader_thread(db); });
+    return on_reader;
+  });
+  QVERIFY2(callers_ready.tryAcquire(2, 5000), "Could not start the competing read callers.");
+  QVERIFY2(!read_started.tryAcquire(1, 500), "A read ran while every database reader thread was occupied.");
+
+  release_readers.release(reader_count);
+  release_on_exit.dismiss();
+
+  for (auto& blocker : blockers) {
+    blocker.get();
+  }
+  QVERIFY2(typed_read.get(), "The typed read ran outside the database reader pool.");
+  QVERIFY2(void_read.get(), "The void read ran outside the database reader pool.");
 }
 
 void TestDatabaseQueries::nestedPooledReadReusesConnectionAndPropagatesErrors() {

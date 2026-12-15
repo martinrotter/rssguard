@@ -35,7 +35,7 @@ class RSSGUARD_DLLSPEC DatabaseWorker : public QObject {
     T read(const std::function<T(const QSqlDatabase&)>& func);
     void read(const DbReadFn& func);
 
-    // SQLite article lookups and count refreshes reuse connections on the database reader pool.
+    // Article lookups and count refreshes use the same reader pool as other reads.
     template <typename T>
     T readForArticleUpdate(const std::function<T(const QSqlDatabase&)>& func);
     void readForArticleUpdate(const DbReadFn& func);
@@ -57,9 +57,7 @@ class RSSGUARD_DLLSPEC DatabaseWorker : public QObject {
 
 template <typename T>
 inline T DatabaseWorker::readForArticleUpdate(const std::function<T(const QSqlDatabase&)>& func) {
-  std::optional<T> result;
-  readForArticleUpdate([&](const QSqlDatabase& db) { result.emplace(func(db)); });
-  return std::move(result.value());
+  return read<T>(func);
 }
 
 template <typename T>
@@ -96,26 +94,8 @@ inline T DatabaseWorker::write(const std::function<T(const QSqlDatabase&)>& func
 
 template <typename T>
 inline T DatabaseWorker::read(const std::function<T(const QSqlDatabase&)>& func) {
-  std::exception_ptr eptr = nullptr;
   std::optional<T> result;
-
-  QFuture<void> future = QtConcurrent::run(&m_readThreadPool, [&]() {
-    qDebugNN << LOGSEC_DB << "DB read job (with return) in thread" << NONQUOTE_W_SPACE_DOT(getThreadID());
-
-    try {
-      result.emplace(func(connectionForReading()));
-    }
-    catch (...) {
-      eptr = std::current_exception();
-    }
-  });
-
-  future.waitForFinished();
-
-  if (eptr) {
-    std::rethrow_exception(eptr);
-  }
-
+  read([&](const QSqlDatabase& db) { result.emplace(func(db)); });
   return std::move(result.value());
 }
 

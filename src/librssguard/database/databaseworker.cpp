@@ -43,42 +43,25 @@ void DatabaseWorker::shutdown() {
 }
 
 void DatabaseWorker::read(const DbReadFn& func) {
-  std::exception_ptr eptr = nullptr;
-
-  QFuture<void> future = QtConcurrent::run(&m_readThreadPool, [&]() {
+  const auto read_job = [this, &func]() {
     qDebugNN << LOGSEC_DB << "DB read job in thread" << NONQUOTE_W_SPACE_DOT(getThreadID());
-
-    try {
-      auto connection = connectionForReading();
-      func(connection);
-    }
-    catch (...) {
-      eptr = std::current_exception();
-    }
-  });
-
-  future.waitForFinished();
-
-  if (eptr) {
-    std::rethrow_exception(eptr);
-  }
-}
-
-void DatabaseWorker::readForArticleUpdate(const DbReadFn& func) {
-  if (m_driver->driverType() != DatabaseDriver::DriverType::SQLite) {
-    read(func);
-    return;
-  }
-  if (m_readThreadPool.contains(QThread::currentThread())) {
     func(connectionForReading());
+  };
+
+  if (m_readThreadPool.contains(QThread::currentThread())) {
+    read_job();
     return;
   }
 
-  // A waiting QFuture can execute the read on the calling feed thread, opening a cold SQLite connection.
-  auto task = std::make_shared<std::packaged_task<void()>>([&]() { func(connectionForReading()); });
+  // Waiting on a QFuture can run a queued read on the caller, outside the database reader pool.
+  auto task = std::make_shared<std::packaged_task<void()>>(read_job);
   auto finished = task->get_future();
   m_readThreadPool.start([task]() { (*task)(); });
   finished.get();
+}
+
+void DatabaseWorker::readForArticleUpdate(const DbReadFn& func) {
+  read(func);
 }
 
 void DatabaseWorker::write(const DbWriteFn& func) {

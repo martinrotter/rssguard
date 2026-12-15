@@ -7,6 +7,7 @@ Added:
 
 Fixed:
 * The feed list remembers whether it was shown or hidden across restarts and keeps its width when shown again. (#2561, #2562)
+* Fixed a crash during background database reads, including while refreshing Google Calendar.
 
 5.3.1
 -----
