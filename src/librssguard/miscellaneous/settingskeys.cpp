@@ -125,6 +125,12 @@ DVALUE(bool) Feeds::UpdateFeedListDuringFetchingDef = false;
 DKEY Feeds::AutoExpandOnSelection = QSL("auto_expand_on_selection");
 DVALUE(bool) Feeds::AutoExpandOnSelectionDef = false;
 
+DKEY Feeds::RestoreLastSelectedItem = QSL("restore_last_selected_item");
+DVALUE(bool) Feeds::RestoreLastSelectedItemDef = false;
+
+DKEY Feeds::LastSelectedItem = QSL("last_selected_item");
+DVALUE(QString) Feeds::LastSelectedItemDef = QString();
+
 DKEY Feeds::OnlyBasicShortcutsInLists = QSL("only_basic_shortcuts_in_lists");
 DVALUE(bool) Feeds::OnlyBasicShortcutsInListsDef = false;
 

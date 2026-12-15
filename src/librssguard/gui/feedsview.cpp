@@ -1002,6 +1002,47 @@ void FeedsView::loadAllExpandStates() {
                                             .toInt()));
 }
 
+void FeedsView::restoreLastSelectedItem() {
+  if (!qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::RestoreLastSelectedItem)).toBool()) {
+    return;
+  }
+
+  const QString hash_code = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::LastSelectedItem)).toString();
+
+  if (hash_code.isEmpty()) {
+    return;
+  }
+
+  const QList<RootItem*> items = m_sourceModel->rootItem()->getSubTree<RootItem>([&hash_code](const RootItem* item) {
+    return item->hashCode() == hash_code;
+  });
+
+  if (items.isEmpty()) {
+    qWarningNN << LOGSEC_GUI << "Last selected feed list item" << QUOTE_W_SPACE(hash_code) << "was not found.";
+    return;
+  }
+
+  RootItem* item = items.constFirst();
+  const QModelIndex source_idx = m_sourceModel->indexForItem(item);
+
+  // Make sure that the item is not filtered out by active feed list filter.
+  m_proxyModel->setSelectedItem(item);
+  m_sourceModel->reloadChangedLayout({source_idx});
+
+  const QModelIndex idx = m_proxyModel->mapFromSource(source_idx);
+
+  if (!idx.isValid()) {
+    qWarningNN << LOGSEC_GUI << "Last selected feed list item" << QUOTE_W_SPACE(hash_code) << "is filtered out.";
+    return;
+  }
+
+  setCurrentIndex(idx);
+  selectionModel()->select(idx,
+                           QItemSelectionModel::SelectionFlag::Rows |
+                             QItemSelectionModel::SelectionFlag::ClearAndSelect);
+  scrollTo(idx, QAbstractItemView::ScrollHint::PositionAtCenter);
+}
+
 void FeedsView::loadExpandState(const QModelIndex& source_idx) {
   if (!source_idx.isValid()) {
     return;
@@ -1092,6 +1133,11 @@ void FeedsView::selectionChanged(const QItemSelection& selected, const QItemSele
 
   RootItem* selected_item = selectedItem();
   m_proxyModel->setSelectedItem(selected_item);
+
+  if (selected_item != nullptr &&
+      qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::RestoreLastSelectedItem)).toBool()) {
+    qApp->settings()->setValue(GROUP(Feeds), Feeds::LastSelectedItem, selected_item->hashCode());
+  }
 
   if (m_ignoreItemSelectionChange) {
     return;

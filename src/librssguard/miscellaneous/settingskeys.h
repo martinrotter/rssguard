@@ -139,6 +139,12 @@ namespace Feeds {
   KEY AutoExpandOnSelection;
   VALUE(bool) AutoExpandOnSelectionDef;
 
+  KEY RestoreLastSelectedItem;
+  VALUE(bool) RestoreLastSelectedItemDef;
+
+  KEY LastSelectedItem;
+  VALUE(QString) LastSelectedItemDef;
+
   KEY OnlyBasicShortcutsInLists;
   VALUE(bool) OnlyBasicShortcutsInListsDef;
 

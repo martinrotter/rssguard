@@ -217,6 +217,7 @@ int main(int argc, char* argv[]) {
 
   main_window.tabWidget()->feedMessageViewer()->respondToMainWindowResizes();
   main_window.tabWidget()->feedMessageViewer()->feedsView()->loadAllExpandStates();
+  main_window.tabWidget()->feedMessageViewer()->feedsView()->restoreLastSelectedItem();
 
   qApp
     ->parseCmdArgumentsFromOtherInstance(qApp->cmdParser()->positionalArguments().join(QSL(ARGUMENTS_LIST_SEPARATOR)));
