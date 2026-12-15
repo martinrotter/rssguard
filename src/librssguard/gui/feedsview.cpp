@@ -1024,6 +1024,15 @@ void FeedsView::restoreLastSelectedItem() {
 
   RootItem* item = items.constFirst();
   const QModelIndex source_idx = m_sourceModel->indexForItem(item);
+  if (!source_idx.isValid()) {
+    return;
+  }
+
+  for (QModelIndex ancestor = source_idx; ancestor.isValid(); ancestor = ancestor.parent()) {
+    if (m_proxyModel->isRowHiddenWithoutFilteringIndicator(ancestor)) {
+      return;
+    }
+  }
 
   // Make sure that the item is not filtered out by active feed list filter.
   m_proxyModel->setSelectedItem(item);

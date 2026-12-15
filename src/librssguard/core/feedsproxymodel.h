@@ -63,6 +63,7 @@ class FeedsProxyModel : public FilteringProxyModel {
 
     const RootItem* selectedItem() const;
     void setSelectedItem(const RootItem* selected_item);
+    bool isRowHiddenWithoutFilteringIndicator(const QModelIndex& source_index) const override;
 
     bool sortAlphabetically() const;
     void setSortAlphabetically(bool sort_alphabetically);
@@ -78,7 +79,6 @@ class FeedsProxyModel : public FilteringProxyModel {
     virtual bool filterAcceptsRow(int source_row, const QModelIndex& source_parent) const;
     virtual bool isHierarchicalFilteringModel() const;
     virtual bool canHideRowsWithoutFilteringIndicator() const;
-    virtual bool isRowHiddenWithoutFilteringIndicator(const QModelIndex& source_index) const;
 
   private:
     void initializeFilters();

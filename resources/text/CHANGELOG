@@ -1,3 +1,10 @@
+5.3.2
+-----
+Unreleased
+
+Added:
+* Optionally restore the last selected feed, folder, or account node on startup. The option remembers your current selection as soon as you enable it and respects which account nodes you've chosen to hide. (#2559, #2560)
+
 5.3.1
 -----
 Released on: 2026-12-14

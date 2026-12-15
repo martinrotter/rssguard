@@ -6,6 +6,7 @@
 #include "definitions/globals.h"
 #include "gui/dialogs/formmain.h"
 #include "gui/feedmessageviewer.h"
+#include "gui/feedsview.h"
 #include "gui/reusable/timespinbox.h"
 #include "miscellaneous/application.h"
 #include "miscellaneous/feedreader.h"
@@ -627,7 +628,16 @@ void SettingsFeedsMessages::saveSettings() {
                        Messages::BringAppToFrontAfterMessageOpenedExternally,
                        m_ui->m_checkBringToForegroundAfterMsgOpened->isChecked());
   settings()->setValue(GROUP(Feeds), Feeds::KeepCursorInCenter, m_ui->m_checkKeepFeedsInTheMiddle->isChecked());
-  settings()->setValue(GROUP(Feeds), Feeds::RestoreLastSelectedItem, m_ui->m_checkRestoreLastSelectedFeed->isChecked());
+
+  const bool restore_last_item = m_ui->m_checkRestoreLastSelectedFeed->isChecked();
+  const bool was_restoring_last_item = settings()->value(GROUP(Feeds), SETTING(Feeds::RestoreLastSelectedItem)).toBool();
+  settings()->setValue(GROUP(Feeds), Feeds::RestoreLastSelectedItem, restore_last_item);
+  if (restore_last_item && !was_restoring_last_item) {
+    const auto* feeds_view = qApp->mainForm()->tabWidget()->feedMessageViewer()->feedsView();
+    const auto* item = feeds_view->selectedItem();
+    settings()->setValue(GROUP(Feeds), Feeds::LastSelectedItem, item != nullptr ? item->hashCode() : QString());
+  }
+
   settings()->setValue(GROUP(Messages),
                        Messages::KeepCursorInCenter,
                        m_ui->m_checkKeppMessagesInTheMiddle->isChecked());
