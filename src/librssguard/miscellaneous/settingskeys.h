@@ -444,6 +444,9 @@ namespace GUI {
   KEY StatusBarVisible;
   VALUE(bool) StatusBarVisibleDef;
 
+  KEY FeedListVisible;
+  VALUE(bool) FeedListVisibleDef;
+
   KEY HideMainWindowWhenMinimized;
   VALUE(bool) HideMainWindowWhenMinimizedDef;
 

@@ -998,6 +998,7 @@ void FormMain::loadSize() {
   m_ui->m_actionSwitchMessageViewerToolbars
   ->setChecked(settings->value(GROUP(GUI), SETTING(GUI::MessageViewerToolbarsVisible)).toBool());
   m_ui->m_actionSwitchStatusBar->setChecked(settings->value(GROUP(GUI), SETTING(GUI::StatusBarVisible)).toBool());
+  m_ui->m_actionSwitchFeedsList->setChecked(settings->value(GROUP(GUI), SETTING(GUI::FeedListVisible)).toBool());
 
   // Other startup GUI-related or misc settings.
   m_ui->m_actionSortFeedsAlphabetically
@@ -1024,6 +1025,7 @@ void FormMain::saveSize() {
 
   settings->setValue(GROUP(GUI), GUI::MainMenuVisible, m_ui->m_actionSwitchMainMenu->isChecked());
   settings->setValue(GROUP(GUI), GUI::StatusBarVisible, m_ui->m_actionSwitchStatusBar->isChecked());
+  settings->setValue(GROUP(GUI), GUI::FeedListVisible, m_ui->m_actionSwitchFeedsList->isChecked());
 
   settings->setValue(GROUP(GUI), GUI::MainWindowInitialPosition, window_pos);
   settings->setValue(GROUP(GUI), GUI::MainWindowInitialSize, window_size);
