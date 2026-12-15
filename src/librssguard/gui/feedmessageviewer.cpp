@@ -123,7 +123,10 @@ void FeedMessageViewer::loadSize() {
   const Settings* settings = qApp->settings();
 
   // Restore offsets of splitters.
-  m_feedSplitter->setSizes(toList<int>(settings->value(GROUP(GUI), SETTING(GUI::SplitterFeeds))));
+  const auto feed_sizes = toList<int>(settings->value(GROUP(GUI), SETTING(GUI::SplitterFeeds)));
+  if (feed_sizes.value(0) > 0) {
+    m_feedSplitter->setSizes(feed_sizes);
+  }
 
   if (settings->value(GROUP(GUI), SETTING(GUI::SplitterMessagesIsVertical)).toBool()) {
     m_messageSplitter->setSizes(toList<int>(settings->value(GROUP(GUI), SETTING(GUI::SplitterMessagesVertical))));
@@ -180,7 +183,14 @@ void FeedMessageViewer::scheduleSplitterStatesSave() {
 }
 
 void FeedMessageViewer::saveFeedSplitterState() {
-  qApp->settings()->setValue(GROUP(GUI), GUI::SplitterFeeds, toVariant(m_feedSplitter->sizes()));
+  if (m_feedsWidget->isHidden()) {
+    return;
+  }
+
+  const auto sizes = m_feedSplitter->sizes();
+  if (sizes.value(0) > 0) {
+    qApp->settings()->setValue(GROUP(GUI), GUI::SplitterFeeds, toVariant(sizes));
+  }
 }
 
 void FeedMessageViewer::saveMessageSplitterState() {
@@ -231,14 +241,14 @@ void FeedMessageViewer::setListHeadersEnabled(bool enable) {
 }
 
 void FeedMessageViewer::switchFeedComponentVisibility() {
-  auto* sen = qobject_cast<QAction*>(sender());
+  const auto* action = qobject_cast<QAction*>(sender());
+  const bool was_visible = m_feedsWidget->isVisible();
+  const bool visible = action != nullptr ? action->isChecked() : !was_visible;
 
-  if (sen != nullptr) {
-    m_feedsWidget->setVisible(sen->isChecked());
+  if (was_visible && !visible) {
+    saveFeedSplitterState();
   }
-  else {
-    m_feedsWidget->setVisible(!m_feedsWidget->isVisible());
-  }
+  m_feedsWidget->setVisible(visible);
 }
 
 void FeedMessageViewer::changeMessageFilter(MessagesProxyModel::MessageListFilter filter,
