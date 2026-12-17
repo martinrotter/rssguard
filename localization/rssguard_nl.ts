@@ -476,12 +476,12 @@ Aantal uitgeschakelde feeds: %3</translation>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="58"/>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="607"/>
       <source>Accounts</source>
-      <translation type="unfinished">Accounts</translation>
+      <translation>Accounts</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="61"/>
       <source>View</source>
-      <translation type="unfinished">View</translation>
+      <translation>Weergave</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="64"/>
@@ -491,18 +491,18 @@ Aantal uitgeschakelde feeds: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="67"/>
       <source>Browser</source>
-      <translation type="unfinished">Browser</translation>
+      <translation>Browser</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="70"/>
       <source>Tools</source>
-      <translation type="unfinished">Tools</translation>
+      <translation>Hulpmiddelen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="73"/>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="620"/>
       <source>RSS Guard</source>
-      <translation type="unfinished">RSS Guard</translation>
+      <translation>RSS Guard</translation>
     </message>
     <message numerus="yes">
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="210"/>
@@ -516,18 +516,18 @@ Aantal uitgeschakelde feeds: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="225"/>
       <source>Search commands…</source>
-      <translation type="unfinished">Search commands…</translation>
+      <translation>Zoek commando's...</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="468"/>
       <source>%1 (account %2)</source>
-      <translation type="unfinished">%1 (account %2)</translation>
+      <translation>%1 (account %2)</translation>
     </message>
     <message numerus="yes">
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="475"/>
       <source>%n selected item(s)</source>
       <translation type="unfinished">
-        <numerusform>%n selected item(s)</numerusform>
+        <numerusform>%n geselecteerde artikel(en)</numerusform>
         <numerusform>%n selected item(s)</numerusform>
       </translation>
     </message>
