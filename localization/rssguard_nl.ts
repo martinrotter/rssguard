@@ -526,45 +526,45 @@ Aantal uitgeschakelde feeds: %3</translation>
     <message numerus="yes">
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="475"/>
       <source>%n selected item(s)</source>
-      <translation type="unfinished">
+      <translation>
+        <numerusform>%n geselecteerde artikel</numerusform>
         <numerusform>%n geselecteerde artikel(en)</numerusform>
-        <numerusform>%n selected item(s)</numerusform>
       </translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="495"/>
       <source>Feed update in progress</source>
-      <translation type="unfinished">Feed update in progress</translation>
+      <translation>Feed update wordt uitgevoerd</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="498"/>
       <source>No feed update running</source>
-      <translation type="unfinished">No feed update running</translation>
+      <translation>Geen feed update actief</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="502"/>
       <source>Switch to the Feeds tab</source>
-      <translation type="unfinished">Switch to the Feeds tab</translation>
+      <translation>Schakel over naar het tabblad Feeds</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="505"/>
       <source>Unavailable in this context</source>
-      <translation type="unfinished">Unavailable in this context</translation>
+      <translation>Niet beschikbaar in deze context</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="560"/>
       <source>Pinned</source>
-      <translation type="unfinished">Pinned</translation>
+      <translation>Vastgezet</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="577"/>
       <source>Recently used</source>
-      <translation type="unfinished">Recently used</translation>
+      <translation>Recent gebruikt</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="591"/>
       <source>Current selection</source>
-      <translation type="unfinished">Current selection</translation>
+      <translation>Huidige selectie</translation>
     </message>
   </context>
   <context>
@@ -1003,7 +1003,7 @@ Item ID: %5</translation>
     <message>
       <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="257"/>
       <source>Full-article fetching requires Windows 10 or later.</source>
-      <translation type="unfinished">Full-article fetching requires Windows 10 or later.</translation>
+      <translation>Volledige artikel ophalen vereist Windows 10 of hoger.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="298"/>
@@ -1718,7 +1718,7 @@ Item ID: %5</translation>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="269"/>
       <source>Expected a JSON object for article JSON data.</source>
-      <translation type="unfinished">Expected a JSON object for article JSON data.</translation>
+      <translation>Verwachte een JSON-object voor artikel JSON-gegevens.</translation>
     </message>
   </context>
   <context>
@@ -3482,12 +3482,12 @@ bijlagen afkomstig van de feed zijn gescheiden van de webpagina en kunnen mogeli
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="286"/>
       <source>Command palette</source>
-      <translation type="unfinished">Command palette</translation>
+      <translation>Commandopaneel</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="289"/>
       <source>Search and run commands.</source>
-      <translation type="unfinished">Search and run commands.</translation>
+      <translation>Zoek en voer commando's uit.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="369"/>
@@ -3663,12 +3663,12 @@ bijlagen afkomstig van de feed zijn gescheiden van de webpagina en kunnen mogeli
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="970"/>
       <source>Clear feed search box</source>
-      <translation type="unfinished">Clear feed search box</translation>
+      <translation>Zoekveld feed wissen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="975"/>
       <source>Clear article search box</source>
-      <translation type="unfinished">Clear article search box</translation>
+      <translation>Zoekvak artikel wissen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.ui" line="980"/>
@@ -4064,91 +4064,91 @@ bijlagen afkomstig van de feed zijn gescheiden van de webpagina en kunnen mogeli
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="341"/>
       <source>preferences</source>
-      <translation type="unfinished">preferences</translation>
+      <translation>voorkeuren</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="341"/>
       <source>options</source>
-      <translation type="unfinished">options</translation>
+      <translation>opties</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="345"/>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="350"/>
       <source>refresh</source>
-      <translation type="unfinished">refresh</translation>
+      <translation>verversen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="345"/>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="350"/>
       <source>update</source>
-      <translation type="unfinished">update</translation>
+      <translation>bijwerken</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="352"/>
       <source>cancel update</source>
-      <translation type="unfinished">cancel update</translation>
+      <translation>update annuleren</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="353"/>
       <source>pause updates</source>
-      <translation type="unfinished">pause updates</translation>
+      <translation>update pauzeren</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="354"/>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="511"/>
       <source>subscribe</source>
-      <translation type="unfinished">subscribe</translation>
+      <translation>abonneer</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="355"/>
       <source>new account</source>
-      <translation type="unfinished">new account</translation>
+      <translation>account toevoegen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="356"/>
       <source>find articles</source>
-      <translation type="unfinished">find articles</translation>
+      <translation>zoek artikelen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="356"/>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="357"/>
       <source>filter</source>
-      <translation type="unfinished">filter</translation>
+      <translation>filteren</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="357"/>
       <source>find feeds</source>
-      <translation type="unfinished">find feeds</translation>
+      <translation>feeds zoeken</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="362"/>
       <source>Mark selected articles as read</source>
-      <translation type="unfinished">Mark selected articles as read</translation>
+      <translation>Markeer geselecteerde artikelen als gelezen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="367"/>
       <source>Mark selected articles as unread</source>
-      <translation type="unfinished">Mark selected articles as unread</translation>
+      <translation>Markeer geselecteerde artikelen als ongelezen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="412"/>
       <source>new tab</source>
-      <translation type="unfinished">new tab</translation>
+      <translation>nieuw tabblad</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="496"/>
       <source>Add folder</source>
-      <translation type="unfinished">Add folder</translation>
+      <translation>Map toevoegen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="497"/>
       <source>create category</source>
-      <translation type="unfinished">create category</translation>
+      <translation>categorie aanmaken</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="510"/>
       <source>Add feed</source>
-      <translation type="unfinished">Add feed</translation>
+      <translation>Feed toevoegen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="627"/>
@@ -4791,7 +4791,7 @@ Je moet handmatig herstarten.</translation>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="43"/>
       <source>Additional</source>
-      <translation type="unfinished">Additional</translation>
+      <translation>Aanvullend</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardfeeddetails.cpp" line="110"/>
@@ -5813,13 +5813,13 @@ Voor afspraken van alledaagse duur tellen compensaties terug vanaf de hele dag o
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1108"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1148"/>
       <source>create event</source>
-      <translation type="unfinished">create event</translation>
+      <translation>evenement aanmaken</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1108"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1148"/>
       <source>schedule</source>
-      <translation type="unfinished">schedule</translation>
+      <translation>plannen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1126"/>
@@ -5834,12 +5834,12 @@ Voor afspraken van alledaagse duur tellen compensaties terug vanaf de hele dag o
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1133"/>
       <source>sync</source>
-      <translation type="unfinished">sync</translation>
+      <translation>synchroniseren</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1133"/>
       <source>update calendars</source>
-      <translation type="unfinished">update calendars</translation>
+      <translation>agenda's bijwerken</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1172"/>
@@ -5850,7 +5850,7 @@ Voor afspraken van alledaagse duur tellen compensaties terug vanaf de hele dag o
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1176"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1186"/>
       <source>calendar</source>
-      <translation type="unfinished">calendar</translation>
+      <translation>agenda</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1182"/>
@@ -5860,7 +5860,7 @@ Voor afspraken van alledaagse duur tellen compensaties terug vanaf de hele dag o
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1186"/>
       <source>reschedule</source>
-      <translation type="unfinished">reschedule</translation>
+      <translation>herplannen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1217"/>
@@ -6217,32 +6217,32 @@ Voor afspraken van alledaagse duur tellen compensaties terug vanaf de hele dag o
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="165"/>
       <source>Reply to email</source>
-      <translation type="unfinished">Reply to email</translation>
+      <translation>Antwoord naar e-mail</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="166"/>
       <source>respond</source>
-      <translation type="unfinished">respond</translation>
+      <translation>reageren</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="166"/>
       <source>reply to message</source>
-      <translation type="unfinished">reply to message</translation>
+      <translation>bericht beantwoorden</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="183"/>
       <source>Compose email</source>
-      <translation type="unfinished">Compose email</translation>
+      <translation>E-mail opstellen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="184"/>
       <source>new email</source>
-      <translation type="unfinished">new email</translation>
+      <translation>nieuwe email</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="184"/>
       <source>write email</source>
-      <translation type="unfinished">write email</translation>
+      <translation>e-mail opstellen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gmail/src/gmailserviceroot.cpp" line="258"/>
@@ -7303,17 +7303,17 @@ Logintoken verloopt: %2</translation>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="64"/>
       <source>Readable HTML</source>
-      <translation type="unfinished">Readable HTML</translation>
+      <translation>Leesbare HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="67"/>
       <source>Plain text</source>
-      <translation type="unfinished">Plain text</translation>
+      <translation>Platte tekst</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="68"/>
       <source>Full page HTML</source>
-      <translation type="unfinished">Full page HTML</translation>
+      <translation>Volledige pagina HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/messagepreviewer.cpp" line="78"/>
@@ -7792,7 +7792,7 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
       <source>Content kind</source>
-      <translation type="unfinished">Content kind</translation>
+      <translation>Soort inhoud</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="643"/>
@@ -7892,32 +7892,32 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="651"/>
       <source>Kind of content saved for the article.</source>
-      <translation type="unfinished">Kind of content saved for the article.</translation>
+      <translation>Soort inhoud voor opgeslagen artikelen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="657"/>
       <source>Adjusted</source>
-      <translation type="unfinished">Adjusted</translation>
+      <translation>Aangepast</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="660"/>
       <source>Readable HTML</source>
-      <translation type="unfinished">Readable HTML</translation>
+      <translation>Leesbare HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="663"/>
       <source>Plain text</source>
-      <translation type="unfinished">Plain text</translation>
+      <translation>Platte tekst</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="666"/>
       <source>Full page HTML</source>
-      <translation type="unfinished">Full page HTML</translation>
+      <translation>Volledige pagina HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="670"/>
       <source>Original</source>
-      <translation type="unfinished">Original</translation>
+      <translation>Origineel</translation>
     </message>
     <message>
       <location filename="../src/librssguard/core/messagesmodel.cpp" line="822"/>
@@ -8114,12 +8114,12 @@ Voorspelling van de huidige database. Later wijzigingen, scriptbijwerkingen en o
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="349"/>
       <source>Content kind: %1</source>
-      <translation type="unfinished">Content kind: %1</translation>
+      <translation>Inhoudsoort: %1</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="356"/>
       <source>Fetched (any format)</source>
-      <translation type="unfinished">Fetched (any format)</translation>
+      <translation>Opgehaald (elk formaat)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="375"/>
@@ -9505,7 +9505,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="127"/>
       <source>Invalid calendar event metadata.</source>
-      <translation type="unfinished">Invalid calendar event metadata.</translation>
+      <translation>Ongeldige agenda-gebeurtenis metadata.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendarevent.cpp" line="176"/>
@@ -9674,7 +9674,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard/core/message.cpp" line="169"/>
       <source>Article JSON data must be a valid JSON object.</source>
-      <translation type="unfinished">Article JSON data must be a valid JSON object.</translation>
+      <translation>Artikel JSON-gegevens moeten een geldig JSON-object zijn.</translation>
     </message>
   </context>
   <context>
@@ -9991,34 +9991,33 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="113"/>
       <source>Pinned</source>
-      <translation type="unfinished">Pinned</translation>
+      <translation>Vastgezet</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="120"/>
       <source>%1
 %2</source>
-      <translation type="unfinished">%1
-%2</translation>
+      <translation>%1 %2</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="261"/>
       <source>Unpin command (Shift+Enter)</source>
-      <translation type="unfinished">Unpin command (Shift+Enter)</translation>
+      <translation>Losmaken opdracht (Shift+Enter)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="261"/>
       <source>Pin command (Shift+Enter)</source>
-      <translation type="unfinished">Pin command (Shift+Enter)</translation>
+      <translation>Vastmaken opdracht (Shift+Enter)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="331"/>
       <source>No matching items</source>
-      <translation type="unfinished">No matching items</translation>
+      <translation>Geen overeenkomende items</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="344"/>
       <source>Search results</source>
-      <translation type="unfinished">Search results</translation>
+      <translation>Zoekresultaten</translation>
     </message>
   </context>
   <context>
@@ -10112,12 +10111,12 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="233"/>
       <source>trash</source>
-      <translation type="unfinished">trash</translation>
+      <translation>prullenbak</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="233"/>
       <source>delete permanently</source>
-      <translation type="unfinished">delete permanently</translation>
+      <translation>permanent verwijderen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="250"/>
@@ -10133,12 +10132,12 @@ stack: %3</translation>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="282"/>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="297"/>
       <source>sync</source>
-      <translation type="unfinished">sync</translation>
+      <translation>synchroniseren</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="282"/>
       <source>refresh folders</source>
-      <translation type="unfinished">refresh folders</translation>
+      <translation>mappen versen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="293"/>
@@ -10148,7 +10147,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="297"/>
       <source>save cached articles</source>
-      <translation type="unfinished">save cached articles</translation>
+      <translation>gecachete artikelen opslaan</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="450"/>
@@ -10992,7 +10991,7 @@ Dit kan de applicatie enorm versnellen als je honderdduizenden artikelen hebt, m
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="224"/>
       <source>Your OS does not support tray icons at the moment.</source>
-      <translation type="unfinished">Your OS does not support tray icons at the moment.</translation>
+      <translation>Uw OS ondersteunt op dit moment geen systeemvak iconen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.cpp" line="320"/>
@@ -11099,12 +11098,12 @@ Omschrijving: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="203"/>
       <source>Window &amp;&amp; desktop</source>
-      <translation type="unfinished">Window &amp;&amp; desktop</translation>
+      <translation>Venster &amp;&amp; bureaublad</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="219"/>
       <source>Enable tray icon</source>
-      <translation type="unfinished">Enable tray icon</translation>
+      <translation>Systeemvak icoon inschakelen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="338"/>
@@ -11196,38 +11195,38 @@ Omschrijving: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="365"/>
       <source>Background dimming</source>
-      <translation type="unfinished">Background dimming</translation>
+      <translation>Achtergrond dimmen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="381"/>
       <source>Dim color</source>
-      <translation type="unfinished">Dim color</translation>
+      <translation>Dim kleur</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="394"/>
       <source>Dim opacity</source>
-      <translation type="unfinished">Dim opacity</translation>
+      <translation>Dim doorzichtigheid</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="404"/>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="461"/>
       <source>%</source>
-      <translation type="unfinished">%</translation>
+      <translation>%</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="414"/>
       <source>Fade duration</source>
-      <translation type="unfinished">Fade duration</translation>
+      <translation>Overgangsduur</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="424"/>
       <source>Time to fade the backdrop in and out.</source>
-      <translation type="unfinished">Time to fade the backdrop in and out.</translation>
+      <translation>Tijd om de achtergrond binnen en buiten te vervagen.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="427"/>
       <source>Instant</source>
-      <translation type="unfinished">Instant</translation>
+      <translation>Direct</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="430"/>
@@ -11237,7 +11236,7 @@ Omschrijving: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="451"/>
       <source>Command palette opacity</source>
-      <translation type="unfinished">Command palette opacity</translation>
+      <translation>Transparantie van opdrachtpalet</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="493"/>
@@ -11267,7 +11266,7 @@ Omschrijving: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="374"/>
       <source>Dim behind dialogs and the command palette</source>
-      <translation type="unfinished">Dim behind dialogs and the command palette</translation>
+      <translation>Dim achter dialoogvensters en het opdrachtpalet</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsgui.ui" line="541"/>
@@ -11506,24 +11505,24 @@ Omschrijving: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="114"/>
       <source>Horizontal margin</source>
-      <translation type="unfinished">Horizontal margin</translation>
+      <translation>Horizontale marge</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="117"/>
       <source> px (horizontal)</source>
       <extracomment>Spin box suffix. Keep the leading space.</extracomment>
-      <translation type="unfinished"> px (horizontal)</translation>
+      <translation> px (horizontaal)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="127"/>
       <source>Vertical margin</source>
-      <translation type="unfinished">Vertical margin</translation>
+      <translation>Verticale marge</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="130"/>
       <source> px (vertical)</source>
       <extracomment>Spin box suffix. Keep the leading space.</extracomment>
-      <translation type="unfinished"> px (vertical)</translation>
+      <translation> px (vertikaal)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsnotifications.ui" line="149"/>
@@ -11951,42 +11950,42 @@ Als dat het geval is, dan moet je een tijdslimiet instellen voor het ophalen van
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="721"/>
       <source>Readable HTML</source>
-      <translation type="unfinished">Readable HTML</translation>
+      <translation>Leesbare HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="721"/>
       <source>readable HTML</source>
-      <translation type="unfinished">readable HTML</translation>
+      <translation>leesbare HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="724"/>
       <source>Full page HTML</source>
-      <translation type="unfinished">Full page HTML</translation>
+      <translation>Volledige pagina HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="724"/>
       <source>full page HTML</source>
-      <translation type="unfinished">full page HTML</translation>
+      <translation>volledige pagina HTML</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="727"/>
       <source>Plain text</source>
-      <translation type="unfinished">Plain text</translation>
+      <translation>Platte tekst</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="727"/>
       <source>plain text</source>
-      <translation type="unfinished">plain text</translation>
+      <translation>platte tekst</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="731"/>
       <source>Original</source>
-      <translation type="unfinished">Original</translation>
+      <translation>Origineel</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="731"/>
       <source>original</source>
-      <translation type="unfinished">original</translation>
+      <translation>origineel</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="334"/>
@@ -12005,16 +12004,16 @@ Ignore cookies: %7
 Report empty feed as broken: %8
 Feed timeout: %9
 Content format: %10</source>
-      <translation type="unfinished">Encoding: %1
+      <translation>Codering: %1
 Type: %2
-Post-processing script: %3
-Use raw XML saving: %4
-Fetch article comments: %5
+Achteraf-toepassen script: %3
+Ruwe XML opslaan: %4
+Artikel commentaar ophalen: %5
 HTTP/2: %6
-Ignore cookies: %7
-Report empty feed as broken: %8
+Cookies negeren: %7
+Meld lege feed als defect: %8
 Feed timeout: %9
-Content format: %10</translation>
+Inhoudsformaat: %10</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="625"/>
@@ -12057,27 +12056,27 @@ Content format: %10</translation>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="47"/>
       <source>From feed (original)</source>
-      <translation type="unfinished">From feed (original)</translation>
+      <translation>Bronfeed (origineel)</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="53"/>
       <source>During feed refresh</source>
-      <translation type="unfinished">During feed refresh</translation>
+      <translation>Tijdens het vernieuwen van de feed</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="54"/>
       <source>When opened</source>
-      <translation type="unfinished">When opened</translation>
+      <translation>Indien geopend</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="57"/>
       <source>Fetching and storage</source>
-      <translation type="unfinished">Fetching and storage</translation>
+      <translation>Ophalen en opslag</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="58"/>
       <source>Choose When opened to use the feed body until you open the article and RSS Guard downloads the linked page. Full page HTML can use more database space.</source>
-      <translation type="unfinished">Choose When opened to use the feed body until you open the article and RSS Guard downloads the linked page. Full page HTML can use more database space.</translation>
+      <translation>Kies wanneer geopend om de inhoud van de feed te gebruiken totdat u het artikel en de RSS Guard de gekoppelde pagina downloadt. Volledige pagina HTML kan meer database ruimte gebruiken.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.cpp" line="104"/>
@@ -12268,12 +12267,12 @@ Je kunt ook gegenereerde feedgegevens nabewerken met nog een ander script als je
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="136"/>
       <source>Article content</source>
-      <translation type="unfinished">Article content</translation>
+      <translation>Artikel inhoud</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="156"/>
       <source>Download linked page</source>
-      <translation type="unfinished">Download linked page</translation>
+      <translation>Download gekoppelde pagina</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/standardfeeddetails.ui" line="291"/>
@@ -12521,27 +12520,27 @@ Laad standaardfeeds: Zal kleine set van verschillende interessante feeds laden.<
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="626"/>
       <source>Clone feed</source>
-      <translation type="unfinished">Clone feed</translation>
+      <translation>Dupliceer feed</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="627"/>
       <source>duplicate feed</source>
-      <translation type="unfinished">duplicate feed</translation>
+      <translation>dupliceer feed</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="627"/>
       <source>copy feed</source>
-      <translation type="unfinished">copy feed</translation>
+      <translation>kopieer feed</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="654"/>
       <source>refresh</source>
-      <translation type="unfinished">refresh</translation>
+      <translation>verversen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="654"/>
       <source>update feed details</source>
-      <translation type="unfinished">update feed details</translation>
+      <translation>feed details bijwerken</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="676"/>
@@ -12588,12 +12587,12 @@ Laad standaardfeeds: Zal kleine set van verschillende interessante feeds laden.<
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="963"/>
       <source>Cannot fetch feed metadata</source>
-      <translation type="unfinished">Cannot fetch feed metadata</translation>
+      <translation>Kan feed metadata niet ophalen</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="964"/>
       <source>Feed metadata cannot be fetched because another critical operation is ongoing.</source>
-      <translation type="unfinished">Feed metadata cannot be fetched because another critical operation is ongoing.</translation>
+      <translation>Het geselecteerde item kan niet worden bewerkt omdat er een andere kritieke operatie wordt uitgevoerd.</translation>
     </message>
     <message numerus="yes">
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1009"/>
@@ -13598,7 +13597,7 @@ Laatste login: %4</translation>
     <message>
       <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="424"/>
       <source>Download as…</source>
-      <translation type="unfinished">Download as…</translation>
+      <translation>Downloaden als...</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/webviewers/webviewer.cpp" line="427"/>
