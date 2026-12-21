@@ -283,6 +283,31 @@ The setter uses JavaScript's `JSON.stringify()` conversion rules. Assignments mu
 | `readTextFile(String filename)`                | `String`      | Reads a text file as UTF-8. |
 | `writeTextFile(String filename, String text)`  | `void`        | Writes text as UTF-8. |
 | `parseDateTime(String date_time)`              | `Date`        | Converts a textual date/time representation into a proper `Date` object. |
+| `httpRequest(String url, String method, String/ArrayBuffer body, Object headers, Number timeout_ms)` | `Object` | Sends an HTTP request and waits for the response. Only `url` is required. `method` defaults to `GET`. A string `body` is sent as UTF-8 and an `ArrayBuffer` is sent unchanged. `timeout_ms` defaults to the feed update timeout from settings. Returns `{ status, url, contentType, headers, data }`, where `data` is an `ArrayBuffer` holding the raw response body and `headers` has lowercase names. Throws on an invalid URL, a network failure or a timeout. HTTP error statuses (4xx, 5xx) do not throw, so check `status`. |
+| `fromUrlToJson(String url, Number timeout_ms)` | `String`      | Sends an HTTP `GET` request and returns the response body as text, decoded with the charset from the response. Throws on any failure, including a non-2xx status or a body that is not valid JSON. Pass the result to `JSON.parse()`. |
+| `decodeText(ArrayBuffer data, String charset)` | `String`      | Converts bytes to text. `charset` can be a charset name such as `windows-1250` or a whole `Content-Type` value. An empty or unknown charset falls back to UTF-8. |
+| `encodeText(String text, String charset)`      | `ArrayBuffer` | Converts text to bytes in the given charset, falling back to UTF-8. |
+
+HTTP calls made through `utils` run inside RSS Guard, so no external process is started. They use the account's proxy and the shared cookie jar. They block the filter until the response arrives, so keep `timeout_ms` short for services that may not respond.
+
+```js
+function filterMessage() {
+  try {
+    const r = utils.httpRequest("http://localhost:8080/score", "POST",
+                                JSON.stringify({ url: msg.url, text: msg.contents }),
+                                { "Content-Type": "application/json" }, 5000);
+
+    if (r.status === 200) {
+      msg.score = JSON.parse(utils.decodeText(r.data, r.contentType)).score;
+    }
+  }
+  catch (e) {
+    app.log("Scoring failed: " + e.message);
+  }
+
+  return Msg.Accept;
+}
+```
 
 ### `fs`
 

@@ -8,21 +8,27 @@
 #include "definitions/globals.h"
 #include "exceptions/applicationexception.h"
 #include "filtering/filteringsystem.h"
+#include "miscellaneous/application.h"
 #include "miscellaneous/applicationpaths.h"
 #include "miscellaneous/domdocument.h"
 #include "miscellaneous/feedreader.h"
 #include "miscellaneous/guinotificationcoordinator.h"
 #include "miscellaneous/iconfactory.h"
 #include "miscellaneous/iofactory.h"
+#include "miscellaneous/settings.h"
+#include "miscellaneous/settingskeys.h"
 #include "miscellaneous/textfactory.h"
+#include "network-web/networkfactory.h"
 #include "qtlinq/qtlinq.h"
 #include "services/abstract/labelsnode.h"
+#include "services/abstract/serviceroot.h"
 
 #include <QElapsedTimer>
 #include <QHostInfo>
 #include <QJSEngine>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QRegularExpression>
 
 #if QT_VERSION_MAJOR < 6
 #include <QQmlEngine>
@@ -765,6 +771,194 @@ QString FilterUtils::readTextFile(const QString& filename) const {
 
 void FilterUtils::writeTextFile(const QString& filename, const QString& data) const {
   IOFactory::writeFile(filename, data.toUtf8());
+}
+
+QVariantMap FilterUtils::httpRequest(const QString& url,
+                                     const QString& method,
+                                     const QJSValue& body,
+                                     const QVariantMap& headers,
+                                     int timeout_ms) const {
+  auto& engine = system()->engine();
+  const QUrl target(url);
+
+  if (url.trimmed().isEmpty() || !target.isValid() || target.host().isEmpty() ||
+      (target.scheme() != QSL("http") && target.scheme() != QSL("https"))) {
+    engine.throwError(QJSValue::URIError, tr("invalid URL '%1'").arg(url));
+    return {};
+  }
+
+  QByteArray input_data;
+
+  if (body.isString()) {
+    input_data = body.toString().toUtf8();
+  }
+  else if (!body.isUndefined() && !body.isNull()) {
+    const QVariant body_variant = body.toVariant();
+
+    if (body_variant.userType() != QMetaType::Type::QByteArray) {
+      engine.throwError(QJSValue::TypeError, tr("HTTP request body must be string or ArrayBuffer"));
+      return {};
+    }
+
+    input_data = body_variant.toByteArray();
+  }
+
+  QList<QPair<QByteArray, QByteArray> > request_headers;
+
+  for (auto it = headers.cbegin(); it != headers.cend(); ++it) {
+    request_headers.append({it.key().toUtf8(), it.value().toString().toUtf8()});
+  }
+
+  const QByteArray verb = method.trimmed().isEmpty() ? QByteArrayLiteral("GET") : method.trimmed().toUpper().toUtf8();
+  QNetworkAccessManager::Operation operation = QNetworkAccessManager::Operation::CustomOperation;
+  NetworkFactory::HttpRequestOptions options;
+
+  if (verb == "GET") {
+    operation = QNetworkAccessManager::Operation::GetOperation;
+  }
+  else if (verb == "HEAD") {
+    operation = QNetworkAccessManager::Operation::HeadOperation;
+  }
+  else if (verb == "POST") {
+    operation = QNetworkAccessManager::Operation::PostOperation;
+  }
+  else if (verb == "PUT") {
+    operation = QNetworkAccessManager::Operation::PutOperation;
+  }
+  else if (verb == "DELETE" && input_data.isEmpty()) {
+    operation = QNetworkAccessManager::Operation::DeleteOperation;
+  }
+  else {
+    // Also DELETE with body, which needs custom request to be sent.
+    options.m_customMethod = verb;
+  }
+
+  const int timeout =
+    timeout_ms > 0 ? timeout_ms : qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
+  const QNetworkProxy proxy = system()->account() != nullptr ? system()->account()->networkProxy()
+                                                             : QNetworkProxy(QNetworkProxy::ProxyType::DefaultProxy);
+  QByteArray output;
+  const NetworkResult result = NetworkFactory::performNetworkOperation(url,
+                                                                       timeout,
+                                                                       input_data,
+                                                                       output,
+                                                                       operation,
+                                                                       request_headers,
+                                                                       false,
+                                                                       {},
+                                                                       {},
+                                                                       proxy,
+                                                                       NetworkFactory::Http2Status::DontSet,
+                                                                       NetworkFactory::CookiePolicy::UseSharedCookieJar,
+                                                                       options);
+
+  // QNetworkReply errors below 200 are connection-level errors (refused connection,
+  // timeout, too many redirects, ...), for those we have no usable HTTP response.
+  // Errors 200 and above map HTTP statuses which script can inspect itself.
+  if (result.m_httpCode <= 0 ||
+      (result.m_networkError != QNetworkReply::NetworkError::NoError && int(result.m_networkError) < 200)) {
+    const QString error = tr("%1 request to '%2' failed: %3")
+      .arg(QString::fromLatin1(verb), url, NetworkFactory::networkErrorText(result.m_networkError));
+
+    qWarningNN << LOGSEC_JS << error;
+    engine.throwError(QJSValue::GenericError, error);
+    return {};
+  }
+
+  QVariantMap response_headers;
+
+  for (auto it = result.m_headers.cbegin(); it != result.m_headers.cend(); ++it) {
+    response_headers.insert(it.key(), it.value());
+  }
+
+  return {{QSL("status"), result.m_httpCode},
+    {QSL("url"), result.m_url.toString()},
+    {QSL("contentType"), result.m_contentType},
+    {QSL("headers"), response_headers},
+    {QSL("data"), output}};
+}
+
+QString FilterUtils::fromUrlToJson(const QString& url, int timeout_ms) const {
+  auto& engine = system()->engine();
+  const QVariantMap response = httpRequest(url, QSL("GET"), QJSValue(), {}, timeout_ms);
+
+  if (response.isEmpty()) {
+    // Error was already thrown.
+    return {};
+  }
+
+  const int status = response.value(QSL("status")).toInt();
+
+  if (status < 200 || status > 299) {
+    engine.throwError(QJSValue::GenericError,
+                      tr("GET request to '%1' failed with HTTP status %2").arg(url).arg(status));
+    return {};
+  }
+
+  const QString text =
+    decodeText(response.value(QSL("data")).toByteArray(), response.value(QSL("contentType")).toString());
+  QJsonParseError json_error;
+
+  QJsonDocument::fromJson(text.toUtf8(), &json_error);
+
+  if (json_error.error != QJsonParseError::ParseError::NoError) {
+    engine.throwError(QJSValue::SyntaxError,
+                      tr("response from '%1' is not valid JSON: %2").arg(url, json_error.errorString()));
+    return {};
+  }
+
+  return text;
+}
+
+QString FilterUtils::effectiveCharset(const QString& charset) const {
+  static const QRegularExpression charset_param(QSL("charset\\s*=\\s*\"?([^\";\\s]+)"),
+                                                QRegularExpression::PatternOption::CaseInsensitiveOption);
+
+  // Accept both plain charset name and whole Content-Type value.
+  if (charset.contains(QL1C(';')) || charset.contains(QL1C('/'))) {
+    const auto match = charset_param.match(charset);
+    return match.hasMatch() ? match.captured(1) : QString();
+  }
+
+  return charset.trimmed();
+}
+
+QString FilterUtils::decodeText(const QByteArray& data, const QString& charset) const {
+  const QString encoding = effectiveCharset(charset);
+
+  if (data.isEmpty() || encoding.isEmpty() || encoding.compare(QSL("utf-8"),
+                                                               Qt::CaseSensitivity::CaseInsensitive) == 0 ||
+      encoding.compare(QSL("utf8"), Qt::CaseSensitivity::CaseInsensitive) == 0) {
+    return QString::fromUtf8(data);
+  }
+
+  const QString decoded = TextFactory::fromEncoding(data, encoding);
+
+  if (decoded.isEmpty()) {
+    qWarningNN << LOGSEC_JS << "Cannot decode text with charset" << QUOTE_W_SPACE(encoding) << "falling back to UTF-8.";
+    return QString::fromUtf8(data);
+  }
+
+  return decoded;
+}
+
+QByteArray FilterUtils::encodeText(const QString& text, const QString& charset) const {
+  const QString encoding = effectiveCharset(charset);
+
+  if (text.isEmpty() || encoding.isEmpty() || encoding.compare(QSL("utf-8"),
+                                                               Qt::CaseSensitivity::CaseInsensitive) == 0 ||
+      encoding.compare(QSL("utf8"), Qt::CaseSensitivity::CaseInsensitive) == 0) {
+    return text.toUtf8();
+  }
+
+  const QByteArray encoded = TextFactory::toEncoding(text, encoding);
+
+  if (encoded.isEmpty()) {
+    qWarningNN << LOGSEC_JS << "Cannot encode text with charset" << QUOTE_W_SPACE(encoding) << "falling back to UTF-8.";
+    return text.toUtf8();
+  }
+
+  return encoded;
 }
 
 QString FilterFs::runExecutableGetOutput(const QString& executable,

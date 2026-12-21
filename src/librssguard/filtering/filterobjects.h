@@ -301,6 +301,29 @@ class FilterUtils : public FilterMechanism {
 
     Q_INVOKABLE QString readTextFile(const QString& filename) const;
     Q_INVOKABLE void writeTextFile(const QString& filename, const QString& data) const;
+
+    // Performs SYNCHRONOUS HTTP request and returns response object
+    // { status, url, contentType, headers, data }, where "data" is ArrayBuffer with raw body.
+    // "body" may be string (sent as UTF-8) or ArrayBuffer (sent as is).
+    // Throws JS error on invalid URL, network failure or timeout. HTTP error
+    // statuses (4xx, 5xx) do not throw, check "status" instead.
+    Q_INVOKABLE QVariantMap httpRequest(const QString& url,
+                                        const QString& method = {},
+                                        const QJSValue& body = QJSValue(),
+                                        const QVariantMap& headers = {},
+                                        int timeout_ms = 0) const;
+
+    // Performs SYNCHRONOUS HTTP GET and returns response body decoded as text.
+    // Throws JS error on any failure, including non-2xx status and invalid JSON body.
+    Q_INVOKABLE QString fromUrlToJson(const QString& url, int timeout_ms = 0) const;
+
+    // Converts between bytes and text. "charset" may be charset name or whole
+    // Content-Type value. Empty or unknown charset falls back to UTF-8.
+    Q_INVOKABLE QString decodeText(const QByteArray& data, const QString& charset = {}) const;
+    Q_INVOKABLE QByteArray encodeText(const QString& text, const QString& charset = {}) const;
+
+  private:
+    QString effectiveCharset(const QString& charset) const;
 };
 
 #endif // FILTEROBJECTS_H

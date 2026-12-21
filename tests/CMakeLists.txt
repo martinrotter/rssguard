@@ -240,6 +240,18 @@ if(ENABLE_TESTING)
   )
   set_tests_properties(test_filtering PROPERTIES TIMEOUT 60)
 
+  # Exercise HTTP helpers of filtering "utils" object against local HTTP server.
+  add_rssguard_test(test_filterhttp
+    filtering/test_filterhttp.cpp
+    filtering/guinotificationstub.cpp
+    ${CMAKE_SOURCE_DIR}/src/librssguard/filtering/filterobjects.cpp
+    ${CMAKE_SOURCE_DIR}/src/librssguard/filtering/filterobjects.h
+    ${CMAKE_SOURCE_DIR}/src/librssguard/filtering/filteringsystem.cpp
+    ${CMAKE_SOURCE_DIR}/src/librssguard/filtering/filteringsystem.h
+    ${CMAKE_SOURCE_DIR}/src/librssguard/miscellaneous/applicationpaths.cpp
+  )
+  set_tests_properties(test_filterhttp PROPERTIES TIMEOUT 60)
+
   add_rssguard_test(test_filteringresults
     gui/test_filteringresults.cpp
     filtering/guinotificationstub.cpp
