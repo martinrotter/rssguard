@@ -6,7 +6,7 @@
 #include "services/abstract/rootitem.h"
 
 class RSSGUARD_DLLSPEC ImportantNode : public RootItem {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit ImportantNode(RootItem* parent_item = nullptr);

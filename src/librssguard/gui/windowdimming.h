@@ -15,15 +15,18 @@ class DimmingOverlay;
 class WindowDimming final : public QObject {
   public:
     struct Options {
-        bool enabled = false;
-        QColor color = Qt::black;
-        int opacity = 30;
-        int fadeDuration = 0;
+      bool enabled = false;
+      QColor color = Qt::black;
+      int opacity = 30;
+      int fadeDuration = 0;
     };
 
     class Request final {
       public:
-        enum class Opening { Animated, Immediate };
+        enum class Opening {
+          Animated,
+          Immediate
+        };
 
         Request(WindowDimming* dimming, QWidget* parent, Opening opening = Opening::Animated);
         ~Request();
@@ -45,9 +48,9 @@ class WindowDimming final : public QObject {
 
   private:
     struct WindowState {
-        QPointer<DimmingOverlay> overlay;
-        bool blocked = false;
-        int requests = 0;
+      QPointer<DimmingOverlay> overlay;
+      bool blocked = false;
+      int requests = 0;
     };
 
     WindowState& stateFor(QWidget& window);

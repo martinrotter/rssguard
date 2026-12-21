@@ -8,7 +8,9 @@
 
 #include <QRegularExpression>
 
-DomDocument::DomDocument() : QDomDocument() {}
+DomDocument::DomDocument()
+  : QDomDocument() {
+}
 
 bool DomDocument::setContent(const QByteArray& data,
                              bool namespace_processing,
@@ -31,9 +33,9 @@ bool DomDocument::setContent(const QString& text,
   auto text_modified = text.trimmed();
 
   text_modified.replace(QSL("&shy;"), QString())
-    .replace(QSL("&rsquo;"), QSL("\'"))
-    .replace(bare_ampersand, QSL("&amp;"))
-    .remove(forbidden_chars);
+  .replace(QSL("&rsquo;"), QSL("\'"))
+  .replace(bare_ampersand, QSL("&amp;"))
+  .remove(forbidden_chars);
 
 #if QT_VERSION >= 0x060500 // Qt >= 6.5.0
   QDomDocument::ParseResult res =

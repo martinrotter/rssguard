@@ -5,16 +5,17 @@
 #include "miscellaneous/application.h"
 #include "miscellaneous/localization.h"
 
-ArticleAmountControl::ArticleAmountControl(QWidget* parent) : QWidget(parent) {
+ArticleAmountControl::ArticleAmountControl(QWidget* parent)
+  : QWidget(parent) {
   m_ui.setupUi(this);
 
   m_ui.m_helpIgnoring
-    ->setHelpText(tr("Setting any limitations here will instruct %1 to ignore "
-                     "some incoming articles. The logic runs AFTER any article filters so even if your article filter "
-                     "accepts a particular article, it can still be subsequently ignored and not added to the "
-                     "database.")
-                    .arg(QSL(APP_NAME)),
-                  false);
+  ->setHelpText(tr("Setting any limitations here will instruct %1 to ignore "
+                   "some incoming articles. The logic runs AFTER any article filters so even if your article filter "
+                   "accepts a particular article, it can still be subsequently ignored and not added to the "
+                   "database.")
+                .arg(QSL(APP_NAME)),
+                false);
   m_ui.m_helpLimit->setHelpText(tr("All excess articles are removed automatically by the application, usually after "
                                    "a particular feed is fetched. Articles are either completely purged (including "
                                    "articles from the recycle bin) from the internal "
@@ -27,7 +28,7 @@ ArticleAmountControl::ArticleAmountControl(QWidget* parent) : QWidget(parent) {
   m_ui.m_spinHoursAvoid->setEnabled(false);
   m_ui.m_spinHoursAvoid->setMode(TimeSpinBox::Mode::DaysHours);
   m_ui.m_dtDateTimeToAvoid
-    ->setDisplayFormat(qApp->localization()->loadedLocale().dateTimeFormat(QLocale::FormatType::ShortFormat));
+  ->setDisplayFormat(qApp->localization()->loadedLocale().dateTimeFormat(QLocale::FormatType::ShortFormat));
 
   // Ignoring articles.
   connect(m_ui.m_cbAddAnyDateArticles, &QCheckBox::toggled, this, &ArticleAmountControl::changed);
@@ -62,7 +63,7 @@ void ArticleAmountControl::setForAppWideFeatures(bool app_wide, bool batch_edit)
 
     const auto update_limitting_controls = [this, batch_edit]() {
       const bool enabled = m_ui.m_cbArticleLimittingCustomize->isChecked() &&
-                           (!batch_edit || m_ui.m_mcbArticleLimittingSetup->isChecked());
+        (!batch_edit || m_ui.m_mcbArticleLimittingSetup->isChecked());
 
       m_ui.m_wdgArticleLimittingCustomize->setEnabled(enabled);
     };

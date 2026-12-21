@@ -36,7 +36,7 @@ class RSSGUARD_DLLSPEC TextBrowserImageCache {
 };
 
 class RSSGUARD_DLLSPEC TextBrowserImageDownloader : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit TextBrowserImageDownloader(QList<QUrl> image_urls, QNetworkProxy custom_proxy, QObject* parent = nullptr);
@@ -58,7 +58,7 @@ class RSSGUARD_DLLSPEC TextBrowserImageDownloader : public QObject {
 };
 
 class RSSGUARD_DLLSPEC TextBrowserDocument : public QTextDocument {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit TextBrowserDocument(TextBrowserViewer* parent = nullptr);
@@ -71,10 +71,10 @@ class RSSGUARD_DLLSPEC TextBrowserDocument : public QTextDocument {
 };
 
 class RSSGUARD_DLLSPEC TextBrowserViewer : public QTextBrowser, public WebViewer {
-    Q_OBJECT
-    Q_INTERFACES(WebViewer)
+  Q_OBJECT
+  Q_INTERFACES(WebViewer)
 
-    friend class TextBrowserDocument;
+  friend class TextBrowserDocument;
 
   public:
     explicit TextBrowserViewer(QWidget* parent = nullptr);

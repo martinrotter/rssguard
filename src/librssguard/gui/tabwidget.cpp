@@ -29,7 +29,8 @@
 #include <QTimer>
 #include <QToolButton>
 
-TabWidget::TabWidget(QWidget* parent) : QTabWidget(parent), m_menuMain(nullptr) {
+TabWidget::TabWidget(QWidget* parent)
+  : QTabWidget(parent), m_menuMain(nullptr) {
   setTabBar(new TabBar(this));
   setupMainMenuButton();
   initializeTabs();
@@ -99,7 +100,7 @@ void TabWidget::mouseDoubleClickEvent(QMouseEvent* event) {
   }
 
   const bool is_empty_tab_strip = tabBar()->isVisible() && tab_strip_geometry.contains(event->pos()) &&
-                                  !tab_bar_geometry.contains(event->pos()) && childAt(event->pos()) == nullptr;
+    !tab_bar_geometry.contains(event->pos()) && childAt(event->pos()) == nullptr;
 
   if (event->button() == Qt::MouseButton::LeftButton && is_empty_tab_strip &&
       qApp->settings()->value(GROUP(GUI), SETTING(GUI::TabNewDoubleClick)).toBool()) {
@@ -309,6 +310,7 @@ void TabWidget::gotoPreviousTab() {
 
 void TabWidget::indentTabText(int index) {
 #if defined(Q_OS_MACOS)
+
   if (tabBar()->tabType(index) != TabBar::TabType::FeedReader && !tabIcon(index).isNull()) {
     // We have closable tab with some icon, fix the title.
     const QString text = tabText(index);
@@ -317,6 +319,7 @@ void TabWidget::indentTabText(int index) {
       setTabText(index, QSL("  ") + text);
     }
   }
+
 #else
   Q_UNUSED(index)
 #endif

@@ -39,45 +39,58 @@ FormCalendarEvent::FormCalendarEvent(GCalendarServiceRoot* account,
   std::sort(feeds.begin(), feeds.end(), [](const Feed* lhs, const Feed* rhs) {
     return lhs->title().compare(rhs->title(), Qt::CaseSensitivity::CaseInsensitive) < 0;
   });
+
   for (auto* feed : feeds) {
     auto* calendar = dynamic_cast<GCalendarFeed*>(feed);
+
     if (calendar == nullptr) {
       continue;
     }
+
     if (message == nullptr ? calendar->canCreateEvent() : feed->id() == message->m_feedId) {
       m_ui.m_cmbCalendar->addItem(feed->icon(), feed->title(), feed->customId());
     }
   }
+
   if (m_ui.m_cmbCalendar->count() == 0) {
     throw ApplicationException(tr("No writable calendar is available. Refresh the calendar list first."));
   }
+
   if (!calendar_id.isEmpty()) {
     const int selected = m_ui.m_cmbCalendar->findData(calendar_id);
+
     if (selected >= 0) {
       m_ui.m_cmbCalendar->setCurrentIndex(selected);
     }
   }
+
   m_calendarId = m_ui.m_cmbCalendar->currentData().toString();
   auto* calendar = dynamic_cast<GCalendarFeed*>(account->getHashedSubTreeFeeds().value(m_calendarId));
   const auto zone = calendar->calendarResource().value(QSL("timeZone")).toString(QSL("UTC")).toUtf8();
+
   if (message == nullptr) {
     m_occurrence = CalendarEventDraft::create(zone, QDateTime::currentDateTimeUtc());
   }
   else {
     const auto event = CalendarEvent::fromMessage(*message, zone);
+
     if (!event.canEdit(calendar->calendarResource().value(QSL("accessRole")).toString())) {
       throw ApplicationException(tr("This event is read-only."));
     }
+
     m_occurrence = CalendarEventDraft::fromEvent(event);
     m_messageId = message->m_id;
     m_seriesId = event.m_resource.value(QSL("recurringEventId")).toString();
     m_ui.m_cmbCalendar->setEnabled(false);
   }
+
   m_ui.m_cmbTarget->setVisible(!m_seriesId.isEmpty());
   m_ui.m_lblTarget->setVisible(!m_seriesId.isEmpty());
+
   for (const auto& id : QTimeZone::availableTimeZoneIds()) {
     m_ui.m_cmbTimeZone->addItem(QString::fromUtf8(id));
   }
+
   connect(m_ui.m_cmbCalendar, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this]() {
     m_calendarId = m_ui.m_cmbCalendar->currentData().toString();
   });
@@ -148,16 +161,19 @@ void FormCalendarEvent::loadForm() {
   m_loadedRecurrence = fields.m_recurrence.isEmpty() ? 0 : 5;
   m_loadedRules = fields.m_recurrence;
   m_loadedCount = 0;
+
   if (fields.m_recurrence.size() == 1) {
     static const QRegularExpression basic(QSL("^RRULE:FREQ=(DAILY|WEEKLY|MONTHLY|YEARLY)(?:;COUNT=([1-9][0-9]*))?$"));
     const auto match = basic.match(fields.m_recurrence.first().toString());
     bool count_valid = true;
     const int count = match.captured(2).isEmpty() ? 0 : match.captured(2).toInt(&count_valid);
+
     if (match.hasMatch() && count_valid && count <= m_ui.m_spinRepeatCount->maximum()) {
       m_loadedRecurrence = frequencies.indexOf(match.captured(1));
       m_loadedCount = count;
     }
   }
+
   m_ui.m_cmbRecurrence->setCurrentIndex(m_loadedRecurrence);
   m_ui.m_spinRepeatCount->setValue(m_loadedCount);
   m_ui.m_cmbRecurrence->setEnabled(m_series || m_seriesId.isEmpty());
@@ -183,6 +199,7 @@ void FormCalendarEvent::readForm() {
   fields.m_zone = m_ui.m_cmbTimeZone->currentText().trimmed().toUtf8();
   fields.m_startOccurrence = m_ui.m_cmbStartOccurrence->currentData(Qt::UserRole + 1).toInt();
   fields.m_endOccurrence = m_ui.m_cmbEndOccurrence->currentData(Qt::UserRole + 1).toInt();
+
   if ((m_ui.m_cmbRecurrence->currentIndex() == m_loadedRecurrence &&
        m_ui.m_spinRepeatCount->value() == m_loadedCount) ||
       m_ui.m_cmbRecurrence->currentIndex() == 5) {
@@ -190,14 +207,17 @@ void FormCalendarEvent::readForm() {
   }
   else {
     const int index = m_ui.m_cmbRecurrence->currentIndex();
+
     if (index == 0) {
       fields.m_recurrence = {};
     }
     else if (index > 0 && index < frequencies.size()) {
       QString rule = QSL("RRULE:FREQ=") + frequencies.at(index);
+
       if (m_ui.m_spinRepeatCount->value() > 0) {
         rule += QSL(";COUNT=%1").arg(m_ui.m_spinRepeatCount->value());
       }
+
       fields.m_recurrence = QJsonArray{rule};
     }
   }
@@ -213,14 +233,17 @@ void FormCalendarEvent::updateDateControls(bool loading) {
     const QSignalBlocker blocker(combo);
     const auto choices = CalendarEventDraft::occurrences(date, time, zone);
     combo->clear();
+
     if (choices.size() > 1) {
       combo->addItem(tr("Choose occurrence"));
       combo->setItemData(0, -1, Qt::UserRole + 1);
+
       for (int i = 0; i < choices.size(); ++i) {
         combo->addItem(tr("%1 (%2 UTC)").arg(i + 1).arg(choices.at(i).time().toString(QSL("HH:mm"))),
                        choices.at(i).toMSecsSinceEpoch());
         combo->setItemData(i + 1, i, Qt::UserRole + 1);
       }
+
       const int index = loading ? stored + 1 : combo->findData(selected);
       combo->setCurrentIndex(index >= 0 && index < combo->count() ? index : 0);
     }
@@ -228,6 +251,7 @@ void FormCalendarEvent::updateDateControls(bool loading) {
       combo->addItem(QString(), choices.isEmpty() ? QVariant() : QVariant(choices.first().toMSecsSinceEpoch()));
       combo->setItemData(0, 0, Qt::UserRole + 1);
     }
+
     combo->setVisible(!all_day && choices.size() > 1);
   };
   update(m_ui.m_cmbStartOccurrence,
@@ -255,9 +279,11 @@ void FormCalendarEvent::setBusy(bool busy) {
                                 m_ui.m_cmbRecurrence,
                                 m_ui.m_spinRepeatCount,
                                 m_ui.m_cbNotifyAttendees};
+
   for (auto* widget : widgets) {
     widget->setEnabled(!busy);
   }
+
   m_ui.m_cmbCalendar->setEnabled(!busy && draft().isNew() && !m_creationCalendarLocked);
   m_ui.m_cmbRecurrence->setEnabled(!busy && (m_series || m_seriesId.isEmpty()));
   m_ui.m_buttonBox->setEnabled(!busy);
@@ -269,19 +295,24 @@ void FormCalendarEvent::save() {
   if (m_busy || m_account == nullptr) {
     return;
   }
+
   try {
     readForm();
     const auto changes = draft().changes();
+
     if (changes.isEmpty()) {
       accept();
       return;
     }
+
     if (draft().isNew()) {
       m_creationCalendarLocked = true;
+
       if (!m_creationUncertain) {
         m_creationAttempt = draft();
       }
     }
+
     setStatus(WidgetWithStatus::StatusType::Progress, tr("Saving event..."));
     m_request = m_account->saveRemoteEvent(m_calendarId,
                                            draft().baseline(),
@@ -301,7 +332,9 @@ void FormCalendarEvent::selectTarget(int target) {
   if (m_loading || m_busy || m_account == nullptr) {
     return;
   }
+
   readForm();
+
   if (target == 1 && !m_seriesDraft) {
     try {
       m_request = m_account->loadRemoteEvent(m_calendarId, m_seriesId);
@@ -316,6 +349,7 @@ void FormCalendarEvent::selectTarget(int target) {
     }
     return;
   }
+
   m_series = target == 1;
   loadForm();
 }
@@ -324,11 +358,14 @@ void FormCalendarEvent::reload(bool reapply) {
   if (m_busy || m_account == nullptr || draft().isNew()) {
     return;
   }
+
   try {
     readForm();
+
     if (reapply) {
       draft().changes();
     }
+
     m_request = m_account->loadRemoteEvent(m_calendarId, draft().eventId());
     m_pending = reapply ? Pending::Reapply : Pending::Reload;
     setBusy(true);
@@ -348,9 +385,11 @@ void FormCalendarEvent::finish(quint64 id,
   if (id != m_request || m_pending == Pending::None) {
     return;
   }
+
   const auto pending = m_pending;
   m_pending = Pending::None;
   setBusy(false);
+
   if (pending == Pending::Save) {
     if (confirmed) {
       if (recovered_creation && m_creationAttempt && error.isEmpty()) {
@@ -359,6 +398,7 @@ void FormCalendarEvent::finish(quint64 id,
           CalendarEventDraft::fromEvent(CalendarEvent::fromJson(m_calendarId, m_creationAttempt->resource(), zone));
         later.m_fields = draft().m_fields;
         later.rebase(CalendarEvent::fromJson(m_calendarId, resource, zone));
+
         if (!later.changes().isEmpty()) {
           m_occurrence = later;
           m_creationAttempt.reset();
@@ -370,9 +410,11 @@ void FormCalendarEvent::finish(quint64 id,
           return;
         }
       }
+
       if (!error.isEmpty()) {
         QMessageBox::warning(this, tr("Event saved"), error);
       }
+
       emit eventStored(message_id);
       accept();
     }
@@ -386,16 +428,21 @@ void FormCalendarEvent::finish(quint64 id,
     else {
       setStatus(WidgetWithStatus::StatusType::Error, error);
     }
+
     if (!confirmed && m_creationAttempt && (status == 0 || status >= 500 || status == 408 || recovered_creation)) {
       m_creationUncertain = true;
     }
+
     return;
   }
+
   try {
     if (!error.isEmpty()) {
       throw ApplicationException(error);
     }
+
     const auto event = CalendarEvent::fromJson(m_calendarId, resource, draft().m_fields.m_zone);
+
     if (pending == Pending::Series) {
       m_seriesDraft = CalendarEventDraft::fromEvent(event);
       m_series = true;
@@ -406,6 +453,7 @@ void FormCalendarEvent::finish(quint64 id,
     else {
       draft() = CalendarEventDraft::fromEvent(event);
     }
+
     loadForm();
     setStatus(WidgetWithStatus::StatusType::Information,
               pending == Pending::Reapply ? tr("Your edits have been reapplied. Review them, then save.") : QString());
@@ -417,6 +465,7 @@ void FormCalendarEvent::finish(quint64 id,
       const QSignalBlocker block(m_ui.m_cmbTarget);
       m_ui.m_cmbTarget->setCurrentIndex(0);
     }
+
     setStatus(WidgetWithStatus::StatusType::Error, ex.message());
   }
 }

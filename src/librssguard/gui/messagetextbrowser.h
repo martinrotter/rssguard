@@ -8,7 +8,7 @@
 #include <QTextBrowser>
 
 class MessageTextBrowser : public QTextBrowser {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit MessageTextBrowser(QWidget* parent = nullptr);

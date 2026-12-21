@@ -5,7 +5,7 @@
 #include <QTest>
 
 class TestXmlEncodingDetector : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void defaultsToUtf8();

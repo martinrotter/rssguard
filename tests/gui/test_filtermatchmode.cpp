@@ -60,13 +60,16 @@ namespace {
 
   QMetaMethod filterSignal(QObject* toolbar) {
     const auto* meta = toolbar->metaObject();
+
     for (int i = 0; i < meta->methodCount(); ++i) {
       const auto method = meta->method(i);
+
       if (method.methodType() == QMetaMethod::Signal &&
           (method.name() == "feedFilterChanged" || method.name() == "messageFilterChanged")) {
         return method;
       }
     }
+
     return {};
   }
 
@@ -76,6 +79,7 @@ namespace {
         return button;
       }
     }
+
     return nullptr;
   }
 
@@ -95,7 +99,7 @@ namespace {
 } // namespace
 
 class TestFilterMatchMode : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void initTestCase();
@@ -170,6 +174,7 @@ void TestFilterMatchMode::initTestCase() {
   qApp->database()->worker()->write([&](const QSqlDatabase& db) {
     DatabaseQueries::createOverwriteAccount(db, m_account);
     DatabaseQueries::createOverwriteCategory(db, m_folder, m_account->accountId(), NO_PARENT_CATEGORY);
+
     for (Feed* feed : {m_enabledUnread, m_disabledUnread, m_enabledRead}) {
       DatabaseQueries::createOverwriteFeed(db,
                                            feed,
@@ -180,6 +185,7 @@ void TestFilterMatchMode::initTestCase() {
   QList<Message> articles;
   using Kind = Message::ContentsKind;
   constexpr Kind kinds[] = {Kind::Original, Kind::Adjusted, Kind::FetchedText, Kind::FetchedRaw};
+
   for (int i = 0; i < 4; ++i) {
     Message article;
     article.m_title = QStringList{QSL("Both"), QSL("Unread"), QSL("Important"), QSL("Neither")}.at(i);
@@ -194,8 +200,9 @@ void TestFilterMatchMode::initTestCase() {
     article.m_retrieved = article.m_created;
     articles.append(article);
   }
+
   DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), articles, m_enabledUnread, false, true)
-    .throwIfFailed();
+  .throwIfFailed();
   qApp->feedReader()->feedsModel()->rootItem()->appendChild(m_account);
   qApp->feedReader()->feedsModel()->reloadWholeLayout();
   qApp->settings()->setValue(QSL("feed_list_searcher"), QSL("search_mode"), 99);
@@ -211,6 +218,7 @@ void TestFilterMatchMode::init() {
   m_enabledUnread->setCountOfUnreadMessages(2);
   m_disabledUnread->setCountOfUnreadMessages(1);
   m_enabledRead->setCountOfUnreadMessages(0);
+
   for (BaseBar* bar :
        {static_cast<BaseBar*>(viewer()->feedsToolBar()), static_cast<BaseBar*>(viewer()->messagesToolBar())}) {
     auto* toolbar = dynamic_cast<QObject*>(bar);
@@ -225,6 +233,7 @@ void TestFilterMatchMode::init() {
     search->clear();
     QTest::keyClick(search, Qt::Key_Return);
   }
+
   const auto account_index =
     qApp->feedReader()->feedsProxyModel()->mapFromSource(qApp->feedReader()->feedsModel()->indexForItem(m_account));
   viewer()->feedsView()->selectionModel()->setCurrentIndex(account_index, QItemSelectionModel::ClearAndSelect);
@@ -266,6 +275,7 @@ void TestFilterMatchMode::pinnedFeedOrdering() {
   m_disabledUnread->setKeepOnTop(true);
   const auto enabled = reader->feedsModel()->indexForItem(m_enabledUnread);
   const auto disabled = reader->feedsModel()->indexForItem(m_disabledUnread);
+
   for (const auto order : {Qt::SortOrder::AscendingOrder, Qt::SortOrder::DescendingOrder}) {
     m_enabledUnread->setKeepOnTop(false);
     feeds->sort(FDS_MODEL_COUNTS_INDEX, order);
@@ -296,9 +306,9 @@ FeedMessageViewer* TestFilterMatchMode::viewer() const {
 
 bool TestFilterMatchMode::visible(const RootItem* item) const {
   return qApp->feedReader()
-    ->feedsProxyModel()
-    ->mapFromSource(qApp->feedReader()->feedsModel()->indexForItem(item))
-    .isValid();
+         ->feedsProxyModel()
+         ->mapFromSource(qApp->feedReader()->feedsModel()->indexForItem(item))
+         .isValid();
 }
 
 void TestFilterMatchMode::trigger(QObject* toolbar, const QString& name) {
@@ -317,7 +327,7 @@ void TestFilterMatchMode::selectArticles() {
   QVERIFY(index.isValid());
   viewer()->feedsView()->selectionModel()->setCurrentIndex(index,
                                                            QItemSelectionModel::ClearAndSelect |
-                                                             QItemSelectionModel::Rows);
+                                                           QItemSelectionModel::Rows);
   QTRY_COMPARE(viewer()->messagesView()->model()->rowCount(), 4);
   clearArticleSelection();
 }
@@ -325,9 +335,11 @@ void TestFilterMatchMode::selectArticles() {
 QSet<QString> TestFilterMatchMode::articleTitles() const {
   QSet<QString> titles;
   auto* model = viewer()->messagesView()->model();
+
   for (int row = 0; row < model->rowCount(); ++row) {
     titles.insert(model->index(row, MSG_MDL_TITLE_INDEX).data(Qt::EditRole).toString());
   }
+
   return titles;
 }
 
@@ -381,6 +393,7 @@ void TestFilterMatchMode::defaultAndInvalidModes() {
     QVERIFY(toolbar->findChild<QAction*>(QSL("filter_match_any"))->isChecked());
     QVERIFY(!toolbar->findChild<QAction*>(QSL("filter_match_all"))->isChecked());
   }
+
   QCOMPARE(qApp->feedReader()->feedsProxyModel()->filterMatchMode(), Mode::Any);
   QCOMPARE(qApp->feedReader()->messagesProxyModel()->filterMatchMode(), Mode::Any);
   qApp->settings()->setValue(GROUP(GUI), GUI::FeedsFilterMatchMode, 99);
@@ -414,12 +427,12 @@ void TestFilterMatchMode::feedsMatchAnyAndAll() {
 void TestFilterMatchMode::foldersAndSelectedFeedRemainVisible() {
   auto* toolbar = viewer()->feedsToolBar();
   const auto selected = qApp->feedReader()
-                          ->feedsProxyModel()
-                          ->mapFromSource(qApp->feedReader()->feedsModel()->indexForItem(m_disabledUnread));
+    ->feedsProxyModel()
+    ->mapFromSource(qApp->feedReader()->feedsModel()->indexForItem(m_disabledUnread));
   QVERIFY(selected.isValid());
   viewer()->feedsView()->selectionModel()->setCurrentIndex(selected,
                                                            QItemSelectionModel::ClearAndSelect |
-                                                             QItemSelectionModel::Rows);
+                                                           QItemSelectionModel::Rows);
   QCOMPARE(viewer()->feedsView()->selectionModel()->selectedRows().size(), 1);
   trigger(toolbar, QSL("feedlist_show_feeds"));
   trigger(toolbar, QSL("feedlist_show_folders"));
@@ -556,7 +569,9 @@ void TestFilterMatchMode::feedTextSearchRestoresOnlyLatestExpansionState() {
 
   // Both delayed callbacks in the old implementation can expire in either order.
   bool settled = false;
-  QTimer::singleShot(400, &observer, [&]() { settled = true; });
+  QTimer::singleShot(400, &observer, [&]() {
+    settled = true;
+  });
   QTRY_VERIFY(settled);
   QVERIFY(feeds.isExpanded(account));
   QCOMPARE(folder_expansions, 0);
@@ -583,7 +598,9 @@ void TestFilterMatchMode::everywhereSearchOnlyBuildsTooltipsWhenNeeded() {
   };
 
   FeedReader reader(qApp);
-  const auto stop_reader = qScopeGuard([&reader]() { reader.quit(); });
+  const auto stop_reader = qScopeGuard([&reader]() {
+    reader.quit();
+  });
   auto* account = new TestServiceRoot();
   auto* feed = new CountingFeed(account);
   feed->setTitle(QSL("Matching feed title"));
@@ -619,7 +636,7 @@ void TestFilterMatchMode::editingFeedRefreshesEveryArticleFeedTitle() {
   const auto middle_title = model->index(1, MSG_MDL_FEED_TITLE_INDEX);
   QCOMPARE(middle_title.data().toString(), original_title);
   view->selectionModel()->setCurrentIndex(view->model()->index(1, MSG_MDL_TITLE_INDEX),
-                                           QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+                                          QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
 
   auto* edit = m_window->findChild<QAction*>(QSL("m_actionEditFeedOfSelectedArticle"));
   QVERIFY(edit != nullptr && edit->isEnabled());
@@ -630,10 +647,12 @@ void TestFilterMatchMode::editingFeedRefreshesEveryArticleFeedTitle() {
   const auto first_title = model->index(0, MSG_MDL_FEED_TITLE_INDEX);
   const auto last_title = model->index(model->rowCount() - 1, MSG_MDL_FEED_TITLE_INDEX);
   bool notified_full_column = false;
+
   for (const auto& range : std::as_const(changed)) {
     notified_full_column |= range.at(0).value<QModelIndex>() == first_title &&
-                            range.at(1).value<QModelIndex>() == last_title;
+      range.at(1).value<QModelIndex>() == last_title;
   }
+
   QVERIFY(notified_full_column);
 }
 
@@ -704,13 +723,16 @@ void TestFilterMatchMode::textSearchIntersectsWithBothModes() {
 void TestFilterMatchMode::selectedArticleRetainsItsException() {
   selectArticles();
   auto* view = viewer()->messagesView();
+
   for (int row = 0; row < view->model()->rowCount(); ++row) {
     const auto index = view->model()->index(row, MSG_MDL_TITLE_INDEX);
+
     if (index.data(Qt::EditRole).toString() == QSL("Neither")) {
       view->selectionModel()->setCurrentIndex(index, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
       break;
     }
   }
+
   auto* toolbar = viewer()->messagesToolBar();
   trigger(toolbar, QSL("articlelist_show_unread"));
   trigger(toolbar, QSL("articlelist_show_important"));
@@ -747,9 +769,11 @@ void TestFilterMatchMode::modeControlsAreSeparateFromCriteria() {
   QCOMPARE(qApp->settings()->value(GROUP(GUI), key).toString(), saved);
   QCOMPARE(button->icon().pixmap(32, 32).toImage(), icon);
   QVERIFY(button->toolTip().startsWith(toolbar->findChild<QAction*>(QSL("filter_match_all"))->text()));
+
   for (auto* action : bar->availableActions()) {
     QVERIFY(!action->objectName().startsWith(QSL("filter_match_")));
   }
+
   trigger(toolbar, feeds ? QSL("feedlist_no_filtering") : QSL("articlelist_no_filtering"));
   QVERIFY(toolbar->findChild<QAction*>(QSL("filter_match_all"))->isChecked());
   QVERIFY(!toolbar->findChild<QAction*>(first)->isChecked());
@@ -803,6 +827,7 @@ void TestFilterMatchMode::restoreWithoutCriteriaAppliesMode() {
     QCOMPARE(changes.first().at(0).toInt(), 1);
     QCOMPARE(changes.first().at(1).value<Mode>(), Mode::All);
   }
+
   verifyRestart(Mode::All, Mode::All);
   QCOMPARE(qApp->feedReader()->feedsProxyModel()->filterMatchMode(), Mode::All);
   QCOMPARE(qApp->feedReader()->messagesProxyModel()->filterMatchMode(), Mode::All);
@@ -833,6 +858,7 @@ bool TestFilterMatchMode::setArticleMarkingPolicy(MessagesView::ArticleMarkingPo
   }
 
   auto* action = m_window->findChild<QAction*>(QSL("m_actionSettings"));
+
   if (action == nullptr || !action->isEnabled()) {
     return false;
   }
@@ -840,14 +866,17 @@ bool TestFilterMatchMode::setArticleMarkingPolicy(MessagesView::ArticleMarkingPo
   bool applied = false;
   QTimer::singleShot(0, [&]() {
     auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+
     if (dialog != nullptr) {
       QMetaObject::invokeMethod(dialog, "openSettingsCategory", Qt::DirectConnection, Q_ARG(int, 4));
       auto* marking = dialog->findChild<QComboBox*>(QSL("m_cmbArticleMarkingPolicy"));
       const int index = marking == nullptr ? -1 : marking->findData(int(policy));
+
       if (index >= 0) {
         marking->setCurrentIndex(index);
         applied = QMetaObject::invokeMethod(dialog, "applySettings", Qt::DirectConnection);
       }
+
       dialog->done(QDialog::Rejected);
     }
   });
@@ -867,6 +896,7 @@ void TestFilterMatchMode::nextUnreadArticle() {
   auto* view = viewer()->messagesView();
   auto* model = view->model();
   QStringList ids;
+
   for (int row = 0; row < model->rowCount(); ++row) {
     ids.append(model->index(row, MSG_MDL_ID_INDEX).data(Qt::EditRole).toString());
   }
@@ -879,22 +909,25 @@ void TestFilterMatchMode::nextUnreadArticle() {
   other_article.m_created = other_article.m_retrieved = QDateTime::currentDateTimeUtc();
   QList<Message> other_articles{other_article};
   DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), other_articles, m_disabledUnread, true, false)
-    .throwIfFailed();
+  .throwIfFailed();
 
   qApp->database()->worker()->write([&](const QSqlDatabase& db) {
     DatabaseQueries::markMessagesReadUnread(db, ids, RootItem::ReadStatus::Read);
     DatabaseQueries::markFeedsReadUnread(db,
                                          {QString::number(m_disabledUnread->id())},
                                          other_feed_unread ? RootItem::ReadStatus::Unread : RootItem::ReadStatus::Read);
+
     if (unread_row >= 0) {
       DatabaseQueries::markMessagesReadUnread(db, {ids.at(unread_row)}, RootItem::ReadStatus::Unread);
     }
   });
   m_account->updateCounts();
+
   if (selected_row >= 0 && unread_row < 0 && !other_feed_unread && !show_unread_node) {
     // Force the fallback to inspect a feed whose count has not caught up yet.
     m_disabledUnread->setCountOfUnreadMessages(1);
   }
+
   m_account->setNodeShowUnread(show_unread_node);
   m_account->setNodeShowImportant(false);
   viewer()->feedsView()->model()->invalidate();
@@ -909,6 +942,7 @@ void TestFilterMatchMode::nextUnreadArticle() {
   auto* next = m_window->findChild<QAction*>(QSL("m_actionSelectNextUnreadMessage"));
   QVERIFY(toggle != nullptr);
   QVERIFY(next != nullptr);
+
   if (selected_row >= 0) {
     view->selectionModel()->setCurrentIndex(model->index(selected_row, MSG_MDL_TITLE_INDEX),
                                             QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
@@ -925,6 +959,7 @@ void TestFilterMatchMode::nextUnreadArticle() {
 
   auto* expected_feed = other_feed_unread ? m_disabledUnread : m_enabledUnread;
   QCOMPARE(viewer()->feedsView()->selectedItem(), static_cast<RootItem*>(expected_feed));
+
   if (selected_row >= 0 && !other_feed_unread) {
     QCOMPARE(model->index(selected_row, MSG_MDL_READ_INDEX).data(Qt::EditRole).toBool(), false);
   }
@@ -933,14 +968,18 @@ void TestFilterMatchMode::nextUnreadArticle() {
 int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   const bool verify_modes = argc == 7 && QString::fromLocal8Bit(argv[1]) == QSL("--verify-filter-modes");
   profilePath = verify_modes ? QString::fromLocal8Bit(argv[2]) : directory.path();
+
   if (!verify_modes) {
     prepareProfile(profilePath);
   }
+
   QStringList arguments{QString::fromLocal8Bit(argv[0]),
                         QSL("--data"),
                         profilePath,
@@ -949,6 +988,7 @@ int main(int argc, char* argv[]) {
   Application application(QSL("rssguard-filter-match-mode-test"), argc, argv, arguments);
   application.setQuitOnLastWindowClosed(false);
   application.setFeedReader(new FeedReader(&application));
+
   if (verify_modes) {
     FormMain window;
     auto* viewer = window.tabWidget()->feedMessageViewer();
@@ -957,39 +997,47 @@ int main(int argc, char* argv[]) {
       auto* toolbar = dynamic_cast<QObject*>(bar);
       auto* action =
         toolbar->findChild<QAction*>(mode == Mode::All ? QSL("filter_match_all") : QSL("filter_match_any"));
+
       if (actual != mode || action == nullptr || !action->isChecked()) {
         qWarning() << "Restored filter mode differs from expected mode" << expected;
         return false;
       }
+
       const auto names = criteria.split(QL1C(';'), SPLIT_BEHAVIOR::SkipEmptyParts);
+
       for (const auto& name : names) {
         auto* criterion = toolbar->findChild<QAction*>(name);
+
         if (criterion == nullptr || !criterion->isChecked()) {
           qWarning() << "Criterion was not restored" << name;
           return false;
         }
       }
+
       for (auto* criterion : bar->extraActions()) {
         const auto name = criterion->objectName();
+
         if ((name.startsWith(QSL("feedlist_")) || name.startsWith(QSL("articlelist_show_"))) &&
             criterion->isChecked() != names.contains(name)) {
           qWarning() << "Unexpected restored criterion" << name;
           return false;
         }
       }
+
       return true;
     };
     return verify(viewer->feedsToolBar(),
                   application.feedReader()->feedsProxyModel()->filterMatchMode(),
                   QString::fromLocal8Bit(argv[3]),
                   QString::fromLocal8Bit(argv[5])) &&
-               verify(viewer->messagesToolBar(),
-                      application.feedReader()->messagesProxyModel()->filterMatchMode(),
-                      QString::fromLocal8Bit(argv[4]),
-                      QString::fromLocal8Bit(argv[6]))
+           verify(viewer->messagesToolBar(),
+                  application.feedReader()->messagesProxyModel()->filterMatchMode(),
+                  QString::fromLocal8Bit(argv[4]),
+                  QString::fromLocal8Bit(argv[6]))
              ? 0
              : 2;
   }
+
   TestFilterMatchMode tests;
   return QTest::qExec(&tests, argc, argv);
 }

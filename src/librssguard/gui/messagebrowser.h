@@ -15,7 +15,7 @@ class MessageTextBrowser;
 class SearchTextWidget;
 
 class MessageBrowser : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit MessageBrowser(bool should_resize_to_fit, QWidget* parent = nullptr);

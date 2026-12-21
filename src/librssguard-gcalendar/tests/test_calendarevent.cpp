@@ -13,15 +13,17 @@
 namespace {
   QJsonObject timedEvent() {
     QFile fixture(QFINDTESTDATA("fixtures/timed-event.json"));
+
     if (!fixture.open(QIODevice::ReadOnly)) {
       qFatal("Cannot open calendar event fixture.");
     }
+
     return QJsonDocument::fromJson(fixture.readAll()).object();
   }
 } // namespace
 
 class TestCalendarEvent : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void calendarMetadataPreservesLocalKeys() {
@@ -31,16 +33,16 @@ class TestCalendarEvent : public QObject {
         {QStringLiteral("reminder_override"), QJsonObject{{QStringLiteral("enabled"), false}}},
         {QStringLiteral("resource"), QJsonObject{{QStringLiteral("id"), QStringLiteral("calendar")}}}};
       feed.setCustomDatabaseData({{QStringLiteral("gcalendar"), metadata.toVariantHash()},
-                                  {QStringLiteral("unknown"), 42}});
+                                   {QStringLiteral("unknown"), 42}});
       feed.setCalendarResource(QJsonObject{{QStringLiteral("id"), QStringLiteral("calendar")},
-                                           {QStringLiteral("summary"), QStringLiteral("Work")},
-                                           {QStringLiteral("accessRole"), QStringLiteral("reader")}});
+                                 {QStringLiteral("summary"), QStringLiteral("Work")},
+                                 {QStringLiteral("accessRole"), QStringLiteral("reader")}});
       QCOMPARE(feed.customDatabaseData().value(QStringLiteral("unknown")).toInt(), 42);
       QVERIFY(!feed.calendarMetadata()
-                 .value(QStringLiteral("reminder_override"))
-                 .toObject()
-                 .value(QStringLiteral("enabled"))
-                 .toBool(true));
+              .value(QStringLiteral("reminder_override"))
+              .toObject()
+              .value(QStringLiteral("enabled"))
+              .toBool(true));
       QCOMPARE(feed.calendarResource().value(QStringLiteral("accessRole")).toString(), QStringLiteral("reader"));
       QCOMPARE(feed.title(), QStringLiteral("Work"));
       GCalendarFeed loaded;
@@ -72,9 +74,9 @@ class TestCalendarEvent : public QObject {
       const auto original = CalendarEvent::fromJson(QStringLiteral("calendar"), raw).toMessage();
       raw[QStringLiteral("reminders")] =
         QJsonObject{{QStringLiteral("useDefault"), false},
-                    {QStringLiteral("overrides"),
-                     QJsonArray{QJsonObject{{QStringLiteral("method"), QStringLiteral("popup")},
-                                            {QStringLiteral("minutes"), 30}}}}};
+        {QStringLiteral("overrides"),
+         QJsonArray{QJsonObject{{QStringLiteral("method"), QStringLiteral("popup")},
+                      {QStringLiteral("minutes"), 30}}}}};
       const auto updated = CalendarEvent::fromJson(QStringLiteral("calendar"), raw).toMessage();
 
       QCOMPARE(updated.m_customId, original.m_customId);

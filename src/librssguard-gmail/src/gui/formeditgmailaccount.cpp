@@ -36,7 +36,7 @@ void FormEditGmailAccount::apply() {
   account<GmailServiceRoot>()->network()->setUsername(m_details->m_ui.m_txtUsername->lineEdit()->text());
   account<GmailServiceRoot>()->network()->setBatchSize(m_details->m_ui.m_spinLimitMessages->value());
   account<GmailServiceRoot>()->network()->setDownloadOnlyUnreadMessages(m_details->m_ui.m_cbDownloadOnlyUnreadMessages
-                                                                          ->isChecked());
+                                                                        ->isChecked());
 
   account<GmailServiceRoot>()->saveAccountDataToDatabase();
 
@@ -65,7 +65,7 @@ bool FormEditGmailAccount::loadAccountData() {
   m_details->m_ui.m_txtUsername->lineEdit()->setText(account<GmailServiceRoot>()->network()->username());
   m_details->m_ui.m_spinLimitMessages->setValue(account<GmailServiceRoot>()->network()->batchSize());
   m_details->m_ui.m_cbDownloadOnlyUnreadMessages
-    ->setChecked(account<GmailServiceRoot>()->network()->downloadOnlyUnreadMessages());
+  ->setChecked(account<GmailServiceRoot>()->network()->downloadOnlyUnreadMessages());
 
   return true;
 }

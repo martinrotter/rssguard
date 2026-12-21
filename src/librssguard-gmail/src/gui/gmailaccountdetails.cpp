@@ -10,7 +10,8 @@
 #include <librssguard/network-web/oauth2service.h>
 #include <librssguard/network-web/webfactory.h>
 
-GmailAccountDetails::GmailAccountDetails(QWidget* parent) : QWidget(parent), m_oauth(nullptr), m_lastProxy({}) {
+GmailAccountDetails::GmailAccountDetails(QWidget* parent)
+  : QWidget(parent), m_oauth(nullptr), m_lastProxy({}) {
   m_ui.setupUi(this);
 
 #if defined(GMAIL_OFFICIAL_SUPPORT)

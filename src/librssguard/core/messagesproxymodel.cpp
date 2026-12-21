@@ -118,7 +118,9 @@ void MessagesProxyModel::initializeFilters() {
 
   using Kind = Message::ContentsKind;
   const auto add_content_kind = [this](MessageListFilter filter, Kind kind) {
-    m_filters[filter] = [this, kind](int row) { return m_sourceModel->messageForRow(row).m_contentsKind == kind; };
+    m_filters[filter] = [this, kind](int row) {
+      return m_sourceModel->messageForRow(row).m_contentsKind == kind;
+    };
   };
   add_content_kind(MessageListFilter::ShowOriginalContents, Kind::Original);
   add_content_kind(MessageListFilter::ShowAdjustedContents, Kind::Adjusted);
@@ -137,7 +139,7 @@ bool MessagesProxyModel::filterAcceptsMessage(int msg_row_index) const {
   }
   else if (m_sourceModel->additionalArticleId() > 0 &&
            m_sourceModel->data(msg_row_index, MSG_MDL_ID_INDEX, Qt::ItemDataRole::EditRole).toInt() ==
-             m_sourceModel->additionalArticleId()) {
+           m_sourceModel->additionalArticleId()) {
     return true;
   }
 
@@ -231,13 +233,13 @@ QModelIndexList MessagesProxyModel::match(const QModelIndex& start,
 #endif
       regular_expression = QRegularExpression(entered_text,
                                               QRegularExpression::PatternOption::CaseInsensitiveOption |
-                                                QRegularExpression::PatternOption::UseUnicodePropertiesOption);
+                                              QRegularExpression::PatternOption::UseUnicodePropertiesOption);
       break;
 
     case Qt::MatchWildcard:
       regular_expression = QRegularExpression(RegexFactory::wildcardToRegularExpression(entered_text),
                                               QRegularExpression::PatternOption::CaseInsensitiveOption |
-                                                QRegularExpression::PatternOption::UseUnicodePropertiesOption);
+                                              QRegularExpression::PatternOption::UseUnicodePropertiesOption);
       break;
 
     default:
@@ -260,7 +262,6 @@ QModelIndexList MessagesProxyModel::match(const QModelIndex& start,
           result.append(idx);
         }
       }
-
       // QString based matching.
       else {
         QString item_text = item_value.toString();
@@ -271,6 +272,7 @@ QModelIndexList MessagesProxyModel::match(const QModelIndex& start,
 #else
           case Qt::MatchFlag::MatchRegExp:
 #endif
+
             if (regular_expression.match(item_text).hasMatch()) {
               result.append(idx);
             }

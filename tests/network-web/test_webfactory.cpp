@@ -5,7 +5,7 @@
 #include <QTest>
 
 class TestWebFactory : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void unescapesAllHtmlEntities();

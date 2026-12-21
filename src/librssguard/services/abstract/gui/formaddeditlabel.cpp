@@ -10,7 +10,8 @@
 
 #include <QPushButton>
 
-FormAddEditLabel::FormAddEditLabel(QWidget* parent) : QDialog(parent), m_editableLabel(nullptr) {
+FormAddEditLabel::FormAddEditLabel(QWidget* parent)
+  : QDialog(parent), m_editableLabel(nullptr) {
   m_ui.setupUi(this);
 
   m_ui.m_btnColor->setColorOnlyMode(false);

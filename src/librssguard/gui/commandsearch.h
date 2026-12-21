@@ -8,12 +8,12 @@
 
 namespace CommandSearch {
   struct Candidate {
-      int id = 0;
-      QString title;
-      QStringList keywords;
-      QString context;
-      int contextPriority = 0;
-      bool enabled = true;
+    int id = 0;
+    QString title;
+    QStringList keywords;
+    QString context;
+    int contextPriority = 0;
+    bool enabled = true;
   };
 
   QString displayText(const QString& action_text);
@@ -25,17 +25,17 @@ namespace CommandSearch {
 
     private:
       struct IndexedCandidate {
-          int id;
-          QString title;
-          QStringList titleWords;
-          QStringList keywords;
-          QString context;
-          int contextPriority;
-          bool enabled;
+        int id;
+        QString title;
+        QStringList titleWords;
+        QStringList keywords;
+        QString context;
+        int contextPriority;
+        bool enabled;
       };
 
       QVector<IndexedCandidate> m_candidates;
   };
-}
+} // namespace CommandSearch
 
 #endif // COMMANDSEARCH_H

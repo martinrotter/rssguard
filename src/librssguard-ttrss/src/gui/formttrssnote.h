@@ -10,7 +10,7 @@
 class TtRssServiceRoot;
 
 class FormTtRssNote : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormTtRssNote(TtRssServiceRoot* root);

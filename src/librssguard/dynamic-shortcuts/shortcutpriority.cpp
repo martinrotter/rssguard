@@ -23,7 +23,8 @@ namespace {
 }
 
 ShortcutPriority::ShortcutPriority(QWidget* main_window, ActionProvider actions)
-  : m_mainWindow(main_window), m_actions(std::move(actions)) {}
+  : m_mainWindow(main_window), m_actions(std::move(actions)) {
+}
 
 QList<QKeySequence> ShortcutPriority::keyCandidates(const QKeyEvent& event) {
   switch (event.key()) {
@@ -38,6 +39,7 @@ QList<QKeySequence> ShortcutPriority::keyCandidates(const QKeyEvent& event) {
     case Qt::Key_NumLock:
     case Qt::Key_ScrollLock:
       return {};
+
     default:
       break;
   }
@@ -49,6 +51,7 @@ QList<QKeySequence> ShortcutPriority::keyCandidates(const QKeyEvent& event) {
 #else
     const QKeySequence sequence(key | int(modifiers));
 #endif
+
     if (!candidates.contains(sequence)) {
       candidates.append(sequence);
     }
@@ -74,7 +77,7 @@ QList<QKeySequence> ShortcutPriority::keyCandidates(const QKeyEvent& event) {
     if (event.nativeScanCode() != 0 && modifiers.testFlag(Qt::ShiftModifier) && event.text().size() == 1) {
       const ushort symbol = event.text().at(0).unicode();
       const bool punctuation = (symbol >= '!' && symbol <= '/') || (symbol >= ':' && symbol <= '@') ||
-                               (symbol >= '[' && symbol <= '`') || (symbol >= '{' && symbol <= '~');
+        (symbol >= '[' && symbol <= '`') || (symbol >= '{' && symbol <= '~');
 
       if (punctuation && event.key() == symbol && !modifiers.testFlag(Qt::GroupSwitchModifier)) {
         append(symbol, modifiers & ~Qt::ShiftModifier);
@@ -160,10 +163,10 @@ bool ShortcutPriority::eligible(const QAction* action) const {
 #endif
 }
 
-QList<QPointer<QAction>> ShortcutPriority::liveActions() const {
+QList<QPointer<QAction> > ShortcutPriority::liveActions() const {
   const auto actions = m_actions();
   QSet<QAction*> seen;
-  QList<QPointer<QAction>> result;
+  QList<QPointer<QAction> > result;
   seen.reserve(actions.size());
   result.reserve(actions.size());
 
@@ -279,6 +282,7 @@ bool ShortcutPriority::isEditingKey(const QKeyEvent& event) {
       case Qt::Key_PageUp:
       case Qt::Key_PageDown:
         return true;
+
       default:
         break;
     }
@@ -301,26 +305,32 @@ bool ShortcutPriority::hasEditableFocus() {
     if (const auto* edit = qobject_cast<QLineEdit*>(widget)) {
       return edit->isEnabled() && !edit->isReadOnly();
     }
+
     if (const auto* edit = qobject_cast<QTextEdit*>(widget)) {
       return edit->isEnabled() && !edit->isReadOnly();
     }
+
     if (const auto* edit = qobject_cast<QPlainTextEdit*>(widget)) {
       return edit->isEnabled() && !edit->isReadOnly();
     }
+
     if (const auto* combo = qobject_cast<QComboBox*>(widget)) {
       return combo->isEnabled() && combo->isEditable() && combo->lineEdit() != nullptr &&
              !combo->lineEdit()->isReadOnly();
     }
+
     if (const auto* spin = qobject_cast<QAbstractSpinBox*>(widget)) {
       // Qt 5's outer spin-box ImEnabled query can remain true in read-only mode.
       return spin->isEnabled() && !spin->isReadOnly();
     }
+
     if (qobject_cast<QAbstractItemView*>(widget) != nullptr) {
       // Item views can report ImEnabled merely because the current model item
       // is editable, even with NoEditTriggers. A focused inline editor was
       // recognized above; ordinary view navigation/search is not text editing.
       return false;
     }
+
     if (widget->property(INPUT_METHOD_EDITOR_PROPERTY).toBool()) {
       input_method_editor = true;
       break;
@@ -420,7 +430,7 @@ ShortcutPriority::Decision ShortcutPriority::intercept(QObject* receiver, QEvent
   }
 
   const auto actions = liveActions();
-  QList<QPointer<QAction>> winners;
+  QList<QPointer<QAction> > winners;
 
   for (const auto& action : actions) {
     if (eligible(action.data()) && action->shortcuts().contains(shortcut_event->key())) {

@@ -7,7 +7,7 @@
 
 // Class which represents one message filter.
 class RSSGUARD_DLLSPEC MessageFilter : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit MessageFilter(int id = -1, QObject* parent = nullptr);

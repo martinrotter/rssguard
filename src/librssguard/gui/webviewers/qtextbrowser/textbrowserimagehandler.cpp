@@ -12,7 +12,8 @@
 #include <QTextImageFormat>
 
 TextBrowserImageHandler::TextBrowserImageHandler(QTextObjectInterface* native_handler, QObject* parent)
-  : QObject(parent), m_nativeHandler(native_handler) {}
+  : QObject(parent), m_nativeHandler(native_handler) {
+}
 
 void TextBrowserImageHandler::setZoomFactor(qreal zoom_factor) {
   m_zoomFactor = zoom_factor;
@@ -46,6 +47,7 @@ QSizeF TextBrowserImageHandler::intrinsicSize(QTextDocument* document, int posit
   size *= m_zoomFactor;
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+
   if (format.hasProperty(QTextFormat::ImageMaxWidth) && size.width() > 0.0) {
     QTextImageFormat width_probe = format.toImageFormat();
     width_probe.setWidth(std::numeric_limits<int>::max() / 2);
@@ -61,6 +63,7 @@ QSizeF TextBrowserImageHandler::intrinsicSize(QTextDocument* document, int posit
       size *= std::min(qreal(1.0), width_limit / size.width());
     }
   }
+
 #endif
 
   const qreal fit_percentage = format.property(FitWidthPercentageProperty).toDouble();

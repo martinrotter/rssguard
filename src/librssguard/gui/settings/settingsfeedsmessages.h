@@ -9,7 +9,7 @@
 #include "ui_settingsfeedsmessages.h"
 
 class SettingsFeedsMessages : public SettingsPanel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SettingsFeedsMessages(Settings* settings, QWidget* parent = nullptr);

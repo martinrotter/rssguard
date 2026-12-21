@@ -10,7 +10,9 @@
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/iconfactory.h>
 
-GreaderEntryPoint::GreaderEntryPoint(QObject* parent) : QObject(parent) {}
+GreaderEntryPoint::GreaderEntryPoint(QObject* parent)
+  : QObject(parent) {
+}
 
 GreaderEntryPoint::~GreaderEntryPoint() {
   qDebugNN << LOGSEC_GREADER << "Destructing" << QUOTE_W_SPACE(QSL(SERVICE_CODE_GREADER)) << "plugin.";

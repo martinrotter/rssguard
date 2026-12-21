@@ -8,7 +8,7 @@
 #include <QDialog>
 
 class FormBackupDatabaseSettings : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormBackupDatabaseSettings(QWidget* parent = nullptr);

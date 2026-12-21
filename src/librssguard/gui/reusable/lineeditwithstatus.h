@@ -9,7 +9,7 @@
 #include <QPlainTextEdit>
 
 class RSSGUARD_DLLSPEC LineEditWithStatus : public WidgetWithStatus {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit LineEditWithStatus(QWidget* parent = nullptr);

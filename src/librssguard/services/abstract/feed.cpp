@@ -18,14 +18,15 @@
 
 Feed::Feed(RootItem* parent)
   : RootItem(parent), m_source(QString()), m_status(Status::Normal), m_statusString(QString()),
-    m_autoUpdateType(AutoUpdateType::DefaultAutoUpdate), m_autoUpdateInterval(DEFAULT_AUTO_UPDATE_INTERVAL),
-    m_lastUpdated(QDateTime::currentDateTimeUtc()), m_isSwitchedOff(false), m_isQuiet(false),
-    m_openArticlesDirectly(false), m_rtlBehavior(RtlBehavior::NoRtl),
-    m_messageFilters(QList<QPointer<MessageFilter>>()) {
+  m_autoUpdateType(AutoUpdateType::DefaultAutoUpdate), m_autoUpdateInterval(DEFAULT_AUTO_UPDATE_INTERVAL),
+  m_lastUpdated(QDateTime::currentDateTimeUtc()), m_isSwitchedOff(false), m_isQuiet(false),
+  m_openArticlesDirectly(false), m_rtlBehavior(RtlBehavior::NoRtl),
+  m_messageFilters(QList<QPointer<MessageFilter> >()) {
   setKind(RootItem::Kind::Feed);
 }
 
-Feed::Feed(const QString& title, const QString& custom_id, const QIcon& icon, RootItem* parent) : Feed(parent) {
+Feed::Feed(const QString& title, const QString& custom_id, const QIcon& icon, RootItem* parent)
+  : Feed(parent) {
   setTitle(title);
   setCustomId(custom_id);
   setIcon(icon);
@@ -33,7 +34,7 @@ Feed::Feed(const QString& title, const QString& custom_id, const QIcon& icon, Ro
 
 Feed::Feed(const Feed& other)
   : RootItem(other), m_status(other.m_status), m_statusString(other.m_statusString),
-    m_totalCount(other.m_totalCount), m_unreadCount(other.m_unreadCount) {
+  m_totalCount(other.m_totalCount), m_unreadCount(other.m_unreadCount) {
   setKind(RootItem::Kind::Feed);
 
   setSource(other.source());
@@ -163,8 +164,8 @@ QJsonObject Feed::articleExtractorSettings() {
   if (!custom_ua.isEmpty()) {
     obj.insert(QSL("headers"),
                QJsonObject({{QSL(HTTP_HEADERS_USER_AGENT), custom_ua},
-                            {QSL(HTTP_HEADERS_ACCEPT_LANGUAGE),
-                             qApp->localization()->loadedLocale().name().replace(QL1C('_'), QL1C('-'))}}));
+                             {QSL(HTTP_HEADERS_ACCEPT_LANGUAGE),
+                              qApp->localization()->loadedLocale().name().replace(QL1C('_'), QL1C('-'))}}));
   }
 
   // Proxy.
@@ -311,7 +312,7 @@ QList<int> Feed::removeUnwantedArticles() {
   Feed::ArticleIgnoreLimit feed_setup = articleIgnoreLimit();
   Feed::ArticleIgnoreLimit app_setup = Feed::ArticleIgnoreLimit::fromSettings();
 
-  QList<int> removed_ids = qApp->database()->worker()->write<QList<int>>([&](const QSqlDatabase& db) {
+  QList<int> removed_ids = qApp->database()->worker()->write<QList<int> >([&](const QSqlDatabase& db) {
     return DatabaseQueries::removeUnwantedArticlesFromFeed(db, this, feed_setup, app_setup);
   });
 
@@ -356,7 +357,7 @@ QString Feed::getAutoUpdateStatusDescription() const {
       if (qApp->feedReader()->autoUpdateEnabled()) {
         int secs_to_next =
           QDateTime::currentDateTimeUtc()
-            .secsTo(qApp->feedReader()->lastAutoUpdate().addSecs(qApp->feedReader()->autoUpdateInterval()));
+          .secsTo(qApp->feedReader()->lastAutoUpdate().addSecs(qApp->feedReader()->autoUpdateInterval()));
 
         //: Describes feed auto-update status.
         auto_update_string =
@@ -464,11 +465,11 @@ QString Feed::statusString() const {
   return m_statusString;
 }
 
-const QList<QPointer<MessageFilter>>& Feed::messageFilters() const {
+const QList<QPointer<MessageFilter> >& Feed::messageFilters() const {
   return m_messageFilters;
 }
 
-void Feed::setMessageFilters(const QList<QPointer<MessageFilter>>& filters) {
+void Feed::setMessageFilters(const QList<QPointer<MessageFilter> >& filters) {
   m_messageFilters = filters;
 }
 
@@ -484,10 +485,10 @@ QString Feed::additionalTooltip() const {
   }
 
   auto fltrs = qlinq::from(m_messageFilters)
-                 .select([](const QPointer<MessageFilter>& pn) {
-                   return pn->name();
-                 })
-                 .toList();
+    .select([](const QPointer<MessageFilter>& pn) {
+    return pn->name();
+  })
+    .toList();
   QString source_str = QUrl(m_source).isValid() ? QSL("<a href=\"%1\">%1</a>").arg(m_source) : m_source;
 
   return tr("Auto-update status: %1\n"
@@ -495,13 +496,13 @@ QString Feed::additionalTooltip() const {
             "Status: %3\n"
             "Source: %4\n"
             "Item custom ID: %5")
-    .arg(getAutoUpdateStatusDescription(),
-         m_messageFilters.size() > 0
+         .arg(getAutoUpdateStatusDescription(),
+              m_messageFilters.size() > 0
            ? QSL("%1 (%2)").arg(QString::number(m_messageFilters.size()), fltrs.join(QSL(", ")))
            : QString::number(m_messageFilters.size()),
-         stat,
-         source_str,
-         customId());
+              stat,
+              source_str,
+              customId());
 }
 
 Qt::ItemFlags Feed::additionalFlags(int column) const {

@@ -22,7 +22,8 @@
 #include <QVector>
 
 MessageEnclosure::MessageEnclosure(QString url, QString mime, QObject* parent)
-  : QObject(parent), m_url(std::move(url)), m_mimeType(std::move(mime)) {}
+  : QObject(parent), m_url(std::move(url)), m_mimeType(std::move(mime)) {
+}
 
 MessageEnclosure::MessageEnclosure(const MessageEnclosure& other) {
   setMimeType(other.mimeType());
@@ -59,10 +60,10 @@ QString MessageEnclosure::displayName(int fallback_number, int name_length_limit
   return m_mimeType.isEmpty() ? name : tr("%1 (%2)").arg(name, m_mimeType);
 }
 
-QList<QSharedPointer<MessageEnclosure>> Enclosures::decodeEnclosuresFromString(const QString& enclosures_data) {
+QList<QSharedPointer<MessageEnclosure> > Enclosures::decodeEnclosuresFromString(const QString& enclosures_data) {
   QJsonParseError enc_err;
   QJsonDocument enc_doc = QJsonDocument::fromJson(enclosures_data.toUtf8(), &enc_err);
-  QList<QSharedPointer<MessageEnclosure>> enclosures;
+  QList<QSharedPointer<MessageEnclosure> > enclosures;
   QJsonArray enc_arr = enc_doc.array();
 
   for (const auto& enc_val : std::as_const(enc_arr)) {
@@ -79,7 +80,7 @@ QList<QSharedPointer<MessageEnclosure>> Enclosures::decodeEnclosuresFromString(c
   return enclosures;
 }
 
-QString Enclosures::encodeEnclosuresToString(const QList<QSharedPointer<MessageEnclosure>>& enclosures) {
+QString Enclosures::encodeEnclosuresToString(const QList<QSharedPointer<MessageEnclosure> >& enclosures) {
   QJsonArray enc_arr;
 
   for (const QSharedPointer<MessageEnclosure>& enc : enclosures) {
@@ -143,13 +144,16 @@ Message::Message(const Message& other) {
 
 void Message::setFetchedContents(const QString& contents, ArticleFetchFormat format) {
   m_contents = contents;
+
   switch (format) {
     case ArticleFetchFormat::ReadableHtml:
       m_contentsKind = ContentsKind::FetchedHtml;
       break;
+
     case ArticleFetchFormat::PlainText:
       m_contentsKind = ContentsKind::FetchedText;
       break;
+
     case ArticleFetchFormat::FullPageHtml:
       m_contentsKind = ContentsKind::FetchedRaw;
       break;
@@ -160,14 +164,17 @@ QJsonObject Message::jsonData() const {
   if (m_jsonDataReplacement.has_value()) {
     return *m_jsonDataReplacement;
   }
+
   if (m_jsonDataText.isEmpty()) {
     return {};
   }
 
   const auto document = QJsonDocument::fromJson(m_jsonDataText.toUtf8());
+
   if (!document.isObject()) {
     throw ApplicationException(QObject::tr("Article JSON data must be a valid JSON object."));
   }
+
   return document.object();
 }
 
@@ -194,22 +201,22 @@ void Message::sanitize(const Feed* feed, bool fix_future_datetimes) {
   m_title = WebFactory::unescapeHtml(m_title);
 
   m_title = m_title
-              .trimmed()
+    .trimmed()
 
-              // Remove non-breaking spaces.
-              .replace(reg_spaces, QSL(" "))
+    // Remove non-breaking spaces.
+    .replace(reg_spaces, QSL(" "))
 
-              // Shrink consecutive whitespaces.
-              .replace(reg_whites, QSL(" "))
+    // Shrink consecutive whitespaces.
+    .replace(reg_whites, QSL(" "))
 
-              // Remove HTML line breaks.
-              .replace(reg_breaks, QSL(" "))
+    // Remove HTML line breaks.
+    .replace(reg_breaks, QSL(" "))
 
-              // Remove all newlines and leading white space.
-              .remove(reg_news)
+    // Remove all newlines and leading white space.
+    .remove(reg_news)
 
-              // Remove non-breaking zero-width spaces.
-              .remove(QChar(65279));
+    // Remove non-breaking zero-width spaces.
+    .remove(QChar(65279));
 
   // Sanitize author.
   m_author = qApp->web()->stripTags(WebFactory::unescapeHtml(m_author)).trimmed();
@@ -260,9 +267,11 @@ Message Message::fromSqlQuery(const SqlQuery& record, const QHash<QString, Label
   message.m_retrieved = TextFactory::parseDateTime(record.value(MSG_DB_DRETRIEVED_INDEX).value<qint64>());
   message.m_contents = record.value(MSG_DB_CONTENTS_INDEX).toString();
   const int stored_kind = record.value(MSG_DB_CONTENTS_KIND_INDEX).toInt();
+
   if (stored_kind >= int(ContentsKind::Original) && stored_kind <= int(ContentsKind::FetchedRaw)) {
     message.m_contentsKind = static_cast<ContentsKind>(stored_kind);
   }
+
   message.m_enclosures = Enclosures::decodeEnclosuresFromString(record.value(MSG_DB_ENCLOSURES_INDEX).toString());
   message.m_score = record.value(MSG_DB_SCORE_INDEX).toDouble();
   message.m_accountId = record.value(MSG_DB_ACCOUNT_ID_INDEX).toInt();
@@ -293,6 +302,7 @@ QList<Label*> Message::decodeLabelCustomIds(const QHash<QString, Label*>& labels
 
   for (const QString& custom_id : custom_ids) {
     auto* label = labels.value(custom_id);
+
     if (label == nullptr || seen.contains(label)) {
       continue;
     }
@@ -327,7 +337,7 @@ QDataStream& operator>>(QDataStream& in, Message& my_obj) {
   QString feed_custom_id;
 
   in >> account_id >> custom_data >> custom_id >> feed_id >> feed_custom_id >> id >> is_important >> is_read >>
-    is_deleted >> is_pdeleted >> score >> is_rtl;
+  is_deleted >> is_pdeleted >> score >> is_rtl;
 
   my_obj.m_accountId = account_id;
   my_obj.m_customData = custom_data;
@@ -358,17 +368,19 @@ uint qHash(const Message& key) {
   return (uint(key.m_accountId) * 10000) + uint(key.m_id);
 }
 
-MessageCategory::MessageCategory(const QString& title, QObject* parent) : QObject(parent), m_title(title) {}
+MessageCategory::MessageCategory(const QString& title, QObject* parent)
+  : QObject(parent), m_title(title) {
+}
 
 MessageCategory::MessageCategory(const MessageCategory& other) {
   m_title = other.m_title;
 }
 
 /*
-MessageCategory::~MessageCategory() {
-  qDebugNN << LOGSEC_CORE << "Destroying article category.";
-}
-*/
+   MessageCategory::~MessageCategory() {
+   qDebugNN << LOGSEC_CORE << "Destroying article category.";
+   }
+ */
 
 QString MessageCategory::title() const {
   return m_title;

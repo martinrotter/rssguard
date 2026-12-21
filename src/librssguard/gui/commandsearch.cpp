@@ -20,16 +20,16 @@ namespace {
   };
 
   struct RankedMatch {
-      int id;
-      int phraseScore;
-      int weakestTokenScore;
-      int tokenScore;
-      bool enabled;
-      int contextPriority;
+    int id;
+    int phraseScore;
+    int weakestTokenScore;
+    int tokenScore;
+    bool enabled;
+    int contextPriority;
 
-      auto sortKey() const {
-        return std::tie(phraseScore, weakestTokenScore, tokenScore, enabled, contextPriority);
-      }
+    auto sortKey() const {
+      return std::tie(phraseScore, weakestTokenScore, tokenScore, enabled, contextPriority);
+    }
   };
 
   QString normalized(const QString& text) {
@@ -44,9 +44,11 @@ namespace {
     }
 
     qsizetype next = 0;
+
     for (QChar character : title) {
       if (character == token.at(next)) {
         ++next;
+
         if (next == token.size()) {
           return true;
         }
@@ -64,28 +66,34 @@ namespace {
     if (title_words.contains(token)) {
       return TokenMatch::TitleWord;
     }
+
     if (std::any_of(title_words.cbegin(), title_words.cend(), [&token](const QString& word) {
-          return word.startsWith(token);
-        })) {
+      return word.startsWith(token);
+    })) {
       return TokenMatch::TitleWordPrefix;
     }
+
     if (title.contains(token)) {
       return TokenMatch::TitleSubstring;
     }
+
     if (std::any_of(keywords.cbegin(), keywords.cend(), [&token](const QString& alias) {
-          return alias.contains(token);
-        })) {
+      return alias.contains(token);
+    })) {
       return TokenMatch::Alias;
     }
+
     if (context.contains(token)) {
       return TokenMatch::Context;
     }
+
     if (isSubsequence(token, title)) {
       return TokenMatch::Subsequence;
     }
+
     return TokenMatch::None;
   }
-}
+} // namespace
 
 QString CommandSearch::displayText(const QString& action_text) {
   QString title;
@@ -93,6 +101,7 @@ QString CommandSearch::displayText(const QString& action_text) {
 
   for (qsizetype i = 0; i < action_text.size(); ++i) {
     const QChar character = action_text.at(i);
+
     if (character != QLatin1Char('&')) {
       title += character;
     }
@@ -101,6 +110,7 @@ QString CommandSearch::displayText(const QString& action_text) {
       ++i;
     }
   }
+
   return title;
 }
 
@@ -113,9 +123,11 @@ void CommandSearch::Index::setCandidates(const QVector<Candidate>& candidates) {
     QStringList title_words = title.split(QLatin1Char(' '), Qt::SkipEmptyParts);
     QStringList keywords;
     keywords.reserve(candidate.keywords.size());
+
     for (const QString& alias : candidate.keywords) {
       keywords.append(normalized(alias));
     }
+
     m_candidates.append({candidate.id,
                          std::move(title),
                          std::move(title_words),
@@ -129,13 +141,16 @@ void CommandSearch::Index::setCandidates(const QVector<Candidate>& candidates) {
 QVector<int> CommandSearch::Index::matching(const QString& query) const {
   const QString phrase = normalized(query);
   QVector<int> results;
+
   if (phrase.isEmpty()) {
     if (query.trimmed().isEmpty()) {
       results.reserve(m_candidates.size());
+
       for (const IndexedCandidate& candidate : m_candidates) {
         results.append(candidate.id);
       }
     }
+
     return results;
   }
 
@@ -146,6 +161,7 @@ QVector<int> CommandSearch::Index::matching(const QString& query) const {
   for (const IndexedCandidate& candidate : m_candidates) {
     int weakest_score = static_cast<int>(TokenMatch::TitleWord);
     int token_score = 0;
+
     for (const QString& token : tokens) {
       const auto score = static_cast<int>(matchToken(token,
                                                      candidate.title,
@@ -153,19 +169,24 @@ QVector<int> CommandSearch::Index::matching(const QString& query) const {
                                                      candidate.keywords,
                                                      candidate.context));
       weakest_score = std::min(score, weakest_score);
+
       if (weakest_score == 0) {
         break;
       }
+
       token_score += score;
     }
+
     if (weakest_score > 0) {
       int phrase_score = 0;
+
       if (candidate.title == phrase) {
         phrase_score = 2;
       }
       else if (candidate.title.startsWith(phrase)) {
         phrase_score = 1;
       }
+
       matches.append({candidate.id,
                       phrase_score,
                       weakest_score,
@@ -179,8 +200,10 @@ QVector<int> CommandSearch::Index::matching(const QString& query) const {
     return left.sortKey() > right.sortKey();
   });
   results.reserve(matches.size());
+
   for (const RankedMatch& match : matches) {
     results.append(match.id);
   }
+
   return results;
 }

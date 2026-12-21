@@ -11,7 +11,7 @@ class ServiceEntryPoint;
 class FeedsModel;
 
 class FormAddAccount : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormAddAccount(const QList<ServiceEntryPoint*>& entry_points,

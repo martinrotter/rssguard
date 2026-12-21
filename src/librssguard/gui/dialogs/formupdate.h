@@ -14,7 +14,7 @@
 #include <QPushButton>
 
 class RSSGUARD_DLLSPEC FormUpdate : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     // Constructors and destructors.
@@ -25,7 +25,6 @@ class RSSGUARD_DLLSPEC FormUpdate : public QDialog {
     bool isSelfUpdateSupported() const;
 
   private slots:
-
     // Check for updates and interprets the results.
     void checkForUpdates();
     void startUpdate();

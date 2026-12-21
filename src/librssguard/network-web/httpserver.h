@@ -10,7 +10,7 @@
 #include <QUrl>
 
 class HttpServer : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit HttpServer(QObject* parent = nullptr);
@@ -35,41 +35,43 @@ class HttpServer : public QObject {
 
   protected:
     struct HttpHeader {
-        QString m_name;
-        QString m_value;
+      QString m_name;
+      QString m_value;
     };
 
     struct HttpRequest {
-        bool readMethod(QTcpSocket* socket);
-        bool readUrl(QTcpSocket* socket);
-        bool readStatus(QTcpSocket* socket);
-        bool readHeader(QTcpSocket* socket);
+      bool readMethod(QTcpSocket* socket);
+      bool readUrl(QTcpSocket* socket);
+      bool readStatus(QTcpSocket* socket);
+      bool readHeader(QTcpSocket* socket);
 
-        enum class State {
-          ReadingMethod,
-          ReadingUrl,
-          ReadingStatus,
-          ReadingHeader,
-          ReadingBody,
-          AllDone
-        } m_state = State::ReadingMethod;
+      enum class State {
+        ReadingMethod,
+        ReadingUrl,
+        ReadingStatus,
+        ReadingHeader,
+        ReadingBody,
+        AllDone
+      }
+      m_state = State::ReadingMethod;
 
-        enum class Method {
-          Unknown,
-          Head,
-          Get,
-          Put,
-          Post,
-          Delete,
-          Options
-        } m_method = Method::Unknown;
+      enum class Method {
+        Unknown,
+        Head,
+        Get,
+        Put,
+        Post,
+        Delete,
+        Options
+      }
+      m_method = Method::Unknown;
 
-        QString m_address;
-        quint16 m_port = 0;
-        QByteArray m_fragment;
-        QUrl m_url;
-        QPair<quint8, quint8> m_version;
-        QMap<QByteArray, QByteArray> m_headers;
+      QString m_address;
+      quint16 m_port = 0;
+      QByteArray m_fragment;
+      QUrl m_url;
+      QPair<quint8, quint8> m_version;
+      QMap<QByteArray, QByteArray> m_headers;
     };
 
     virtual void answerClient(QTcpSocket* socket, const HttpRequest& request) = 0;

@@ -23,9 +23,9 @@ class QContextMenuEvent;
 class WebBrowser;
 
 struct ContextMenuData {
-    QUrl m_linkUrl;
-    QUrl m_imgLinkUrl;
-    QString m_selectedText;
+  QUrl m_linkUrl;
+  QUrl m_imgLinkUrl;
+  QString m_selectedText;
 };
 
 // Interface for web/article viewers.

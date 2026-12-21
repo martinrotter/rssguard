@@ -18,9 +18,12 @@ class RootItem;
 class WebBrowser;
 
 class ActionWatcher : public QObject {
-    Q_OBJECT
+  Q_OBJECT
+
   public:
-    explicit ActionWatcher(QObject* parent = nullptr) : QObject(parent), m_action(nullptr), m_last(false) {}
+    explicit ActionWatcher(QObject* parent = nullptr)
+      : QObject(parent), m_action(nullptr), m_last(false) {
+    }
 
     QAction* action() const {
       return m_action;
@@ -66,8 +69,8 @@ class ActionWatcher : public QObject {
 };
 
 class RSSGUARD_DLLSPEC WebEngineViewer : public QWebEngineView, public WebViewer {
-    Q_OBJECT
-    Q_INTERFACES(WebViewer)
+  Q_OBJECT
+  Q_INTERFACES(WebViewer)
 
   public:
     friend class WebEnginePage;

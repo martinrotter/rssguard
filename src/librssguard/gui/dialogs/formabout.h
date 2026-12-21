@@ -8,7 +8,7 @@
 #include <QDialog>
 
 class RSSGUARD_DLLSPEC FormAbout : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormAbout(bool go_to_changelog, QWidget* parent);

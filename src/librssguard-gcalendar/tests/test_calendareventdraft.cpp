@@ -12,9 +12,11 @@
 namespace {
   CalendarEvent originalEvent() {
     QFile file(QFINDTESTDATA("fixtures/timed-event.json"));
+
     if (!file.open(QIODevice::ReadOnly)) {
       return {};
     }
+
     auto resource = QJsonDocument::fromJson(file.readAll()).object();
     resource[QStringLiteral("description")] = QStringLiteral("<p>Hello <b>there</b></p>");
     resource[QStringLiteral("attendees")] =
@@ -25,7 +27,7 @@ namespace {
 } // namespace
 
 class TestCalendarEventDraft : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void unchangedAndSparseEditsPreserveResources() {

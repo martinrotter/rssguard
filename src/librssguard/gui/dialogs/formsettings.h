@@ -12,7 +12,7 @@ class Settings;
 class SettingsPanel;
 
 class FormSettings : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     // Constructors and destructors.
@@ -34,15 +34,15 @@ class FormSettings : public QDialog {
 
   private:
     struct SettingsSearchPage {
-        QPointer<QWidget> m_container;
-        QPointer<QWidget> m_page;
+      QPointer<QWidget> m_container;
+      QPointer<QWidget> m_page;
     };
 
     struct SettingsSearchEntry {
-        QString m_text;
-        QPointer<SettingsPanel> m_panel;
-        QPointer<QWidget> m_widget;
-        QList<SettingsSearchPage> m_pagePath;
+      QString m_text;
+      QPointer<SettingsPanel> m_panel;
+      QPointer<QWidget> m_widget;
+      QList<SettingsSearchPage> m_pagePath;
     };
 
     void addSettingsPanel(SettingsPanel* panel);
@@ -63,7 +63,7 @@ class FormSettings : public QDialog {
     QList<SettingsPanel*> m_panels;
     QList<SettingsSearchEntry> m_searchIndex;
     QList<int> m_searchResults;
-    QList<QPointer<QWidget>> m_highlightedWidgets;
+    QList<QPointer<QWidget> > m_highlightedWidgets;
     bool m_searchIndexBuilt;
     Settings& m_settings;
 };

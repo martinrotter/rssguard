@@ -23,7 +23,7 @@ class AtomPubSubBaseItem : public QXmppPubSubBaseItem {
 };
 
 class PubSubManager : public QXmppPubSubManager, public QXmppPubSubEventHandler {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit PubSubManager(QObject* parent = nullptr);

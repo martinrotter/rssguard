@@ -13,12 +13,12 @@ class Feed;
 class ArticleListNotificationModel;
 
 class ArticleListNotification : public BaseToastNotification {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit ArticleListNotification(QWidget* parent = nullptr);
 
-    void loadResults(const QHash<Feed*, QList<Message>>& new_messages);
+    void loadResults(const QHash<Feed*, QList<Message> >& new_messages);
 
   signals:
     void openingArticleInArticleListRequested(Feed* feed, const Message& msg);
@@ -44,7 +44,7 @@ class ArticleListNotification : public BaseToastNotification {
   private:
     Ui::ArticleListNotification m_ui;
     ArticleListNotificationModel* m_model;
-    QHash<Feed*, QList<Message>> m_newMessages;
+    QHash<Feed*, QList<Message> > m_newMessages;
 };
 
 #endif // ARTICLELISTNOTIFICATION_H

@@ -2,4 +2,5 @@
 
 #include "definitions/globals.h"
 
-Globals::Globals() {}
+Globals::Globals() {
+}

@@ -17,7 +17,7 @@ class RootItem;
 class FeedMessageViewer;
 
 class TabWidget : public QTabWidget {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     // Constructors and destructors.

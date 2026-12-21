@@ -17,26 +17,27 @@
 #include <QMimeData>
 #include <QtGlobal>
 
-StandardFeedNetworkDetails::StandardFeedNetworkDetails(QWidget* parent) : QWidget(parent) {
+StandardFeedNetworkDetails::StandardFeedNetworkDetails(QWidget* parent)
+  : QWidget(parent) {
   m_ui.setupUi(this);
 
   m_ui.m_helpHttpHeaders
-    ->setHelpText(tr("Enter each key/value HTTP header pair on separate line. Note that all spaces are significant "
-                     "and that header names are case-sensitive. "
-                     "Also, make sure to separate key from value with '=', like the example below:") +
-                    QSL("<br/><br/><b>HeaderKey=HeaderValue</b>"),
-                  false);
+  ->setHelpText(tr("Enter each key/value HTTP header pair on separate line. Note that all spaces are significant "
+                   "and that header names are case-sensitive. "
+                   "Also, make sure to separate key from value with '=', like the example below:") +
+                QSL("<br/><br/><b>HeaderKey=HeaderValue</b>"),
+                false);
 
 #if !defined(WEB_ARTICLE_VIEWER_WEBENGINE)
   m_ui.m_txtNetworkProxyExtraDomains->setEnabled(false);
 #endif
 
   m_ui.m_helpNetworkProxyExtraDomains
-    ->setHelpText(tr("Resources (images, CSS, etc.) server from these domains will also be downloaded via proxy, if "
-                     "the proxy is set. Enter each domain on separate line.\n\nThis feature only works on \"web\" "
-                     "version of the app, because on \"text\" version is not needed, as the proxy resolution there is "
-                     "fully automatic."),
-                  false);
+  ->setHelpText(tr("Resources (images, CSS, etc.) server from these domains will also be downloaded via proxy, if "
+                   "the proxy is set. Enter each domain on separate line.\n\nThis feature only works on \"web\" "
+                   "version of the app, because on \"text\" version is not needed, as the proxy resolution there is "
+                   "fully automatic."),
+                false);
 
   m_ui.m_wdgNetworkProxy->setup(true, true);
 

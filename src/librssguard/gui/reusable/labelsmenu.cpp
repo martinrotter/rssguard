@@ -10,7 +10,8 @@
 #include <QKeyEvent>
 #include <QPainter>
 
-LabelsMenu::LabelsMenu(QWidget* parent) : ScrollableMenu(tr("Labels"), parent) {
+LabelsMenu::LabelsMenu(QWidget* parent)
+  : ScrollableMenu(tr("Labels"), parent) {
   setIcon(qApp->icons()->fromTheme(QSL("tag-new"), QSL("tag-edit")));
 }
 
@@ -37,13 +38,13 @@ void LabelsMenu::setLabels(const QList<Label*>& labels) {
   else {
     m_labelActions =
       qlinq::from(labels)
-        .select([this](Label* label) {
-          return labelAction(label);
-        })
-        .orderBy([](const QAction* label_action) {
-          return QSL("%1%2").arg(label_action->isChecked() ? QSL("0") : QSL("1"), label_action->text().toLower());
-        })
-        .toList();
+      .select([this](Label* label) {
+      return labelAction(label);
+    })
+      .orderBy([](const QAction* label_action) {
+      return QSL("%1%2").arg(label_action->isChecked() ? QSL("0") : QSL("1"), label_action->text().toLower());
+    })
+      .toList();
 
     setActions(m_labelActions, false);
   }
@@ -111,7 +112,8 @@ void LabelsMenu::setMessages(const QList<Message>& messages) {
   m_messages = messages;
 }
 
-LabelAction::LabelAction(Label* label, QObject* parent) : QAction(parent), m_label(label) {
+LabelAction::LabelAction(Label* label, QObject* parent)
+  : QAction(parent), m_label(label) {
   setText(label->title());
   setIconVisibleInMenu(true);
   setIcon(label->icon());

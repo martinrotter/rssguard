@@ -7,9 +7,11 @@
 #include <QFileInfo>
 
 ApplicationException::ApplicationException(const QString& message, const QString& file, int line)
-  : m_message(processException(message, file, line)) {}
+  : m_message(processException(message, file, line)) {
+}
 
-ApplicationException::~ApplicationException() {}
+ApplicationException::~ApplicationException() {
+}
 
 QString ApplicationException::message() const {
   return m_message.isEmpty() ? QString(what()) : m_message;

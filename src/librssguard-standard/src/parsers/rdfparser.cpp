@@ -15,10 +15,12 @@
 
 RdfParser::RdfParser(const QString& data)
   : FeedParser(data), m_rdfNamespace(QSL("http://www.w3.org/1999/02/22-rdf-syntax-ns#")),
-    m_rssNamespace(QSL("http://purl.org/rss/1.0/")), m_rssCoNamespace(QSL("http://purl.org/rss/1.0/modules/content/")),
-    m_dcElNamespace(QSL("http://purl.org/dc/elements/1.1/")) {}
+  m_rssNamespace(QSL("http://purl.org/rss/1.0/")), m_rssCoNamespace(QSL("http://purl.org/rss/1.0/modules/content/")),
+  m_dcElNamespace(QSL("http://purl.org/dc/elements/1.1/")) {
+}
 
-RdfParser::~RdfParser() {}
+RdfParser::~RdfParser() {
+}
 
 QList<GuessedFeedWithIcons> RdfParser::discoverFeeds(ServiceRoot* root,
                                                      const QUrl& url,
@@ -30,7 +32,7 @@ QList<GuessedFeedWithIcons> RdfParser::discoverFeeds(ServiceRoot* root,
     return base_result;
   }
 
-  QList<QPair<QByteArray, QByteArray>> headers = {
+  QList<QPair<QByteArray, QByteArray> > headers = {
     {HTTP_HEADERS_ACCEPT, StandardFeed::idealHttpAcceptForFeedType(StandardFeed::Type::Rdf).toLocal8Bit()}};
 
   QString my_url = url.toString();
@@ -193,9 +195,9 @@ GuessedFeedWithIcons RdfParser::guessFeed(const QByteArray& content, const Netwo
 
   if (!xml_document.setContent(xml_contents_encoded, true, &error_msg, &error_line, &error_column)) {
     throw ApplicationException(QObject::tr("XML is not well-formed, %1, line %2, column %3")
-                                 .arg(error_msg)
-                                 .arg(QString::number(error_line))
-                                 .arg(QString::number(error_column)));
+                               .arg(error_msg)
+                               .arg(QString::number(error_line))
+                               .arg(QString::number(error_column)));
   }
 
   QDomElement root_element = xml_document.documentElement();
@@ -215,7 +217,7 @@ GuessedFeedWithIcons RdfParser::guessFeed(const QByteArray& content, const Netwo
 
   feed->setTitle(channel_element.elementsByTagNameNS(rssNamespace(), QSL("title")).at(0).toElement().text());
   feed
-    ->setDescription(channel_element.elementsByTagNameNS(rssNamespace(), QSL("description")).at(0).toElement().text());
+  ->setDescription(channel_element.elementsByTagNameNS(rssNamespace(), QSL("description")).at(0).toElement().text());
 
   QString home_page = channel_element.elementsByTagNameNS(rssNamespace(), QSL("link")).at(0).toElement().text();
 
@@ -258,9 +260,9 @@ QString RdfParser::xmlMessageAuthor(const QDomElement& msg_element) const {
 
 QDateTime RdfParser::xmlMessageDateCreated(const QDomElement& msg_element) {
   return TextFactory::parseDateTime(msg_element.elementsByTagNameNS(m_dcElNamespace, QSL("date"))
-                                      .at(0)
-                                      .toElement()
-                                      .text(),
+                                    .at(0)
+                                    .toElement()
+                                    .text(),
                                     &m_dateTimeFormat);
 }
 
@@ -272,8 +274,8 @@ QString RdfParser::xmlMessageUrl(const QDomElement& msg_element) const {
   return msg_element.elementsByTagNameNS(m_rssNamespace, QSL("link")).at(0).toElement().text();
 }
 
-QList<QSharedPointer<MessageCategory>> RdfParser::xmlMessageCategories(const QDomElement& msg_element) const {
-  QList<QSharedPointer<MessageCategory>> cats;
+QList<QSharedPointer<MessageCategory> > RdfParser::xmlMessageCategories(const QDomElement& msg_element) const {
+  QList<QSharedPointer<MessageCategory> > cats;
   QDomNodeList elem_cats = msg_element.toElement().elementsByTagNameNS(m_dcElNamespace, QSL("subject"));
 
   for (int i = 0; i < elem_cats.size(); i++) {

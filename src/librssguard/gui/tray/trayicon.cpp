@@ -10,7 +10,9 @@
 #include <QPainter>
 #include <QTimer>
 
-TrayIconMenu::TrayIconMenu(const QString& title, QWidget* parent) : QMenu(title, parent) {}
+TrayIconMenu::TrayIconMenu(const QString& title, QWidget* parent)
+  : QMenu(title, parent) {
+}
 
 bool TrayIconMenu::event(QEvent* event) {
   if (event->type() == QEvent::Type::Show && QApplication::activeModalWidget() != nullptr) {
@@ -32,9 +34,9 @@ TrayIcon::TrayIcon(const QString& id,
                    const QColor& text_color,
                    QObject* parent)
   : QObject(parent), m_id(id), m_title(title), m_normalIcon(normal_icon), m_unreadIcon(unread_icon),
-    m_pausedIcon(paused_icon),
-    m_textColor(text_color.isValid() ? text_color : QColor(Qt::GlobalColor::white)),
-    m_showUnreadArticlesCount(qApp->settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersInTrayIcon)).toBool()) {
+  m_pausedIcon(paused_icon),
+  m_textColor(text_color.isValid() ? text_color : QColor(Qt::GlobalColor::white)),
+  m_showUnreadArticlesCount(qApp->settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersInTrayIcon)).toBool()) {
   m_font.setBold(true);
 }
 
@@ -67,8 +69,8 @@ void TrayIcon::setNumber(int number) {
       tray_painter.setBrush(m_textColor);
       tray_painter.drawRoundedRect(QRectF(left, top, bar_width, bar_height), corner_radius, corner_radius);
       tray_painter.drawRoundedRect(QRectF(left + bar_width + bar_gap, top, bar_width, bar_height),
-                                  corner_radius,
-                                  corner_radius);
+                                   corner_radius,
+                                   corner_radius);
 
       tray_painter.end();
 

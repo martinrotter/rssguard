@@ -22,7 +22,8 @@
 
 SettingsFeedsMessages::SettingsFeedsMessages(Settings* settings, QWidget* parent)
   : SettingsPanel(settings, parent), m_ui(nullptr), m_customizeUnreadMessageListFont(false),
-    m_customizeUnreadFeedListFont(false) {}
+  m_customizeUnreadFeedListFont(false) {
+}
 
 SettingsFeedsMessages::~SettingsFeedsMessages() {
   if (m_ui != nullptr) {
@@ -46,19 +47,19 @@ void SettingsFeedsMessages::loadUi() {
   initializeMessageDateFormats();
 
   m_ui->m_helpArticlesLazyLoading
-    ->setHelpText(tr("If enabled then %1 loads articles into article list on demand as you scroll through the "
-                     "list.\n\n"
-                     "This can tremendously speed up the application if you have hundreds of thousands of articles, "
-                     "but "
-                     "it can hinder your article list filtering because not all articles are loaded, thus your "
-                     "filtering could be off.")
-                    .arg(QSL(APP_NAME)),
-                  true);
+  ->setHelpText(tr("If enabled then %1 loads articles into article list on demand as you scroll through the "
+                   "list.\n\n"
+                   "This can tremendously speed up the application if you have hundreds of thousands of articles, "
+                   "but "
+                   "it can hinder your article list filtering because not all articles are loaded, thus your "
+                   "filtering could be off.")
+                .arg(QSL(APP_NAME)),
+                true);
   m_ui->m_helpCountsFeedsFormat
-    ->setHelpText(tr("Enter format for count of articles displayed next to each "
-                     "feed/folder in feed list. Use \"%all\" and \"%unread\" strings "
-                     "which are placeholders for the actual count of all (or unread) articles."),
-                  false);
+  ->setHelpText(tr("Enter format for count of articles displayed next to each "
+                   "feed/folder in feed list. Use \"%all\" and \"%unread\" strings "
+                   "which are placeholders for the actual count of all (or unread) articles."),
+                false);
   m_ui->m_helpMultilineArticleList->setHelpText(tr("Note that enabling this might have drastic consequences on "
                                                    "performance of the article list with many articles."),
                                                 true);
@@ -107,7 +108,7 @@ void SettingsFeedsMessages::loadUi() {
   connect(m_ui->m_cbPropagateFeedListStates, &QCheckBox::toggled, this, &SettingsFeedsMessages::dirtifySettings);
   connect(m_ui->m_cbPropagateFeedListStates, &QCheckBox::toggled, this, &SettingsFeedsMessages::requireRestart);
 
-  connect(m_ui->m_spinRelativeArticleTime, QOverload<int>::of(&QSpinBox::valueChanged), this, [=](int value) {
+  connect(m_ui->m_spinRelativeArticleTime, QOverload<int>::of(&QSpinBox::valueChanged), this, [ = ](int value) {
     if (value <= 0) {
       m_ui->m_spinRelativeArticleTime->setSuffix(QSL(" ") + tr("days (turned off)"));
     }
@@ -125,10 +126,10 @@ void SettingsFeedsMessages::loadUi() {
     }
   };
 
-  connect(m_ui->m_spinHeightImageAttachments, QOverload<int>::of(&QSpinBox::valueChanged), this, [=](int value) {
+  connect(m_ui->m_spinHeightImageAttachments, QOverload<int>::of(&QSpinBox::valueChanged), this, [ = ](int value) {
     update_image_height_suffix(m_ui->m_spinHeightImageAttachments, value);
   });
-  connect(m_ui->m_spinHeightArticleImages, QOverload<int>::of(&QSpinBox::valueChanged), this, [=](int value) {
+  connect(m_ui->m_spinHeightArticleImages, QOverload<int>::of(&QSpinBox::valueChanged), this, [ = ](int value) {
     update_image_height_suffix(m_ui->m_spinHeightArticleImages, value);
   });
 
@@ -389,68 +390,68 @@ void SettingsFeedsMessages::loadSettings() {
   onBeginLoadSettings();
 
   m_ui->m_cbPropagateFeedListStates
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::PropagateFeedListStates)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::PropagateFeedListStates)).toBool());
   m_ui->m_checkArticleListLazyLoading
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::ArticleListLazyLoading)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::ArticleListLazyLoading)).toBool());
   m_ui->m_cbPreserveReadStateOnUpdate
-    ->setChecked(!settings()->value(GROUP(Messages), SETTING(Messages::MarkUnreadOnUpdated)).toBool());
+  ->setChecked(!settings()->value(GROUP(Messages), SETTING(Messages::MarkUnreadOnUpdated)).toBool());
   m_ui->m_cmbArticleMarkingPolicy
-    ->setCurrentIndex(m_ui->m_cmbArticleMarkingPolicy->findData(settings()
-                                                                  ->value(GROUP(Messages),
-                                                                          SETTING(Messages::ArticleMarkOnSelection))
-                                                                  .toInt()));
+  ->setCurrentIndex(m_ui->m_cmbArticleMarkingPolicy->findData(settings()
+                                                              ->value(GROUP(Messages),
+                                                                      SETTING(Messages::ArticleMarkOnSelection))
+                                                              .toInt()));
   m_ui->m_spinArticleMarkingPolicy
-    ->setValue(settings()->value(GROUP(Messages), SETTING(Messages::ArticleMarkOnSelectionDelay)).toInt());
+  ->setValue(settings()->value(GROUP(Messages), SETTING(Messages::ArticleMarkOnSelectionDelay)).toInt());
 
   m_ui->m_spinRelativeArticleTime
-    ->setValue(settings()->value(GROUP(Messages), SETTING(Messages::RelativeTimeForNewerArticles)).toInt());
+  ->setValue(settings()->value(GROUP(Messages), SETTING(Messages::RelativeTimeForNewerArticles)).toInt());
   m_ui->m_spinPaddingRowsMessages
-    ->setValue(settings()->value(GROUP(Messages), SETTING(Messages::ArticleListPadding)).toInt());
+  ->setValue(settings()->value(GROUP(Messages), SETTING(Messages::ArticleListPadding)).toInt());
   m_ui->m_spinHeightRowsMessages->setValue(settings()->value(GROUP(GUI), SETTING(GUI::HeightRowMessages)).toInt());
   m_ui->m_spinHeightRowsFeeds->setValue(settings()->value(GROUP(GUI), SETTING(GUI::HeightRowFeeds)).toInt());
 
   m_ui->m_cbUpdateFeedListDuringFetching
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateFeedListDuringFetching)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateFeedListDuringFetching)).toBool());
   m_ui->m_cbListsRestrictedShortcuts
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::OnlyBasicShortcutsInLists)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::OnlyBasicShortcutsInLists)).toBool());
 
   m_ui->m_checkShowFeedIconInFeedColumn
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::ShowFeedIconInFeedColumn)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::ShowFeedIconInFeedColumn)).toBool());
 
   m_ui->m_checkMarkReadAfterOpenExtInt
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::MarkReadAfterOpenedExtInt)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::MarkReadAfterOpenedExtInt)).toBool());
 
   m_ui->m_cbHideCountsIfNoUnread
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::HideCountsIfNoUnread)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::HideCountsIfNoUnread)).toBool());
   m_ui->m_cbAlwaysShowCountsLabelImportant
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::AlwaysShowCountsLabelsImportant)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::AlwaysShowCountsLabelsImportant)).toBool());
 
   m_ui->m_cmbUnreadIconType
-    ->setCurrentIndex(m_ui->m_cmbUnreadIconType
-                        ->findData(settings()->value(GROUP(Messages), SETTING(Messages::UnreadIconType)).toInt()));
+  ->setCurrentIndex(m_ui->m_cmbUnreadIconType
+                    ->findData(settings()->value(GROUP(Messages), SETTING(Messages::UnreadIconType)).toInt()));
   m_ui->m_checkBringToForegroundAfterMsgOpened
-    ->setChecked(settings()
-                   ->value(GROUP(Messages), SETTING(Messages::BringAppToFrontAfterMessageOpenedExternally))
-                   .toBool());
+  ->setChecked(settings()
+               ->value(GROUP(Messages), SETTING(Messages::BringAppToFrontAfterMessageOpenedExternally))
+               .toBool());
   m_ui->m_checkKeppMessagesInTheMiddle
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::KeepCursorInCenter)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::KeepCursorInCenter)).toBool());
   m_ui->m_checkArticleListColumnProfiles
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::ArticleListColumnProfiles)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::ArticleListColumnProfiles)).toBool());
   m_ui->m_checkKeepFeedsInTheMiddle
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::KeepCursorInCenter)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::KeepCursorInCenter)).toBool());
   m_ui->m_checkRestoreLastSelectedFeed
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::RestoreLastSelectedItem)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::RestoreLastSelectedItem)).toBool());
   m_ui->m_checkSwitchArticleListRtl
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::SwitchArticleListRtl)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::SwitchArticleListRtl)).toBool());
   m_ui->m_checkRemoveReadMessagesOnExit
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::ClearReadOnExit)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::ClearReadOnExit)).toBool());
   m_ui->m_checkAutoUpdate->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::AutoUpdateEnabled)).toBool());
   m_ui->m_checkAutoUpdateOnlyIfNotGameMode
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::FetchOnlyWhenNotGameMode)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::FetchOnlyWhenNotGameMode)).toBool());
   m_ui->m_checkAutoUpdateOnlyIfConnected
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::FetchOnlyWhenNetworkConnected)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::FetchOnlyWhenNetworkConnected)).toBool());
   m_ui->m_checkAutoUpdateOnlyUnfocused
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::AutoUpdateOnlyUnfocused)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::AutoUpdateOnlyUnfocused)).toBool());
   m_ui->m_spinAutoUpdateInterval->setValue(settings()->value(GROUP(Feeds), SETTING(Feeds::AutoUpdateInterval)).toInt());
   m_ui->m_spinFeedUpdateTimeout->setValue(settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt());
 
@@ -460,53 +461,53 @@ void SettingsFeedsMessages::loadSettings() {
 
   m_ui->m_cmbFastAutoUpdate->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::FastAutoUpdate)).toBool());
   m_ui->m_checkUpdateAllFeedsOnStartup
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::FeedsUpdateOnStartup)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::FeedsUpdateOnStartup)).toBool());
   m_ui->m_spinStartupUpdateDelay
-    ->setValue(settings()->value(GROUP(Feeds), SETTING(Feeds::FeedsUpdateStartupDelay)).toDouble());
+  ->setValue(settings()->value(GROUP(Feeds), SETTING(Feeds::FeedsUpdateStartupDelay)).toDouble());
   m_ui->m_cmbCountsFeedList
-    ->addItems({QSL("(%unread)"), QSL("[%unread]"), QSL("%unread/%all"), QSL("%unread-%all"), QSL("[%unread|%all]")});
+  ->addItems({QSL("(%unread)"), QSL("[%unread]"), QSL("%unread/%all"), QSL("%unread-%all"), QSL("[%unread|%all]")});
   m_ui->m_cmbCountsFeedList->setEditText(settings()->value(GROUP(Feeds), SETTING(Feeds::CountFormat)).toString());
   m_ui->m_checkShowTooltips
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::EnableTooltipsFeedsMessages)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::EnableTooltipsFeedsMessages)).toBool());
   m_ui->m_cbStrikethroughDisabledFeeds
-    ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::StrikethroughDisabledFeeds)).toBool());
+  ->setChecked(settings()->value(GROUP(Feeds), SETTING(Feeds::StrikethroughDisabledFeeds)).toBool());
   m_ui->m_cmbIgnoreContentsChanges
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::IgnoreContentsChanges)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::IgnoreContentsChanges)).toBool());
   m_ui->m_checkMultilineArticleList
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::MultilineArticleList)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::MultilineArticleList)).toBool());
 
   m_ui->m_cbArticleViewerAlwaysVisible
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::AlwaysDisplayItemPreview)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::AlwaysDisplayItemPreview)).toBool());
   m_ui->m_spinHeightArticleImages
-    ->setValue(settings()->value(GROUP(Messages), SETTING(Messages::LimitArticleImagesHeight)).toInt());
+  ->setValue(settings()->value(GROUP(Messages), SETTING(Messages::LimitArticleImagesHeight)).toInt());
   m_ui->m_spinHeightImageAttachments
-    ->setValue(settings()->value(GROUP(Messages), SETTING(Messages::LimitEnclosureImagesHeight)).toInt());
+  ->setValue(settings()->value(GROUP(Messages), SETTING(Messages::LimitEnclosureImagesHeight)).toInt());
   m_ui->m_cbShowEnclosuresDirectly
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::DisplayEnclosuresInMessage)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::DisplayEnclosuresInMessage)).toBool());
 
   m_ui->m_cmbCountsAlignment
-    ->setCurrentIndex(m_ui->m_cmbCountsAlignment->findData(Qt::AlignmentFlag(qApp->settings()
-                                                                               ->value(GROUP(Feeds),
-                                                                                       SETTING(Feeds::CountAlignment))
-                                                                               .toInt())));
+  ->setCurrentIndex(m_ui->m_cmbCountsAlignment->findData(Qt::AlignmentFlag(qApp->settings()
+                                                                           ->value(GROUP(Feeds),
+                                                                                   SETTING(Feeds::CountAlignment))
+                                                                           .toInt())));
 
   m_ui->m_cbFixupArticleDatetime
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::FixupFutureArticleDateTimes)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::FixupFutureArticleDateTimes)).toBool());
 
   m_ui->m_checkMessagesDateTimeFormat
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::UseCustomDate)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::UseCustomDate)).toBool());
   m_ui->m_cmbMessagesDateTimeFormat
-    ->setCurrentText(settings()->value(GROUP(Messages), SETTING(Messages::CustomDateFormat)).toString());
+  ->setCurrentText(settings()->value(GROUP(Messages), SETTING(Messages::CustomDateFormat)).toString());
 
   m_ui->m_checkMessagesTimeFormat
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::UseCustomTime)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::UseCustomTime)).toBool());
   m_ui->m_cmbMessagesTimeFormat
-    ->setCurrentText(settings()->value(GROUP(Messages), SETTING(Messages::CustomTimeFormat)).toString());
+  ->setCurrentText(settings()->value(GROUP(Messages), SETTING(Messages::CustomTimeFormat)).toString());
 
   m_ui->m_checkMessagesDateTimeFormatForDatesOnly
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::UseCustomFormatForDatesOnly)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::UseCustomFormatForDatesOnly)).toBool());
   m_ui->m_cmbMessagesDateTimeFormatForDatesOnly
-    ->setCurrentText(settings()->value(GROUP(Messages), SETTING(Messages::CustomFormatForDatesOnly)).toString());
+  ->setCurrentText(settings()->value(GROUP(Messages), SETTING(Messages::CustomFormatForDatesOnly)).toString());
 
   QFont fon;
 
@@ -517,8 +518,8 @@ void SettingsFeedsMessages::loadSettings() {
 
   // Keep in sync with void MessagesModel::setupFonts().
   fon2.fromString(settings()
-                    ->value(GROUP(Messages), Messages::ListFont, Application::font("MessagesView").toString())
-                    .toString());
+                  ->value(GROUP(Messages), Messages::ListFont, Application::font("MessagesView").toString())
+                  .toString());
   m_ui->m_lblMessageListFont->setFont(fon2);
   resetUnreadFont(*m_ui->m_lblMessageListFont, *m_ui->m_lblMessageListFontUnread);
 
@@ -534,13 +535,13 @@ void SettingsFeedsMessages::loadSettings() {
   }
 
   m_ui->m_gbArticleListFont
-    ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::CustomizeListFont)).toBool());
+  ->setChecked(settings()->value(GROUP(Messages), SETTING(Messages::CustomizeListFont)).toBool());
 
   QFont fon3;
 
   // Keep in sync with void FeedsModel::setupFonts().
   fon3
-    .fromString(settings()->value(GROUP(Feeds), Feeds::ListFont, Application::font("FeedsView").toString()).toString());
+  .fromString(settings()->value(GROUP(Feeds), Feeds::ListFont, Application::font("FeedsView").toString()).toString());
   m_ui->m_lblFeedListFont->setFont(fon3);
   resetUnreadFont(*m_ui->m_lblFeedListFont, *m_ui->m_lblFeedListFontUnread);
 
@@ -613,6 +614,7 @@ void SettingsFeedsMessages::saveSettings() {
   // Make registry hack to make "show app window after external viewer called" feature
   // work more reliably on Windows 10+.
 #if defined(Q_OS_WIN)
+
   if (!settings()->value(GROUP(Messages), SETTING(Messages::BringAppToFrontAfterMessageOpenedExternally)).toBool() &&
       m_ui->m_checkBringToForegroundAfterMsgOpened->isChecked()) {
     QSettings registry_key(QSL("HKEY_CURRENT_USER\\Control Panel\\Desktop"), QSettings::Format::NativeFormat);
@@ -622,6 +624,7 @@ void SettingsFeedsMessages::saveSettings() {
 
     requireRestart();
   }
+
 #endif
 
   settings()->setValue(GROUP(Messages),
@@ -630,8 +633,10 @@ void SettingsFeedsMessages::saveSettings() {
   settings()->setValue(GROUP(Feeds), Feeds::KeepCursorInCenter, m_ui->m_checkKeepFeedsInTheMiddle->isChecked());
 
   const bool restore_last_item = m_ui->m_checkRestoreLastSelectedFeed->isChecked();
-  const bool was_restoring_last_item = settings()->value(GROUP(Feeds), SETTING(Feeds::RestoreLastSelectedItem)).toBool();
+  const bool was_restoring_last_item = settings()->value(GROUP(Feeds),
+                                                         SETTING(Feeds::RestoreLastSelectedItem)).toBool();
   settings()->setValue(GROUP(Feeds), Feeds::RestoreLastSelectedItem, restore_last_item);
+
   if (restore_last_item && !was_restoring_last_item) {
     const auto* feeds_view = qApp->mainForm()->tabWidget()->feedMessageViewer()->feedsView();
     const auto* item = feeds_view->selectedItem();

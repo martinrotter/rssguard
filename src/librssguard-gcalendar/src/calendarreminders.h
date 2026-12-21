@@ -9,36 +9,36 @@
 #include <QSet>
 
 struct CalendarReminderRule {
-    QString m_id = QStringLiteral("at-start");
-    int m_minutesBefore = 0;
-    int m_repeatMinutes = 0;
-    QDateTime m_enabledAt;
+  QString m_id = QStringLiteral("at-start");
+  int m_minutesBefore = 0;
+  int m_repeatMinutes = 0;
+  QDateTime m_enabledAt;
 };
 
 struct CalendarReminderSettings {
-    bool m_enabled = false;
-    bool m_useGoogleReminders = false;
-    int m_checkIntervalMinutes = 30;
-    int m_localRepeatMinutes = 0;
-    QDateTime m_enabledAt;
-    QTime m_allDayTime = QTime(9, 0);
-    QString m_title = QStringLiteral("{title}");
-    QString m_body = QStringLiteral("{calendar}: {start}\n{location}");
-    QList<CalendarReminderRule> m_rules{CalendarReminderRule()};
+  bool m_enabled = false;
+  bool m_useGoogleReminders = false;
+  int m_checkIntervalMinutes = 30;
+  int m_localRepeatMinutes = 0;
+  QDateTime m_enabledAt;
+  QTime m_allDayTime = QTime(9, 0);
+  QString m_title = QStringLiteral("{title}");
+  QString m_body = QStringLiteral("{calendar}: {start}\n{location}");
+  QList<CalendarReminderRule> m_rules{CalendarReminderRule()};
 
-    QJsonObject toJson() const;
-    void validateCacheWindow(int future_days) const;
-    static CalendarReminderSettings fromJson(const QJsonObject& data);
-    static CalendarReminderSettings forCalendar(const CalendarReminderSettings& account, const QJsonObject& metadata);
+  QJsonObject toJson() const;
+  void validateCacheWindow(int future_days) const;
+  static CalendarReminderSettings fromJson(const QJsonObject& data);
+  static CalendarReminderSettings forCalendar(const CalendarReminderSettings& account, const QJsonObject& metadata);
 };
 
 struct CalendarReminder {
-    QString m_key;
-    QString m_eventId;
-    int m_messageId = 0;
-    QDateTime m_scheduledFor;
-    QString m_title;
-    QString m_body;
+  QString m_key;
+  QString m_eventId;
+  int m_messageId = 0;
+  QDateTime m_scheduledFor;
+  QString m_title;
+  QString m_body;
 };
 
 // Pure plugin-local evaluation. The account owns the timer, database jobs and GUI delivery.

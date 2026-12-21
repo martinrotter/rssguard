@@ -21,6 +21,7 @@ CalendarEventPreviewer::CalendarEventPreviewer(GCalendarServiceRoot* account,
                                                QWidget* parent)
   : CustomMessagePreviewer(parent), m_account(account), m_webView(new WebBrowser(nullptr, this)) {
   m_ui.setupUi(this);
+
   if (web_frame_shape == QFrame::Shape::NoFrame) {
     m_ui.m_layout->addWidget(m_webView.data(), 1);
   }
@@ -34,6 +35,7 @@ CalendarEventPreviewer::CalendarEventPreviewer(GCalendarServiceRoot* account,
     frame_layout->addWidget(m_webView.data());
     m_ui.m_layout->addWidget(frame, 1);
   }
+
   m_webView->setToolBarVisible(false);
   m_ui.m_lblState->label()->setWordWrap(true);
   m_ui.m_lblState->label()->setTextFormat(Qt::PlainText);
@@ -61,6 +63,7 @@ CalendarEventPreviewer::CalendarEventPreviewer(GCalendarServiceRoot* account,
     if (id > 0 && id == m_message.m_id && m_account != nullptr) {
       try {
         const auto message = m_account->cachedMessage(id);
+
         if (message.m_id > 0) {
           loadMessage(message, m_selectedItem.data(), m_feed.data());
         }
@@ -106,10 +109,12 @@ void CalendarEventPreviewer::loadMessage(const Message& message, RootItem* selec
   m_selectedItem = selected_item;
   m_feed = feed;
   const auto event = CalendarEvent::fromMessage(message);
+
   if (!event.isValid()) {
     setStatus(WidgetWithStatus::StatusType::Error, event.m_error);
     return;
   }
+
   auto rendered_message = message;
   rendered_message.m_contents = event.toMessage().m_contents;
   m_webView->loadMessage(rendered_message, selected_item, feed);
@@ -117,26 +122,31 @@ void CalendarEventPreviewer::loadMessage(const Message& message, RootItem* selec
                      ? dynamic_cast<GCalendarFeed*>(m_account->getHashedSubTreeFeeds().value(event.m_calendarId))
                      : nullptr;
   const bool editable = calendar != nullptr && !calendar->isSwitchedOff() && !message.m_isDeleted &&
-                        !message.m_isPdeleted &&
-                        event.canEdit(calendar->calendarResource().value(QSL("accessRole")).toString());
+    !message.m_isPdeleted &&
+    event.canEdit(calendar->calendarResource().value(QSL("accessRole")).toString());
   m_ui.m_btnEdit->setEnabled(editable);
+
   if (event.isCancelled()) {
     setStatus(WidgetWithStatus::StatusType::Warning, tr("This event is cancelled."));
   }
   else if (!editable) {
     setStatus(WidgetWithStatus::StatusType::Information, tr("This event is read-only."));
   }
+
   m_googleUrl = QUrl(event.m_resource.value(QSL("htmlLink")).toString());
   m_meetingUrl = QUrl(event.m_resource.value(QSL("hangoutLink")).toString());
+
   for (const auto& value :
        event.m_resource.value(QSL("conferenceData")).toObject().value(QSL("entryPoints")).toArray()) {
     const auto entry = value.toObject();
+
     if (entry.value(QSL("entryPointType")).toString() == QLatin1String("video") &&
         canOpen(QUrl(entry.value(QSL("uri")).toString()))) {
       m_meetingUrl = QUrl(entry.value(QSL("uri")).toString());
       break;
     }
   }
+
   m_ui.m_btnGoogle->setEnabled(canOpen(m_googleUrl));
   m_ui.m_btnJoin->setEnabled(canOpen(m_meetingUrl));
 }

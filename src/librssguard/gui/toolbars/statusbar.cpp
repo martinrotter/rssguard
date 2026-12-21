@@ -14,7 +14,8 @@
 #include <QLabel>
 #include <QToolButton>
 
-StatusBar::StatusBar(QWidget* parent) : QStatusBar(parent) {
+StatusBar::StatusBar(QWidget* parent)
+  : QStatusBar(parent) {
   setSizeGripEnabled(false);
   setContentsMargins(2, 0, 2, 2);
 
@@ -72,9 +73,9 @@ QStringList StatusBar::defaultActions() const {
 
 QStringList StatusBar::savedActions() const {
   return qApp->settings()
-    ->value(GROUP(GUI), SETTING(GUI::StatusbarActions))
-    .toString()
-    .split(QChar(','), SPLIT_BEHAVIOR::SkipEmptyParts);
+         ->value(GROUP(GUI), SETTING(GUI::StatusbarActions))
+         .toString()
+         .split(QChar(','), SPLIT_BEHAVIOR::SkipEmptyParts);
 }
 
 QList<QAction*> StatusBar::convertActions(const QStringList& actions) {

@@ -16,12 +16,12 @@
 
 Downloader::Downloader(QObject* parent, NetworkFactory::CookiePolicy cookie_policy)
   : QObject(parent), m_geminiClient(new GeminiClient(this)), m_geminiParser(GeminiParser()), m_activeReply(nullptr),
-    m_downloadManager(new SilentNetworkAccessManager(this)), m_geminiTimer(new QTimer(this)),
-    m_geminiTimeout(DOWNLOAD_TIMEOUT), m_inputData(QByteArray()), m_inputMultipartData(nullptr),
-    m_targetProtected(false), m_targetUsername(QString()), m_targetPassword(QString()),
-    m_ignoreCookies(cookie_policy == NetworkFactory::CookiePolicy::IgnoreCookies), m_outputDevice(nullptr),
-    m_outputDeviceWriteFailed(false), m_lastOutputData({}), m_lastOutputError(QNetworkReply::NetworkError::NoError),
-    m_lastHttpStatusCode(0), m_lastHeaders({}) {
+  m_downloadManager(new SilentNetworkAccessManager(this)), m_geminiTimer(new QTimer(this)),
+  m_geminiTimeout(DOWNLOAD_TIMEOUT), m_inputData(QByteArray()), m_inputMultipartData(nullptr),
+  m_targetProtected(false), m_targetUsername(QString()), m_targetPassword(QString()),
+  m_ignoreCookies(cookie_policy == NetworkFactory::CookiePolicy::IgnoreCookies), m_outputDevice(nullptr),
+  m_outputDeviceWriteFailed(false), m_lastOutputData({}), m_lastOutputError(QNetworkReply::NetworkError::NoError),
+  m_lastHttpStatusCode(0), m_lastHeaders({}) {
   m_geminiTimer->setInterval(DOWNLOAD_TIMEOUT);
   m_geminiTimer->setSingleShot(true);
 
@@ -61,9 +61,9 @@ void Downloader::geminiFinished(const QByteArray& data, const QString& mime) {
   }
 
   /*if (mime.startsWith(QSL(GEMINI_MIME_TYPE))) {
-    m_lastOutputData = m_geminiParser.geminiToHtml(data).toUtf8();
-  }
-  else {*/
+     m_lastOutputData = m_geminiParser.geminiToHtml(data).toUtf8();
+     }
+     else {*/
   m_lastOutputData = m_outputDevice.isNull() ? data : QByteArray();
   //}
 
@@ -223,10 +223,13 @@ void Downloader::manipulateData(const QString& url,
 
   const QUrl target(qApp->web()->processFeedUriScheme(sanitized_url));
   QNetworkRequest request(target);
+
   for (auto it = m_customHeaders.constBegin(); it != m_customHeaders.constEnd(); ++it) {
     request.setRawHeader(it.key(), it.value());
   }
+
   request.setTransferTimeout(timeout);
+
   if (options.m_redirectPolicy == NetworkFactory::RedirectPolicy::ReturnResponse) {
     request.setAttribute(RETURN_REDIRECT_RESPONSE, true);
   }
@@ -234,11 +237,13 @@ void Downloader::manipulateData(const QString& url,
   if (operation == QNetworkAccessManager::CustomOperation) {
     static const QRegularExpression http_token(QSL("\\A[!#$%&'*+.^_`|~0-9A-Za-z-]+\\z"));
     const auto scheme = target.scheme();
+
     if ((scheme != QL1S("http") && scheme != QL1S("https")) ||
         !http_token.match(QString::fromLatin1(options.m_customMethod)).hasMatch()) {
       completeWithError(target, QNetworkReply::ProtocolInvalidOperationError);
       return;
     }
+
     request.setAttribute(QNetworkRequest::CustomVerbAttribute, options.m_customMethod);
   }
 
@@ -340,6 +345,7 @@ void Downloader::finishReply(QNetworkReply* reply, bool skip_body) {
   }
   else {
     m_lastBodySkipped = skip_body || shouldSkipResponseBody(*reply);
+
     if (m_lastBodySkipped) {
       m_lastOutputData.clear();
       m_lastOutputMultipartData.clear();
@@ -363,7 +369,7 @@ void Downloader::finishReply(QNetworkReply* reply, bool skip_body) {
       m_lastCookies = {};
     }
     else if (set_cookies_header.isValid()) {
-      QList<QNetworkCookie> cookies = set_cookies_header.value<QList<QNetworkCookie>>();
+      QList<QNetworkCookie> cookies = set_cookies_header.value<QList<QNetworkCookie> >();
 
       m_lastCookies = cookies;
     }
@@ -382,11 +388,13 @@ void Downloader::finishReply(QNetworkReply* reply, bool skip_body) {
     }
 
     m_activeReply = nullptr;
+
     if (m_lastBodySkipped && !reply->isFinished()) {
       // abort() can emit finished() synchronously.
       reply->disconnect(this);
       reply->abort();
     }
+
     reply->deleteLater();
 
     if (m_inputMultipartData != nullptr) {
@@ -403,10 +411,12 @@ void Downloader::completeWithError(const QUrl& url, QNetworkReply::NetworkError 
     m_activeReply->deleteLater();
     m_activeReply = nullptr;
   }
+
   if (m_inputMultipartData != nullptr) {
     m_inputMultipartData->deleteLater();
     m_inputMultipartData = nullptr;
   }
+
   m_lastOutputData.clear();
   m_lastOutputMultipartData.clear();
   m_lastContentType.clear();
@@ -546,6 +556,7 @@ void Downloader::watchReply(QNetworkReply* reply) {
   connect(reply, &QNetworkReply::finished, this, [this, reply]() {
     finishReply(reply);
   });
+
   if (reply->isFinished()) {
     // Maintain asynchronous delivery and let the redirect caller set reply properties first.
     QTimer::singleShot(0, reply, [this, reply]() {
@@ -567,28 +578,35 @@ void Downloader::watchReply(QNetworkReply* reply) {
 
 void Downloader::startRequest(const QNetworkRequest& request, QNetworkAccessManager::Operation operation) {
   QNetworkReply* reply;
+
   switch (operation) {
     case QNetworkAccessManager::GetOperation:
       reply = m_downloadManager->get(request);
       break;
+
     case QNetworkAccessManager::PostOperation:
       reply = m_inputMultipartData == nullptr ? m_downloadManager->post(request, m_inputData)
                                               : m_downloadManager->post(request, m_inputMultipartData);
       break;
+
     case QNetworkAccessManager::PutOperation:
       reply = m_downloadManager->put(request, m_inputData);
       break;
+
     case QNetworkAccessManager::DeleteOperation:
       reply = m_downloadManager->deleteResource(request);
       break;
+
     case QNetworkAccessManager::CustomOperation:
       reply = m_downloadManager->sendCustomRequest(
         request, request.attribute(QNetworkRequest::CustomVerbAttribute).toByteArray(), m_inputData);
       break;
+
     default:
       completeWithError(request.url(), QNetworkReply::ProtocolInvalidOperationError);
       return;
   }
+
   watchReply(reply);
 }
 
@@ -635,7 +653,7 @@ void Downloader::setProxy(const QNetworkProxy& proxy) {
   m_downloadManager->setProxy(proxy);
 }
 
-void Downloader::appendRawHeaders(const QList<QPair<QByteArray, QByteArray>>& headers) {
+void Downloader::appendRawHeaders(const QList<QPair<QByteArray, QByteArray> >& headers) {
   for (const QPair<QByteArray, QByteArray>& header : headers) {
     appendRawHeader(header.first, header.second);
   }

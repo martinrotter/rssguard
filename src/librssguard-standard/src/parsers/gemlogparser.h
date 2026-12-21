@@ -6,10 +6,10 @@
 #include "src/parsers/feedparser.h"
 
 struct GemlogEntry {
-    QDateTime m_date;
-    QString m_link;
-    QString m_title;
-    QString m_rawData;
+  QDateTime m_date;
+  QString m_link;
+  QString m_title;
+  QString m_rawData;
 };
 
 Q_DECLARE_METATYPE(GemlogEntry)

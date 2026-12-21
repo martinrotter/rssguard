@@ -5,7 +5,8 @@
 #include <librssguard/definitions/definitions.h>
 #include <librssguard/services/abstract/category.h>
 
-NextcloudFeedDetails::NextcloudFeedDetails(QWidget* parent) : QWidget(parent) {
+NextcloudFeedDetails::NextcloudFeedDetails(QWidget* parent)
+  : QWidget(parent) {
   ui.setupUi(this);
 
   ui.m_txtUrl->lineEdit()->setPlaceholderText(tr("Full feed URL including scheme"));

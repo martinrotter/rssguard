@@ -16,10 +16,10 @@ GCalendarAccountDetails::GCalendarAccountDetails(QWidget* parent, GCalendarNetwo
   m_ui.m_lblTestResult->label()->setWordWrap(true);
   m_ui.m_lblTestResult->label()->setTextFormat(Qt::PlainText);
   m_ui.m_lblOAuthHelp
-    ->setHelpText(tr("Use OAuth credentials for a Google desktop application with the Calendar API "
-                     "enabled. Test setup authorizes and verifies Calendar access. Save the account "
-                     "to keep the tested authorization. Calendar authorization is separate from Gmail."),
-                  false);
+  ->setHelpText(tr("Use OAuth credentials for a Google desktop application with the Calendar API "
+                   "enabled. Test setup authorizes and verifies Calendar access. Save the account "
+                   "to keep the tested authorization. Calendar authorization is separate from Gmail."),
+                false);
   setTabOrder(m_ui.m_txtName->lineEdit(), m_ui.m_txtClientId->lineEdit());
   setTabOrder(m_ui.m_txtClientId->lineEdit(), m_ui.m_txtClientSecret->lineEdit());
   setTabOrder(m_ui.m_txtClientSecret->lineEdit(), m_ui.m_spinHistoryDays);
@@ -27,17 +27,21 @@ GCalendarAccountDetails::GCalendarAccountDetails(QWidget* parent, GCalendarNetwo
   setTabOrder(m_ui.m_spinFutureDays, m_ui.m_cbRefreshCalendarListOnStartup);
   setTabOrder(m_ui.m_cbRefreshCalendarListOnStartup, m_ui.m_btnTestSetup);
   connect(m_ui.m_txtName->lineEdit(), &QLineEdit::textChanged, this, &GCalendarAccountDetails::validateFields);
+
   for (auto* input : {m_ui.m_txtClientId->lineEdit(), m_ui.m_txtClientSecret->lineEdit()}) {
     connect(input, &QLineEdit::textChanged, this, &GCalendarAccountDetails::invalidateTest);
   }
+
   invalidateTest();
 }
 
 GCalendarAccountDetails::~GCalendarAccountDetails() {
   m_context.m_cancelled->store(true);
+
   if (m_oauth != nullptr) {
     m_oauth->logout();
   }
+
   if (m_check != nullptr) {
     m_check->waitForFinished();
   }
@@ -49,7 +53,7 @@ bool GCalendarAccountDetails::isTesting() const {
 
 QString GCalendarAccountDetails::testedRefreshToken() const {
   return !m_testing && m_testedId == m_ui.m_txtClientId->lineEdit()->text().trimmed() &&
-             m_testedSecret == m_ui.m_txtClientSecret->lineEdit()->text().trimmed()
+         m_testedSecret == m_ui.m_txtClientSecret->lineEdit()->text().trimmed()
            ? m_refreshToken
            : QString();
 }
@@ -86,12 +90,15 @@ void GCalendarAccountDetails::invalidateTest() {
   m_refreshToken.clear();
   m_candidateRefreshToken.clear();
   m_context.m_cancelled->store(true);
+
   if (m_oauth != nullptr) {
     m_oauth->logout();
   }
+
   if (m_check == nullptr) {
     setTesting(false);
   }
+
   m_ui.m_lblTestResult->setStatus(WidgetWithStatus::StatusType::Information,
                                   tr("Not tested yet."),
                                   tr("Not tested yet."));
@@ -105,11 +112,14 @@ void GCalendarAccountDetails::testSetup(const QNetworkProxy& proxy) {
   if (m_testing) {
     return;
   }
+
   validateFields();
+
   if (m_ui.m_txtClientId->status() == WidgetWithStatus::StatusType::Error) {
     finishTest(false, tr("Enter your Google desktop application's client ID."));
     return;
   }
+
   m_refreshToken.clear();
   m_candidateRefreshToken.clear();
   m_testedId = m_ui.m_txtClientId->lineEdit()->text().trimmed();
@@ -145,10 +155,12 @@ void GCalendarAccountDetails::testApi(const QString& access, const QString& refr
     finishTest(false, tr("Authorization returned no access token."));
     return;
   }
+
   if (refresh.isEmpty()) {
     finishTest(false, tr("Authorization returned no refresh token. Test setup again to grant offline access."));
     return;
   }
+
   m_candidateRefreshToken = refresh;
   m_context.m_bearer = QSL("Bearer ") + access;
   const auto context = m_context;
@@ -161,16 +173,20 @@ void GCalendarAccountDetails::testApi(const QString& access, const QString& refr
   connect(watcher, &QFutureWatcher<TestResult>::finished, this, [this, watcher, context]() {
     watcher->deleteLater();
     m_check = nullptr;
+
     if (context.m_cancelled->load()) {
       invalidateTest();
       emit setupTestFinished(false);
       return;
     }
+
     try {
       const auto result = watcher->result();
+
       if (result.m_error.isEmpty()) {
         m_refreshToken = m_candidateRefreshToken;
       }
+
       finishTest(result.m_error.isEmpty(), result.m_error.isEmpty() ? tr("Tested successfully.") : result.m_error);
     }
     catch (const ApplicationException& ex) {
@@ -190,9 +206,11 @@ void GCalendarAccountDetails::testApi(const QString& access, const QString& refr
         return role == QLatin1String("owner") || role == QLatin1String("writer") || role == QLatin1String("reader") ||
                role == QLatin1String("writerWithoutPrivateAccess");
       });
+
       if (readable == calendars.constEnd()) {
         throw ApplicationException(tr("No calendar with readable event details was found."));
       }
+
       const auto now = QDateTime::currentDateTimeUtc();
       network.events(readable->value(QSL("id")).toString(), now, now.addSecs(1));
     }
@@ -210,6 +228,7 @@ void GCalendarAccountDetails::finishTest(bool succeeded, const QString& message)
   if (!succeeded) {
     m_refreshToken.clear();
   }
+
   setTesting(false);
   m_ui.m_lblTestResult->setStatus(succeeded ? WidgetWithStatus::StatusType::Ok : WidgetWithStatus::StatusType::Error,
                                   message,

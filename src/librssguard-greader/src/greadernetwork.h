@@ -12,7 +12,7 @@
 class OAuth2Service;
 
 class GreaderNetwork : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class Operations {
@@ -42,12 +42,12 @@ class GreaderNetwork : public QObject {
 
     void prepareFeedFetching(GreaderServiceRoot* root,
                              const QList<Feed*>& feeds,
-                             const QHash<QString, QHash<ServiceRoot::BagOfMessages, QStringList>>& stated_messages,
+                             const QHash<QString, QHash<ServiceRoot::BagOfMessages, QStringList> >& stated_messages,
                              const QHash<QString, QStringList>& tagged_messages,
                              const QNetworkProxy& proxy);
     void prepareReadStatusSynchronization(GreaderServiceRoot* root,
-                                          const QHash<QString, QHash<ServiceRoot::BagOfMessages, QStringList>>&
-                                            stated_messages,
+                                          const QHash<QString, QHash<ServiceRoot::BagOfMessages, QStringList> >&
+                                          stated_messages,
                                           const QNetworkProxy& proxy);
     void appendPrefetchedMessages(QList<Message>& messages, const QString& stream_id);
 

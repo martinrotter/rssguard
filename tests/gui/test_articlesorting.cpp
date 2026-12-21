@@ -50,7 +50,7 @@ namespace {
   };
 
   const SortStates defaultSort{{MSG_MDL_DCREATED_INDEX, Qt::DescendingOrder},
-                               {MSG_MDL_TITLE_INDEX, Qt::AscendingOrder}};
+    {MSG_MDL_TITLE_INDEX, Qt::AscendingOrder}};
 
   QJsonObject headerState(BaseTreeView* view) {
     return QJsonDocument::fromJson(view->saveHeaderState()).object();
@@ -58,6 +58,7 @@ namespace {
 
   void setSortStates(QJsonObject& state, const SortStates& sorts) {
     state[QSL("sort_count")] = sorts.size();
+
     for (int i = 0; i < sorts.size(); ++i) {
       state[QSL("sort_%1_column").arg(i)] = sorts.at(i).first;
       state[QSL("sort_%1_order").arg(i)] = sorts.at(i).second;
@@ -66,10 +67,12 @@ namespace {
 
   SortStates sortStates(const QJsonObject& state) {
     SortStates sorts;
+
     for (int i = 0; i < state[QSL("sort_count")].toInt(); ++i) {
       sorts.append({state[QSL("sort_%1_column").arg(i)].toInt(),
                     Qt::SortOrder(state[QSL("sort_%1_order").arg(i)].toInt())});
     }
+
     return sorts;
   }
 
@@ -94,7 +97,7 @@ namespace {
 } // namespace
 
 class TestArticleSorting : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void initTestCase();
@@ -152,8 +155,10 @@ void TestArticleSorting::initTestCase() {
   });
   using Kind = Message::ContentsKind;
   constexpr Kind kinds[] = {Kind::FetchedHtml, Kind::Adjusted, Kind::FetchedRaw, Kind::Original};
+
   for (auto* feed : {m_first, m_second}) {
     QList<Message> articles;
+
     for (int i = 0; i < 4; ++i) {
       Message article;
       article.m_title = QStringList{QSL("Zulu"), QSL("Alpha"), QSL("Alpha"), QSL("Beta")}.at(i);
@@ -166,8 +171,10 @@ void TestArticleSorting::initTestCase() {
       article.m_contentsKind = kinds[i];
       articles.append(article);
     }
+
     DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), articles, feed, false, true).throwIfFailed();
   }
+
   qApp->feedReader()->feedsModel()->rootItem()->appendChild(m_account);
   qApp->feedReader()->feedsModel()->reloadWholeLayout();
   m_window = std::make_unique<FormMain>();
@@ -177,12 +184,14 @@ void TestArticleSorting::init() {
   QTest::keyRelease(view(), Qt::Key_Control);
   loadItem(nullptr);
   qApp->settings()->setValue(GROUP(Messages), Messages::ArticleListColumnProfiles, false);
+
   for (const auto& key : {GUI::MessageViewState,
                           GUI::MessageViewStateFeed,
                           GUI::MessageViewStateCategory,
                           GUI::MessageViewStateAccount}) {
     qApp->settings()->remove(GROUP(GUI), key);
   }
+
   viewer()->loadSize();
 }
 
@@ -205,10 +214,12 @@ void TestArticleSorting::loadItem(RootItem* item) {
 QStringList TestArticleSorting::articles() const {
   const QAbstractItemModel* model = view()->model();
   QStringList articles;
+
   for (int row = 0; row < model->rowCount(); ++row) {
     articles.append(model->data(model->index(row, MSG_MDL_TITLE_INDEX), Qt::EditRole).toString() + QSL("|") +
                     model->data(model->index(row, MSG_MDL_AUTHOR_INDEX), Qt::EditRole).toString());
   }
+
   return articles;
 }
 
@@ -216,8 +227,8 @@ void TestArticleSorting::completeSortingSurvivesRestore_data() {
   QTest::addColumn<SortStates>("sorts");
   QTest::newRow("single-key") << SortStates{{MSG_MDL_TITLE_INDEX, Qt::AscendingOrder}};
   QTest::newRow("three-keys") << SortStates{{MSG_MDL_DCREATED_INDEX, Qt::DescendingOrder},
-                                            {MSG_MDL_TITLE_INDEX, Qt::AscendingOrder},
-                                            {MSG_MDL_AUTHOR_INDEX, Qt::DescendingOrder}};
+    {MSG_MDL_TITLE_INDEX, Qt::AscendingOrder},
+    {MSG_MDL_AUTHOR_INDEX, Qt::DescendingOrder}};
   QTest::newRow("hidden-id") << SortStates{{MSG_MDL_ID_INDEX, Qt::DescendingOrder}};
 }
 
@@ -240,9 +251,11 @@ void TestArticleSorting::completeSortingSurvivesRestore() {
   QCOMPARE(header_changes.count(), 0);
   loadItem(m_first);
   QCOMPARE(sortStates(headerState(view())), sorts);
+
   if (sorts.size() == 3) {
     QCOMPARE(articles(), QStringList({QSL("Alpha|Z"), QSL("Alpha|A"), QSL("Zulu|A"), QSL("Beta|B")}));
   }
+
   viewer()->saveSize();
   viewer()->loadSize();
   QCOMPARE(sortStates(headerState(view())), sorts);
@@ -310,16 +323,16 @@ void TestArticleSorting::invalidSortingFallsBack() {
 void TestArticleSorting::sortingValidationIsIndependentOfLayout() {
   auto state = headerState(view());
   const SortStates expected{{MSG_MDL_TITLE_INDEX, Qt::DescendingOrder},
-                            {MSG_MDL_ID_INDEX, Qt::AscendingOrder},
-                            {MSG_MDL_DCREATED_INDEX, Qt::DescendingOrder}};
+    {MSG_MDL_ID_INDEX, Qt::AscendingOrder},
+    {MSG_MDL_DCREATED_INDEX, Qt::DescendingOrder}};
   setSortStates(state,
                 {{99, Qt::AscendingOrder},
-                 {MSG_MDL_TITLE_INDEX, Qt::DescendingOrder},
-                 {MSG_MDL_TITLE_INDEX, Qt::AscendingOrder},
-                 {MSG_MDL_AUTHOR_INDEX, Qt::SortOrder(7)},
-                 {MSG_MDL_ID_INDEX, Qt::AscendingOrder},
-                 {MSG_MDL_DCREATED_INDEX, Qt::DescendingOrder},
-                 {MSG_MDL_DRETRIEVED_INDEX, Qt::AscendingOrder}});
+                  {MSG_MDL_TITLE_INDEX, Qt::DescendingOrder},
+                  {MSG_MDL_TITLE_INDEX, Qt::AscendingOrder},
+                  {MSG_MDL_AUTHOR_INDEX, Qt::SortOrder(7)},
+                  {MSG_MDL_ID_INDEX, Qt::AscendingOrder},
+                  {MSG_MDL_DCREATED_INDEX, Qt::DescendingOrder},
+                  {MSG_MDL_DRETRIEVED_INDEX, Qt::AscendingOrder}});
   state[QSL("header_count")] = 1;
   saveProfile(GUI::MessageViewState, state);
   viewer()->loadSize();
@@ -329,8 +342,8 @@ void TestArticleSorting::sortingValidationIsIndependentOfLayout() {
 
 void TestArticleSorting::feedSelectionUsesModelSorting() {
   const SortStates sorts{{MSG_MDL_DCREATED_INDEX, Qt::DescendingOrder},
-                         {MSG_MDL_TITLE_INDEX, Qt::AscendingOrder},
-                         {MSG_MDL_AUTHOR_INDEX, Qt::DescendingOrder}};
+    {MSG_MDL_TITLE_INDEX, Qt::AscendingOrder},
+    {MSG_MDL_AUTHOR_INDEX, Qt::DescendingOrder}};
   auto state = headerState(view());
   setSortStates(state, sorts);
   saveProfile(GUI::MessageViewState, state);
@@ -339,6 +352,7 @@ void TestArticleSorting::feedSelectionUsesModelSorting() {
     const QSignalBlocker blocker(view()->header());
     view()->header()->setSortIndicator(MSG_MDL_AUTHOR_INDEX, Qt::DescendingOrder);
   }
+
   for (auto* feed : {m_first, m_second, m_first}) {
     loadItem(feed);
     QCOMPARE(sortStates(headerState(view())), sorts);
@@ -358,11 +372,13 @@ void TestArticleSorting::hiddenSortingSurvivesVisibilityAndProfiles() {
   viewer()->loadSize();
   loadItem(m_first);
   const auto sorted_articles = articles();
+
   for (bool hidden : {false, true}) {
     view()->setColumnHidden(MSG_MDL_TITLE_INDEX, hidden);
     QCOMPARE(sortStates(headerState(view())), sorts);
     QCOMPARE(articles(), sorted_articles);
   }
+
   QVERIFY(toggleProfiles(false));
   loadItem(m_folder);
   loadItem(m_second);
@@ -380,6 +396,7 @@ void TestArticleSorting::secondaryCtrlSortingKeepsPrimaryIndicator() {
   viewer()->loadSize();
   QTest::keyPress(view(), Qt::Key_Control, Qt::ControlModifier);
   QVERIFY(QApplication::queryKeyboardModifiers().testFlag(Qt::ControlModifier));
+
   for (const auto order : {Qt::AscendingOrder, Qt::DescendingOrder, Qt::AscendingOrder}) {
     // With the arrow on the primary key, Qt starts a secondary header click at AscendingOrder.
     view()->header()->setSortIndicator(MSG_MDL_TITLE_INDEX, Qt::AscendingOrder);
@@ -388,25 +405,32 @@ void TestArticleSorting::secondaryCtrlSortingKeepsPrimaryIndicator() {
     QCOMPARE(view()->header()->sortIndicatorSection(), MSG_MDL_DCREATED_INDEX);
     QCOMPARE(view()->header()->sortIndicatorOrder(), Qt::DescendingOrder);
   }
+
   QTest::keyRelease(view(), Qt::Key_Control);
 }
 
 bool TestArticleSorting::toggleProfiles(bool settings_dialog) {
   bool toggled = false;
+
   if (settings_dialog) {
     auto* action = m_window->findChild<QAction*>(QSL("m_actionSettings"));
+
     if (action == nullptr) {
       return false;
     }
+
     QTimer::singleShot(0, [&]() {
       auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+
       if (dialog != nullptr) {
         QMetaObject::invokeMethod(dialog, "openSettingsCategory", Qt::DirectConnection, Q_ARG(int, 4));
         auto* checkbox = dialog->findChild<QCheckBox*>(QSL("m_checkArticleListColumnProfiles"));
+
         if (checkbox != nullptr) {
           checkbox->setChecked(!checkbox->isChecked());
           toggled = QMetaObject::invokeMethod(dialog, "applySettings", Qt::DirectConnection);
         }
+
         dialog->done(QDialog::Rejected);
       }
     });
@@ -415,6 +439,7 @@ bool TestArticleSorting::toggleProfiles(bool settings_dialog) {
   else {
     QTimer::singleShot(0, [&]() {
       auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+
       if (menu != nullptr) {
         for (auto* action : menu->actions()) {
           if (action->text() ==
@@ -424,6 +449,7 @@ bool TestArticleSorting::toggleProfiles(bool settings_dialog) {
             break;
           }
         }
+
         menu->close();
       }
     });
@@ -432,6 +458,7 @@ bool TestArticleSorting::toggleProfiles(bool settings_dialog) {
                               Qt::DirectConnection,
                               Q_ARG(QPoint, QPoint(5, 5)));
   }
+
   return toggled;
 }
 
@@ -464,16 +491,16 @@ void TestArticleSorting::profileToggleRefreshesArticles() {
   QCOMPARE(articles(), common_articles);
   QCOMPARE(resets.count(), 2);
   const auto saved_common = QJsonDocument::fromJson(QByteArray::fromBase64(qApp->settings()
-                                                                             ->value(GROUP(GUI), GUI::MessageViewState)
-                                                                             .toString()
-                                                                             .toLatin1()))
-                              .object();
+                                                                           ->value(GROUP(GUI), GUI::MessageViewState)
+                                                                           .toString()
+                                                                           .toLatin1()))
+    .object();
   const auto saved_feeds =
     QJsonDocument::fromJson(QByteArray::fromBase64(qApp->settings()
-                                                     ->value(GROUP(GUI), GUI::MessageViewStateFeed)
-                                                     .toString()
-                                                     .toLatin1()))
-      .object();
+                                                   ->value(GROUP(GUI), GUI::MessageViewStateFeed)
+                                                   .toString()
+                                                   .toLatin1()))
+    .object();
   QCOMPARE(sortStates(saved_common), common);
   QCOMPARE(sortStates(saved_feeds), feeds);
 }
@@ -507,7 +534,7 @@ void TestArticleSorting::reopeningArticleMenuReleasesGeneratedSubmenus() {
   QPointer<QAction> shared_action = m_window->findChild<QAction*>(QSL("m_actionOpenSelectedMessagesInternally"));
   QVERIFY(!shared_action.isNull());
   const auto tools_title = QCoreApplication::translate("MessagesView", "Open with external tool");
-  QList<QPointer<QObject>> first_menu_objects;
+  QList<QPointer<QObject> > first_menu_objects;
 
   for (int opening = 0; opening < 2; ++opening) {
     int submenu_count = 0;
@@ -519,14 +546,17 @@ void TestArticleSorting::reopeningArticleMenuReleasesGeneratedSubmenus() {
         const auto submenus = menu->findChildren<QMenu*>(QString(), Qt::FindDirectChildrenOnly);
         submenu_count = submenus.size();
         shared_action_visible = menu->actions().contains(shared_action.data());
+
         if (opening == 0) {
           for (auto* submenu : submenus) {
             first_menu_objects.append(QPointer<QObject>(submenu));
+
             if (submenu->title() == tools_title && submenu->actions().size() == 1) {
               first_menu_objects.append(QPointer<QObject>(submenu->actions().constFirst()));
             }
           }
         }
+
         menu->close();
       }
     });
@@ -538,6 +568,7 @@ void TestArticleSorting::reopeningArticleMenuReleasesGeneratedSubmenus() {
   }
 
   QCOMPARE(first_menu_objects.size(), 3);
+
   for (const auto& object : first_menu_objects) {
     QVERIFY(object.isNull());
   }
@@ -550,6 +581,7 @@ void TestArticleSorting::sortingSurvivesRestartWithoutSelectingFeed() {
   saveProfile(GUI::MessageViewState, state);
   qApp->settings()->sync();
   const auto profile = QFileInfo(qApp->settings()->fileName()).absoluteDir().absoluteFilePath(QSL(".."));
+
   for (int restart = 0; restart < 2; ++restart) {
     QProcess process;
     process.start(QCoreApplication::applicationFilePath(), {QSL("--verify-sorting"), profile});
@@ -563,16 +595,21 @@ int main(int argc, char* argv[]) {
   if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) {
     qputenv("QT_QPA_PLATFORM", "offscreen");
   }
+
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   const bool verify_sorting = argc == 3 && QString::fromLocal8Bit(argv[1]) == QSL("--verify-sorting");
   const QString profile = verify_sorting ? QString::fromLocal8Bit(argv[2]) : directory.path();
+
   if (!verify_sorting) {
     prepareProfile(profile);
   }
+
   QStringList arguments{QString::fromLocal8Bit(argv[0]),
                         QSL("--data"),
                         profile,
@@ -581,19 +618,23 @@ int main(int argc, char* argv[]) {
   Application application(QSL("rssguard-article-sorting-test"), argc, argv, arguments);
   application.setQuitOnLastWindowClosed(false);
   application.setFeedReader(new FeedReader(&application));
+
   if (verify_sorting) {
     FormMain window;
     auto* viewer = window.tabWidget()->feedMessageViewer();
     auto* view = viewer->messagesView();
+
     if (sortStates(headerState(view)) != SortStates{{MSG_MDL_ID_INDEX, Qt::DescendingOrder}} ||
         !view->isColumnHidden(MSG_MDL_ID_INDEX)) {
       qWarning() << "Article sorting was lost on restart";
       return 2;
     }
+
     viewer->saveSize();
     application.settings()->sync();
     return 0;
   }
+
   TestArticleSorting tests;
   return QTest::qExec(&tests, argc, argv);
 }

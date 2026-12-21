@@ -5,7 +5,7 @@
 #include <QTest>
 
 class TestGlobals : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private:
     enum class TestFlag {

@@ -10,9 +10,12 @@
 #include <QDir>
 #include <QSet>
 
-CacheForServiceRoot::CacheForServiceRoot() : m_uniqueId(NO_PARENT_CATEGORY), m_cacheSaveMutex(new QMutex()) {}
+CacheForServiceRoot::CacheForServiceRoot()
+  : m_uniqueId(NO_PARENT_CATEGORY), m_cacheSaveMutex(new QMutex()) {
+}
 
-CacheForServiceRoot::~CacheForServiceRoot() {}
+CacheForServiceRoot::~CacheForServiceRoot() {
+}
 
 void CacheForServiceRoot::addLabelsAssignmentsToCache(const QStringList& ids_of_messages,
                                                       const QString& lbl_custom_id,
@@ -71,20 +74,23 @@ void CacheForServiceRoot::addMessageStatesToCache(const QList<Message>& ids_of_m
   // Store changes, they will be sent to server later.
   list_act.append(ids_of_messages);
 
-  QSet<QPair<int, QPair<QString, int>>> queued_articles;
+  QSet<QPair<int, QPair<QString, int> > > queued_articles;
   queued_articles.reserve(list_act.size() + list_other.size());
 
   const auto already_queued = [&queued_articles](const Message& message) {
     const bool has_remote_id = !message.m_customId.isEmpty();
+
     if (!has_remote_id && message.m_id <= 0) {
       return false;
     }
 
     // Articles from a filter can get a local ID after their state is queued.
     const auto key = qMakePair(message.m_accountId, qMakePair(message.m_customId, has_remote_id ? 0 : message.m_id));
+
     if (queued_articles.contains(key)) {
       return true;
     }
+
     queued_articles.insert(key);
     return false;
   };

@@ -9,7 +9,7 @@
 class LabelAction;
 
 class LabelsMenu : public ScrollableMenu {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit LabelsMenu(QWidget* parent = nullptr);
@@ -33,7 +33,7 @@ class LabelsMenu : public ScrollableMenu {
 };
 
 class LabelAction : public QAction {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit LabelAction(Label* label, QObject* parent);

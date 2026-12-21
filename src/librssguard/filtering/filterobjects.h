@@ -18,7 +18,7 @@
 class FilteringSystem;
 
 class FilterMechanism : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FilterMechanism(QObject* parent = nullptr);
@@ -33,45 +33,43 @@ class FilterMechanism : public QObject {
 };
 
 class FilterMessage : public FilterMechanism {
-    Q_OBJECT
+  Q_OBJECT
 
-    // Safe Q_INVOKABLE actions exposed by the visual article-filter generator.
-    Q_CLASSINFO("articleFilterGeneratorActions",
-                "assignLabel|label|Assign label;"
-                "deassignLabel|label|Remove label;"
-                "deassignAllLabels|none|Remove all labels;"
-                "exportCategoriesToLabels|literal:true|Convert article categories to labels")
+  // Safe Q_INVOKABLE actions exposed by the visual article-filter generator.
+  Q_CLASSINFO("articleFilterGeneratorActions",
+              "assignLabel|label|Assign label;"
+              "deassignLabel|label|Remove label;"
+              "deassignAllLabels|none|Remove all labels;"
+              "exportCategoriesToLabels|literal:true|Convert article categories to labels")
 
-    Q_PROPERTY(QList<MessageCategory*> categories READ categories)
-    Q_PROPERTY(QList<MessageEnclosure*> enclosures READ enclosures)
-    Q_PROPERTY(QList<Label*> assignedLabels READ assignedLabels)
-    Q_PROPERTY(bool hasEnclosures READ hasEnclosures)
-    Q_PROPERTY(int id READ id)
-    Q_PROPERTY(QString customData READ customData WRITE setCustomData)
-    Q_PROPERTY(QJSValue jsonData READ jsonData WRITE setJsonData)
-    Q_PROPERTY(QString customId READ customId WRITE setCustomId)
-    Q_PROPERTY(QString title READ title WRITE setTitle)
-    Q_PROPERTY(QString url READ url WRITE setUrl)
-    Q_PROPERTY(QString author READ author WRITE setAuthor)
-    Q_PROPERTY(QString contents READ contents WRITE setContents)
-    Q_PROPERTY(QString rawContents READ rawContents WRITE setRawContents)
-    Q_PROPERTY(QDateTime created READ created WRITE setCreated)
-    Q_PROPERTY(QDateTime retrieved READ retrieved WRITE setRetrieved)
-    Q_PROPERTY(bool createdIsMadeup READ createdIsMadeup WRITE setCreatedIsMadeup)
-    Q_PROPERTY(double score READ score WRITE setScore)
-    Q_PROPERTY(bool isRead READ isRead WRITE setIsRead)
-    Q_PROPERTY(bool isImportant READ isImportant WRITE setIsImportant)
-    Q_PROPERTY(bool isDeleted READ isDeleted WRITE setIsDeleted)
-    Q_PROPERTY(bool overwrite READ overwrite WRITE setOverwrite)
+  Q_PROPERTY(QList<MessageCategory*> categories READ categories)
+  Q_PROPERTY(QList<MessageEnclosure*> enclosures READ enclosures)
+  Q_PROPERTY(QList<Label*> assignedLabels READ assignedLabels)
+  Q_PROPERTY(bool hasEnclosures READ hasEnclosures)
+  Q_PROPERTY(int id READ id)
+  Q_PROPERTY(QString customData READ customData WRITE setCustomData)
+  Q_PROPERTY(QJSValue jsonData READ jsonData WRITE setJsonData)
+  Q_PROPERTY(QString customId READ customId WRITE setCustomId)
+  Q_PROPERTY(QString title READ title WRITE setTitle)
+  Q_PROPERTY(QString url READ url WRITE setUrl)
+  Q_PROPERTY(QString author READ author WRITE setAuthor)
+  Q_PROPERTY(QString contents READ contents WRITE setContents)
+  Q_PROPERTY(QString rawContents READ rawContents WRITE setRawContents)
+  Q_PROPERTY(QDateTime created READ created WRITE setCreated)
+  Q_PROPERTY(QDateTime retrieved READ retrieved WRITE setRetrieved)
+  Q_PROPERTY(bool createdIsMadeup READ createdIsMadeup WRITE setCreatedIsMadeup)
+  Q_PROPERTY(double score READ score WRITE setScore)
+  Q_PROPERTY(bool isRead READ isRead WRITE setIsRead)
+  Q_PROPERTY(bool isImportant READ isImportant WRITE setIsImportant)
+  Q_PROPERTY(bool isDeleted READ isDeleted WRITE setIsDeleted)
+  Q_PROPERTY(bool overwrite READ overwrite WRITE setOverwrite)
 
   public:
     enum class FilteringAction {
       // Message is normally accepted and stored in DB or updated.
       Accept = 1,
-
       // Message is ignored and will not be stored in DB but is not purged if it already exists.
       Ignore = 2,
-
       // Message is purged from DB if it already exists.
       Purge = 4
     };
@@ -81,21 +79,16 @@ class FilterMessage : public FilterMechanism {
     enum class DuplicityCheck {
       // Message with same title in DB.
       SameTitle = 1,
-
       // Message with same URL in DB.
       SameUrl = 2,
-
       // Message with same author in DB.
       SameAuthor = 4,
-
       // Messages with same creation date in DB.
       SameDateCreated = 8,
-
       // Compare with all messages from the account not only with messages from same feed.
       // Note that this value must be used via bitwise OR with other values,
       // for example 2 | 4 | 16.
       AllFeedsSameAccount = 16,
-
       // Messages with same custom ID as provided by feed/service.
       SameCustomId = 32
     };
@@ -193,7 +186,7 @@ class FilterMessage : public FilterMechanism {
     void setScore(double score);
 
   private:
-    using DuplicateBindValues = QVector<QPair<QString, QVariant>>;
+    using DuplicateBindValues = QVector<QPair<QString, QVariant> >;
 
     QString duplicateWhereClause(DuplicityCheck criteria, DuplicateBindValues& bind_values) const;
     std::optional<Message> databaseMessage(const QString& where_clause, const DuplicateBindValues& bind_values) const;
@@ -206,7 +199,7 @@ class FilterMessage : public FilterMechanism {
 
 // Information about the application, access to DB etc.
 class FilterApp : public FilterMechanism {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     Q_INVOKABLE void showNotification(const QString& title, const QString& text);
@@ -218,7 +211,7 @@ class FilterApp : public FilterMechanism {
 
 // Information about current filtering run.
 class FilterRun : public FilterMechanism {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     Q_PROPERTY(int numberOfAcceptedMessages READ numberOfAcceptedMessages)
@@ -243,7 +236,7 @@ class FilterRun : public FilterMechanism {
 };
 
 class FilterAccount : public FilterMechanism {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     Q_PROPERTY(QString title READ title)
@@ -259,7 +252,7 @@ class FilterAccount : public FilterMechanism {
 };
 
 class FilterFeed : public FilterMechanism {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     Q_PROPERTY(QString title READ title)
@@ -270,7 +263,7 @@ class FilterFeed : public FilterMechanism {
 };
 
 class FilterFs : public FilterMechanism {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     Q_INVOKABLE QString runExecutableGetOutput(const QString& executable,
@@ -285,7 +278,7 @@ class FilterFs : public FilterMechanism {
 
 // Misc utility functions for filtering.
 class FilterUtils : public FilterMechanism {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     Q_PROPERTY(QString hostname READ hostname)

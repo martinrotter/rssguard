@@ -10,7 +10,8 @@
 #include <QFont>
 
 ArticleListNotificationModel::ArticleListNotificationModel(QObject* parent)
-  : QAbstractListModel(parent), m_currentPage(0) {}
+  : QAbstractListModel(parent), m_currentPage(0) {
+}
 
 void ArticleListNotificationModel::setArticles(const QList<Message>& msgs) {
   beginResetModel();

@@ -10,7 +10,7 @@
 class Settings;
 
 class NotificationFactory : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit NotificationFactory(Settings* settings, QObject* parent = nullptr);

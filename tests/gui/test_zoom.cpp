@@ -93,6 +93,7 @@ namespace {
 
   void sendZoomInput(WebBrowser& browser, bool wheel, bool increase) {
     auto* text = dynamic_cast<TextBrowserViewer*>(browser.viewer());
+
     if (wheel) {
       // Exercise the text viewport's native wheel dispatch, including its default Qt zoom fallback.
       QWidget* receiver = text != nullptr ? text->viewport() : dynamic_cast<QWidget*>(browser.viewer())->focusProxy();
@@ -121,6 +122,7 @@ namespace {
     if (dynamic_cast<TextBrowserViewer*>(browser.viewer()) != nullptr) {
       return true;
     }
+
     QSignalSpy loaded(dynamic_cast<QObject*>(browser.viewer()), SIGNAL(loadingFinished(bool)));
     browser.resize(600, 300);
     browser.show();
@@ -132,11 +134,13 @@ namespace {
   void finishViewerTeardown() {
     QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
+
     // Renderer cleanup is asynchronous; finish it before QApplication shuts Chromium down.
     if (usesWebEngine()) {
       QTest::qWait(100);
       QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
     }
+
 #endif
   }
 
@@ -144,16 +148,19 @@ namespace {
     QProcess process;
     process.start(QCoreApplication::applicationFilePath(),
                   {QSL("--zoom-restore-probe"), profile, QString::number(expected, 'g', 17)});
+
     if (!process.waitForStarted(10000) || !process.waitForFinished(30000)) {
       process.kill();
       process.waitForFinished();
       qWarning().noquote() << test_name << "zoom restoration subprocess did not finish:" << process.errorString();
       return -1;
     }
+
     if (process.exitStatus() != QProcess::NormalExit || process.exitCode() != 0) {
       qWarning().noquote() << test_name << process.readAllStandardError();
       return -1;
     }
+
     return 0;
   }
 
@@ -168,15 +175,17 @@ namespace {
   }
 
   struct ImageOccurrence {
-      int position;
-      QTextImageFormat format;
+    int position;
+    QTextImageFormat format;
   };
 
   QList<ImageOccurrence> imageOccurrences(QTextDocument* document) {
     QList<ImageOccurrence> images;
+
     for (auto block = document->begin(); block.isValid(); block = block.next()) {
       for (auto fragment = block.begin(); !fragment.atEnd(); ++fragment) {
         const auto image = fragment.fragment();
+
         if (image.charFormat().isImageFormat()) {
           for (int i = 0; i < image.length(); ++i) {
             images.append({image.position() + i, image.charFormat().toImageFormat()});
@@ -184,6 +193,7 @@ namespace {
         }
       }
     }
+
     return images;
   }
 
@@ -205,25 +215,27 @@ namespace {
   }
 
   struct RestoreCurrentSkin {
-      QString name = qApp->skins()->selectedSkinName();
-      ~RestoreCurrentSkin() {
-        qApp->skins()->setCurrentSkinName(name);
-        qApp->skins()->loadCurrentSkin(false);
-      }
+    QString name = qApp->skins()->selectedSkinName();
+    ~RestoreCurrentSkin() {
+      qApp->skins()->setCurrentSkinName(name);
+      qApp->skins()->loadCurrentSkin(false);
+    }
   };
 
   class ImagePrintRecorder : public QObject, public QTextObjectInterface {
-      Q_OBJECT
-      Q_INTERFACES(QTextObjectInterface)
+    Q_OBJECT
+    Q_INTERFACES(QTextObjectInterface)
 
     public:
       struct Record {
-          QSizeF points;
-          QSizeF page;
-          QTextFrameFormat frame;
-          QTextDocument* document;
+        QSizeF points;
+        QSizeF page;
+        QTextFrameFormat frame;
+        QTextDocument* document;
       };
-      explicit ImagePrintRecorder(QTextObjectInterface* delegate) : m_delegate(delegate) {}
+      explicit ImagePrintRecorder(QTextObjectInterface* delegate)
+        : m_delegate(delegate) {
+      }
       QSizeF intrinsicSize(QTextDocument* document, int position, const QTextFormat& format) override {
         return m_delegate->intrinsicSize(document, position, format);
       }
@@ -253,6 +265,7 @@ namespace {
         const auto request = QSharedPointer<QByteArray>::create();
         QObject::connect(socket, &QTcpSocket::readyRead, socket, [socket, request, png]() {
           request->append(socket->readAll());
+
           if (request->contains("\r\n\r\n")) {
             QObject::disconnect(socket, &QTcpSocket::readyRead, nullptr, nullptr);
             QTimer::singleShot(150, socket, [socket, png]() {
@@ -275,11 +288,11 @@ namespace {
     viewer->QWebEngineView::page()->runJavaScript(script,
                                                   QWebEngineScript::ApplicationWorld,
                                                   [guard, result](const QVariant& value) {
-                                                    if (!guard.isNull()) {
-                                                      *result = value;
-                                                      guard->quit();
-                                                    }
-                                                  });
+      if (!guard.isNull()) {
+        *result = value;
+        guard->quit();
+      }
+    });
     QTimer::singleShot(10000, &loop, &QEventLoop::quit);
     loop.exec();
     return *result;
@@ -291,7 +304,7 @@ namespace {
                                  "var rect=image.getBoundingClientRect();result[image.id]=[rect.width,rect.height,"
                                  "image.complete&&image.naturalWidth>0,image.getAttribute('data-rssguard-image-ready'),"
                                  "getComputedStyle(image).display];});return result;})()"))
-      .toMap();
+           .toMap();
   }
 
   QSizeF webImageSize(const QVariantMap& images, const QString& id) {
@@ -302,7 +315,7 @@ namespace {
 } // namespace
 
 class TestZoom : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void initTestCase();
@@ -393,9 +406,11 @@ void TestZoom::clampsFinalStepAndConsumesLimits() {
   auto* widget = dynamic_cast<QWidget*>(browser->viewer());
   const QFont font_at_limit = widget->font();
   QSignalSpy changed(qApp->web(), &WebFactory::zoomFactorChanged);
+
   for (int i = 0; i < 3; ++i) {
     sendZoomInput(*browser, wheel, increase);
   }
+
   QCOMPARE(browser->viewer()->zoomFactor(), limit);
   QCOMPARE(widget->font(), font_at_limit); // Native QTextEdit zoom must not bypass the rejected command.
   QCOMPARE(changed.count(), 0);
@@ -485,9 +500,11 @@ void TestZoom::preservesZoomAcrossDocumentLoads() {
 void TestZoom::reappliesTextFontWithoutChangingPreference() {
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("Text document rendering is tested in the text variant.");
   }
+
   QFont base_font = text->font();
   base_font.setPointSizeF(12.0);
   text->applyFont(base_font);
@@ -513,9 +530,11 @@ void TestZoom::reappliesTextFontWithoutChangingPreference() {
 void TestZoom::keyboardRoutingWithViewportFilter() {
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("Viewport keyboard propagation applies to QTextBrowser.");
   }
+
   browser->resize(600, 300);
   browser->show();
   auto* search = browser->findChild<QWidget*>(QSL("SearchTextWidget"));
@@ -567,9 +586,11 @@ void TestZoom::observesEngineZoomChanges() {
   auto browser = createBrowser();
   auto other = createBrowser();
   auto* engine = dynamic_cast<WebEngineViewer*>(browser->viewer());
+
   if (engine == nullptr) {
     QSKIP("Engine-originated zoom is tested in the web variant.");
   }
+
   QSignalSpy loaded(engine, SIGNAL(loadingFinished(bool)));
   QVERIFY(loaded.isValid());
   browser->setHtml(QSL("<p>Initialized engine page</p>"));
@@ -607,6 +628,7 @@ void TestZoom::preservesImageAttributesInSharedLimiter() {
 void TestZoom::ownsArticleLinkMenuPlaceholder() {
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("QTextBrowser supplies the link position for the shared article context menu.");
   }
@@ -650,29 +672,35 @@ void TestZoom::preservesDistinctImageLimitsForRepeatedResources() {
   const QRegularExpression image_tag(QSL("<img\\b[^>]*>"));
   auto tags = image_tag.globalMatch(html);
   QList<int> limits;
+
   while (tags.hasNext()) {
     const QString tag = tags.next().captured();
+
     if (tag.contains(resource)) {
       const auto limit = QRegularExpression(QSL("data-rssguard-max-height=\"([0-9]+)\"")).match(tag);
       QVERIFY(limit.hasMatch());
       limits.append(limit.captured(1).toInt());
     }
   }
+
   std::sort(limits.begin(), limits.end());
   QCOMPARE(limits, QList<int>({25, 80}));
 
   QSignalSpy loaded(dynamic_cast<QObject*>(browser->viewer()), SIGNAL(loadingFinished(bool)));
   browser->setHtml(html);
   QVERIFY(waitForLoad(loaded));
+
   if (auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer())) {
     const auto images = imageOccurrences(text->document());
     QCOMPARE(images.size(), 2);
+
     for (const auto& image : images) {
       const int limit = image.format.intProperty(TextBrowserImageHandler::MaximumHeightProperty);
       QVERIFY(limit == 25 || limit == 80);
       QVERIFY(nearSize(imageGeometry(text, image), QSizeF(limit * 2, limit)));
     }
   }
+
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
   else if (auto* engine = dynamic_cast<WebEngineViewer*>(browser->viewer())) {
     const auto sizes = applicationScript(engine,
@@ -680,8 +708,9 @@ void TestZoom::preservesDistinctImageLimitsForRepeatedResources() {
                                              "var rect=image.getBoundingClientRect();return ["
                                              "Number(image.getAttribute('data-rssguard-max-height')),"
                                              "rect.width,rect.height];})"))
-                         .toList();
+      .toList();
     QCOMPARE(sizes.size(), 2);
+
     for (const auto& value : sizes) {
       const auto size = value.toList();
       const int limit = size.at(0).toInt();
@@ -713,9 +742,11 @@ void TestZoom::zoomsAndCapsTextImages_data() {
 void TestZoom::zoomsAndCapsTextImages() {
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("Native text-image geometry is tested in the text variant.");
   }
+
   QFETCH(int, source_width);
   QFETCH(int, source_height);
   QFETCH(QString, dimensions);
@@ -725,7 +756,7 @@ void TestZoom::zoomsAndCapsTextImages() {
   text->setZoomFactor(1.0);
   const QString html =
     QSL("<p><img src='%1' %2 %3></p>")
-      .arg(imageData(source_width, source_height), dimensions, text->imageCssMaxHeight(maximum_height));
+    .arg(imageData(source_width, source_height), dimensions, text->imageCssMaxHeight(maximum_height));
   browser->setHtml(html);
   auto images = imageOccurrences(text->document());
   QCOMPARE(images.size(), 1);
@@ -750,15 +781,17 @@ void TestZoom::zoomsAndCapsTextImages() {
 void TestZoom::preservesTextImageMetadataAndPrinterState() {
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("Native text-image metadata and printing are tested in the text variant.");
   }
+
   text->setLoadExternalResources(true);
   text->setZoomFactor(1.75);
   const QString resource = imageData(400, 200);
   browser->setHtml(QSL("<a href='https://example.test/original'><img src='%1' width='40' height='30' "
                        "alt='original alt' title='original title' %2></a>")
-                     .arg(resource, text->imageCssMaxHeight(20)));
+                   .arg(resource, text->imageCssMaxHeight(20)));
   const auto images = imageOccurrences(text->document());
   QCOMPARE(images.size(), 1);
   const auto image = images.first();
@@ -792,9 +825,11 @@ void TestZoom::preservesTextImageMetadataAndPrinterState() {
 void TestZoom::restoresAdjacentTextImageMetadata() {
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("Adjacent QTextFragment merging is tested in the text variant.");
   }
+
   text->setLoadExternalResources(true);
   text->setZoomFactor(1.0);
   const QString image =
@@ -802,11 +837,13 @@ void TestZoom::restoresAdjacentTextImageMetadata() {
   browser->setHtml(QSL("<p>Příliš žluťoučký kůň %1%1%1</p>").arg(image));
   const auto images = imageOccurrences(text->document());
   QCOMPARE(images.size(), 3);
+
   for (const auto& occurrence : images) {
     QCOMPARE(occurrence.format.stringProperty(QTextFormat::ImageAltText), QSL("same original alt"));
     QCOMPARE(occurrence.format.intProperty(TextBrowserImageHandler::MaximumHeightProperty), 50);
     QVERIFY(nearSize(imageGeometry(text, occurrence), QSizeF(100, 50)));
   }
+
   QVERIFY(text->plainText().contains(QSL("Příliš žluťoučký kůň")));
   QVERIFY(!text->html().contains(QSL("rssguard-image-cap")));
 }
@@ -820,9 +857,11 @@ void TestZoom::discoversTextImagesWithLegacyTagsAndDuplicates_data() {
 void TestZoom::discoversTextImagesWithLegacyTagsAndDuplicates() {
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("Gumbo's QTextBrowser image discovery is tested in the text variant.");
   }
+
   QFETCH(QString, tag);
   QImage image(8, 8, QImage::Format_RGB32);
   image.fill(Qt::green);
@@ -842,7 +881,7 @@ void TestZoom::discoversTextImagesWithLegacyTagsAndDuplicates() {
   QVERIFY(progressed.isValid());
   const QUrl base(QSL("http://127.0.0.1:%1/%2-gallery/").arg(server.serverPort()).arg(tag));
   browser->setHtml(QSL("<%1 src='first.png'><%1 src='%2'><%1 src='second.png'>")
-                     .arg(tag, base.resolved(QUrl(QSL("first.png"))).toString()),
+                   .arg(tag, base.resolved(QUrl(QSL("first.png"))).toString()),
                    base);
 
   QVERIFY(waitForLoad(loaded));
@@ -861,15 +900,18 @@ void TestZoom::finishesMarkdownLoadsAfterExternalImages_data() {
 void TestZoom::finishesMarkdownLoadsAfterExternalImages() {
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("Markdown rendering through QTextBrowser is tested in the text variant.");
   }
+
   QFETCH(bool, with_image);
   text->setLoadExternalResources(true);
 
   QTcpServer server;
   QSignalSpy requested(&server, &QTcpServer::newConnection);
   QByteArray markdown = "# Markdown preview\n";
+
   if (with_image) {
     QImage image(8, 8, QImage::Format_RGB32);
     image.fill(Qt::green);
@@ -881,6 +923,7 @@ void TestZoom::finishesMarkdownLoadsAfterExternalImages() {
     serveDelayedImage(server, png);
     markdown += "\n![Preview](http://127.0.0.1:" + QByteArray::number(server.serverPort()) + "/image.png)\n";
   }
+
   QTemporaryDir directory;
   QVERIFY(directory.isValid());
   QFile page(directory.filePath(QSL("article.md")));
@@ -894,10 +937,12 @@ void TestZoom::finishesMarkdownLoadsAfterExternalImages() {
   const auto immediate_completions = loaded.size();
 
   QVERIFY(text->plainText().startsWith(QSL("Markdown preview")));
+
   if (with_image) {
     QVERIFY(loaded.wait(10000));
     QCOMPARE(requested.size(), 1);
   }
+
   QCOMPARE(immediate_completions, with_image ? 0 : 1);
   QCOMPARE(loaded.size(), 1);
   QVERIFY(loaded.constFirst().constFirst().toBool());
@@ -912,9 +957,11 @@ void TestZoom::preservesTextImageZoomDuringDelayedDownloads_data() {
 void TestZoom::preservesTextImageZoomDuringDelayedDownloads() {
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("QTextBrowser's image downloader is tested in the text variant.");
   }
+
   QFETCH(bool, fit_width);
   browser->resize(260, 600);
   browser->show();
@@ -936,8 +983,8 @@ void TestZoom::preservesTextImageZoomDuringDelayedDownloads() {
   QVERIFY(loaded.isValid());
   QVERIFY(progressed.isValid());
   browser->setHtml(QSL("<img src='http://127.0.0.1:%1/image.png' alt='original delayed image' %2>")
-                     .arg(server.serverPort())
-                     .arg(fit_width ? QSL("data-rssguard-fit-width='98'") : text->imageCssMaxHeight(50)));
+                   .arg(server.serverPort())
+                   .arg(fit_width ? QSL("data-rssguard-fit-width='98'") : text->imageCssMaxHeight(50)));
   text->setZoomFactor(1.75);
   QVERIFY(waitForLoad(loaded));
   QVERIFY(loaded.last().at(0).toBool());
@@ -947,13 +994,16 @@ void TestZoom::preservesTextImageZoomDuringDelayedDownloads() {
   QCOMPARE(images.first().format.stringProperty(QTextFormat::ImageAltText), QSL("original delayed image"));
   const QSizeF expected = fit_width ? imageGeometry(text, images.first()) : QSizeF(175, 87.5);
   QVERIFY(nearSize(imageGeometry(text, images.first()), expected));
+
   if (fit_width) {
     QVERIFY(expected.width() > text->viewport()->width() * 0.9);
     QVERIFY(expected.width() <= text->viewport()->width() * 0.98 + 1);
     QVERIFY(nearSize(expected, QSizeF(expected.width(), expected.width() / 2)));
     QTRY_VERIFY(qAbs(laidOutImageWidth(text, images.first()) - expected.width()) < 1);
   }
+
   QCOMPARE(text->zoomFactor(), qreal(1.75));
+
   for (int reload = 0; reload < 5; ++reload) {
     text->setLoadExternalResources(false);
     QVERIFY(imageOccurrences(text->document()).isEmpty());
@@ -970,20 +1020,21 @@ void TestZoom::preservesTextImageZoomDuringDelayedDownloads() {
     QVERIFY2(finished,
              qPrintable(QSL("Cached reload %1: wait %2ms, notifications %3, progress %4 (last %5), "
                             "network requests %6, final image %7×%8")
-                          .arg(reload)
-                          .arg(elapsed)
-                          .arg(loaded.size())
-                          .arg(progressed.size())
-                          .arg(progressed.isEmpty() ? -1 : progressed.last().first().toInt())
-                          .arg(requested.count())
-                          .arg(actual.width())
-                          .arg(actual.height())));
+                        .arg(reload)
+                        .arg(elapsed)
+                        .arg(loaded.size())
+                        .arg(progressed.size())
+                        .arg(progressed.isEmpty() ? -1 : progressed.last().first().toInt())
+                        .arg(requested.count())
+                        .arg(actual.width())
+                        .arg(actual.height())));
     QCOMPARE(images.size(), 1);
     QCOMPARE(images.first().format.stringProperty(QTextFormat::ImageAltText), QSL("original delayed image"));
     QVERIFY(nearSize(actual, expected));
     QCOMPARE(text->zoomFactor(), qreal(1.75));
     QCOMPARE(requested.count(), 1); // Cache hits must complete and keep the zoom without another download.
   }
+
   if (fit_width) {
     browser->resize(1000, 600);
     QTRY_VERIFY(nearSize(imageGeometry(text, images.first()), QSizeF(700, 350)));
@@ -1009,9 +1060,11 @@ void TestZoom::fitsTextImagesToViewport_data() {
 void TestZoom::fitsTextImagesToViewport() {
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("Native text width fitting is tested in the text variant.");
   }
+
   QFETCH(int, source_width);
   QFETCH(int, source_height);
   QFETCH(QString, dimensions);
@@ -1024,10 +1077,10 @@ void TestZoom::fitsTextImagesToViewport() {
   QCoreApplication::processEvents();
   browser->setHtml(QSL("<p><img src='%1' %2 %3 data-rssguard-fit-width='98' alt='original fit image'></p>"
                        "<p>%4</p>")
-                     .arg(imageData(source_width, source_height),
-                          dimensions,
-                          text->imageCssMaxHeight(maximum_height),
-                          QSL("footer<br>").repeated(10)));
+                   .arg(imageData(source_width, source_height),
+                        dimensions,
+                        text->imageCssMaxHeight(maximum_height),
+                        QSL("footer<br>").repeated(10)));
   const auto images = imageOccurrences(text->document());
   QCOMPARE(images.size(), 1);
   const auto image = images.first();
@@ -1041,12 +1094,14 @@ void TestZoom::fitsTextImagesToViewport() {
               laidOutImageWidth(text, image) <= text->viewport()->width() * 0.98 + 1);
   const QSizeF narrow = imageGeometry(text, image);
   QVERIFY(nearSize(narrow, QSizeF(narrow.width(), narrow.width() * preferred.height() / preferred.width())));
+
   if (preferred.width() < 200) {
     QVERIFY(nearSize(narrow, preferred));
   }
   else {
     QVERIFY(narrow.width() > text->viewport()->width() * 0.9);
   }
+
   text->setZoomFactor(2.0);
   QTRY_VERIFY(laidOutImageWidth(text, image) <= text->viewport()->width() * 0.98 + 1);
   QVERIFY(nearSize(imageGeometry(text, image), preferred.width() < 200 ? preferred * 2 : narrow));
@@ -1077,9 +1132,11 @@ void TestZoom::printsTextWidthFitWithPrinterMargins_data() {
 void TestZoom::printsTextWidthFitWithPrinterMargins() {
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("Native text width-fit printing is tested in the text variant.");
   }
+
   QFETCH(int, resolution);
   text->setLoadExternalResources(true);
   text->setZoomFactor(1.0);
@@ -1087,7 +1144,7 @@ void TestZoom::printsTextWidthFitWithPrinterMargins() {
   browser->show();
   QCoreApplication::processEvents();
   browser->setHtml(QSL("<img src='%1' width='600' height='180' data-rssguard-fit-width='98' alt='printer fit'>")
-                     .arg(imageData(400, 200)));
+                   .arg(imageData(400, 200)));
   const auto images = imageOccurrences(text->document());
   QCOMPARE(images.size(), 1);
   const QSizeF before_print = imageGeometry(text, images.first());
@@ -1119,14 +1176,14 @@ void TestZoom::printsTextWidthFitWithPrinterMargins() {
   const qreal expected_width_points = content_mm * 0.98 * 72 / 25.4;
   QVERIFY2(nearSize(record.points, QSizeF(expected_width_points, expected_width_points * 0.3), 1.6),
            qPrintable(QSL("Printed %1×%2pt; expected %3×%4pt; clone page %5×%6, margins %7/%8")
-                        .arg(record.points.width())
-                        .arg(record.points.height())
-                        .arg(expected_width_points)
-                        .arg(expected_width_points * 0.3)
-                        .arg(record.page.width())
-                        .arg(record.page.height())
-                        .arg(record.frame.leftMargin())
-                        .arg(record.frame.rightMargin())));
+                      .arg(record.points.width())
+                      .arg(record.points.height())
+                      .arg(expected_width_points)
+                      .arg(expected_width_points * 0.3)
+                      .arg(record.page.width())
+                      .arg(record.page.height())
+                      .arg(record.frame.leftMargin())
+                      .arg(record.frame.rightMargin())));
   QCOMPARE(imageGeometry(text, images.first()), before_print);
   QCOMPARE(imageOccurrences(text->document()).first().format, original_format);
   QCOMPARE(changed.count(), 0);
@@ -1135,9 +1192,11 @@ void TestZoom::printsTextWidthFitWithPrinterMargins() {
 void TestZoom::respectsHighDpiImageResources() {
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("QImage device-pixel-ratio handling is tested in the text variant.");
   }
+
   text->setLoadExternalResources(true);
   text->setZoomFactor(1.0);
   const QUrl resource(QSL("qrc:/zoom-test-dpr-image"));
@@ -1160,16 +1219,18 @@ void TestZoom::fitsZoomedTextImagesToPercentageMaximumWidth() {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
   auto browser = createBrowser();
   auto* text = dynamic_cast<TextBrowserViewer*>(browser->viewer());
+
   if (text == nullptr) {
     QSKIP("QTextImageFormat percentage widths are tested in the text variant.");
   }
+
   browser->resize(520, 400);
   browser->show();
   QCoreApplication::processEvents();
   text->setLoadExternalResources(true);
   text->setZoomFactor(1.0);
   browser->setHtml(QSL("<style>img{max-width:50%;}</style><img src='%1' data-rssguard-fit-width='98'>")
-                     .arg(imageData(400, 200)));
+                   .arg(imageData(400, 200)));
   const auto images = imageOccurrences(text->document());
   QCOMPARE(images.size(), 1);
   QVERIFY(images.first().format.hasProperty(QTextFormat::ImageMaxWidth));
@@ -1196,9 +1257,11 @@ void TestZoom::capsWebImagesWithoutPublisherJavascript() {
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
   auto browser = createBrowser();
   auto* engine = dynamic_cast<WebEngineViewer*>(browser->viewer());
+
   if (engine == nullptr) {
     QSKIP("Web DOM image sizing is tested in the web variant.");
   }
+
   QFETCH(bool, javascript_enabled);
   engine->settings()->setAttribute(QWebEngineSettings::JavascriptEnabled, javascript_enabled);
   engine->setLoadExternalResources(true);
@@ -1223,7 +1286,7 @@ void TestZoom::capsWebImagesWithoutPublisherJavascript() {
         "max-height:30px' data-rssguard-max-height='40'>"
         "<img id='hidden' src='%1' style='display:none;width:120px;height:80px' data-rssguard-max-height='40'>"
         "<script>document.body.setAttribute('data-publisher-ran','yes');</script></body></html>")
-      .arg(large, small);
+    .arg(large, small);
   QSignalSpy loaded(engine, SIGNAL(loadingFinished(bool)));
   browser->setHtml(html);
   QVERIFY(waitForLoad(loaded));
@@ -1241,7 +1304,7 @@ void TestZoom::capsWebImagesWithoutPublisherJavascript() {
   QCOMPARE(applicationScript(engine,
                              QSL("(function(){var style=getComputedStyle(document.getElementById('important'));"
                                  "return [style.borderTopWidth,style.cssFloat,style.opacity];})()"))
-             .toList(),
+           .toList(),
            QVariantList({QSL("2px"), QSL("left"), QSL("0.4")}));
   QCOMPARE(images.value(QSL("hidden")).toList().value(4).toString(), QSL("none"));
   QCOMPARE(webImageSize(images, QSL("hidden")), QSizeF(0, 0));
@@ -1253,7 +1316,7 @@ void TestZoom::capsWebImagesWithoutPublisherJavascript() {
                           "document.getElementById('both').getAttribute('height'),"
                           "document.getElementById('stricter').style.getPropertyValue('max-height'),"
                           "document.getElementById('stricter').style.getPropertyPriority('max-height')]"))
-      .toList();
+    .toList();
   QCOMPARE(metadata, QVariantList({QSL("40"), QSL("30"), QSL("15px"), QSL("important")}));
   engine->setZoomFactor(2.0);
   QTRY_VERIFY_WITH_TIMEOUT(nearSize(webImageSize(webImageGeometries(engine), QSL("natural")), QSizeF(80, 40)), 10000);
@@ -1267,23 +1330,25 @@ void TestZoom::updatesWebImageCapsWithoutCompounding() {
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
   auto browser = createBrowser();
   auto* engine = dynamic_cast<WebEngineViewer*>(browser->viewer());
+
   if (engine == nullptr) {
     QSKIP("Responsive web image sizing is tested in the web variant.");
   }
+
   engine->setLoadExternalResources(true);
   engine->setZoomFactor(1.0);
   browser->resize(800, 600);
   browser->show();
   QSignalSpy loaded(engine, SIGNAL(loadingFinished(bool)));
   browser
-    ->setHtml(QSL("<!doctype html><html><body style='margin:0'>"
-                  "<img id='dynamic' src='%1' style='width:240px !important;height:180px !important' "
-                  "data-rssguard-max-height='60'>"
-                  "<img id='revealed' src='%1' style='display:none;width:120px;height:80px' "
-                  "data-rssguard-max-height='40'>"
-                  "<div id='container' style='width:50%'><img id='responsive' src='%1' style='width:100%;height:auto' "
-                  "data-rssguard-max-height='60'></div></body></html>")
-                .arg(imageData(400, 200)));
+  ->setHtml(QSL("<!doctype html><html><body style='margin:0'>"
+                "<img id='dynamic' src='%1' style='width:240px !important;height:180px !important' "
+                "data-rssguard-max-height='60'>"
+                "<img id='revealed' src='%1' style='display:none;width:120px;height:80px' "
+                "data-rssguard-max-height='40'>"
+                "<div id='container' style='width:50%'><img id='responsive' src='%1' style='width:100%;height:auto' "
+                "data-rssguard-max-height='60'></div></body></html>")
+            .arg(imageData(400, 200)));
   QVERIFY(waitForLoad(loaded));
   QTRY_VERIFY_WITH_TIMEOUT(nearSize(webImageSize(webImageGeometries(engine), QSL("dynamic")), QSizeF(80, 60)), 10000);
   applicationScript(engine,
@@ -1300,7 +1365,7 @@ void TestZoom::updatesWebImageCapsWithoutCompounding() {
                           "document.getElementById('dynamic').style.getPropertyPriority('width'),"
                           "document.getElementById('dynamic').style.getPropertyValue('height'),"
                           "document.getElementById('dynamic').style.getPropertyPriority('height')]"))
-      .toList();
+    .toList();
   QCOMPARE(restored, QVariantList({QSL("240px"), QSL("important"), QSL("180px"), QSL("important")}));
   applicationScript(engine,
                     QSL("document.getElementById('dynamic').setAttribute('data-rssguard-max-height','60');"
@@ -1344,9 +1409,11 @@ void TestZoom::capsWebPrintImagesWithoutPublisherJavascript() {
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
   auto browser = createBrowser();
   auto* engine = dynamic_cast<WebEngineViewer*>(browser->viewer());
+
   if (engine == nullptr) {
     QSKIP("Web printing is tested in the web variant.");
   }
+
   QFETCH(bool, fit_width);
   engine->settings()->setAttribute(QWebEngineSettings::JavascriptEnabled, false);
   engine->setLoadExternalResources(true);
@@ -1357,7 +1424,7 @@ void TestZoom::capsWebPrintImagesWithoutPublisherJavascript() {
   const QSizeF screen_size = fit_width ? QSizeF(196, 58.8) : QSizeF(60, 40);
   const QSizeF print_size = fit_width ? QSizeF(98, 29.4) : QSizeF(40, 40);
   browser
-    ->setHtml((fit_width
+  ->setHtml((fit_width
                  ? QSL("<!doctype html><html><head><style id='rssguard-image-width-fit'>img{max-width:98%;}</style>"
                        "<style>@media print{#print-container{width:100px !important}}</style></head>"
                        "<body><div id='print-container' style='width:200px'>"
@@ -1367,7 +1434,7 @@ void TestZoom::capsWebPrintImagesWithoutPublisherJavascript() {
                        "#printed{width:240px !important;height:240px !important}}"
                        "</style></head><body><img id='printed' src='%1' style='width:120px;height:80px' "
                        "data-rssguard-max-height='40'></body></html>"))
-                .arg(imageData(400, 200)));
+            .arg(imageData(400, 200)));
   QVERIFY(waitForLoad(loaded));
   QVERIFY(nearSize(webImageSize(webImageGeometries(engine), QSL("printed")), screen_size));
   applicationScript(engine,
@@ -1402,10 +1469,10 @@ void TestZoom::capsWebPrintImagesWithoutPublisherJavascript() {
   const QSizeF actual(printed.at(0).toDouble(), printed.at(1).toDouble());
   QVERIFY2(nearSize(actual, print_size),
            qPrintable(QSL("Print geometry %1×%2, trace %3")
-                        .arg(actual.width())
-                        .arg(actual.height())
-                        .arg(applicationScript(engine, QSL("JSON.stringify(window.__rssguardPrintTrace)"))
-                               .toString())));
+                      .arg(actual.width())
+                      .arg(actual.height())
+                      .arg(applicationScript(engine, QSL("JSON.stringify(window.__rssguardPrintTrace)"))
+                           .toString())));
   QTRY_VERIFY_WITH_TIMEOUT(nearSize(webImageSize(webImageGeometries(engine), QSL("printed")), screen_size), 10000);
 #else
   QSKIP("WebEngine is not available in this build.");
@@ -1416,9 +1483,11 @@ void TestZoom::capsImagesAfterWebHistoryNavigation() {
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
   auto browser = createBrowser();
   auto* engine = dynamic_cast<WebEngineViewer*>(browser->viewer());
+
   if (engine == nullptr) {
     QSKIP("Web history navigation is tested in the web variant.");
   }
+
   engine->setLoadExternalResources(true);
   engine->setZoomFactor(1.0);
   browser->resize(800, 600);
@@ -1426,7 +1495,7 @@ void TestZoom::capsImagesAfterWebHistoryNavigation() {
   QSignalSpy loaded(engine, SIGNAL(loadingFinished(bool)));
   browser->setHtml(QSL("<!doctype html><html><body><img id='history' src='%1' "
                        "data-rssguard-max-height='40'></body></html>")
-                     .arg(imageData(400, 200)));
+                   .arg(imageData(400, 200)));
   QVERIFY(waitForLoad(loaded));
   QVERIFY(nearSize(webImageSize(webImageGeometries(engine), QSL("history")), QSizeF(80, 40)));
   QTemporaryDir directory;
@@ -1465,6 +1534,7 @@ void TestZoom::generatesWidthFitMarkupForSkinOptIn() {
   Message message;
   message.m_contents = QSL("<img src='%1' width='600' height='180' alt='authored article'>").arg(resource);
   message.m_enclosures.append(QSharedPointer<MessageEnclosure>::create(resource, QSL("image/png")));
+
   for (const QString& name : {QSL("minimal-light"), QSL("minimal-dark")}) {
     bool ok = false;
     const auto skin = qApp->skins()->skinInfo(name, &ok);
@@ -1473,6 +1543,7 @@ void TestZoom::generatesWidthFitMarkupForSkinOptIn() {
     QVERIFY(skin.m_layoutMarkupWrapper.contains(QSL("rssguard-image-width-fit")));
     QVERIFY(!skin.m_layoutMarkupWrapper.contains(QSL("height: auto")));
   }
+
   QVERIFY(qApp->skins()->currentSkin().m_fitImagesToWidth);
   const QString shipped = browser->viewer()->htmlForMessage(message, nullptr, nullptr);
   QCOMPARE(shipped.count(QSL("data-rssguard-fit-width=\"98\"")), 2);
@@ -1494,11 +1565,12 @@ void TestZoom::generatesWidthFitMarkupForSkinOptIn() {
   QVERIFY(write(QSL("html_style.css"), "img { opacity: 0.4; }"));
   QVERIFY(write(QSL("qt_style.qss"), "/* Keep the temporary skin's application style unchanged. */"));
   RestoreCurrentSkin restore;
+
   for (bool opt_in : {false, true}) {
     QVERIFY(write(QSL("html_wrapper.html"),
                   (QSL("<html><head>%1<style>%style%</style></head><body>%article_body%</body></html>")
-                     .arg(opt_in ? QSL("%image_width_fit%") : QString()))
-                    .toUtf8()));
+                   .arg(opt_in ? QSL("%image_width_fit%") : QString()))
+                  .toUtf8()));
     qApp->skins()->setCurrentSkinName(QDir(directory.path()).dirName());
     qApp->skins()->loadCurrentSkin(false);
     QCOMPARE(qApp->skins()->currentSkin().m_fitImagesToWidth, opt_in);
@@ -1523,9 +1595,11 @@ void TestZoom::fitsWebImageWidths() {
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
   auto browser = createBrowser();
   auto* engine = dynamic_cast<WebEngineViewer*>(browser->viewer());
+
   if (engine == nullptr) {
     QSKIP("Web width fitting is tested in the web variant.");
   }
+
   const auto hasProportionalViewportFit = [engine]() {
     const QSizeF size = webImageSize(webImageGeometries(engine), QSL("fixed"));
     // CSS can constrain width before the queued image helper updates height.
@@ -1552,22 +1626,24 @@ void TestZoom::fitsWebImageWidths() {
         "<img id='overflow' src='%1' style='width:600px;height:180px;max-width:none !important' "
         "data-rssguard-fit-width='98'>"
         "<img id='small' src='%3' data-rssguard-fit-width='98'></div></body></html>")
-      .arg(imageData(400, 200),
-           stylesheet_disabled ? QSL("<script>document.getElementById('rssguard-image-width-fit').sheet.disabled=true;"
-                                     "</script>")
+    .arg(imageData(400, 200),
+         stylesheet_disabled ? QSL("<script>document.getElementById('rssguard-image-width-fit').sheet.disabled=true;"
+                                   "</script>")
                                : QString(),
-           imageData(20, 10));
+         imageData(20, 10));
   QSignalSpy loaded(engine, SIGNAL(loadingFinished(bool)));
   browser->setHtml(html);
   QVERIFY(waitForLoad(loaded));
+
   if (stylesheet_disabled) {
     QVERIFY(nearSize(webImageSize(webImageGeometries(engine), QSL("fixed")), QSizeF(600, 180)));
     QVERIFY(applicationScript(engine, QSL("document.getElementById('rssguard-image-width-fit').sheet.disabled"))
-              .toBool());
+            .toBool());
     applicationScript(engine,
                       QSL("document.getElementById('rssguard-image-width-fit').sheet.disabled=false;"
                           "window.__rssguardImageLimits.update();"));
   }
+
   QTRY_VERIFY(nearSize(webImageSize(webImageGeometries(engine), QSL("fixed")), QSizeF(196, 58.8)));
   auto images = webImageGeometries(engine);
   QVERIFY(nearSize(webImageSize(images, QSL("combined")), QSizeF(196, 58.8)));
@@ -1604,7 +1680,7 @@ void TestZoom::fitsWebImageWidths() {
                              QSL("[document.getElementById('fixed').style.width,"
                                  "document.getElementById('fixed').style.height,"
                                  "document.getElementById('rssguard-image-width-fit').sheet.disabled]"))
-             .toList(),
+           .toList(),
            QVariantList({QSL("600px"), QSL("180px"), true}));
 #else
   QSKIP("WebEngine is not available in this build.");
@@ -1615,28 +1691,35 @@ int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   const bool restoring = argc == 4 && QByteArray(argv[1]) == "--zoom-restore-probe";
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   const QString profile = restoring ? QString::fromLocal8Bit(argv[2]) : directory.path();
+
   if (!restoring) {
     prepareProfile(profile, initial_zoom);
   }
+
   const qreal expected = restoring ? QString::fromLocal8Bit(argv[3]).toDouble() : initial_zoom;
   QStringList arguments{QString::fromLocal8Bit(argv[0]), QSL("--data"), profile, QSL("--no-single-instance")};
+
   if (!usesWebEngine()) {
     arguments.append(QSL("--force-text-browser"));
   }
+
   Application application(QSL("rssguard-zoom-test"), argc, argv, arguments);
   application.setQuitOnLastWindowClosed(false);
   int result;
+
   if (restoring) {
     auto browser = createBrowser();
     QSignalSpy loaded(dynamic_cast<QObject*>(browser->viewer()), SIGNAL(loadingFinished(bool)));
     browser->setHtml(QSL("<p>Article after restart</p>"));
     result = waitForLoad(loaded) && loaded.last().at(0).toBool() &&
-                 qFuzzyCompare(application.web()->zoomFactor(), expected) &&
-                 qFuzzyCompare(browser->viewer()->zoomFactor(), expected)
+      qFuzzyCompare(application.web()->zoomFactor(), expected) &&
+      qFuzzyCompare(browser->viewer()->zoomFactor(), expected)
                ? 0
                : 1;
   }
@@ -1644,6 +1727,7 @@ int main(int argc, char* argv[]) {
     TestZoom tests;
     result = QTest::qExec(&tests, argc, argv);
   }
+
   finishViewerTeardown();
   return result;
 }

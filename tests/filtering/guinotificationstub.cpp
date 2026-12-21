@@ -7,9 +7,7 @@
 #include <atomic>
 
 namespace {
-
   std::atomic_bool allow_fetch_error{false};
-
 } // namespace
 
 void allowNextArticlesFetchingErrorNotification(bool allow) {

@@ -11,7 +11,7 @@ namespace Ui {
 }
 
 class RSSGUARD_DLLSPEC NetworkProxyDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit NetworkProxyDetails(QWidget* parent = nullptr);

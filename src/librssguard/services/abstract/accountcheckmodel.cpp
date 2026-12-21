@@ -11,7 +11,8 @@
 #include <utility>
 
 AccountCheckModel::AccountCheckModel(QObject* parent)
-  : QAbstractItemModel(parent), m_rootItem(nullptr), m_recursiveChange(false) {}
+  : QAbstractItemModel(parent), m_rootItem(nullptr), m_recursiveChange(false) {
+}
 
 RootItem* AccountCheckModel::itemForIndex(const QModelIndex& index) const {
   if (index.isValid() && index.model() == this) {
@@ -348,10 +349,10 @@ Qt::ItemFlags AccountCheckModel::flags(const QModelIndex& index) const {
 QList<RootItem*> AccountCheckModel::checkedItems() const {
   auto keys = m_checkStates.keys();
   auto res = qlinq::from(keys)
-               .where([&](const auto& key) {
-                  return !m_unavailableItems.contains(key) && m_checkStates.value(key) == Qt::CheckState::Checked;
-               })
-               .toList();
+    .where([&](const auto& key) {
+    return !m_unavailableItems.contains(key) && m_checkStates.value(key) == Qt::CheckState::Checked;
+  })
+    .toList();
 
   return res;
 }
@@ -396,6 +397,7 @@ bool AccountCheckSortedModel::lessThan(const QModelIndex& source_left, const QMo
 
     const bool left_pinned = lhs->keepOnTop();
     const bool right_pinned = rhs->keepOnTop();
+
     if (left_pinned != right_pinned) {
       return sortOrder() == Qt::SortOrder::AscendingOrder ? left_pinned : right_pinned;
     }

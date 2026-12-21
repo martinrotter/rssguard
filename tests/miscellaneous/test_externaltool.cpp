@@ -14,7 +14,7 @@
 #include <QVariant>
 
 class TestExternalTool : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void roundTripsCustomIcon();

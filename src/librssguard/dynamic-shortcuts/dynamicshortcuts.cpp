@@ -23,10 +23,10 @@ void DynamicShortcuts::load(const QList<QAction*>& actions) {
 
   for (QAction* action : actions) {
     QString shortcut_for_action = settings
-                                    ->value(GROUP(Keyboard),
-                                            action->objectName(),
-                                            action->shortcut().toString(QKeySequence::SequenceFormat::PortableText))
-                                    .toString();
+      ->value(GROUP(Keyboard),
+              action->objectName(),
+              action->shortcut().toString(QKeySequence::SequenceFormat::PortableText))
+      .toString();
 
     action->setShortcut(QKeySequence::fromString(shortcut_for_action, QKeySequence::SequenceFormat::PortableText));
   }

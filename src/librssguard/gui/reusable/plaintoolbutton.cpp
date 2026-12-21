@@ -18,7 +18,8 @@
 #include <QtGlobal>
 
 PlainToolButton::PlainToolButton(QWidget* parent)
-  : QToolButton(parent), m_padding(0), m_attentionBorderVisible(false) {}
+  : QToolButton(parent), m_padding(0), m_attentionBorderVisible(false) {
+}
 
 void PlainToolButton::paintEvent(QPaintEvent* e) {
   Q_UNUSED(e)

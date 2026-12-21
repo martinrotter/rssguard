@@ -14,7 +14,7 @@ namespace Ui {
 class BaseBar;
 
 class ToolBarEditor : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit ToolBarEditor(QWidget* parent = nullptr);

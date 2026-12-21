@@ -18,10 +18,11 @@ Q_NEVER_INLINE QList<Message> messagesViaBase(FeedParser* parser) {
 }
 
 namespace {
-
   class CleanupParser : public FeedParser {
     public:
-      explicit CleanupParser(const QString& data) : FeedParser(data, DataType::Json) {}
+      explicit CleanupParser(const QString& data)
+        : FeedParser(data, DataType::Json) {
+      }
 
     protected:
       QJsonArray jsonMessageElements() override {
@@ -36,13 +37,15 @@ namespace {
       QString jsonMessageId(const QJsonObject& item) const override {
         return item.value(QSL("id")).toString();
       }
-      QList<QSharedPointer<MessageEnclosure>> jsonMessageEnclosures(const QJsonObject& item) const override {
-        QList<QSharedPointer<MessageEnclosure>> enclosures;
+      QList<QSharedPointer<MessageEnclosure> > jsonMessageEnclosures(const QJsonObject& item) const override {
+        QList<QSharedPointer<MessageEnclosure> > enclosures;
+
         for (const auto& candidate : item.value(QSL("attachments")).toArray()) {
           const auto enclosure = candidate.toObject();
           enclosures.append(QSharedPointer<MessageEnclosure>::create(enclosure.value(QSL("url")).toString(),
-                                                                    enclosure.value(QSL("mime")).toString()));
+                                                                     enclosure.value(QSL("mime")).toString()));
         }
+
         return enclosures;
       }
   };
@@ -86,8 +89,8 @@ namespace {
 
     for (int id = first; id < first + count; ++id) {
       items.append(QJsonObject{{QSL("pageid"), id},
-                               {QSL("title"), QSL("Article %1").arg(id)},
-                               {QSL("timestamp"), QSL("2026-09-24T08:00:00Z")}});
+                     {QSL("title"), QSL("Article %1").arg(id)},
+                     {QSL("timestamp"), QSL("2026-09-24T08:00:00Z")}});
     }
 
     QJsonObject response{{QSL("query"), QJsonObject{{search ? QSL("search") : QSL("categorymembers"), items}}}};
@@ -106,18 +109,17 @@ namespace {
 
   QJsonObject savedContinuation(const QVariantHash& data) {
     return QJsonObject::fromVariantHash(data)
-      .value(QSL("mediawiki"))
-      .toObject()
-      .value(QSL("backfill"))
-      .toObject()
-      .value(QSL("continuation"))
-      .toObject();
+           .value(QSL("mediawiki"))
+           .toObject()
+           .value(QSL("backfill"))
+           .toObject()
+           .value(QSL("continuation"))
+           .toObject();
   }
-
 } // namespace
 
 class TestMediaWikiParser : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void cleanupKeepsOrderAndTitleFallback();
@@ -147,7 +149,8 @@ class TestMediaWikiParser : public QObject {
 };
 
 void TestMediaWikiParser::cleanupKeepsOrderAndTitleFallback() {
-  CleanupParser parser(QSL(R"([
+  CleanupParser parser(QSL(
+                         R"([
     {"id":"discard-first","title":"\t","url":"\n"},
     {"id":"repeat","title":"First"},
     {"id":"discard-middle"},
@@ -173,7 +176,8 @@ void TestMediaWikiParser::cleanupKeepsOrderAndTitleFallback() {
 }
 
 void TestMediaWikiParser::cleanupKeepsFirstEnclosureForEachUrl() {
-  CleanupParser parser(QSL(R"([
+  CleanupParser parser(QSL(
+                         R"([
     {"title":"Attachments","attachments":[
       {"url":"https://example.test/A","mime":" \t "},
       {"url":"https://example.test/A","mime":"audio/ogg"},
@@ -205,7 +209,8 @@ void TestMediaWikiParser::cleanupKeepsFirstEnclosureForEachUrl() {
 }
 
 void TestMediaWikiParser::categoryHtmlUsesEditUri() {
-  const QByteArray html = R"(<html><head><meta content="MediaWiki 1.47" name="generator">
+  const QByteArray html =
+    R"(<html><head><meta content="MediaWiki 1.47" name="generator">
     <link href="//example.org/w/api.php?action=rsd" rel="EditURI">
     <script>RLCONF={"wgNamespaceNumber":14,"wgPageName":"Kategorie:Věda","wgSiteName":"Example Wiki"};</script>
     </head></html>)";
@@ -234,13 +239,18 @@ void TestMediaWikiParser::categoryHtmlUsesMinifiedBooleans() {
   QFETCH(QByteArray, assignment);
   QFETCH(QByteArray, ending);
   // Gentoo's MediaWiki 1.35 emits !0/!1 and advertises /api.php through EditURI.
-  const QByteArray html = QByteArray(R"(<meta name="generator" content="MediaWiki 1.35.14">
-    <link rel="EditURI" href="https://wiki.gentoo.org/api.php?action=rsd"><script>)") +
-                          assignment +
-                          QByteArray(R"({"wgBreakFrames":!1,"wgCanonicalSpecialPageName":!1,
+  const QByteArray html =
+    QByteArray(
+      R"(<meta name="generator" content="MediaWiki 1.35.14">
+    <link rel="EditURI" href="https://wiki.gentoo.org/api.php?action=rsd"><script>)")
+    +
+    assignment +
+    QByteArray(
+      R"({"wgBreakFrames":!1,"wgCanonicalSpecialPageName":!1,
     "wgNamespaceNumber":14,"wgPageName":"Category:Software","wgIsArticle":!0,
-    "wgIsRedirect": !1 ,"nested":{"values":[!0, !1]},"last":!0})") +
-                          ending + QByteArray("</script>");
+    "wgIsRedirect": !1 ,"nested":{"values":[!0, !1]},"last":!0})")
+    +
+    ending + QByteArray("</script>");
   NetworkResult result;
   result.m_url = QUrl(QSL("https://wiki.gentoo.org/wiki/Category:Software"));
   int probes = 0;
@@ -263,7 +273,8 @@ void TestMediaWikiParser::categoryHtmlUsesMinifiedBooleans() {
 }
 
 void TestMediaWikiParser::minifiedConfigPreservesStrings() {
-  const QByteArray html = R"(<meta name="generator" content="MediaWiki 1.35">
+  const QByteArray html =
+    R"(<meta name="generator" content="MediaWiki 1.35">
     <link rel="EditURI" href="/api.php?action=rsd"><script>
     RLCONF={"wgBreakFrames":!1,"wgNamespaceNumber":14,
     "wgPageName":"Category:Software !0 !1 \"quoted\" \\path","last":!0};</script>)";
@@ -291,10 +302,13 @@ void TestMediaWikiParser::pageConfigRejectsOtherJavascript_data() {
 
 void TestMediaWikiParser::pageConfigRejectsOtherJavascript() {
   QFETCH(QByteArray, expression);
-  const QByteArray html = QByteArray(R"(<meta name="generator" content="MediaWiki 1.35">
-    <link rel="EditURI" href="/api.php?action=rsd"><script>RLCONF={"wgBreakFrames":)") +
-                          expression +
-                          QByteArray(R"(,"wgNamespaceNumber":14,"wgPageName":"Category:Software"};</script>)");
+  const QByteArray html =
+    QByteArray(
+      R"(<meta name="generator" content="MediaWiki 1.35">
+    <link rel="EditURI" href="/api.php?action=rsd"><script>RLCONF={"wgBreakFrames":)")
+    +
+    expression +
+    QByteArray(R"(,"wgNamespaceNumber":14,"wgPageName":"Category:Software"};</script>)");
   NetworkResult result;
   result.m_url = QUrl(QSL("https://example.org/wiki/Category:Software"));
   MediaWikiParser parser({});
@@ -303,7 +317,8 @@ void TestMediaWikiParser::pageConfigRejectsOtherJavascript() {
 }
 
 void TestMediaWikiParser::searchHtmlDecodesFormQuery() {
-  const QByteArray html = R"(<html><head><meta name="generator" content="MediaWiki 1.47">
+  const QByteArray html =
+    R"(<html><head><meta name="generator" content="MediaWiki 1.47">
     <link rel="EditURI" href="/w/api.php?action=rsd">
     <script>window.RLCONF={"wgNamespaceNumber":-1,"wgCanonicalSpecialPageName":"Search","wgSiteName":"Example Wiki"};</script>
     </head></html>)";
@@ -337,21 +352,21 @@ void TestMediaWikiParser::categoryContinuationAndFullHtml() {
     first,
     source,
     [&](const QUrl& request) {
-      const QUrlQuery query(request);
+    const QUrlQuery query(request);
 
-      if (query.queryItemValue(QSL("action")) == QSL("parse")) {
-        ++article_requests;
-        const QString id = query.queryItemValue(QSL("pageid"));
-        return QSL(R"({"parse":{"pageid":%1,"text":"<a href='/wiki/Target'>Article %1</a>"}})").arg(id).toUtf8();
-      }
+    if (query.queryItemValue(QSL("action")) == QSL("parse")) {
+      ++article_requests;
+      const QString id = query.queryItemValue(QSL("pageid"));
+      return QSL(R"({"parse":{"pageid":%1,"text":"<a href='/wiki/Target'>Article %1</a>"}})").arg(id).toUtf8();
+    }
 
-      ++catalog_requests;
-      return QByteArray(
-        R"({"query":{"categorymembers":[{"pageid":11,"title":"First","timestamp":"2026-09-24T08:00:00Z"},{"pageid":12,"title":"Second","timestamp":"2026-09-24T07:00:00Z"}]}})");
-    },
+    ++catalog_requests;
+    return QByteArray(
+      R"({"query":{"categorymembers":[{"pageid":11,"title":"First","timestamp":"2026-09-24T08:00:00Z"},{"pageid":12,"title":"Second","timestamp":"2026-09-24T07:00:00Z"}]}})");
+  },
     [&]() {
-      ++pauses;
-    });
+    ++pauses;
+  });
 
   const QList<Message> messages = messagesViaBase(&parser);
   QCOMPARE(messages.size(), 2);
@@ -375,10 +390,11 @@ void TestMediaWikiParser::continuationFailureFailsWholeFeed() {
     first,
     source,
     [&](const QUrl&) {
-      ++requests;
-      return QByteArray("not JSON");
-    },
-    []() {});
+    ++requests;
+    return QByteArray("not JSON");
+  },
+    []() {
+  });
 
   QVERIFY_EXCEPTION_THROWN(messagesViaBase(&parser), FeedFetchException);
   QCOMPARE(requests, 1);
@@ -394,9 +410,10 @@ void TestMediaWikiParser::searchCatalogAndFullHtml() {
     data,
     source,
     [](const QUrl&) {
-      return QByteArray(R"({"parse":{"pageid":27,"text":"<p>Full article</p>"}})");
-    },
-    []() {});
+    return QByteArray(R"({"parse":{"pageid":27,"text":"<p>Full article</p>"}})");
+  },
+    []() {
+  });
 
   const QList<Message> messages = messagesViaBase(&parser);
   QCOMPARE(messages.size(), 1);
@@ -437,17 +454,19 @@ void TestMediaWikiParser::articleApiErrorFailsWholeFeed() {
     data,
     source,
     [&](const QUrl&) {
-      ++requests;
-      return QByteArray(R"({"error":{"code":"missingtitle","info":"Page unavailable"}})");
-    },
-    []() {});
+    ++requests;
+    return QByteArray(R"({"error":{"code":"missingtitle","info":"Page unavailable"}})");
+  },
+    []() {
+  });
 
   QVERIFY_EXCEPTION_THROWN(messagesViaBase(&parser), FeedFetchException);
   QCOMPARE(requests, 1);
 }
 
 void TestMediaWikiParser::htmlGuessProbesPreparedSource() {
-  const QByteArray html = R"(<meta name="generator" content="MediaWiki 1.47">
+  const QByteArray html =
+    R"(<meta name="generator" content="MediaWiki 1.47">
     <link rel="EditURI" href="/w/api.php?action=rsd">
     <script>RLCONF={"wgNamespaceNumber":14,"wgPageName":"Category:Test"};</script>)";
   NetworkResult result;
@@ -479,17 +498,18 @@ void TestMediaWikiParser::apiRateLimitFailsWholeFeed() {
     data,
     source,
     [&](const QUrl& request) {
-      const QUrlQuery query(request);
+    const QUrlQuery query(request);
 
-      if (query.queryItemValue(QSL("action")) == QSL("parse")) {
-        ++parse_requests;
-        return QByteArray("You are making too many requests to the API.");
-      }
+    if (query.queryItemValue(QSL("action")) == QSL("parse")) {
+      ++parse_requests;
+      return QByteArray("You are making too many requests to the API.");
+    }
 
-      ++page_requests;
-      return QByteArray("<html><body>This page must not be requested.</body></html>");
-    },
-    []() {});
+    ++page_requests;
+    return QByteArray("<html><body>This page must not be requested.</body></html>");
+  },
+    []() {
+  });
 
   QVERIFY_EXCEPTION_THROWN(messagesViaBase(&parser), FeedFetchException);
   QCOMPARE(parse_requests, 1);
@@ -498,7 +518,9 @@ void TestMediaWikiParser::apiRateLimitFailsWholeFeed() {
 
 void TestMediaWikiParser::limitsArticlesAndPacesRequests() {
   const QUrl source(QSL("https://example.org/w/api.php?action=query&format=json&list=search&srsearch=test"));
-  const QString data = QSL(R"({"query":{"search":[
+  const QString data =
+    QSL(
+      R"({"query":{"search":[
     {"pageid":1,"title":"First","timestamp":"2026-09-24T10:00:00Z"},
     {"pageid":2,"title":"Second","timestamp":"2026-09-24T09:00:00Z"},
     {"pageid":3,"title":"Third","timestamp":"2026-09-24T08:00:00Z"},
@@ -512,13 +534,13 @@ void TestMediaWikiParser::limitsArticlesAndPacesRequests() {
     data,
     source,
     [&](const QUrl& request) {
-      ++article_requests;
-      const QString id = QUrlQuery(request).queryItemValue(QSL("pageid"));
-      return QSL(R"({"parse":{"pageid":%1,"text":"<p>Article %1</p>"}})").arg(id).toUtf8();
-    },
+    ++article_requests;
+    const QString id = QUrlQuery(request).queryItemValue(QSL("pageid"));
+    return QSL(R"({"parse":{"pageid":%1,"text":"<p>Article %1</p>"}})").arg(id).toUtf8();
+  },
     [&]() {
-      ++pauses;
-    });
+    ++pauses;
+  });
 
   const QList<Message> messages = messagesViaBase(&parser);
   QCOMPARE(messages.size(), 5);
@@ -550,14 +572,14 @@ void TestMediaWikiParser::categoryBackfillResumesAfterCommit() {
       catalog(false, 46, 5),
       source,
       [&](const QUrl& request) {
-        requests.append(request);
-        return QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse")
+      requests.append(request);
+      return QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse")
                  ? articleResponse(request)
                  : catalog(false, first, count, next).toUtf8();
-      },
+    },
       [&]() {
-        ++pauses;
-      });
+      ++pauses;
+    });
     // Simulate SQL JSON roundtrip/restart; the live object is not reloaded by the parser.
     parser.m_persisted =
       QJsonDocument::fromJson(QJsonDocument::fromVariant(persisted).toJson()).object().toVariantHash();
@@ -604,13 +626,14 @@ void TestMediaWikiParser::searchBackfillDeduplicatesAndResumes() {
       catalog(true, 1, 5, newest_next),
       source,
       [&](const QUrl& request) {
-        requests.append(request);
-        // One result overlaps the newest stream; it must be fetched only once.
-        return QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse")
+      requests.append(request);
+      // One result overlaps the newest stream; it must be fetched only once.
+      return QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse")
                  ? articleResponse(request)
                  : catalog(true, refresh == 1 ? 10 : 5, 5, next).toUtf8();
-      },
-      []() {});
+    },
+      []() {
+    });
     parser.m_persisted = persisted;
     parser.setFeed(&feed);
     const auto messages = messagesViaBase(&parser);
@@ -642,12 +665,13 @@ void TestMediaWikiParser::searchBackfillConsumesPartialNewestPage() {
     catalog(true, 1, 4, first_next),
     source,
     [&](const QUrl& request) {
-      requests.append(request);
-      return QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse")
+    requests.append(request);
+    return QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse")
                ? articleResponse(request)
                : catalog(true, 5, 5, second_next).toUtf8();
-    },
-    []() {});
+  },
+    []() {
+  });
   parser.setFeed(&feed);
   const auto messages = messagesViaBase(&parser);
   // Four newest entries on the first page, one on the next, then its four remaining entries.
@@ -676,23 +700,24 @@ void TestMediaWikiParser::failedOrDiscardedBatchDoesNotAdvance() {
       catalog(false, 46, 5),
       source,
       [&](const QUrl& request) {
-        if (QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse")) {
-          return failure == 1 ? QByteArray("not JSON") : articleResponse(request);
-        }
+      if (QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse")) {
+        return failure == 1 ? QByteArray("not JSON") : articleResponse(request);
+      }
 
-        if (failure == 2) {
-          return QByteArray("not JSON");
-        }
+      if (failure == 2) {
+        return QByteArray("not JSON");
+      }
 
-        if (failure == 3) {
-          return catalog(false, 1, 6).toUtf8();
-        }
+      if (failure == 3) {
+        return catalog(false, 1, 6).toUtf8();
+      }
 
-        const QJsonObject continuation =
-          failure == 4 ? QJsonObject{{QSL("cmstart"), QSL("unsafe")}} : QJsonObject{{QSL("cmcontinue"), QSL("6")}};
-        return catalog(false, 1, 5, continuation).toUtf8();
-      },
-      []() {});
+      const QJsonObject continuation =
+        failure == 4 ? QJsonObject{{QSL("cmstart"), QSL("unsafe")}} : QJsonObject{{QSL("cmcontinue"), QSL("6")}};
+      return catalog(false, 1, 5, continuation).toUtf8();
+    },
+      []() {
+    });
     parser.setFeed(&feed);
 
     if (failure == 0) {
@@ -722,10 +747,11 @@ void TestMediaWikiParser::checkpointFailureRestoresLiveState() {
       catalog(false, 46, 5),
       source,
       [](const QUrl& request) {
-        return QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse") ? articleResponse(request)
+      return QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse") ? articleResponse(request)
                                                                                 : catalog(false, 1, 5).toUtf8();
-      },
-      []() {});
+    },
+      []() {
+    });
     parser.setFeed(&feed);
     QCOMPARE(messagesViaBase(&parser).size(), 10);
     auto data = feed.customDatabaseData();
@@ -752,11 +778,12 @@ void TestMediaWikiParser::changedSourceAndInvalidStateRestartBackfill() {
     catalog(false, 46, 5),
     source,
     [](const QUrl& request) {
-      return QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse")
+    return QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse")
                ? articleResponse(request)
                : catalog(false, 1, 5, {{QSL("cmcontinue"), QSL("6")}}).toUtf8();
-    },
-    []() {});
+  },
+    []() {
+  });
   initial.setFeed(&feed);
   messagesViaBase(&initial);
   initial.commitCustomDatabaseData();
@@ -785,14 +812,15 @@ void TestMediaWikiParser::changedSourceAndInvalidStateRestartBackfill() {
       catalog(false, 46, 5),
       source,
       [&](const QUrl& request) {
-        if (QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse")) {
-          return articleResponse(request);
-        }
+      if (QUrlQuery(request).queryItemValue(QSL("action")) == QSL("parse")) {
+        return articleResponse(request);
+      }
 
-        requested = request;
-        return catalog(false, 1, 5).toUtf8();
-      },
-      []() {});
+      requested = request;
+      return catalog(false, 1, 5).toUtf8();
+    },
+      []() {
+    });
     parser.m_persisted = state.toVariantHash();
     parser.setFeed(&feed);
     QCOMPARE(messagesViaBase(&parser).size(), 10);

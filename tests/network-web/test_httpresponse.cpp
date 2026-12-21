@@ -6,7 +6,7 @@
 #include <QTest>
 
 class TestHttpResponse : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void storesBodyAndHeaders();
@@ -36,6 +36,7 @@ void TestHttpResponse::parsesRetryAfter() {
   const auto before = QDateTime::currentDateTimeUtc();
   const auto seconds = NetworkFactory::extractRetryAfter(QStringLiteral("15"));
   QVERIFY(seconds >= before.addSecs(15) && seconds <= QDateTime::currentDateTimeUtc().addSecs(15));
+
   for (const auto& header : {QString(), QStringLiteral("0"), QStringLiteral("-1")}) {
     const auto fallback = NetworkFactory::extractRetryAfter(header);
     QVERIFY(fallback >= before.addSecs(120) && fallback <= QDateTime::currentDateTimeUtc().addSecs(120));

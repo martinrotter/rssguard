@@ -20,9 +20,12 @@
 
 #include <QTextStream>
 
-SitemapParser::SitemapParser(const QString& data) : FeedParser(data) {}
+SitemapParser::SitemapParser(const QString& data)
+  : FeedParser(data) {
+}
 
-SitemapParser::~SitemapParser() {}
+SitemapParser::~SitemapParser() {
+}
 
 QList<GuessedFeedWithIcons> SitemapParser::discoverFeeds(ServiceRoot* root,
                                                          const QUrl& url,
@@ -53,7 +56,7 @@ QList<GuessedFeedWithIcons> SitemapParser::discoverFeeds(ServiceRoot* root,
     }
   }
 
-  QList<QPair<QByteArray, QByteArray>> headers = {
+  QList<QPair<QByteArray, QByteArray> > headers = {
     {HTTP_HEADERS_ACCEPT, StandardFeed::idealHttpAcceptForFeedType(StandardFeed::Type::Sitemap).toLocal8Bit()}};
 
   QStringList to_process_sitemaps;
@@ -125,7 +128,7 @@ QList<GuessedFeedWithIcons> SitemapParser::discoverFeeds(ServiceRoot* root,
     if (res.m_networkError == QNetworkReply::NetworkError::NoError) {
       QRegularExpression rx(QSL("Sitemap: ?([^\\r\\n]+)"),
                             QRegularExpression::PatternOption::CaseInsensitiveOption |
-                              QRegularExpression::PatternOption::MultilineOption);
+                            QRegularExpression::PatternOption::MultilineOption);
       QRegularExpressionMatchIterator it_rx = rx.globalMatch(QString::fromUtf8(data));
 
       while (it_rx.hasNext()) {
@@ -202,9 +205,11 @@ GuessedFeedWithIcons SitemapParser::guessFeed(const QByteArray& content, const N
 
   if (isGzip(content)) {
 #if defined(ENABLE_COMPRESSED_SITEMAP)
+
     if (!QCompressor::gzipDecompress(content, uncompressed_content)) {
       throw FeedRecognizedButFailedException(QObject::tr("gzip decompression failed"));
     }
+
 #else
     throw FeedRecognizedButFailedException(QObject::tr("support for gzipped sitemaps is not enabled"));
 #endif
@@ -310,8 +315,8 @@ QString SitemapParser::xmlMessageId(const QDomElement& msg_element) const {
   return xmlMessageUrl(msg_element);
 }
 
-QList<QSharedPointer<MessageEnclosure>> SitemapParser::xmlMessageEnclosures(const QDomElement& msg_element) const {
-  QList<QSharedPointer<MessageEnclosure>> enclosures;
+QList<QSharedPointer<MessageEnclosure> > SitemapParser::xmlMessageEnclosures(const QDomElement& msg_element) const {
+  QList<QSharedPointer<MessageEnclosure> > enclosures;
 
   // sitemap-image
   QDomNodeList elem_links = msg_element.elementsByTagNameNS(sitemapImageNamespace(), QSL("image"));

@@ -9,7 +9,8 @@
 
 #include <QScrollBar>
 
-ItemDetails::ItemDetails(QWidget* parent) : QWidget(parent) {
+ItemDetails::ItemDetails(QWidget* parent)
+  : QWidget(parent) {
   m_ui.setupUi(this);
 
   m_ui.m_txtDetails->setAutoFillBackground(false);
@@ -20,7 +21,8 @@ ItemDetails::ItemDetails(QWidget* parent) : QWidget(parent) {
   });
 }
 
-ItemDetails::~ItemDetails() {}
+ItemDetails::~ItemDetails() {
+}
 
 void ItemDetails::loadItemDetails(RootItem* item) {
   m_ui.m_txtDetails->verticalScrollBar()->triggerAction(QAbstractSlider::SliderAction::SliderToMinimum);

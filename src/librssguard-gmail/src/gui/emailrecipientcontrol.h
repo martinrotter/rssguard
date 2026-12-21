@@ -14,7 +14,7 @@ class QLineEdit;
 class PlainToolButton;
 
 class EmailRecipientControl : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     static constexpr int MessageCustomIdRole = Qt::ItemDataRole::UserRole + 1;

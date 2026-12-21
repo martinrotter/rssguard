@@ -37,7 +37,7 @@ QString ToastNotificationsManager::textForPosition(ToastNotificationsManager::No
 
 ToastNotificationsManager::ToastNotificationsManager(QObject* parent)
   : QObject(parent), m_position(ToastNotificationsManager::NotificationPosition::TopRight), m_screen(0),
-    m_horizontalMargin(0), m_verticalMargin(0), m_width(0), m_opacity(0.0), m_articleListNotification(nullptr) {
+  m_horizontalMargin(0), m_verticalMargin(0), m_width(0), m_opacity(0.0), m_articleListNotification(nullptr) {
   resetNotifications(false);
 }
 
@@ -63,8 +63,8 @@ void ToastNotificationsManager::setPosition(NotificationPosition position) {
 
 void ToastNotificationsManager::resetNotifications(bool reload_existing_notifications) {
   m_position = qApp->settings()
-                 ->value(GROUP(GUI), SETTING(GUI::ToastNotificationsPosition))
-                 .value<ToastNotificationsManager::NotificationPosition>();
+    ->value(GROUP(GUI), SETTING(GUI::ToastNotificationsPosition))
+    .value<ToastNotificationsManager::NotificationPosition>();
   m_screen = qApp->settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsScreen)).toInt();
   m_horizontalMargin =
     qApp->settings()->value(GROUP(GUI), SETTING(GUI::ToastNotificationsHorizontalMargin)).toInt();
@@ -186,8 +186,8 @@ void ToastNotificationsManager::hookNotification(BaseToastNotification* notif) {
           &BaseToastNotification::closeRequested,
           this,
           [this](BaseToastNotification* notif, bool free_from_memory) {
-            closeNotification(notif, free_from_memory && notif != m_articleListNotification);
-          });
+    closeNotification(notif, free_from_memory && notif != m_articleListNotification);
+  });
 }
 
 void ToastNotificationsManager::moveNotificationToCorner(BaseToastNotification* notif, const QRect& screen_area) {
@@ -214,6 +214,7 @@ void ToastNotificationsManager::makeSpaceForNotification(int height_to_make_spac
 
 void ToastNotificationsManager::removeOutOfBoundsNotifications(int height_to_reserve, int available_height) {
   int stack_height = m_verticalMargin + height_to_reserve;
+
   for (const auto* notification : std::as_const(m_activeNotifications)) {
     stack_height += notification->height() + NOTIFICATION_SPACING;
   }

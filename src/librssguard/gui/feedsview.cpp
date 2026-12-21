@@ -34,10 +34,10 @@
 
 FeedsView::FeedsView(QWidget* parent)
   : BaseTreeView(parent), m_dontSaveExpandState(false),
-    m_delegate(new StyledItemDelegate(qApp->settings()->value(GROUP(GUI), SETTING(GUI::HeightRowFeeds)).toInt(),
-                                      -1,
-                                      this)),
-    m_columnsAdjusted(false), m_ignoreItemSelectionChange(false) {
+  m_delegate(new StyledItemDelegate(qApp->settings()->value(GROUP(GUI), SETTING(GUI::HeightRowFeeds)).toInt(),
+                                    -1,
+                                    this)),
+  m_columnsAdjusted(false), m_ignoreItemSelectionChange(false) {
   setObjectName(QSL("FeedsView"));
 
   // Allocate models.
@@ -70,6 +70,7 @@ FeedsView::FeedsView(QWidget* parent)
     }
 
     const auto selected_rows = selectionModel()->selectedRows();
+
     if (!selected_rows.isEmpty()) {
       scrollTo(selected_rows.constFirst(),
                qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::KeepCursorInCenter)).toBool()
@@ -101,11 +102,11 @@ void FeedsView::setSortingEnabled(bool enable) {
 
 QList<Feed*> FeedsView::selectedFeeds(bool recursive) const {
   return qlinq::from(selectedItems())
-    .selectMany([recursive](RootItem* it) {
-      return it->getSubTreeFeeds(recursive);
-    })
-    .distinct()
-    .toList();
+         .selectMany([recursive](RootItem* it) {
+    return it->getSubTreeFeeds(recursive);
+  })
+         .distinct()
+         .toList();
 }
 
 RootItem* FeedsView::selectedItem() const {
@@ -141,10 +142,10 @@ QList<RootItem*> FeedsView::selectedItems() const {
   const QModelIndexList selected_rows = selectionModel()->selectedRows();
 
   return qlinq::from(selected_rows)
-    .select([this](const QModelIndex& idx) {
-      return m_sourceModel->itemForIndex(m_proxyModel->mapToSource(idx));
-    })
-    .toList();
+         .select([this](const QModelIndex& idx) {
+    return m_sourceModel->itemForIndex(m_proxyModel->mapToSource(idx));
+  })
+         .toList();
 }
 
 void FeedsView::copyUrlOfSelectedFeeds() const {
@@ -389,10 +390,10 @@ void FeedsView::editItems(const QList<RootItem*>& items) {
   }
 
   auto editable_items = qlinq::from(items)
-                          .where([](RootItem* it) {
-                            return it->canBeEdited();
-                          })
-                          .distinct();
+    .where([](RootItem* it) {
+    return it->canBeEdited();
+  })
+    .distinct();
 
   if (editable_items.isEmpty()) {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,
@@ -406,10 +407,10 @@ void FeedsView::editItems(const QList<RootItem*>& items) {
 
   // We also check if items are from single account, if not we end.
   auto distinct_accounts = editable_items
-                             .select([](RootItem* it) {
-                               return it->account();
-                             })
-                             .distinct();
+    .select([](RootItem* it) {
+    return it->account();
+  })
+    .distinct();
 
   if (distinct_accounts.size() != 1) {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,
@@ -422,10 +423,10 @@ void FeedsView::editItems(const QList<RootItem*>& items) {
   }
 
   auto distinct_types = editable_items
-                          .select([](RootItem* it) {
-                            return it->kind();
-                          })
-                          .distinct();
+    .select([](RootItem* it) {
+    return it->kind();
+  })
+    .distinct();
 
   if (distinct_types.size() != 1) {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,
@@ -505,18 +506,18 @@ void FeedsView::deleteSelectedItem() {
   }
 
   /*
-  if (!currentIndex().isValid()) {
-    qApp->feedUpdateLock()->unlock();
-    return;
-  }
-  */
+     if (!currentIndex().isValid()) {
+     qApp->feedUpdateLock()->unlock();
+     return;
+     }
+   */
 
   QList<RootItem*> selected_items = selectedItems();
   QList<RootItem*> deletable_items = qlinq::from(selected_items)
-                                       .where([](RootItem* it) {
-                                         return it->canBeDeleted();
-                                       })
-                                       .toList();
+    .where([](RootItem* it) {
+    return it->canBeDeleted();
+  })
+    .toList();
 
   if (deletable_items.isEmpty()) {
     qApp->feedUpdateLock()->unlock();
@@ -534,14 +535,19 @@ void FeedsView::deleteSelectedItem() {
     switch (kind) {
       case RootItem::Kind::Feed:
         return tr("feed");
+
       case RootItem::Kind::Category:
         return tr("category");
+
       case RootItem::Kind::ServiceRoot:
         return tr("account");
+
       case RootItem::Kind::Label:
         return tr("label");
+
       case RootItem::Kind::Probe:
         return tr("probe");
+
       default:
         return tr("item");
     }
@@ -554,8 +560,8 @@ void FeedsView::deleteSelectedItem() {
   for (RootItem* item : deletable_items) {
     const bool covered_by_selected_parent =
       std::any_of(deletable_items.cbegin(), deletable_items.cend(), [item](const RootItem* other) {
-        return other != item && item->isChildOf(other);
-      });
+      return other != item && item->isChildOf(other);
+    });
 
     if (!covered_by_selected_parent) {
       deletion_roots.append(item);
@@ -604,8 +610,8 @@ void FeedsView::deleteSelectedItem() {
     for (RootItem::Kind kind : std::as_const(selected_kind_order)) {
       const int kind_count =
         std::count_if(deletable_items.cbegin(), deletable_items.cend(), [kind](const RootItem* item) {
-          return item->kind() == kind;
-        });
+        return item->kind() == kind;
+      });
 
       selected_kinds.append(QSL("%1 (%2)").arg(item_kind_name(kind)).arg(kind_count));
     }
@@ -618,7 +624,7 @@ void FeedsView::deleteSelectedItem() {
   deletion_details.append(tr("<li><b>Child categories:</b> %1</li>").arg(child_category_count));
 
   const QString deletion_summary = tr("<p>You are about to completely delete the selected item(s).</p><ul>%1</ul>")
-                                     .arg(deletion_details.join(QString()));
+    .arg(deletion_details.join(QString()));
 
   // Ask user first.
   if (MsgBox::show({},
@@ -636,19 +642,19 @@ void FeedsView::deleteSelectedItem() {
   }
 
   auto pointed_items = qlinq::from(deletable_items)
-                         .select([](RootItem* it) {
-                           return QPointer<RootItem>(it);
-                         })
-                         .toList();
+    .select([](RootItem* it) {
+    return QPointer<RootItem>(it);
+  })
+    .toList();
 
   try {
     /*
-    FormProgressWorker worker(qApp->mainFormWidget());
+       FormProgressWorker worker(qApp->mainFormWidget());
 
-    worker.doSingleWork(
-      tr("Deleting %n items", nullptr, pointed_items.size()),
-      true,
-      [&](QFutureWatcher<void>& rprt) {
+       worker.doSingleWork(
+       tr("Deleting %n items", nullptr, pointed_items.size()),
+       true,
+       [&](QFutureWatcher<void>& rprt) {
         int progress = 0;
         emit rprt.progressRangeChanged(0, pointed_items.size() - 1);
         for (const QPointer<RootItem>& pnt : pointed_items) {
@@ -659,11 +665,11 @@ void FeedsView::deleteSelectedItem() {
           pnt->deleteItem();
           emit rprt.progressValueChanged(++progress);
         }
-      },
-      [](int progress) {
+       },
+       [](int progress) {
         return tr("Deleted %n items...", nullptr, progress);
-      });
-    */
+       });
+     */
 
     for (const QPointer<RootItem>& pnt : pointed_items) {
       if (pnt.isNull()) {
@@ -851,7 +857,7 @@ QList<QPersistentModelIndex> FeedsView::unreadItemsAfter(const QModelIndex& star
   QList<QPersistentModelIndex> after_start;
   bool passed_start = !start_index.isValid();
   const auto visit_children = [this, &start_index, &passed_start, &before_start, &after_start](
-                                const auto& visit, const QModelIndex& parent) -> void {
+    const auto& visit, const QModelIndex& parent) -> void {
     for (int row = 0; row < m_proxyModel->rowCount(parent); ++row) {
       const auto index = m_proxyModel->index(row, 0, parent);
 
@@ -898,6 +904,7 @@ void FeedsView::searchItems(SearchLineEdit::SearchMode mode,
   qDebugNN << LOGSEC_GUI << "Running search of feeds with pattern" << QUOTE_W_SPACE_DOT(phrase);
 
   QString pattern;
+
   switch (mode) {
     case SearchLineEdit::SearchMode::Wildcard:
       pattern = phrase.isEmpty() ? QString() : QRegularExpression::wildcardToRegularExpression(phrase);
@@ -998,8 +1005,8 @@ void FeedsView::loadAllExpandStates() {
 
   sortByColumn(qApp->settings()->value(GROUP(GUI), SETTING(GUI::DefaultSortColumnFeeds)).toInt(),
                static_cast<Qt::SortOrder>(qApp->settings()
-                                            ->value(GROUP(GUI), SETTING(GUI::DefaultSortOrderFeeds))
-                                            .toInt()));
+                                          ->value(GROUP(GUI), SETTING(GUI::DefaultSortOrderFeeds))
+                                          .toInt()));
 }
 
 void FeedsView::restoreLastSelectedItem() {
@@ -1024,6 +1031,7 @@ void FeedsView::restoreLastSelectedItem() {
 
   RootItem* item = items.constFirst();
   const QModelIndex source_idx = m_sourceModel->indexForItem(item);
+
   if (!source_idx.isValid()) {
     return;
   }
@@ -1048,7 +1056,7 @@ void FeedsView::restoreLastSelectedItem() {
   setCurrentIndex(idx);
   selectionModel()->select(idx,
                            QItemSelectionModel::SelectionFlag::Rows |
-                             QItemSelectionModel::SelectionFlag::ClearAndSelect);
+                           QItemSelectionModel::SelectionFlag::ClearAndSelect);
   scrollTo(idx, QAbstractItemView::ScrollHint::PositionAtCenter);
 }
 
@@ -1099,7 +1107,7 @@ void FeedsView::revealItem(RootItem* item) {
     setCurrentIndex(idx);
     selectionModel()->select(idx,
                              QItemSelectionModel::SelectionFlag::Rows |
-                               QItemSelectionModel::SelectionFlag::ClearAndSelect);
+                             QItemSelectionModel::SelectionFlag::ClearAndSelect);
     m_ignoreItemSelectionChange = false;
 
     flashRow(idx, qApp->skins()->colorForModel(SkinEnums::PaletteColors::FgInteresting).value<QColor>());
@@ -1193,10 +1201,10 @@ void FeedsView::contextMenuEvent(QContextMenuEvent* event) {
 
     auto items_linq = qlinq::from(items);
     auto accounts = items_linq
-                      .select([](RootItem* it) {
-                        return it->account();
-                      })
-                      .distinct();
+      .select([](RootItem* it) {
+      return it->account();
+    })
+      .distinct();
 
     if (accounts.count() > 1) {
       qApp->showGuiMessage(Notification::Event::GeneralEvent,
@@ -1229,19 +1237,19 @@ QMenu* FeedsView::baseContextMenu(const QList<RootItem*>& selected_items) {
   auto items_linq = qlinq::from(selected_items);
   ServiceRoot* account = selected_items.first()->account();
   auto kinds = items_linq
-                 .select([](RootItem* it) {
-                   return it->kind();
-                 })
-                 .distinct();
+    .select([](RootItem* it) {
+    return it->kind();
+  })
+    .distinct();
   auto cat_add = account->supportsCategoryAdding();
   auto feed_add = account->supportsFeedAdding();
   bool alphabetic_sort = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::SortAlphabetically)).toBool();
 
-  QMap<QString, QList<QAction*>> action_sections;
+  QMap<QString, QList<QAction*> > action_sections;
 
   if (kinds.all([](RootItem::Kind knd) {
-        return knd == RootItem::Kind::ServiceRoot || knd == RootItem::Kind::Feed || knd == RootItem::Kind::Category;
-      })) {
+    return knd == RootItem::Kind::ServiceRoot || knd == RootItem::Kind::Feed || knd == RootItem::Kind::Category;
+  })) {
     // Accounts, categories, feeds can be fetched.
     action_sections[QSL("1")].append(qApp->mainForm()->m_ui->m_actionUpdateSelectedItems);
 
@@ -1255,20 +1263,20 @@ QMenu* FeedsView::baseContextMenu(const QList<RootItem*>& selected_items) {
   }
 
   if (items_linq.all([](RootItem* item) {
-        return item->canBeEdited();
-      })) {
+    return item->canBeEdited();
+  })) {
     action_sections[QSL("2")].append(qApp->mainForm()->m_ui->m_actionEditSelectedItem);
   }
 
   if (items_linq.all([](RootItem* item) {
-        return item->canBeDeleted();
-      })) {
+    return item->canBeDeleted();
+  })) {
     action_sections[QSL("2")].append(qApp->mainForm()->m_ui->m_actionDeleteSelectedItem);
   }
 
   if (kinds.all([](RootItem::Kind knd) {
-        return knd == RootItem::Kind::ServiceRoot || knd == RootItem::Kind::Category;
-      })) {
+    return knd == RootItem::Kind::ServiceRoot || knd == RootItem::Kind::Category;
+  })) {
     action_sections[QSL("3")].append({qApp->mainForm()->m_ui->m_actionEditChildFeeds,
                                       qApp->mainForm()->m_ui->m_actionEditChildFeedsRecursive});
 
@@ -1277,15 +1285,15 @@ QMenu* FeedsView::baseContextMenu(const QList<RootItem*>& selected_items) {
   }
 
   if (kinds.all([](RootItem::Kind knd) {
-        return knd == RootItem::Kind::ServiceRoot || knd == RootItem::Kind::Feed || knd == RootItem::Kind::Category;
-      })) {
+    return knd == RootItem::Kind::ServiceRoot || knd == RootItem::Kind::Feed || knd == RootItem::Kind::Category;
+  })) {
     action_sections[QSL("2")].append(QList<QAction*>{qApp->mainForm()->m_ui->m_actionPurgeSelectedItems,
                                                      qApp->mainForm()->m_ui->m_actionCopyUrlSelectedFeed});
   }
 
   if (items_linq.all([](RootItem* item) {
-        return item->childCount() > 0;
-      })) {
+    return item->childCount() > 0;
+  })) {
     action_sections[QSL("6")].append(QList<QAction*>{
       qApp->mainForm()->m_ui->m_actionExpandCollapseItem,
       qApp->mainForm()->m_ui->m_actionExpandCollapseItemRecursively,
@@ -1296,8 +1304,8 @@ QMenu* FeedsView::baseContextMenu(const QList<RootItem*>& selected_items) {
                                                    qApp->mainForm()->m_ui->m_actionMarkSelectedItemsAsUnread});
 
   if (!alphabetic_sort && kinds.all([](RootItem::Kind knd) {
-        return knd == RootItem::Kind::ServiceRoot || knd == RootItem::Kind::Feed || knd == RootItem::Kind::Category;
-      })) {
+    return knd == RootItem::Kind::ServiceRoot || knd == RootItem::Kind::Feed || knd == RootItem::Kind::Category;
+  })) {
     action_sections[QSL("5")].append({qApp->mainForm()->m_ui->m_actionFeedMoveUp,
                                       qApp->mainForm()->m_ui->m_actionFeedMoveDown,
                                       qApp->mainForm()->m_ui->m_actionFeedMoveTop,

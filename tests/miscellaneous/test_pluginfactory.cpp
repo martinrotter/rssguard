@@ -8,7 +8,7 @@
 #include <QTest>
 
 class TestPluginFactory : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void rejectsBeforeConstruction_data() {

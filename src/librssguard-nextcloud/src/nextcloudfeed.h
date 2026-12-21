@@ -8,7 +8,7 @@
 class NextcloudServiceRoot;
 
 class NextcloudFeed : public Feed {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit NextcloudFeed(RootItem* parent = nullptr);

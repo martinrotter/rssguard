@@ -15,9 +15,9 @@ class OAuth2Service;
 #endif
 
 class FeedlyAccountDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormEditFeedlyAccount;
+  friend class FormEditFeedlyAccount;
 
   public:
     explicit FeedlyAccountDetails(QWidget* parent = nullptr);
@@ -29,6 +29,7 @@ class FeedlyAccountDetails : public QWidget {
     void onDeveloperAccessTokenChanged();
 
 #if defined(FEEDLY_OFFICIAL_SUPPORT)
+
   private slots:
     void onAuthFailed();
     void onAuthError(const QString& error, const QString& detailed_description);

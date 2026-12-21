@@ -84,6 +84,7 @@ QNetworkReply* BaseNetworkAccessManager::createRequest(QNetworkAccessManager::Op
   if (m_enableHttp2) {
     qDebugNN << LOGSEC_NETWORK << "Enabling HTTP/2 for this network request.";
   }
+
 #endif
 
 #if QT_VERSION >= 0x060300 // Qt >= 6.3.0
@@ -113,13 +114,13 @@ QNetworkReply* BaseNetworkAccessManager::createRequest(QNetworkAccessManager::Op
   auto reply = QNetworkAccessManager::createRequest(op, new_request, outgoing_data);
 
   /*
-  auto ssl_conf = reply->sslConfiguration();
+     auto ssl_conf = reply->sslConfiguration();
 
-  ssl_conf.setPeerVerifyMode(QSslSocket::PeerVerifyMode::VerifyNone);
-  ssl_conf.setSslOption(QSsl::SslOption::SslOptionDisableLegacyRenegotiation, false);
+     ssl_conf.setPeerVerifyMode(QSslSocket::PeerVerifyMode::VerifyNone);
+     ssl_conf.setSslOption(QSsl::SslOption::SslOptionDisableLegacyRenegotiation, false);
 
-  reply->setSslConfiguration(ssl_conf);
-  */
+     reply->setSslConfiguration(ssl_conf);
+   */
 
   return reply;
 }

@@ -20,173 +20,174 @@
 #endif
 
 namespace {
+  constexpr int SNAPSHOT_INTERVAL_MS = 60000;
 
-constexpr int SNAPSHOT_INTERVAL_MS = 60000;
+  QString bytesToMib(quint64 bytes) {
+    return QString::number(double(bytes) / (1024.0 * 1024.0), 'f', 1);
+  }
 
-QString bytesToMib(quint64 bytes) {
-  return QString::number(double(bytes) / (1024.0 * 1024.0), 'f', 1);
-}
+  QString signedBytesToMib(qint64 bytes) {
+    const QString value = QString::number(double(bytes) / (1024.0 * 1024.0), 'f', 1);
 
-QString signedBytesToMib(qint64 bytes) {
-  const QString value = QString::number(double(bytes) / (1024.0 * 1024.0), 'f', 1);
-
-  return bytes >= 0 ? QL1C('+') + value : value;
-}
+    return bytes >= 0 ? QL1C('+') + value : value;
+  }
 
 #if defined(Q_OS_WIN)
 
-struct GuiResourceCount {
-  DWORD m_count = 0;
-  bool m_available = false;
+  struct GuiResourceCount {
+    DWORD m_count = 0;
+    bool m_available = false;
 
-  QString formatted() const {
-    return m_available ? QString::number(m_count) : QSL("unavailable");
+    QString formatted() const {
+      return m_available ? QString::number(m_count) : QSL("unavailable");
+    }
+  };
+
+  struct ProcessSnapshot {
+    DWORD m_processId = 0;
+    DWORD m_parentProcessId = 0;
+    DWORD m_threadCount = 0;
+    DWORD m_handleCount = 0;
+    DWORD m_queryError = ERROR_SUCCESS;
+    QString m_executable;
+    quint64 m_privateBytes = 0;
+    quint64 m_workingSetBytes = 0;
+    quint64 m_peakWorkingSetBytes = 0;
+    bool m_memoryAvailable = false;
+    bool m_handleCountAvailable = false;
+    GuiResourceCount m_gdiObjects;
+    GuiResourceCount m_peakGdiObjects;
+    GuiResourceCount m_userObjects;
+    GuiResourceCount m_peakUserObjects;
+  };
+
+  GuiResourceCount queryGuiResourceCount(HANDLE process, DWORD flag, DWORD& query_error) {
+    // Zero is also a valid count for processes without GUI resources.
+    SetLastError(ERROR_SUCCESS);
+    const DWORD count = GetGuiResources(process, flag);
+    const DWORD error = count == 0 ? GetLastError() : ERROR_SUCCESS;
+
+    if (error != ERROR_SUCCESS && query_error == ERROR_SUCCESS) {
+      query_error = error;
+    }
+
+    return {count, error == ERROR_SUCCESS};
   }
-};
 
-struct ProcessSnapshot {
-  DWORD m_processId = 0;
-  DWORD m_parentProcessId = 0;
-  DWORD m_threadCount = 0;
-  DWORD m_handleCount = 0;
-  DWORD m_queryError = ERROR_SUCCESS;
-  QString m_executable;
-  quint64 m_privateBytes = 0;
-  quint64 m_workingSetBytes = 0;
-  quint64 m_peakWorkingSetBytes = 0;
-  bool m_memoryAvailable = false;
-  bool m_handleCountAvailable = false;
-  GuiResourceCount m_gdiObjects;
-  GuiResourceCount m_peakGdiObjects;
-  GuiResourceCount m_userObjects;
-  GuiResourceCount m_peakUserObjects;
-};
+  QList<ProcessSnapshot> enumerateProcesses() {
+    QList<ProcessSnapshot> processes;
+    HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
 
-GuiResourceCount queryGuiResourceCount(HANDLE process, DWORD flag, DWORD& query_error) {
-  // Zero is also a valid count for processes without GUI resources.
-  SetLastError(ERROR_SUCCESS);
-  const DWORD count = GetGuiResources(process, flag);
-  const DWORD error = count == 0 ? GetLastError() : ERROR_SUCCESS;
+    if (snapshot == INVALID_HANDLE_VALUE) {
+      return processes;
+    }
 
-  if (error != ERROR_SUCCESS && query_error == ERROR_SUCCESS) {
-    query_error = error;
-  }
+    PROCESSENTRY32W entry{};
+    entry.dwSize = sizeof(entry);
 
-  return {count, error == ERROR_SUCCESS};
-}
+    if (Process32FirstW(snapshot, &entry)) {
+      do {
+        ProcessSnapshot process;
+        process.m_processId = entry.th32ProcessID;
+        process.m_parentProcessId = entry.th32ParentProcessID;
+        process.m_threadCount = entry.cntThreads;
+        process.m_executable = QString::fromWCharArray(entry.szExeFile);
+        processes.append(process);
+      }
+      while (Process32NextW(snapshot, &entry));
+    }
 
-QList<ProcessSnapshot> enumerateProcesses() {
-  QList<ProcessSnapshot> processes;
-  HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
-
-  if (snapshot == INVALID_HANDLE_VALUE) {
+    CloseHandle(snapshot);
     return processes;
   }
 
-  PROCESSENTRY32W entry{};
-  entry.dwSize = sizeof(entry);
-
-  if (Process32FirstW(snapshot, &entry)) {
-    do {
-      ProcessSnapshot process;
-      process.m_processId = entry.th32ProcessID;
-      process.m_parentProcessId = entry.th32ParentProcessID;
-      process.m_threadCount = entry.cntThreads;
-      process.m_executable = QString::fromWCharArray(entry.szExeFile);
-      processes.append(process);
-    } while (Process32NextW(snapshot, &entry));
-  }
-
-  CloseHandle(snapshot);
-  return processes;
-}
-
-void populateProcessUsage(ProcessSnapshot& process, bool current_process) {
-  HANDLE handle = current_process
+  void populateProcessUsage(ProcessSnapshot& process, bool current_process) {
+    HANDLE handle = current_process
                     ? GetCurrentProcess()
                     : OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, process.m_processId);
 
-  if (handle == nullptr) {
-    process.m_queryError = GetLastError();
-    return;
+    if (handle == nullptr) {
+      process.m_queryError = GetLastError();
+      return;
+    }
+
+    PROCESS_MEMORY_COUNTERS_EX memory{};
+    memory.cb = sizeof(memory);
+
+    if (GetProcessMemoryInfo(handle, reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memory), sizeof(memory))) {
+      process.m_privateBytes = quint64(memory.PrivateUsage);
+      process.m_workingSetBytes = quint64(memory.WorkingSetSize);
+      process.m_peakWorkingSetBytes = quint64(memory.PeakWorkingSetSize);
+      process.m_memoryAvailable = true;
+    }
+    else {
+      process.m_queryError = GetLastError();
+    }
+
+    DWORD handle_count = 0;
+
+    if (GetProcessHandleCount(handle, &handle_count)) {
+      process.m_handleCount = handle_count;
+      process.m_handleCountAvailable = true;
+    }
+    else if (process.m_queryError == ERROR_SUCCESS) {
+      process.m_queryError = GetLastError();
+    }
+
+    process.m_gdiObjects = queryGuiResourceCount(handle, GR_GDIOBJECTS, process.m_queryError);
+    process.m_peakGdiObjects = queryGuiResourceCount(handle, GR_GDIOBJECTS_PEAK, process.m_queryError);
+    process.m_userObjects = queryGuiResourceCount(handle, GR_USEROBJECTS, process.m_queryError);
+    process.m_peakUserObjects = queryGuiResourceCount(handle, GR_USEROBJECTS_PEAK, process.m_queryError);
+
+    if (!current_process) {
+      CloseHandle(handle);
+    }
   }
 
-  PROCESS_MEMORY_COUNTERS_EX memory{};
-  memory.cb = sizeof(memory);
+  QList<ProcessSnapshot> processTreeForCurrentApplication() {
+    QList<ProcessSnapshot> all_processes = enumerateProcesses();
+    const DWORD own_process_id = GetCurrentProcessId();
+    QSet<DWORD> tree_process_ids{own_process_id};
+    bool found_new_descendant = false;
 
-  if (GetProcessMemoryInfo(handle, reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memory), sizeof(memory))) {
-    process.m_privateBytes = quint64(memory.PrivateUsage);
-    process.m_workingSetBytes = quint64(memory.WorkingSetSize);
-    process.m_peakWorkingSetBytes = quint64(memory.PeakWorkingSetSize);
-    process.m_memoryAvailable = true;
-  }
-  else {
-    process.m_queryError = GetLastError();
-  }
+    do {
+      found_new_descendant = false;
 
-  DWORD handle_count = 0;
-
-  if (GetProcessHandleCount(handle, &handle_count)) {
-    process.m_handleCount = handle_count;
-    process.m_handleCountAvailable = true;
-  }
-  else if (process.m_queryError == ERROR_SUCCESS) {
-    process.m_queryError = GetLastError();
-  }
-
-  process.m_gdiObjects = queryGuiResourceCount(handle, GR_GDIOBJECTS, process.m_queryError);
-  process.m_peakGdiObjects = queryGuiResourceCount(handle, GR_GDIOBJECTS_PEAK, process.m_queryError);
-  process.m_userObjects = queryGuiResourceCount(handle, GR_USEROBJECTS, process.m_queryError);
-  process.m_peakUserObjects = queryGuiResourceCount(handle, GR_USEROBJECTS_PEAK, process.m_queryError);
-
-  if (!current_process) {
-    CloseHandle(handle);
-  }
-}
-
-QList<ProcessSnapshot> processTreeForCurrentApplication() {
-  QList<ProcessSnapshot> all_processes = enumerateProcesses();
-  const DWORD own_process_id = GetCurrentProcessId();
-  QSet<DWORD> tree_process_ids{own_process_id};
-  bool found_new_descendant = false;
-
-  do {
-    found_new_descendant = false;
-
-    for (const ProcessSnapshot& process : std::as_const(all_processes)) {
-      if (!tree_process_ids.contains(process.m_processId) &&
-          tree_process_ids.contains(process.m_parentProcessId)) {
-        tree_process_ids.insert(process.m_processId);
-        found_new_descendant = true;
+      for (const ProcessSnapshot& process : std::as_const(all_processes)) {
+        if (!tree_process_ids.contains(process.m_processId) &&
+            tree_process_ids.contains(process.m_parentProcessId)) {
+          tree_process_ids.insert(process.m_processId);
+          found_new_descendant = true;
+        }
       }
     }
-  } while (found_new_descendant);
+    while (found_new_descendant);
 
-  QList<ProcessSnapshot> tree;
+    QList<ProcessSnapshot> tree;
 
-  for (ProcessSnapshot& process : all_processes) {
-    if (!tree_process_ids.contains(process.m_processId)) {
-      continue;
+    for (ProcessSnapshot& process : all_processes) {
+      if (!tree_process_ids.contains(process.m_processId)) {
+        continue;
+      }
+
+      populateProcessUsage(process, process.m_processId == own_process_id);
+      tree.append(std::move(process));
     }
 
-    populateProcessUsage(process, process.m_processId == own_process_id);
-    tree.append(std::move(process));
+    std::sort(tree.begin(), tree.end(), [](const ProcessSnapshot& left, const ProcessSnapshot& right) {
+      return left.m_processId < right.m_processId;
+    });
+
+    return tree;
   }
 
-  std::sort(tree.begin(), tree.end(), [](const ProcessSnapshot& left, const ProcessSnapshot& right) {
-    return left.m_processId < right.m_processId;
-  });
-
-  return tree;
-}
-
 #endif
-
 } // namespace
 
 MemoryDiagnostics* MemoryDiagnostics::s_instance = nullptr;
 
-MemoryDiagnostics::MemoryDiagnostics(QObject* parent) : QObject(parent), m_snapshotTimer(new QTimer(this)) {
+MemoryDiagnostics::MemoryDiagnostics(QObject* parent)
+  : QObject(parent), m_snapshotTimer(new QTimer(this)) {
   Q_ASSERT(s_instance == nullptr);
   s_instance = this;
 
@@ -268,19 +269,19 @@ void MemoryDiagnostics::recordSnapshot(const QString& reason) {
           << QSL("self_private_mib=%1").arg(bytesToMib(own_private_bytes))
           << QSL("self_working_set_mib=%1").arg(bytesToMib(own_working_set_bytes))
           << QSL("self_peak_working_set_mib=%1")
-               .arg(own_process != nullptr ? bytesToMib(own_process->m_peakWorkingSetBytes) : QSL("unavailable"))
+    .arg(own_process != nullptr ? bytesToMib(own_process->m_peakWorkingSetBytes) : QSL("unavailable"))
           << QSL("self_handles=%1")
-               .arg(own_process != nullptr && own_process->m_handleCountAvailable
+    .arg(own_process != nullptr && own_process->m_handleCountAvailable
                       ? QString::number(own_process->m_handleCount)
                       : QSL("unavailable"))
           << QSL("self_gdi_objects=%1")
-               .arg(own_process != nullptr ? own_process->m_gdiObjects.formatted() : QSL("unavailable"))
+    .arg(own_process != nullptr ? own_process->m_gdiObjects.formatted() : QSL("unavailable"))
           << QSL("self_peak_gdi_objects=%1")
-               .arg(own_process != nullptr ? own_process->m_peakGdiObjects.formatted() : QSL("unavailable"))
+    .arg(own_process != nullptr ? own_process->m_peakGdiObjects.formatted() : QSL("unavailable"))
           << QSL("self_user_objects=%1")
-               .arg(own_process != nullptr ? own_process->m_userObjects.formatted() : QSL("unavailable"))
+    .arg(own_process != nullptr ? own_process->m_userObjects.formatted() : QSL("unavailable"))
           << QSL("self_peak_user_objects=%1")
-               .arg(own_process != nullptr ? own_process->m_peakUserObjects.formatted() : QSL("unavailable"))
+    .arg(own_process != nullptr ? own_process->m_peakUserObjects.formatted() : QSL("unavailable"))
           << QSL("self_threads=%1").arg(own_process != nullptr ? own_process->m_threadCount : 0)
           << QSL("descendants=%1").arg(process_tree.isEmpty() ? 0 : process_tree.size() - 1)
           << QSL("webengine_descendants=%1").arg(web_engine_descendants)
@@ -290,7 +291,7 @@ void MemoryDiagnostics::recordSnapshot(const QString& reason) {
           << QSL("tree_private_mib=%1").arg(bytesToMib(tree_private_bytes))
           << QSL("tree_working_set_mib=%1").arg(bytesToMib(tree_working_set_bytes))
           << QSL("tree_private_previous_delta_mib=%1")
-               .arg(m_snapshotSequence == 1 ? QSL("0.0") : signedBytesToMib(previous_delta))
+    .arg(m_snapshotSequence == 1 ? QSL("0.0") : signedBytesToMib(previous_delta))
           << QSL("tree_private_baseline_delta_mib=%1").arg(signedBytesToMib(baseline_delta))
           << QSL("db_connections=%1").arg(database_connections.size())
           << QSL("web_pages_created=%1").arg(m_createdWebPages.load())
@@ -315,13 +316,13 @@ void MemoryDiagnostics::recordSnapshot(const QString& reason) {
            << QSL("parent_pid=%1").arg(process.m_parentProcessId)
            << QSL("executable=\"%1\"").arg(process.m_executable)
            << QSL("private_mib=%1")
-                .arg(process.m_memoryAvailable ? bytesToMib(process.m_privateBytes) : QSL("unavailable"))
+      .arg(process.m_memoryAvailable ? bytesToMib(process.m_privateBytes) : QSL("unavailable"))
            << QSL("working_set_mib=%1")
-                .arg(process.m_memoryAvailable ? bytesToMib(process.m_workingSetBytes) : QSL("unavailable"))
+      .arg(process.m_memoryAvailable ? bytesToMib(process.m_workingSetBytes) : QSL("unavailable"))
            << QSL("peak_working_set_mib=%1")
-                .arg(process.m_memoryAvailable ? bytesToMib(process.m_peakWorkingSetBytes) : QSL("unavailable"))
+      .arg(process.m_memoryAvailable ? bytesToMib(process.m_peakWorkingSetBytes) : QSL("unavailable"))
            << QSL("handles=%1")
-                .arg(process.m_handleCountAvailable ? QString::number(process.m_handleCount) : QSL("unavailable"))
+      .arg(process.m_handleCountAvailable ? QString::number(process.m_handleCount) : QSL("unavailable"))
            << QSL("gdi_objects=%1").arg(process.m_gdiObjects.formatted())
            << QSL("peak_gdi_objects=%1").arg(process.m_peakGdiObjects.formatted())
            << QSL("user_objects=%1").arg(process.m_userObjects.formatted())
@@ -331,6 +332,7 @@ void MemoryDiagnostics::recordSnapshot(const QString& reason) {
 
     qInfoNN << LOGSEC_MEMORY << detail.join(QL1C(' '));
   }
+
 #else
   QStringList summary;
   summary << QSL("snapshot=%1").arg(m_snapshotSequence) << QSL("reason=\"%1\"").arg(reason)

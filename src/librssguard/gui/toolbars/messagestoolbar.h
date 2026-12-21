@@ -12,7 +12,7 @@ class QMenu;
 class QTimer;
 
 class MessagesToolBar : public BaseToolBar {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit MessagesToolBar(const QString& title, QWidget* parent = nullptr);

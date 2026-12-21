@@ -17,7 +17,8 @@
 #include <QMimeData>
 #include <QtGlobal>
 
-StandardFeedExpDetails::StandardFeedExpDetails(QWidget* parent) : QWidget(parent) {
+StandardFeedExpDetails::StandardFeedExpDetails(QWidget* parent)
+  : QWidget(parent) {
   m_ui.setupUi(this);
 
   m_ui.m_helpDontUseRawXml->setHelpText(tr("Turning this setting ON might bring considerable performance boost when "
@@ -32,15 +33,15 @@ StandardFeedExpDetails::StandardFeedExpDetails(QWidget* parent) : QWidget(parent
                                         true);
 
   m_ui.m_helpReportAsBrokenIfEmpty
-    ->setHelpText(tr("When enabled, a successfully downloaded and parsed feed which contains no articles will be "
-                     "reported as broken. Empty feeds are valid, so keep this disabled for feeds where having no "
-                     "articles is expected."),
-                  false);
+  ->setHelpText(tr("When enabled, a successfully downloaded and parsed feed which contains no articles will be "
+                   "reported as broken. Empty feeds are valid, so keep this disabled for feeds where having no "
+                   "articles is expected."),
+                false);
 
   m_ui.m_helpArticleDatePreference
-    ->setHelpText(tr("This decides whether 'Published' or 'Updated' timestamp is used when deciding the date and time "
-                     "of each article."),
-                  false);
+  ->setHelpText(tr("This decides whether 'Published' or 'Updated' timestamp is used when deciding the date and time "
+                   "of each article."),
+                false);
 
   m_ui.m_cmbPublishedInsteadOfUpdated->addItem(tr("Use 'Published' date"),
                                                int(StandardFeed::ArticleDateTimeBehavior::Published));

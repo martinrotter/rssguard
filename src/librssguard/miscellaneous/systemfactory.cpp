@@ -62,9 +62,9 @@ namespace {
   using PowerUnregisterFromEffectivePowerModeNotificationsFn = HRESULT(WINAPI*)(PVOID registration_handle);
 
   struct EffectivePowerModeState {
-      EffectivePowerMode m_mode = -1;
-      bool m_received = false;
-      QSemaphore m_callbackSemaphore;
+    EffectivePowerMode m_mode = -1;
+    bool m_received = false;
+    QSemaphore m_callbackSemaphore;
   };
 
   VOID CALLBACK effectivePowerModeCallback(EffectivePowerMode mode, PVOID context) {
@@ -152,7 +152,9 @@ namespace {
 } // namespace
 #endif
 
-SystemFactory::SystemFactory(Application* application) : QObject(application), m_application(application) {}
+SystemFactory::SystemFactory(Application* application)
+  : QObject(application), m_application(application) {
+}
 
 SystemFactory::~SystemFactory() = default;
 
@@ -181,6 +183,7 @@ SystemFactory::AutoStartStatus SystemFactory::autoStartStatus() {
   else {
     return AutoStartStatus::Disabled;
   }
+
 #elif defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
   // Use proper freedesktop.org way to auto-start the application.
   // INFO: http://standards.freedesktop.org/autostart-spec/latest/
@@ -203,6 +206,7 @@ SystemFactory::AutoStartStatus SystemFactory::autoStartStatus() {
   else {
     return AutoStartStatus::Disabled;
   }
+
 #else
   // Disable auto-start functionality on unsupported platforms.
   return AutoStartStatus::Unavailable;
@@ -228,6 +232,7 @@ bool SystemFactory::isGameModeDetectionSupported() {
 
 bool SystemFactory::isGameModeActive() {
 #if defined(Q_OS_WIN)
+
   if (!isGameModeDetectionSupported()) {
     return false;
   }
@@ -241,11 +246,11 @@ bool SystemFactory::isGameModeActive() {
 
   const auto register_notifications = reinterpret_cast<
     PowerRegisterForEffectivePowerModeNotificationsFn>(power_profile_library
-                                                         .resolve("PowerRegisterForEffectivePowerModeNotifications"));
+                                                       .resolve("PowerRegisterForEffectivePowerModeNotifications"));
   const auto unregister_notifications =
     reinterpret_cast<PowerUnregisterFromEffectivePowerModeNotificationsFn>(power_profile_library
-                                                                             .resolve("PowerUnregisterFromEffectivePowe"
-                                                                                      "rModeNotifications"));
+                                                                           .resolve("PowerUnregisterFromEffectivePowe"
+                                                                                    "rModeNotifications"));
 
   if (register_notifications == nullptr || unregister_notifications == nullptr) {
     qWarningNN << LOGSEC_CORE << "Cannot resolve effective power mode functions for Game Mode detection.";
@@ -272,6 +277,7 @@ bool SystemFactory::isGameModeActive() {
 
   return state.m_received && state.m_mode == EFFECTIVE_POWER_MODE_GAME_MODE_VALUE;
 #elif defined(Q_OS_LINUX)
+
   if (!isGameModeDetectionSupported()) {
     return false;
   }
@@ -329,15 +335,15 @@ bool SystemFactory::setAutoStartStatus(AutoStartStatus new_status) {
   switch (new_status) {
     case AutoStartStatus::Enabled: {
       QStringList args = qlinq::from(m_application->rawCliArgs())
-                           .select([](const QString& arg) {
-                             if (arg.contains(QL1S(" ")) && !arg.startsWith(QL1S("\""))) {
-                               return QSL("\"%1\"").arg(arg);
-                             }
-                             else {
-                               return arg;
-                             }
-                           })
-                           .toList();
+        .select([](const QString& arg) {
+        if (arg.contains(QL1S(" ")) && !arg.startsWith(QL1S("\""))) {
+          return QSL("\"%1\"").arg(arg);
+        }
+        else {
+          return arg;
+        }
+      })
+        .toList();
       QString app_run_line = args.join(QL1C(' '));
       registry_key.setValue(QSL(APP_LOW_NAME), app_run_line);
       return true;
@@ -350,6 +356,7 @@ bool SystemFactory::setAutoStartStatus(AutoStartStatus new_status) {
     default:
       return false;
   }
+
 #elif defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
   // Note that we expect here that no other program uses
   // "rssguard.desktop" desktop file.
@@ -375,15 +382,15 @@ bool SystemFactory::setAutoStartStatus(AutoStartStatus new_status) {
         QString desktop_file_contents = QString::fromUtf8(IOFactory::readFile(source_autostart_desktop_file));
 
         QStringList args = qlinq::from(m_application->rawCliArgs())
-                             .select([](const QString& arg) {
-                               if (arg.contains(QL1S(" ")) && !arg.startsWith(QL1S("\""))) {
-                                 return QSL("\"%1\"").arg(arg);
-                               }
-                               else {
-                                 return arg;
-                               }
-                             })
-                             .toList();
+          .select([](const QString& arg) {
+          if (arg.contains(QL1S(" ")) && !arg.startsWith(QL1S("\""))) {
+            return QSL("\"%1\"").arg(arg);
+          }
+          else {
+            return arg;
+          }
+        })
+          .toList();
 
 #if defined(IS_FLATPAK_BUILD)
         const QString flatpak_run = QSL("flatpak run %1").arg(APP_REVERSE_NAME);
@@ -413,6 +420,7 @@ bool SystemFactory::setAutoStartStatus(AutoStartStatus new_status) {
     default:
       return false;
   }
+
 #else
   return false;
 #endif
@@ -452,28 +460,31 @@ void SystemFactory::checkForUpdates() const {
 
 void SystemFactory::checkForUpdatesOnStartup() {
 #if !defined(NO_UPDATE_CHECK)
+
   if (m_application->settings()->value(GROUP(General), SETTING(General::UpdateOnStartup)).toBool()) {
     QObject::connect(this,
                      &SystemFactory::updatesChecked,
                      this,
                      [this](const QPair<QList<UpdateInfo>, QNetworkReply::NetworkError>& updates) {
-                       QObject::disconnect(this, &SystemFactory::updatesChecked, this, nullptr);
+      QObject::disconnect(this, &SystemFactory::updatesChecked, this, nullptr);
 
-                       if (!updates.first.isEmpty() && updates.second == QNetworkReply::NetworkError::NoError &&
-                           SystemFactory::isVersionNewer(updates.first.at(0).m_availableVersion, QSL(APP_VERSION))) {
-                         m_application->showGuiMessage(
-                           Notification::Event::NewAppVersionAvailable,
-                           {QObject::tr("New version available"),
-                            QObject::tr("Click the bubble for more information."),
-                            QSystemTrayIcon::Information},
-                           {},
-                           {{tr("See new version info"), m_application->mainForm(), [this] {
-                              FormUpdate(m_application->mainForm()).exec();
-                            }}});
-                       }
-                     });
+      if (!updates.first.isEmpty() && updates.second == QNetworkReply::NetworkError::NoError &&
+          SystemFactory::isVersionNewer(updates.first.at(0).m_availableVersion, QSL(APP_VERSION))) {
+        m_application->showGuiMessage(
+          Notification::Event::NewAppVersionAvailable,
+          {QObject::tr("New version available"),
+           QObject::tr("Click the bubble for more information."),
+           QSystemTrayIcon::Information},
+          {},
+          {{tr("See new version info"), m_application->mainForm(), [this] {
+              FormUpdate(m_application->mainForm()).exec();
+            }
+          }});
+      }
+    });
     checkForUpdates();
   }
+
 #endif
 }
 

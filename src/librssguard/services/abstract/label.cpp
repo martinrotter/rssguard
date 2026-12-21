@@ -13,12 +13,14 @@
 #include <QPainter>
 #include <QPainterPath>
 
-Label::Label(const QString& name, const QIcon& icon, RootItem* parent_item) : Label(parent_item) {
+Label::Label(const QString& name, const QIcon& icon, RootItem* parent_item)
+  : Label(parent_item) {
   setIcon(icon);
   setTitle(name);
 }
 
-Label::Label(RootItem* parent_item) : RootItem(parent_item) {
+Label::Label(RootItem* parent_item)
+  : RootItem(parent_item) {
   setKind(RootItem::Kind::Label);
 }
 

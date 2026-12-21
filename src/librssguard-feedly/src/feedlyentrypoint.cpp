@@ -10,7 +10,9 @@
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/iconfactory.h>
 
-FeedlyEntryPoint::FeedlyEntryPoint(QObject* parent) : QObject(parent) {}
+FeedlyEntryPoint::FeedlyEntryPoint(QObject* parent)
+  : QObject(parent) {
+}
 
 FeedlyEntryPoint::~FeedlyEntryPoint() {
   qDebugNN << LOGSEC_FEEDLY << "Destructing" << QUOTE_W_SPACE(QSL(SERVICE_CODE_FEEDLY)) << "plugin.";

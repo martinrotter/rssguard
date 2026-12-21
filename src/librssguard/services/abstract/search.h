@@ -8,7 +8,7 @@
 #include <QColor>
 
 class RSSGUARD_DLLSPEC Search : public RootItem {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class Type {

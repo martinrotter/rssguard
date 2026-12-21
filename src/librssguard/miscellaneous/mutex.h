@@ -11,7 +11,7 @@
 class QMutex;
 
 class RSSGUARD_DLLSPEC Mutex : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit Mutex(QObject* parent = nullptr);

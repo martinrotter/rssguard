@@ -8,7 +8,8 @@
 #include "miscellaneous/application.h"
 #include "miscellaneous/iconfactory.h"
 
-FormRestoreDatabaseSettings::FormRestoreDatabaseSettings(QWidget& parent) : QDialog(&parent) {
+FormRestoreDatabaseSettings::FormRestoreDatabaseSettings(QWidget& parent)
+  : QDialog(&parent) {
   m_ui.setupUi(this);
   m_ui.m_lblResult->setStatus(WidgetWithStatus::StatusType::Warning,
                               tr("Only %1 %2 backups are supported.").arg(QSL(APP_NAME), QSL(APP_VERSION_MAJOR)),
@@ -59,9 +60,9 @@ void FormRestoreDatabaseSettings::performRestoration() {
 
 void FormRestoreDatabaseSettings::checkOkButton() {
   m_ui.m_buttonBox->button(QDialogButtonBox::StandardButton::Ok)
-    ->setEnabled(!m_ui.m_lblSelectFolder->label()->text().isEmpty() &&
-                 ((m_ui.m_groupDatabase->isChecked() && m_ui.m_listDatabase->currentRow() >= 0) ||
-                  (m_ui.m_groupSettings->isChecked() && m_ui.m_listSettings->currentRow() >= 0)));
+  ->setEnabled(!m_ui.m_lblSelectFolder->label()->text().isEmpty() &&
+               ((m_ui.m_groupDatabase->isChecked() && m_ui.m_listDatabase->currentRow() >= 0) ||
+                (m_ui.m_groupSettings->isChecked() && m_ui.m_listSettings->currentRow() >= 0)));
 }
 
 void FormRestoreDatabaseSettings::selectFolderWithGui() {
@@ -89,12 +90,12 @@ void FormRestoreDatabaseSettings::selectFolder(QString folder) {
   const QFileInfoList available_databases =
     selected_folder.entryInfoList(QStringList() << QSL("*") + BACKUP_SUFFIX_DATABASE,
                                   QDir::Filter::Files | QDir::Filter::NoDotAndDotDot | QDir::Filter::Readable |
-                                    QDir::Filter::CaseSensitive | QDir::Filter::NoSymLinks,
+                                  QDir::Filter::CaseSensitive | QDir::Filter::NoSymLinks,
                                   QDir::SortFlag::Name);
   const QFileInfoList available_settings =
     selected_folder.entryInfoList(QStringList() << QSL("*") + BACKUP_SUFFIX_SETTINGS,
                                   QDir::Filter::Files | QDir::Filter::NoDotAndDotDot | QDir::Filter::Readable |
-                                    QDir::Filter::CaseSensitive | QDir::Filter::NoSymLinks,
+                                  QDir::Filter::CaseSensitive | QDir::Filter::NoSymLinks,
                                   QDir::SortFlag::Name);
 
   m_ui.m_listDatabase->clear();

@@ -85,7 +85,7 @@ void FormCategoryDetails::loadCategoryData() {
     if (m_parentToSelect != nullptr) {
       if (m_parentToSelect->kind() == RootItem::Kind::Category) {
         m_ui->m_cmbParentCategory
-          ->setCurrentIndex(m_ui->m_cmbParentCategory->findData(QVariant::fromValue(m_parentToSelect)));
+        ->setCurrentIndex(m_ui->m_cmbParentCategory->findData(QVariant::fromValue(m_parentToSelect)));
       }
       else if (m_parentToSelect->kind() == RootItem::Kind::Feed) {
         int target_item = m_ui->m_cmbParentCategory->findData(QVariant::fromValue(m_parentToSelect->parent()));

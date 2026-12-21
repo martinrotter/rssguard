@@ -21,9 +21,11 @@
 #include <QSet>
 
 WordpressJsonParser::WordpressJsonParser(const QString& data, const QUrl& source_url)
-  : FeedParser(data, DataType::Json), m_sourceUrl(source_url) {}
+  : FeedParser(data, DataType::Json), m_sourceUrl(source_url) {
+}
 
-WordpressJsonParser::~WordpressJsonParser() {}
+WordpressJsonParser::~WordpressJsonParser() {
+}
 
 bool WordpressJsonParser::isWordpressItem(const QJsonObject& item) const {
   return item.contains(QSL("id")) && item.contains(QSL("date")) && item.contains(QSL("link")) &&
@@ -35,7 +37,7 @@ QList<GuessedFeedWithIcons> WordpressJsonParser::discoverFeeds(ServiceRoot* root
                                                                const QUrl& url,
                                                                bool deep_discovery,
                                                                const QList<DocumentWithUrl>& documents) const {
-  QList<QPair<QByteArray, QByteArray>> headers = {
+  QList<QPair<QByteArray, QByteArray> > headers = {
     {HTTP_HEADERS_ACCEPT, StandardFeed::idealHttpAcceptForFeedType(StandardFeed::Type::Json).toLocal8Bit()}};
 
   QString my_url = url.toString();
@@ -206,9 +208,9 @@ QString WordpressJsonParser::jsonMessageAuthor(const QJsonObject& msg_element) c
   return author_id.isDouble() ? QString::number(author_id.toInt()) : QString();
 }
 
-QList<QSharedPointer<MessageEnclosure>> WordpressJsonParser::jsonMessageEnclosures(const QJsonObject& msg_element)
-  const {
-  QList<QSharedPointer<MessageEnclosure>> enclosures;
+QList<QSharedPointer<MessageEnclosure> > WordpressJsonParser::jsonMessageEnclosures(const QJsonObject& msg_element)
+const {
+  QList<QSharedPointer<MessageEnclosure> > enclosures;
   QSet<QString> seen_urls;
 
   const auto add_media = [&enclosures, &seen_urls](const QJsonValue& value) {

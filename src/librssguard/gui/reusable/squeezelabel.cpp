@@ -2,7 +2,9 @@
 
 #include "gui/reusable/squeezelabel.h"
 
-SqueezeLabel::SqueezeLabel(QWidget* parent) : QLabel(parent) {}
+SqueezeLabel::SqueezeLabel(QWidget* parent)
+  : QLabel(parent) {
+}
 
 void SqueezeLabel::paintEvent(QPaintEvent* event) {
   if (m_squeezedTextCache != text()) {

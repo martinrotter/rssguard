@@ -13,7 +13,7 @@ namespace Ui {
 }
 
 class RSSGUARD_DLLSPEC FormProgressWorker : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormProgressWorker(QWidget* parent = nullptr);

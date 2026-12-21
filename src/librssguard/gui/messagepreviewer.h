@@ -22,7 +22,7 @@ class ItemDetails;
 class LabelsMenu;
 
 class MessagePreviewer : public TabContent {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit MessagePreviewer(QWidget* parent = nullptr);

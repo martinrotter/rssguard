@@ -2,7 +2,8 @@
 
 #include "services/abstract/gui/multifeededitcheckbox.h"
 
-MultiFeedEditCheckBox::MultiFeedEditCheckBox(QWidget* parent) : QCheckBox(parent) {
+MultiFeedEditCheckBox::MultiFeedEditCheckBox(QWidget* parent)
+  : QCheckBox(parent) {
   setToolTip(tr("Apply this to all edited feeds."));
   setText(QString(4, ' '));
   setSizePolicy(QSizePolicy::Policy::Maximum, QSizePolicy::Policy::Maximum);

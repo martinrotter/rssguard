@@ -10,7 +10,9 @@
 
 #include <QPointer>
 
-NextcloudFeed::NextcloudFeed(RootItem* parent) : Feed(parent) {}
+NextcloudFeed::NextcloudFeed(RootItem* parent)
+  : Feed(parent) {
+}
 
 bool NextcloudFeed::canBeDeleted() const {
   return true;

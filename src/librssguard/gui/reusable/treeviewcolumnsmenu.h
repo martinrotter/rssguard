@@ -13,10 +13,10 @@ class QAction;
 class QActionGroup;
 
 class TreeViewColumnsMenu : public NonClosableMenu {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
-    using MenuExtensionBuilder = std::function<bool(TreeViewColumnsMenu*)>;
+    using MenuExtensionBuilder = std::function<bool (TreeViewColumnsMenu*)>;
 
     explicit TreeViewColumnsMenu(QHeaderView* parent, int highlighted_section = -1);
 

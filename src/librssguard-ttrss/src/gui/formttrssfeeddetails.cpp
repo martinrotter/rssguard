@@ -20,7 +20,8 @@ FormTtRssFeedDetails::FormTtRssFeedDetails(ServiceRoot* service_root,
                                            const QString& url,
                                            QWidget* parent)
   : FormFeedDetails(service_root, parent), m_feedDetails(new TtRssFeedDetails(this)),
-    m_authDetails(new AuthenticationDetails(true, this)), m_parentToSelect(parent_to_select), m_urlToProcess(url) {}
+  m_authDetails(new AuthenticationDetails(true, this)), m_parentToSelect(parent_to_select), m_urlToProcess(url) {
+}
 
 void FormTtRssFeedDetails::apply() {
   if (!m_creatingNew) {
@@ -37,7 +38,7 @@ void FormTtRssFeedDetails::apply() {
                                        category_id,
                                        m_serviceRoot->networkProxy(),
                                        m_authDetails->authenticationType() ==
-                                         NetworkFactory::NetworkAuthentication::Basic,
+                                       NetworkFactory::NetworkAuthentication::Basic,
                                        m_authDetails->username(),
                                        m_authDetails->password());
 

@@ -17,17 +17,21 @@
 namespace {
   void writeBackupSnapshot(const QSqlDatabase& db, const QString& snapshot_path) {
     SqlQuery query(db);
+
     if (!query.prepare(QSL("VACUUM INTO ?;"))) {
       throw ApplicationException(SqliteDriver::tr(
-        "Cannot prepare SQLite backup snapshot (requires SQLite 3.27 or newer): %1").arg(query.lastError().text()));
+                                   "Cannot prepare SQLite backup snapshot (requires SQLite 3.27 or newer): %1").arg(
+                                   query.lastError().text()));
     }
+
     query.addBindValue(snapshot_path);
     query.exec();
   }
 } // namespace
 
 SqliteDriver::SqliteDriver(const QString& database_directory, QObject* parent)
-  : DatabaseDriver(parent), m_databaseFilePath(database_directory) {}
+  : DatabaseDriver(parent), m_databaseFilePath(database_directory) {
+}
 
 QString SqliteDriver::location() const {
   return QDir::toNativeSeparators(m_databaseFilePath);
@@ -168,16 +172,19 @@ void SqliteDriver::updateDatabaseSchema(QSqlDatabase& db, const QString& databas
       const QString backup_file =
         IOFactory::ensureUniqueFilename(databaseFilePath() + QSL("-v%1.bak").arg(installed_db_schema));
       QTemporaryDir snapshot_dir(QFileInfo(backup_file).absolutePath() + QSL("/.rssguard-backup-XXXXXX"));
+
       if (!snapshot_dir.isValid()) {
         throw ApplicationException(tr("Cannot create a SQLite database backup before upgrading."));
       }
 
       const QString snapshot_path = snapshot_dir.filePath(QSL("snapshot.sqlite"));
       writeBackupSnapshot(db, snapshot_path);
+
       if (!QFile::setPermissions(snapshot_path, QFile::permissions(databaseFilePath())) ||
           !QFile::rename(snapshot_path, backup_file)) {
         throw ApplicationException(tr("Cannot create a SQLite database backup before upgrading."));
       }
+
       qDebugNN << LOGSEC_DB << "Created SQLite backup before upgrading to the next schema version.";
     }
   }
@@ -221,6 +228,7 @@ void SqliteDriver::backupDatabase(const QString& backup_folder, const QString& b
 
   const QString backup_path = backup_folder + QDir::separator() + backup_name + BACKUP_SUFFIX_DATABASE;
   const QFileInfo backup_info(backup_path);
+
   // QSaveFile follows symlinks, which could replace a file outside the backup path.
   if (backup_info.isSymLink()) {
     throw ApplicationException(tr("The backup destination is a symbolic link. Choose another backup name."));
@@ -228,6 +236,7 @@ void SqliteDriver::backupDatabase(const QString& backup_folder, const QString& b
 
   const QString copy_error = tr("Database file not copied to output directory successfully.");
   QTemporaryDir snapshot_dir(backup_info.absolutePath() + QSL("/.rssguard-backup-XXXXXX"));
+
   if (!snapshot_dir.isValid()) {
     throw ApplicationException(copy_error);
   }
@@ -240,17 +249,20 @@ void SqliteDriver::backupDatabase(const QString& backup_folder, const QString& b
 
   QFile snapshot(snapshot_path);
   QSaveFile backup(backup_path);
+
   if (!snapshot.open(QIODevice::ReadOnly) || !backup.open(QIODevice::WriteOnly)) {
     throw ApplicationException(copy_error);
   }
 
   QByteArray buffer(64 * 1024, Qt::Uninitialized);
   qint64 bytes_read;
+
   while ((bytes_read = snapshot.read(buffer.data(), buffer.size())) > 0) {
     if (backup.write(buffer.constData(), bytes_read) != bytes_read) {
       throw ApplicationException(copy_error);
     }
   }
+
   if (bytes_read < 0 || !backup.commit()) {
     throw ApplicationException(copy_error);
   }

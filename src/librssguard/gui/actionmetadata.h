@@ -34,16 +34,16 @@ enum class ActionTone {
 };
 
 struct RSSGUARD_DLLSPEC ActionMetadata {
-    QString id;
-    QString titleOverride;
-    QStringList keywords;
-    ActionCategory category = ActionCategory::Unspecified;
-    ActionScope scope = ActionScope::Unspecified;
-    ActionTone tone = ActionTone::Normal;
-    bool suggested = false;
+  QString id;
+  QString titleOverride;
+  QStringList keywords;
+  ActionCategory category = ActionCategory::Unspecified;
+  ActionScope scope = ActionScope::Unspecified;
+  ActionTone tone = ActionTone::Normal;
+  bool suggested = false;
 
-    static ActionMetadata get(const QAction& action);
-    static void set(QAction& action, const ActionMetadata& metadata);
+  static ActionMetadata get(const QAction& action);
+  static void set(QAction& action, const ActionMetadata& metadata);
 };
 
 Q_DECLARE_METATYPE(ActionMetadata)

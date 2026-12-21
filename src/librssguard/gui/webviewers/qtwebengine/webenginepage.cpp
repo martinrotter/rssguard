@@ -75,10 +75,10 @@ QList<QAction*> WebEnginePage::allPageActions() const {
   }
 
   acts = qlinq::from(acts)
-           .orderBy([](const QAction* act) {
-             return act->text().toLower();
-           })
-           .toList();
+    .orderBy([](const QAction* act) {
+    return act->text().toLower();
+  })
+    .toList();
 
   return acts;
 }
@@ -119,31 +119,33 @@ void WebEnginePage::printToPdfFile(const QString& file_path, quint64 content_gen
     QMetaObject::invokeMethod(
       page.data(),
       [page, file_path, content_generation, pdf]() {
-        if (pdf.isEmpty()) {
-          page->onPdfPrintingFinished(file_path, false, content_generation);
-          return;
-        }
+      if (pdf.isEmpty()) {
+        page->onPdfPrintingFinished(file_path, false, content_generation);
+        return;
+      }
 
-        auto* watcher = new QFutureWatcher<bool>(page.data());
-        connect(watcher, &QFutureWatcher<bool>::finished, page.data(), [page, watcher, file_path, content_generation]() {
-          watcher->deleteLater();
-          page->onPdfPrintingFinished(file_path, watcher->result(), content_generation);
-        });
-        watcher->setFuture(QtConcurrent::run([file_path, pdf]() {
-          QSaveFile file(file_path);
-          file.setDirectWriteFallback(true);
-          return file.open(QIODevice::WriteOnly) && file.write(pdf) == pdf.size() && file.commit();
-        }));
-      },
+      auto* watcher = new QFutureWatcher<bool>(page.data());
+      connect(watcher, &QFutureWatcher<bool>::finished, page.data(), [page, watcher, file_path, content_generation]() {
+        watcher->deleteLater();
+        page->onPdfPrintingFinished(file_path, watcher->result(), content_generation);
+      });
+      watcher->setFuture(QtConcurrent::run([file_path, pdf]() {
+        QSaveFile file(file_path);
+        file.setDirectWriteFallback(true);
+        return file.open(QIODevice::WriteOnly) && file.write(pdf) == pdf.size() && file.commit();
+      }));
+    },
       Qt::QueuedConnection);
   };
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+
   // The frame overload reports an empty result even when Qt drops the page overload's callback.
   if (auto frame = mainFrame(); frame.isValid()) {
     frame.printToPdf(save_pdf);
     return;
   }
+
 #endif
   printToPdf(save_pdf);
 }
@@ -157,22 +159,23 @@ void WebEnginePage::onPdfPrintingFinished(const QString& file_path, bool success
                          {GuiAction(tr("Open destination folder"),
                                     qApp,
                                     [file_path]() {
-                                      SystemFactory::openFolderFile(file_path);
-                                    }),
+        SystemFactory::openFolderFile(file_path);
+      }),
                           GuiAction(tr("Copy file path"), qApp, [file_path]() {
-                            QGuiApplication::clipboard()->setText(file_path);
-                          })});
+        QGuiApplication::clipboard()->setText(file_path);
+      })});
   }
   else {
     QList<GuiAction> actions;
+
     if (auto* viewer = view(); viewer != nullptr && content_generation == viewer->m_contentGeneration) {
       actions.append(GuiAction(tr("Choose another save location…"),
                                viewer,
                                [viewer, content_generation]() {
-                                 if (viewer->m_contentGeneration == content_generation) {
-                                   viewer->printToPdf();
-                                 }
-                               }));
+        if (viewer->m_contentGeneration == content_generation) {
+          viewer->printToPdf();
+        }
+      }));
     }
 
     qApp->showGuiMessage(Notification::Event::GeneralEvent,
@@ -186,9 +189,9 @@ void WebEnginePage::onPdfPrintingFinished(const QString& file_path, bool success
 
 void WebEnginePage::javaScriptAlert(const QUrl& security_origin, const QString& msg) {
   qApp
-    ->showGuiMessage(Notification::Event::GeneralEvent,
-                     GuiMessage(tr("Website alert"),
-                                tr("URL %1 reports this important message: %2").arg(security_origin.toString(), msg)));
+  ->showGuiMessage(Notification::Event::GeneralEvent,
+                   GuiMessage(tr("Website alert"),
+                              tr("URL %1 reports this important message: %2").arg(security_origin.toString(), msg)));
 }
 
 bool WebEnginePage::acceptNavigationRequest(const QUrl& url, NavigationType type, bool is_main_frame) {
@@ -200,7 +203,7 @@ bool WebEnginePage::acceptNavigationRequest(const QUrl& url, NavigationType type
   }
 
   if (type == NavigationType::NavigationTypeLinkClicked) {
-    QTimer::singleShot(500, this, [=]() {
+    QTimer::singleShot(500, this, [ = ]() {
       emit linkMouseClicked(url);
     });
 

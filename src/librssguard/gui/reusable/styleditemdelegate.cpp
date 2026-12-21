@@ -9,17 +9,18 @@
 #include <QTreeView>
 
 StyledItemDelegate::StyledItemDelegate(int height_row, int padding_row, QObject* parent, int wrapped_column)
-  : QStyledItemDelegate(parent), m_rowHeight(height_row), m_rowPadding(padding_row), m_wrappedColumn(wrapped_column) {}
+  : QStyledItemDelegate(parent), m_rowHeight(height_row), m_rowPadding(padding_row), m_wrappedColumn(wrapped_column) {
+}
 
 void StyledItemDelegate::paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const {
   QStyleOptionViewItem item_option(option);
 
   // NOTE: Yes, display focus rectangles too, they are actually useful in some cases.
   /*
-  if (Globals::hasFlag(item_option.state, QStyle::StateFlag::State_HasFocus)) {
-    item_option.state = item_option.state ^ QStyle::StateFlag::State_HasFocus;
-  }
-  */
+     if (Globals::hasFlag(item_option.state, QStyle::StateFlag::State_HasFocus)) {
+     item_option.state = item_option.state ^ QStyle::StateFlag::State_HasFocus;
+     }
+   */
 
   bool rtl = index.data(TEXT_DIRECTION_ROLE).value<Qt::LayoutDirection>() == Qt::LayoutDirection::RightToLeft;
 

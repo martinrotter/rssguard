@@ -9,7 +9,7 @@
 #include <QFont>
 
 class ArticleListNotificationModel : public QAbstractListModel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit ArticleListNotificationModel(QObject* parent = nullptr);

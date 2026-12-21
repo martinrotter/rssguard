@@ -21,7 +21,8 @@
 #include <windows.h>
 #endif
 
-FormUpdate::FormUpdate(QWidget* parent) : QDialog(parent) {
+FormUpdate::FormUpdate(QWidget* parent)
+  : QDialog(parent) {
   m_ui.setupUi(this);
   m_ui.m_lblCurrentRelease->setText(QSL(APP_VERSION));
   m_ui.m_tabInfo->removeTab(1);
@@ -62,58 +63,58 @@ void FormUpdate::checkForUpdates() {
             &SystemFactory::updatesChecked,
             this,
             [this](const QPair<QList<UpdateInfo>, QNetworkReply::NetworkError>& update) {
-              m_ui.m_buttonBox->setEnabled(true);
-              disconnect(m_updatesCheckedConnection);
+    m_ui.m_buttonBox->setEnabled(true);
+    disconnect(m_updatesCheckedConnection);
 
-              if (update.second != QNetworkReply::NetworkError::NoError) {
-                m_updateInfo = UpdateInfo();
-                m_ui.m_tabInfo->setEnabled(false);
+    if (update.second != QNetworkReply::NetworkError::NoError) {
+      m_updateInfo = UpdateInfo();
+      m_ui.m_tabInfo->setEnabled(false);
 
-                //: Unknown release.
-                m_ui.m_lblAvailableRelease->setText(tr("unknown"));
-                m_ui.m_txtChanges->clear();
-                m_ui.m_lblStatus->setStatus(WidgetWithStatus::StatusType::Error,
-                                            tr("Error: '%1'.").arg(NetworkFactory::networkErrorText(update.second)),
-                                            tr("List with updates was not\ndownloaded successfully."));
-              }
-              else {
-                const bool self_update_supported = isSelfUpdateSupported();
+      //: Unknown release.
+      m_ui.m_lblAvailableRelease->setText(tr("unknown"));
+      m_ui.m_txtChanges->clear();
+      m_ui.m_lblStatus->setStatus(WidgetWithStatus::StatusType::Error,
+                                  tr("Error: '%1'.").arg(NetworkFactory::networkErrorText(update.second)),
+                                  tr("List with updates was not\ndownloaded successfully."));
+    }
+    else {
+      const bool self_update_supported = isSelfUpdateSupported();
 
-                if (update.first.isEmpty()) {
-                  m_updateInfo = UpdateInfo();
-                  m_ui.m_tabInfo->setEnabled(false);
-                  m_ui.m_lblAvailableRelease->clear();
-                  m_ui.m_txtChanges->clear();
-                  m_btnUpdate->setVisible(false);
-                  m_ui.m_lblStatus->setStatus(WidgetWithStatus::StatusType::Warning,
-                                              tr("No releases available."),
-                                              tr("There are no available releases."));
-                }
-                else {
-                  m_updateInfo = update.first.at(0);
+      if (update.first.isEmpty()) {
+        m_updateInfo = UpdateInfo();
+        m_ui.m_tabInfo->setEnabled(false);
+        m_ui.m_lblAvailableRelease->clear();
+        m_ui.m_txtChanges->clear();
+        m_btnUpdate->setVisible(false);
+        m_ui.m_lblStatus->setStatus(WidgetWithStatus::StatusType::Warning,
+                                    tr("No releases available."),
+                                    tr("There are no available releases."));
+      }
+      else {
+        m_updateInfo = update.first.at(0);
 
-                  m_ui.m_tabInfo->setEnabled(true);
-                  m_ui.m_lblAvailableRelease->setText(m_updateInfo.m_availableVersion);
-                  m_ui.m_txtChanges->setMarkdown(m_updateInfo.m_changes);
+        m_ui.m_tabInfo->setEnabled(true);
+        m_ui.m_lblAvailableRelease->setText(m_updateInfo.m_availableVersion);
+        m_ui.m_txtChanges->setMarkdown(m_updateInfo.m_changes);
 
-                  if (SystemFactory::isVersionNewer(m_updateInfo.m_availableVersion, QSL(APP_VERSION))) {
-                    m_btnUpdate->setVisible(true);
-                    m_ui.m_lblStatus->setStatus(WidgetWithStatus::StatusType::Ok,
-                                                tr("New release available."),
-                                                tr("This is a new version which can be\ndownloaded."));
+        if (SystemFactory::isVersionNewer(m_updateInfo.m_availableVersion, QSL(APP_VERSION))) {
+          m_btnUpdate->setVisible(true);
+          m_ui.m_lblStatus->setStatus(WidgetWithStatus::StatusType::Ok,
+                                      tr("New release available."),
+                                      tr("This is a new version which can be\ndownloaded."));
 
-                    if (self_update_supported) {
-                      loadAvailableFiles();
-                    }
-                  }
-                  else {
-                    m_ui.m_lblStatus->setStatus(WidgetWithStatus::StatusType::Warning,
-                                                tr("No new release available."),
-                                                tr("This release is not newer than\ncurrently installed one."));
-                  }
-                }
-              }
-            });
+          if (self_update_supported) {
+            loadAvailableFiles();
+          }
+        }
+        else {
+          m_ui.m_lblStatus->setStatus(WidgetWithStatus::StatusType::Warning,
+                                      tr("No new release available."),
+                                      tr("This release is not newer than\ncurrently installed one."));
+        }
+      }
+    }
+  });
 
   qApp->system()->checkForUpdates();
 }
@@ -122,10 +123,10 @@ void FormUpdate::updateProgress(qint64 bytes_received, qint64 bytes_total) {
   if (bytes_received - m_lastDownloadedBytes > 500000 || m_lastDownloadedBytes == 0) {
     m_ui.m_lblStatus->setStatus(WidgetWithStatus::StatusType::Information,
                                 tr("Downloaded %1% (update size is %2 kB).")
-                                  .arg(QString::number(bytes_total == 0L ? 0L : (bytes_received * 100.0) / bytes_total,
-                                                       'f',
-                                                       2),
-                                       QString::number(bytes_total / 1000.0, 'f', 2)),
+                                .arg(QString::number(bytes_total == 0L ? 0L : (bytes_received * 100.0) / bytes_total,
+                                                     'f',
+                                                     2),
+                                     QString::number(bytes_total / 1000.0, 'f', 2)),
                                 tr("Downloading update..."));
     m_ui.m_lblStatus->repaint();
     m_lastDownloadedBytes = bytes_received;
@@ -252,6 +253,7 @@ void FormUpdate::startUpdate() {
         qApp->web()->openUrlInExternalBrowser(QSL(APP_URL));
       };
       QList<GuiAction> actions;
+
       if (QFileInfo(m_updateFilePath).isFile()) {
         actions.append(GuiAction(tr("Show downloaded installer"), qApp, [file_path = m_updateFilePath, open_website]() {
           if (!QFileInfo(file_path).isFile() || !SystemFactory::openFolderFile(file_path)) {
@@ -259,6 +261,7 @@ void FormUpdate::startUpdate() {
           }
         }));
       }
+
       actions.append(GuiAction(tr("Go to application website"), qApp, open_website));
 
       qApp->showGuiMessage(Notification::Event::GeneralEvent,
@@ -271,6 +274,7 @@ void FormUpdate::startUpdate() {
     else {
       qApp->quit();
     }
+
 #endif
   }
   else if (update_for_this_system) {

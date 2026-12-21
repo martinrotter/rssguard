@@ -25,7 +25,7 @@ class Settings;
 class QMenu;
 
 class RSSGUARD_DLLSPEC IconFactory : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit IconFactory(ApplicationPaths* paths, Settings* settings, QObject* parent = nullptr);

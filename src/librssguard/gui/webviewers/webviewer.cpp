@@ -37,7 +37,8 @@ WebViewer::WebViewer() {
   m_placeholderImageError = qApp->icons()->miscPixmap(QSL("image-placeholder-error"));
 }
 
-WebViewer::~WebViewer() {}
+WebViewer::~WebViewer() {
+}
 
 void WebViewer::scrollVerticallyBy(double delta) {
   if (std::isfinite(delta)) {
@@ -75,51 +76,51 @@ namespace {
   }
 
   struct HtmlAttribute {
-      QString m_name;
-      QString m_value;
+    QString m_name;
+    QString m_value;
   };
 
   struct HtmlElement {
-      GumboTag m_tag;
-      QString m_tagName;
-      QList<HtmlAttribute> m_attributes;
-      QString m_replacementHtml;
-      bool m_hasReplacementHtml = false;
+    GumboTag m_tag;
+    QString m_tagName;
+    QList<HtmlAttribute> m_attributes;
+    QString m_replacementHtml;
+    bool m_hasReplacementHtml = false;
 
-      bool isVoid() const {
-        return isGumboVoidTag(m_tag);
-      }
+    bool isVoid() const {
+      return isGumboVoidTag(m_tag);
+    }
 
-      QString attributeValue(const QString& name) const {
-        for (const HtmlAttribute& attr : m_attributes) {
-          if (attr.m_name.compare(name, Qt::CaseInsensitive) == 0) {
-            return attr.m_value;
-          }
-        }
-
-        return {};
-      }
-
-      void removeAttribute(const QString& name) {
-        for (auto it = m_attributes.begin(); it != m_attributes.end();) {
-          if (it->m_name.compare(name, Qt::CaseInsensitive) == 0) {
-            it = m_attributes.erase(it);
-          }
-          else {
-            ++it;
-          }
+    QString attributeValue(const QString& name) const {
+      for (const HtmlAttribute& attr : m_attributes) {
+        if (attr.m_name.compare(name, Qt::CaseInsensitive) == 0) {
+          return attr.m_value;
         }
       }
 
-      void setAttribute(const QString& name, const QString& value) {
-        removeAttribute(name);
-        m_attributes.append({name, value});
-      }
+      return {};
+    }
 
-      void setReplacementHtml(const QString& html) {
-        m_replacementHtml = html;
-        m_hasReplacementHtml = true;
+    void removeAttribute(const QString& name) {
+      for (auto it = m_attributes.begin(); it != m_attributes.end();) {
+        if (it->m_name.compare(name, Qt::CaseInsensitive) == 0) {
+          it = m_attributes.erase(it);
+        }
+        else {
+          ++it;
+        }
       }
+    }
+
+    void setAttribute(const QString& name, const QString& value) {
+      removeAttribute(name);
+      m_attributes.append({name, value});
+    }
+
+    void setReplacementHtml(const QString& html) {
+      m_replacementHtml = html;
+      m_hasReplacementHtml = true;
+    }
   };
 
   using HtmlElementProcessor = std::function<std::optional<HtmlElement>(HtmlElement)>;
@@ -299,6 +300,7 @@ QString WebViewer::convertToHtmlWithLimitedImages(const QString& html, int fit_w
       if (height > 0) {
         element.setAttribute(QString::fromLatin1(ImageMaximumHeightAttribute), QString::number(height));
       }
+
       if (fit_width > 0 && fit_width <= 100) {
         element.setAttribute(QString::fromLatin1(ImageFitWidthAttribute), QString::number(fit_width));
       }
@@ -392,7 +394,7 @@ void WebViewer::copySelectedImage() {
         qApp->showGuiMessage(Notification::Event::GeneralEvent,
                              GuiMessage(QObject::tr("Image not decoded"),
                                         QObject::tr("Failed to decode image '%1'.")
-                                          .arg(m_contextMenuData.m_imgLinkUrl.toString())),
+                                        .arg(m_contextMenuData.m_imgLinkUrl.toString())),
                              GuiMessageDestination(true, true));
       }
     }
@@ -400,8 +402,8 @@ void WebViewer::copySelectedImage() {
       qApp->showGuiMessage(Notification::Event::GeneralEvent,
                            GuiMessage(QObject::tr("Image not downloaded"),
                                       QObject::tr("Failed to download image '%1' with error '%2'.")
-                                        .arg(m_contextMenuData.m_imgLinkUrl.toString(),
-                                             NetworkFactory::networkErrorText(res.m_networkError))),
+                                      .arg(m_contextMenuData.m_imgLinkUrl.toString(),
+                                           NetworkFactory::networkErrorText(res.m_networkError))),
                            GuiMessageDestination(true, true));
     }
   }
@@ -422,11 +424,11 @@ void WebViewer::offerDownload(const QUrl& url, const QString& file_name) {
                QCoreApplication::translate("WebFactory", "Download of file '%1' was offered.").arg(file_name)),
     GuiMessageDestination(true, true, false),
     {GuiAction(QCoreApplication::translate("WebFactory", "Download as…"), qApp, [url, file_name]() {
-       qApp->web()->downloadUrlToFile(url, file_name);
-     }),
+      qApp->web()->downloadUrlToFile(url, file_name);
+    }),
      GuiAction(QCoreApplication::translate("WebFactory", "Copy file URL"), qApp, [url]() {
-       QGuiApplication::clipboard()->setText(url.toString());
-     })});
+      QGuiApplication::clipboard()->setText(url.toString());
+    })});
 }
 
 void WebViewer::downloadSelectedLink() {
@@ -475,7 +477,7 @@ void WebViewer::processContextMenu(QMenu* specific_menu, QContextMenuEvent* even
     for (const ExternalTool& tool : std::as_const(tools)) {
       QAction* act_tool =
         new QAction(QFileInfo(tool.name().simplified().isEmpty() ? tool.executable() : tool.name().simplified())
-                      .fileName(),
+                    .fileName(),
                     menu_ext_tools);
 
       act_tool->setIcon(tool.icon());
@@ -570,6 +572,7 @@ void WebViewer::playClickedLinkAsMedia() {
   if (context_url.isValid()) {
     qApp->mainForm()->tabWidget()->addMediaPlayer(context_url.toString(), true);
   }
+
 #endif
 }
 
@@ -645,8 +648,8 @@ void WebViewer::initializeCommonMenuItems() {
                    &QAction::triggered,
                    m_actionOpenExternalBrowser.data(),
                    [this]() {
-                     openClickedLinkInExternalBrowser();
-                   });
+    openClickedLinkInExternalBrowser();
+  });
   QObject::connect(m_actionOpenNewTab.data(), &QAction::triggered, m_actionOpenNewTab.data(), [this]() {
     openClickedLinkInNewTab();
   });
@@ -654,8 +657,8 @@ void WebViewer::initializeCommonMenuItems() {
                    &QAction::triggered,
                    m_actionExternalResources.data(),
                    [this](bool checked) {
-                     setLoadExternalResources(checked);
-                   });
+    setLoadExternalResources(checked);
+  });
   QObject::connect(m_actionPrint.data(), &QAction::triggered, m_actionPrint.data(), [this]() {
     printContents();
   });
@@ -700,7 +703,7 @@ void WebViewer::onPrintingFinished(bool success) {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,
                          GuiMessage(QObject::tr("Done"),
                                     QObject::tr("Printing is finished on printer %1.")
-                                      .arg(m_printer.data()->printerName())),
+                                    .arg(m_printer.data()->printerName())),
                          GuiMessageDestination(true, true, true));
   }
   else {

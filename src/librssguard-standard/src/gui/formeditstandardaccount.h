@@ -8,7 +8,7 @@
 class StandardAccountDetails;
 
 class FormEditStandardAccount : public FormAccountDetails {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormEditStandardAccount(QWidget* parent = nullptr);

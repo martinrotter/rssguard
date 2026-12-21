@@ -39,32 +39,32 @@ class CalendarApiException : public FeedFetchException {
 class GCalendarNetworkFactory {
   public:
     struct Context {
-        QString m_bearer;
-        QNetworkProxy m_proxy;
-        int m_timeout = 30000;
-        QUrl m_apiUrl = apiUrl();
-        std::shared_ptr<std::atomic_bool> m_cancelled = std::make_shared<std::atomic_bool>(false);
-        // Empty requests a usable bearer; otherwise refresh the rejected bearer once.
-        std::function<QString(const QString&, const Context&)> m_authorize;
+      QString m_bearer;
+      QNetworkProxy m_proxy;
+      int m_timeout = 30000;
+      QUrl m_apiUrl = apiUrl();
+      std::shared_ptr<std::atomic_bool> m_cancelled = std::make_shared<std::atomic_bool>(false);
+      // Empty requests a usable bearer; otherwise refresh the rejected bearer once.
+      std::function<QString(const QString&, const Context&)> m_authorize;
 
-        bool isCancelled() const;
-        void checkCancelled() const;
+      bool isCancelled() const;
+      void checkCancelled() const;
     };
 
     struct Request {
-        QByteArray m_method;
-        QUrl m_url;
-        QByteArray m_body;
-        QMap<QByteArray, QByteArray> m_headers;
+      QByteArray m_method;
+      QUrl m_url;
+      QByteArray m_body;
+      QMap<QByteArray, QByteArray> m_headers;
     };
 
     struct Response {
-        NetworkResult m_network;
-        QByteArray m_body;
-        QString m_error;
+      NetworkResult m_network;
+      QByteArray m_body;
+      QString m_error;
     };
 
-    using Transport = std::function<Response(const Request&, const Context&)>;
+    using Transport = std::function<Response (const Request&, const Context&)>;
 
     explicit GCalendarNetworkFactory(Context context, Transport transport = {});
     static QUrl apiUrl();

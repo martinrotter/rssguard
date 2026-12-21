@@ -15,7 +15,7 @@ class QWebEngineCookieStore;
 #endif
 
 class CookieJar : public QNetworkCookieJar {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit CookieJar(WebFactory* parent = nullptr);
@@ -45,7 +45,7 @@ class CookieJar : public QNetworkCookieJar {
 
   private:
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
-    QWebEngineCookieStore* m_webEngineCookies;
+    QWebEngineCookieStore * m_webEngineCookies;
 #endif
 
     mutable QReadWriteLock m_lock{QReadWriteLock::RecursionMode::Recursive};

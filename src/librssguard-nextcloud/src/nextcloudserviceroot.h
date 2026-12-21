@@ -12,7 +12,7 @@ class NextcloudNetworkFactory;
 class Mutex;
 
 class NextcloudServiceRoot : public ServiceRoot, public CacheForServiceRoot {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit NextcloudServiceRoot(RootItem* parent = nullptr);

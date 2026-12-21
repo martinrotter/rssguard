@@ -16,7 +16,8 @@
 
 using namespace std::chrono_literals;
 
-BaseToastNotification::BaseToastNotification(QWidget* parent) : QDialog(parent), m_timerId(-1) {
+BaseToastNotification::BaseToastNotification(QWidget* parent)
+  : QDialog(parent), m_timerId(-1) {
   setAttribute(Qt::WidgetAttribute::WA_ShowWithoutActivating);
   setFocusPolicy(Qt::FocusPolicy::NoFocus);
   setAttribute(Qt::WidgetAttribute::WA_DeleteOnClose, false);

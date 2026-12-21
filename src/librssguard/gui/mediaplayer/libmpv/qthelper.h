@@ -17,14 +17,16 @@ namespace mpv {
   namespace qt {
     // Wrapper around mpv_handle. Does refcounting under the hood.
     class Handle {
-        struct container {
-            container(mpv_handle* h) : mpv(h) {}
-            ~container() {
-              mpv_terminate_destroy(mpv);
-            }
-            mpv_handle* mpv;
-        };
-        QSharedPointer<container> sptr;
+      struct container {
+        container(mpv_handle* h)
+          : mpv(h) {
+        }
+        ~container() {
+          mpv_terminate_destroy(mpv);
+        }
+        mpv_handle* mpv;
+      };
+      QSharedPointer<container> sptr;
 
       public:
         // Construct a new Handle from a raw mpv_handle with refcount 1. If the
@@ -71,6 +73,7 @@ namespace mpv {
 
           return QVariant(qlist);
         }
+
         case MPV_FORMAT_NODE_MAP: {
           mpv_node_list* list = node->u.list;
           QVariantMap qmap;
@@ -81,23 +84,24 @@ namespace mpv {
 
           return QVariant(qmap);
         }
+
         default: // MPV_FORMAT_NONE, unknown values (e.g. future extensions)
           return QVariant();
       }
     }
 
     struct node_builder {
-        node_builder(const QVariant& v) {
-          set(&node_, v);
-        }
+      node_builder(const QVariant& v) {
+        set(&node_, v);
+      }
 
-        ~node_builder() {
-          free_node(&node_);
-        }
+      ~node_builder() {
+        free_node(&node_);
+      }
 
-        mpv_node* node() {
-          return &node_;
-        }
+      mpv_node* node() {
+        return &node_;
+      }
 
       private:
         Q_DISABLE_COPY(node_builder)
@@ -128,7 +132,7 @@ namespace mpv {
 
           return list;
 
-        err:
+err:
           free_node(dst);
           return nullptr;
         }
@@ -218,7 +222,7 @@ namespace mpv {
 
           return;
 
-        fail:
+fail:
           dst->format = MPV_FORMAT_NONE;
         }
 
@@ -262,13 +266,15 @@ namespace mpv {
      * RAII wrapper that calls mpv_free_node_contents() on the pointer.
      */
     struct node_autofree {
-        mpv_node* ptr;
+      mpv_node* ptr;
 
-        node_autofree(mpv_node* a_ptr) : ptr(a_ptr) {}
+      node_autofree(mpv_node* a_ptr)
+        : ptr(a_ptr) {
+      }
 
-        ~node_autofree() {
-          mpv_free_node_contents(ptr);
-        }
+      ~node_autofree() {
+        mpv_free_node_contents(ptr);
+      }
     };
 
     /**
@@ -338,13 +344,17 @@ namespace mpv {
      * QVariant value.
      */
     struct ErrorReturn {
-        /**
-         * enum mpv_error value (or a value outside of it if ABI was extended)
-         */
-        int error;
+      /**
+       * enum mpv_error value (or a value outside of it if ABI was extended)
+       */
+      int error;
 
-        ErrorReturn() : error(0) {}
-        explicit ErrorReturn(int err) : error(err) {}
+      ErrorReturn()
+        : error(0) {
+      }
+      explicit ErrorReturn(int err)
+        : error(err) {
+      }
     };
 
     /**
@@ -415,7 +425,6 @@ namespace mpv {
       node_autofree f(&res);
       return node_to_variant(&res);
     }
-
   } // namespace qt
 } // namespace mpv
 

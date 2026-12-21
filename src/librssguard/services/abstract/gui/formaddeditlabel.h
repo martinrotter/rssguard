@@ -15,7 +15,7 @@ class Label;
 class ServiceRoot;
 
 class RSSGUARD_DLLSPEC FormAddEditLabel : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormAddEditLabel(QWidget* parent = nullptr);

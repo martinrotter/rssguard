@@ -10,8 +10,8 @@
 #include <QTextObjectInterface>
 
 class RSSGUARD_DLLSPEC TextBrowserImageHandler : public QObject, public QTextObjectInterface {
-    Q_OBJECT
-    Q_INTERFACES(QTextObjectInterface)
+  Q_OBJECT
+  Q_INTERFACES(QTextObjectInterface)
 
   public:
     static constexpr int MaximumHeightProperty = QTextFormat::UserProperty + 1;

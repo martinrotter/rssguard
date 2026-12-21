@@ -39,7 +39,7 @@ class ShortcutPriority {
   private:
     bool inMainWindow(QObject* receiver) const;
     bool eligible(const QAction* action) const;
-    QList<QPointer<QAction>> liveActions() const;
+    QList<QPointer<QAction> > liveActions() const;
     static bool isRecorder(const QObject* object);
     static bool isEditingKey(const QKeyEvent& event);
     static bool hasEditableFocus();

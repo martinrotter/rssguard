@@ -9,18 +9,18 @@
 
 #include <QCoreApplication>
 #include <QMutex>
-#include <QPointer>
 #include <QPair>
+#include <QPointer>
 #include <QSet>
 
 class StandardCategory;
 class FeedsImportExportModel;
 
 class StandardServiceRoot : public ServiceRoot {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormStandardFeedDetails;
-    friend class FormStandardImportExport;
+  friend class FormStandardFeedDetails;
+  friend class FormStandardImportExport;
 
   public:
     explicit StandardServiceRoot(RootItem* parent = nullptr);
@@ -46,15 +46,15 @@ class StandardServiceRoot : public ServiceRoot {
                                              const QHash<QString, QStringList>& tagged_messages);
     virtual FeedFetchResult obtainNewMessagesForUpdate(Feed* feed,
                                                        const QHash<ServiceRoot::BagOfMessages, QStringList>&
-                                                         stated_messages,
+                                                       stated_messages,
                                                        const QHash<QString, QStringList>& tagged_messages) override;
 
     virtual std::optional<Message> modifyArticleOnOpen(Feed& feed, const Message& message) override;
 
     virtual QList<QAction*> serviceMenu();
     QList<QAction*> feedContextActions(const QList<RootItem*>& selected_items,
-                                      RootItem* focused_item,
-                                      QObject& action_owner) override;
+                                       RootItem* focused_item,
+                                       QObject& action_owner) override;
 
     void spaceHost(const QString& host, const QString& url);
     void resetHostSpacing(const QString& host, const QDateTime& next_dt);
@@ -83,7 +83,7 @@ class StandardServiceRoot : public ServiceRoot {
   private:
     void cloneFeed(const StandardFeed& source);
     QList<Message> obtainNewMessagesImpl(Feed* feed, std::function<void()>* after_messages_stored);
-    void fetchMetadataForSelection(QList<QPointer<RootItem>> selected_items);
+    void fetchMetadataForSelection(QList<QPointer<RootItem> > selected_items);
     static QString importSourceKey(const Feed& feed);
     static QSet<QString> importSourceKeys(const RootItem& destination);
 

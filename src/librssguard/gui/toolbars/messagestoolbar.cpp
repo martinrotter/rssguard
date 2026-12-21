@@ -19,7 +19,8 @@
 
 using namespace std::chrono_literals;
 
-MessagesToolBar::MessagesToolBar(const QString& title, QWidget* parent) : BaseToolBar(title, parent) {
+MessagesToolBar::MessagesToolBar(const QString& title, QWidget* parent)
+  : BaseToolBar(title, parent) {
   initializeSearchBox();
   initializeHighlighter();
 }
@@ -51,6 +52,7 @@ void MessagesToolBar::saveAndSetActions(const QStringList& actions) {
 
 QList<QAction*> MessagesToolBar::convertActions(const QStringList& actions) {
   QScopedValueRollback<bool> restoring(m_restoringFilter, true);
+
   for (QAction* action : m_filterActions) {
     action->setChecked(false);
   }
@@ -132,10 +134,10 @@ inline MessagesModel::MessageHighlighter operator|(MessagesModel::MessageHighlig
 void MessagesToolBar::handleMessageHighlighterChange(QAction* action) {
   MessagesModel::MessageHighlighter task = action->data().value<MessagesModel::MessageHighlighter>();
   auto checked_tasks = qlinq::from(m_menuMessageHighlighter->actions())
-                         .where([](QAction* act) {
-                           return act->isChecked();
-                         })
-                         .toList();
+    .where([](QAction* act) {
+    return act->isChecked();
+  })
+    .toList();
 
   if (task == MessagesModel::MessageHighlighter::NoHighlighting || checked_tasks.isEmpty()) {
     task = MessagesModel::MessageHighlighter::NoHighlighting;
@@ -175,16 +177,17 @@ void MessagesToolBar::handleMessageFilterChange(QAction* action) {
   }
 
   const auto mode = m_filterMatchModes->checkedAction()->data().value<FilteringProxyModel::FilterMatchMode>();
+
   if (action != nullptr && action->actionGroup() == m_filterMatchModes) {
     qApp->settings()->setValue(GROUP(GUI), GUI::MessagesFilterMatchMode, static_cast<int>(mode));
   }
 
   auto task = MessagesProxyModel::MessageListFilter::NoFiltering;
   auto checked_tasks = qlinq::from(m_filterActions)
-                         .where([this](QAction* act) {
-                           return act != m_actionNoFiltering && act->isChecked();
-                         })
-                         .toList();
+    .where([this](QAction* act) {
+    return act != m_actionNoFiltering && act->isChecked();
+  })
+    .toList();
 
   if (action == m_actionNoFiltering || checked_tasks.isEmpty()) {
     checked_tasks.clear();
@@ -208,12 +211,15 @@ void MessagesToolBar::handleMessageFilterChange(QAction* action) {
   }
 
   QStringList tooltip{m_filterMatchModes->checkedAction()->text()};
+
   for (QAction* criterion : checked_tasks) {
     tooltip.append(criterion->text());
   }
+
   if (checked_tasks.isEmpty()) {
     tooltip.append(m_actionNoFiltering->text());
   }
+
   m_btnMessageFilter->setToolTip(tooltip.join(QL1C('\n')));
 
   saveToolButtonSelection(QSL(FILTER_ACTION_NAME), GUI::MessagesToolbarDefaultButtons, checked_tasks);
@@ -367,9 +373,9 @@ void MessagesToolBar::initializeHighlighter() {
     addFilterMatchModeActions(m_menuMessageFilter,
                               static_cast<
                                 FilteringProxyModel::FilterMatchMode>(qApp->settings()
-                                                                        ->value(GROUP(GUI),
-                                                                                SETTING(GUI::MessagesFilterMatchMode))
-                                                                        .toInt()));
+                                                                      ->value(GROUP(GUI),
+                                                                              SETTING(GUI::MessagesFilterMatchMode))
+                                                                      .toInt()));
 
   m_btnMessageHighlighter = new QToolButton(this);
   m_btnMessageHighlighter->setToolTip(tr("Display all articles"));
@@ -399,7 +405,7 @@ void MessagesToolBar::initializeHighlighter() {
 
   connect(m_menuMessageHighlighter, &QMenu::triggered, this, &MessagesToolBar::handleMessageHighlighterChange);
   connect(m_menuMessageFilter, &QMenu::triggered, this, &MessagesToolBar::handleMessageFilterChange);
-  connect(this, &MessagesToolBar::toolButtonStyleChanged, this, [=](Qt::ToolButtonStyle style) {
+  connect(this, &MessagesToolBar::toolButtonStyleChanged, this, [ = ](Qt::ToolButtonStyle style) {
     m_btnMessageHighlighter->setToolButtonStyle(style);
     m_btnMessageFilter->setToolButtonStyle(style);
   });
@@ -415,9 +421,9 @@ QStringList MessagesToolBar::defaultActions() const {
 
 QStringList MessagesToolBar::savedActions() const {
   return qApp->settings()
-    ->value(GROUP(GUI), SETTING(GUI::MessagesToolbarDefaultButtons))
-    .toString()
-    .split(QChar(','), SPLIT_BEHAVIOR::SkipEmptyParts);
+         ->value(GROUP(GUI), SETTING(GUI::MessagesToolbarDefaultButtons))
+         .toString()
+         .split(QChar(','), SPLIT_BEHAVIOR::SkipEmptyParts);
 }
 
 QList<QAction*> MessagesToolBar::extraActions() const {

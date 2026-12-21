@@ -14,7 +14,9 @@
 
 #include <QPointer>
 
-TtRssFeed::TtRssFeed(RootItem* parent) : Feed(parent), m_actionShareToPublished(nullptr) {}
+TtRssFeed::TtRssFeed(RootItem* parent)
+  : Feed(parent), m_actionShareToPublished(nullptr) {
+}
 
 TtRssServiceRoot* TtRssFeed::serviceRoot() const {
   return qobject_cast<TtRssServiceRoot*>(account());

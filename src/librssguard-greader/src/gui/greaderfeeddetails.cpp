@@ -7,7 +7,8 @@
 #include <librssguard/services/abstract/labelsnode.h>
 #include <librssguard/services/abstract/rootitem.h>
 
-GreaderFeedDetails::GreaderFeedDetails(QWidget* parent) : QWidget(parent) {
+GreaderFeedDetails::GreaderFeedDetails(QWidget* parent)
+  : QWidget(parent) {
   ui.setupUi(this);
 
   ui.m_txtUrl->lineEdit()->setPlaceholderText(tr("Full feed URL including scheme"));

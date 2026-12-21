@@ -66,8 +66,8 @@ void FormFeedDetails::apply() {
     // Setup common data for the feed.
     if (isChangeAllowed(m_ui->m_mcbAutoDownloading)) {
       fd->setAutoUpdateType(static_cast<Feed::AutoUpdateType>(m_ui->m_cmbAutoUpdateType
-                                                                ->itemData(m_ui->m_cmbAutoUpdateType->currentIndex())
-                                                                .toInt()));
+                                                              ->itemData(m_ui->m_cmbAutoUpdateType->currentIndex())
+                                                              .toInt()));
       fd->setAutoUpdateInterval(int(m_ui->m_spinAutoUpdateInterval->value()));
     }
 
@@ -174,7 +174,7 @@ void FormFeedDetails::loadFeedData() {
   }
 
   m_ui->m_cmbAutoUpdateType
-    ->setCurrentIndex(m_ui->m_cmbAutoUpdateType->findData(QVariant::fromValue(int(fd->autoUpdateType()))));
+  ->setCurrentIndex(m_ui->m_cmbAutoUpdateType->findData(QVariant::fromValue(int(fd->autoUpdateType()))));
   m_ui->m_spinAutoUpdateInterval->setValue(fd->autoUpdateInterval());
   m_ui->m_cbOpenArticlesAutomatically->setChecked(fd->openArticlesDirectly());
   m_ui->m_cmbRtlBehavior->setCurrentIndex(m_ui->m_cmbRtlBehavior->findData(QVariant::fromValue(fd->rtlBehavior())));
@@ -207,14 +207,14 @@ void FormFeedDetails::initialize() {
   m_ui->setupUi(this);
 
   m_ui->m_helpOpenArticlesDirectly
-    ->setHelpText(tr("About source webpages"),
-                  tr("When enabled, selecting an article loads its source webpage in RSS Guard instead of the "
-                     "article contents supplied by the feed. The webpage can contain different text, images, media, "
-                     "or formatting.\n\n"
-                     "Attachments supplied by the feed are separate from the webpage and might not appear in it. "
-                     "Playable attachments remain available from the media player button's menu when media player "
-                     "support is enabled."),
-                  false);
+  ->setHelpText(tr("About source webpages"),
+                tr("When enabled, selecting an article loads its source webpage in RSS Guard instead of the "
+                   "article contents supplied by the feed. The webpage can contain different text, images, media, "
+                   "or formatting.\n\n"
+                   "Attachments supplied by the feed are separate from the webpage and might not appear in it. "
+                   "Playable attachments remain available from the media player button's menu when media player "
+                   "support is enabled."),
+                false);
 
   m_ui->m_tabWidget->removeTab(m_ui->m_tabWidget->indexOf(m_ui->m_tpCommon));
   insertScrollableCustomTab(m_ui->m_tpCommon, tr("Common"));

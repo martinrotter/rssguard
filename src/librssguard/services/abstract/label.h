@@ -8,7 +8,7 @@
 #include <QColor>
 
 class RSSGUARD_DLLSPEC Label : public RootItem {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit Label(const QString& name, const QIcon& icon, RootItem* parent_item = nullptr);

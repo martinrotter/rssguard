@@ -17,12 +17,12 @@
 MediaPlayer::MediaPlayer(QWidget* parent)
   : TabContent(parent), m_backend(
 #if defined(ENABLE_MEDIAPLAYER_QTMULTIMEDIA)
-                          new QtMultimediaBackend(qApp, this)
+    new QtMultimediaBackend(qApp, this)
 #else
-                          new LibMpvBackend(qApp, this)
+    new LibMpvBackend(qApp, this)
 #endif
-                            ),
-    m_muted(false), m_fullscreen(false), m_mainWindowWasFullscreen(false) {
+    ),
+  m_muted(false), m_fullscreen(false), m_mainWindowWasFullscreen(false) {
   m_ui.setupUi(this);
 
   m_ui.m_container->setWindowFlags(Qt::WindowType::Widget | Qt::WindowType::FramelessWindowHint);
@@ -58,11 +58,12 @@ void MediaPlayer::playUrl(const QString& url) {
   if (m_muted) {
     muteUnmute();
   }
+
   /*
-  else {
-    setVolume(m_ui.m_slidVolume->value());
-  }
-  */
+     else {
+     setVolume(m_ui.m_slidVolume->value());
+     }
+   */
 
   m_backend->playUrl(url);
 }

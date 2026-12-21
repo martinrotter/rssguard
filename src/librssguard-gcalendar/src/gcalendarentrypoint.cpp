@@ -9,7 +9,9 @@
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/iconfactory.h>
 
-GCalendarEntryPoint::GCalendarEntryPoint(QObject* parent) : QObject(parent) {}
+GCalendarEntryPoint::GCalendarEntryPoint(QObject* parent)
+  : QObject(parent) {
+}
 
 ServiceRoot* GCalendarEntryPoint::createNewRoot() const {
   FormEditGCalendarAccount form(qApp->mainFormWidget());

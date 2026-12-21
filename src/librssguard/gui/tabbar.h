@@ -9,7 +9,7 @@
 #include <QVariant>
 
 class TabBar : public QTabBar {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class TabType {
@@ -27,7 +27,6 @@ class TabBar : public QTabBar {
     TabBar::TabType tabType(int index) const;
 
   private slots:
-
     // Called when user selects to close tab via close button.
     void closeTabViaButton();
 

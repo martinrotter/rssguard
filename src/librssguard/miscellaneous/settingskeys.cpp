@@ -355,12 +355,12 @@ DKEY GUI::FeedsFilterMatchMode = QSL("feeds_filter_match_mode");
 DVALUE(int) GUI::FeedsFilterMatchModeDef = 0;
 DVALUE(char*)
 GUI::FeedsToolbarActionsDef = "m_actionUpdateAllItems,m_actionStopRunningItemsUpdate,m_actionPauseFeedFetching,m_"
-                              "actionMarkAllItemsRead,filter,spacer,search";
+  "actionMarkAllItemsRead,filter,spacer,search";
 
 DKEY GUI::StatusbarActions = QSL("status_bar");
 DVALUE(char*)
 GUI::StatusbarActionsDef = "m_barProgressDownloadAction,m_barProgressFeedsAction,m_actionUpdateAllItems,m_"
-                           "actionUpdateSelectedItems,m_actionStopRunningItemsUpdate,m_actionFullscreen,m_actionQuit";
+  "actionUpdateSelectedItems,m_actionStopRunningItemsUpdate,m_actionFullscreen,m_actionQuit";
 
 DKEY GUI::MainWindowInitialSize = QSL("window_size");
 DKEY GUI::MainWindowInitialPosition = QSL("window_position");

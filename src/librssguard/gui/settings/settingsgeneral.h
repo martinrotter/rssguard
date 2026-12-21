@@ -10,7 +10,7 @@ namespace Ui {
 }
 
 class SettingsGeneral : public SettingsPanel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SettingsGeneral(Settings* settings, QWidget* parent = nullptr);

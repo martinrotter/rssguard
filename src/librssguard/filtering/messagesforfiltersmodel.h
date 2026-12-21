@@ -29,21 +29,21 @@ class FilteringSystem;
 class Application;
 
 struct MessageBackupAndOriginal {
-    // Process can reinsert the original article under a new database ID.
-    int m_storedId = 0;
-    Message m_original;
-    Message m_filtered;
-    Message m_expectedStored;
-    std::optional<FilterMessage::FilteringAction> m_decision;
-    std::optional<MessageWriteResult> m_saveResult;
-    QString m_error;
-    bool m_purged = false;
-    bool m_compact = false;
-    bool m_hasStoredValues = true;
+  // Process can reinsert the original article under a new database ID.
+  int m_storedId = 0;
+  Message m_original;
+  Message m_filtered;
+  Message m_expectedStored;
+  std::optional<FilterMessage::FilteringAction> m_decision;
+  std::optional<MessageWriteResult> m_saveResult;
+  QString m_error;
+  bool m_purged = false;
+  bool m_compact = false;
+  bool m_hasStoredValues = true;
 };
 
 class MessagesForFiltersModel : public QAbstractTableModel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum DataRole {

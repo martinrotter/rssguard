@@ -17,7 +17,8 @@
 
 #define DEFAULT_ENCLOSURE_MIME_TYPE "image/jpg"
 
-FeedParser::FeedParser() {}
+FeedParser::FeedParser() {
+}
 
 FeedParser::FeedParser(QString data, DataType is_xml)
   : m_dataType(is_xml), m_data(data), m_mrssNamespace(QSL("http://search.yahoo.com/mrss/")), m_fetchComments(false) {
@@ -45,7 +46,8 @@ FeedParser::FeedParser(QString data, DataType is_xml)
   }
 }
 
-FeedParser::~FeedParser() {}
+FeedParser::~FeedParser() {
+}
 
 QString FeedParser::xmlMessageRawContents(const QDomElement& msg_element) const {
   if (dontUseRawXmlSaving()) {
@@ -88,7 +90,7 @@ QString FeedParser::jsonMessageId(const QJsonObject& msg_element) const {
   return {};
 }
 
-QList<QSharedPointer<MessageEnclosure>> FeedParser::jsonMessageEnclosures(const QJsonObject& msg_element) const {
+QList<QSharedPointer<MessageEnclosure> > FeedParser::jsonMessageEnclosures(const QJsonObject& msg_element) const {
   return {};
 }
 
@@ -128,7 +130,7 @@ QString FeedParser::objMessageId(const QVariant& msg_element) const {
   return {};
 }
 
-QList<QSharedPointer<MessageEnclosure>> FeedParser::objMessageEnclosures(const QVariant& msg_element) const {
+QList<QSharedPointer<MessageEnclosure> > FeedParser::objMessageEnclosures(const QVariant& msg_element) const {
   return {};
 }
 
@@ -236,6 +238,7 @@ QList<Message> FeedParser::messages() {
   // An article without a title uses its URL. If both are blank, skip it.
   auto kept_end = messages.begin();
   const auto end = messages.end();
+
   for (auto article = kept_end; article != end; ++article) {
     Message& new_message = *article;
 
@@ -269,18 +272,22 @@ QList<Message> FeedParser::messages() {
     auto& enclosures = new_message.m_enclosures;
     const bool check_duplicates = enclosures.size() > 1;
     QSet<QString> seen_urls;
+
     if (check_duplicates) {
       seen_urls.reserve(enclosures.size());
     }
 
     auto kept_enclosures_end = enclosures.begin();
     const auto enclosures_end = enclosures.end();
+
     for (auto current = kept_enclosures_end; current != enclosures_end; ++current) {
       auto& enc = *current;
+
       if (check_duplicates) {
         const QString url = enc->url();
         const auto previous_size = seen_urls.size();
         seen_urls.insert(url);
+
         if (seen_urls.size() == previous_size) {
           qWarningNN << LOGSEC_XMPP << "Removing redundant enclosure" << QUOTE_W_SPACE_DOT(url);
           enc.clear();
@@ -295,6 +302,7 @@ QList<Message> FeedParser::messages() {
       if (kept_enclosures_end != current) {
         *kept_enclosures_end = std::move(enc);
       }
+
       ++kept_enclosures_end;
     }
 
@@ -311,6 +319,7 @@ QList<Message> FeedParser::messages() {
     if (kept_end != article) {
       *kept_end = new_message;
     }
+
     ++kept_end;
   }
 
@@ -321,8 +330,8 @@ QList<Message> FeedParser::messages() {
   return messages;
 }
 
-QList<QSharedPointer<MessageEnclosure>> FeedParser::xmlMrssGetEnclosures(const QDomElement& msg_element) const {
-  QList<QSharedPointer<MessageEnclosure>> enclosures;
+QList<QSharedPointer<MessageEnclosure> > FeedParser::xmlMrssGetEnclosures(const QDomElement& msg_element) const {
+  QList<QSharedPointer<MessageEnclosure> > enclosures;
   auto content_list = msg_element.elementsByTagNameNS(m_mrssNamespace, QSL("content"));
 
   for (int i = 0; i < content_list.size(); i++) {
@@ -441,14 +450,14 @@ QString FeedParser::formatComments(const QList<FeedComment>& comments) const {
                            "<p class=\"comment-title\">%1</p>"
                            "<p class=\"comment-text\">%2</>"
                            "</div>")
-                         .arg(comment.m_title, comment.m_contents);
+      .arg(comment.m_title, comment.m_contents);
   }
 
   return QSL("<div class=\"comments\">"
              "<p class=\"comments-title\">%1 (%2)</p>"
              "%3"
              "</div>")
-    .arg(QObject::tr("Comments"), QString::number(comments.size()), comments_markup.join(QL1C('\n')));
+         .arg(QObject::tr("Comments"), QString::number(comments.size()), comments_markup.join(QL1C('\n')));
 }
 
 bool FeedParser::fetchComments() const {
@@ -515,10 +524,10 @@ QString FeedParser::xmlMessageId(const QDomElement& msg_element) const {
   return {};
 }
 
-QList<QSharedPointer<MessageEnclosure>> FeedParser::xmlMessageEnclosures(const QDomElement& msg_element) const {
+QList<QSharedPointer<MessageEnclosure> > FeedParser::xmlMessageEnclosures(const QDomElement& msg_element) const {
   return {};
 }
 
-QList<QSharedPointer<MessageCategory>> FeedParser::xmlMessageCategories(const QDomElement& msg_element) const {
+QList<QSharedPointer<MessageCategory> > FeedParser::xmlMessageCategories(const QDomElement& msg_element) const {
   return {};
 }

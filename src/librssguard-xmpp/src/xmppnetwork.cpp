@@ -41,9 +41,9 @@ namespace {
 
 XmppNetwork::XmppNetwork(XmppServiceRoot* parent)
   : QObject(parent), m_root(parent), m_xmppClient(new QXmppClient(this)),
-    m_discoveryManager(new QXmppDiscoveryManager()), m_pubSubManager(new PubSubManager(this)),
-    m_mucManager(new QXmppMucManager()), m_mamManager(new QXmppMamManager()), m_extraNodes(defaultExtraServices()),
-    m_syncInSchedulingServices(false), m_syncInSent(true) {
+  m_discoveryManager(new QXmppDiscoveryManager()), m_pubSubManager(new PubSubManager(this)),
+  m_mucManager(new QXmppMucManager()), m_mamManager(new QXmppMamManager()), m_extraNodes(defaultExtraServices()),
+  m_syncInSchedulingServices(false), m_syncInSent(true) {
   m_discoveryManager->setParent(this);
   m_mucManager->setParent(this);
   m_mamManager->setParent(this);
@@ -80,14 +80,14 @@ XmppNetwork::XmppNetwork(XmppServiceRoot* parent)
             &QXmppMamManager::resultsRecieved,
             this,
             [](const QString& queryId, const QXmppResultSetReply& resultSetReply, bool complete) {
-              int a = 5;
-            });
+      int a = 5;
+    });
     connect(m_mamManager,
             &QXmppMamManager::archivedMessageReceived,
             this,
             [](const QString& queryId, const QXmppMessage& message) {
-              int b = 6;
-            });
+      int b = 6;
+    });
   }
 }
 
@@ -179,6 +179,7 @@ void XmppNetwork::finalizeSyncInFinish(const QString& completed_request, const Q
         const QString service = feed->service();
         return (service.isEmpty() ? feed->customId() : service) == failed_service;
       }
+
       return false;
     });
 
@@ -246,21 +247,21 @@ void XmppNetwork::obtainServicesNodesTree() {
     &QTimer::timeout,
     this,
     [this]() {
-      reportSyncInFinish(ApplicationException(tr("XMPP service discovery timed out")));
-    },
+    reportSyncInFinish(ApplicationException(tr("XMPP service discovery timed out")));
+  },
     Qt::ConnectionType::SingleShotConnection);
 
   m_syncInTimer.start();
   auto task = m_discoveryManager->items(m_xmppClient->configuration().domain());
 
-  task.then(this, [=, this, tree = QPointer<RootItem>(root)](auto result) {
+  task.then(this, [ =, this, tree = QPointer<RootItem>(root)](auto result) {
     if (m_syncInSent || tree != m_syncInTree.data()) {
       return;
     }
 
     m_syncInTimer.start();
 
-    if (auto items = std::get_if<QList<QXmppDiscoItem>>(&result)) {
+    if (auto items = std::get_if<QList<QXmppDiscoItem> >(&result)) {
       QStringList all_services = extraNodes();
 
       for (const QXmppDiscoItem& item : *items) {
@@ -301,7 +302,7 @@ void XmppNetwork::discoverService(const QString& jid, RootItem* new_tree) {
 
   auto task = m_discoveryManager->info(jid);
 
-  task.then(this, [=, this, tree = QPointer<RootItem>(new_tree)](auto result) {
+  task.then(this, [ =, this, tree = QPointer<RootItem>(new_tree)](auto result) {
     if (m_syncInSent || tree != m_syncInTree.data()) {
       return;
     }
@@ -309,6 +310,7 @@ void XmppNetwork::discoverService(const QString& jid, RootItem* new_tree) {
     m_syncInTimer.start();
 
     const auto* info = std::get_if<QXmppDiscoInfo>(&result);
+
     if (info != nullptr) {
       auto info_linq = qlinq::from(info->identities());
 
@@ -374,14 +376,15 @@ void XmppNetwork::fetchPubSubSubscriptions(const QString& service, XmppCategory:
 
   auto task = m_pubSubManager->requestSubscriptions(service);
 
-  task.then(this, [=, this, tree = QPointer<RootItem>(new_tree)](auto result) {
+  task.then(this, [ =, this, tree = QPointer<RootItem>(new_tree)](auto result) {
     if (m_syncInSent || tree != m_syncInTree.data()) {
       return;
     }
 
     m_syncInTimer.start();
 
-    const auto* subs = std::get_if<QList<QXmppPubSubSubscription>>(&result);
+    const auto* subs = std::get_if<QList<QXmppPubSubSubscription> >(&result);
+
     if (subs != nullptr) {
       if (!subs->isEmpty()) {
         QList<RootItem*> childs;
@@ -399,9 +402,9 @@ void XmppNetwork::fetchPubSubSubscriptions(const QString& service, XmppCategory:
           auto serv = service;
           auto nod = sub.node();
 
-          if (qlinq::from(childs).any([=](RootItem* ch) {
-                return ch->customId() == sub.node() && qobject_cast<XmppFeed*>(ch)->service() == service;
-              })) {
+          if (qlinq::from(childs).any([ = ](RootItem* ch) {
+            return ch->customId() == sub.node() && qobject_cast<XmppFeed*>(ch)->service() == service;
+          })) {
             qWarningNN << LOGSEC_XMPP << "The item" << QUOTE_W_SPACE(sub.node())
                        << "is already added, likely you subscribed to it more than once." << QUOTE_W_SPACE_DOT(service);
             continue;
@@ -470,89 +473,89 @@ QStringList XmppNetwork::defaultExtraServices() {
 QHash<QString, QString> XmppNetwork::xepMappings() {
   QHash<QString, QString> xeps = {{QSL("gc-1.0"), QSL("XEP-0045")},
 
-                                  {QSL("http://jabber.org/protocol/activity"), QSL("XEP-0108")},
-                                  {QSL("http://jabber.org/protocol/address"), QSL("XEP-0033")},
-                                  {QSL("http://jabber.org/protocol/amp"), QSL("XEP-0079")},
-                                  {QSL("http://jabber.org/protocol/bytestreams"), QSL("XEP-0065")},
-                                  {QSL("http://jabber.org/protocol/bytestreams#udp"), QSL("XEP-0065")},
-                                  {QSL("http://jabber.org/protocol/caps"), QSL("XEP-0115")},
-                                  {QSL("http://jabber.org/protocol/caps#optimize"), QSL("XEP-0115")},
-                                  {QSL("http://jabber.org/protocol/chatstates"), QSL("XEP-0085")},
-                                  {QSL("http://jabber.org/protocol/commands"), QSL("XEP-0050")},
-                                  {QSL("http://jabber.org/protocol/compress"), QSL("XEP-0138")},
-                                  {QSL("http://jabber.org/protocol/disco"), QSL("XEP-0030")},
-                                  {QSL("http://jabber.org/protocol/feature-neg"), QSL("XEP-0020")},
-                                  {QSL("http://jabber.org/protocol/geoloc"), QSL("XEP-0080")},
-                                  {QSL("http://jabber.org/protocol/http-auth"), QSL("XEP-0072")},
-                                  {QSL("http://jabber.org/protocol/httpbind"), QSL("XEP-0124")},
-                                  {QSL("http://jabber.org/protocol/ibb"), QSL("XEP-0047")},
-                                  {QSL("http://jabber.org/protocol/mood"), QSL("XEP-0107")},
-                                  {QSL("http://jabber.org/protocol/muc"), QSL("XEP-0045")},
-                                  {QSL("http://jabber.org/protocol/offline"), QSL("XEP-0013")},
-                                  {QSL("http://jabber.org/protocol/physloc"), QSL("XEP-0080")},
-                                  {QSL("http://jabber.org/protocol/pubsub"), QSL("XEP-0060")},
-                                  {QSL("http://jabber.org/protocol/rsm"), QSL("XEP-0059")},
-                                  {QSL("http://jabber.org/protocol/rosterx"), QSL("XEP-0144")},
-                                  {QSL("http://jabber.org/protocol/sipub"), QSL("XEP-0137")},
-                                  {QSL("http://jabber.org/protocol/soap"), QSL("XEP-0072")},
-                                  {QSL("http://jabber.org/protocol/stats"), QSL("XEP-0039")},
-                                  {QSL("http://jabber.org/protocol/soap"), QSL("XEP-0072")},
-                                  {QSL("http://jabber.org/protocol/waitinglist"), QSL("XEP-0130")},
-                                  {QSL("http://jabber.org/protocol/xhtml-im"), QSL("XEP-0071")},
-                                  {QSL("http://jabber.org/protocol/xdata-layout"), QSL("XEP-0141")},
-                                  {QSL("http://jabber.org/protocol/xdata-validate"), QSL("XEP-0122")},
+    {QSL("http://jabber.org/protocol/activity"), QSL("XEP-0108")},
+    {QSL("http://jabber.org/protocol/address"), QSL("XEP-0033")},
+    {QSL("http://jabber.org/protocol/amp"), QSL("XEP-0079")},
+    {QSL("http://jabber.org/protocol/bytestreams"), QSL("XEP-0065")},
+    {QSL("http://jabber.org/protocol/bytestreams#udp"), QSL("XEP-0065")},
+    {QSL("http://jabber.org/protocol/caps"), QSL("XEP-0115")},
+    {QSL("http://jabber.org/protocol/caps#optimize"), QSL("XEP-0115")},
+    {QSL("http://jabber.org/protocol/chatstates"), QSL("XEP-0085")},
+    {QSL("http://jabber.org/protocol/commands"), QSL("XEP-0050")},
+    {QSL("http://jabber.org/protocol/compress"), QSL("XEP-0138")},
+    {QSL("http://jabber.org/protocol/disco"), QSL("XEP-0030")},
+    {QSL("http://jabber.org/protocol/feature-neg"), QSL("XEP-0020")},
+    {QSL("http://jabber.org/protocol/geoloc"), QSL("XEP-0080")},
+    {QSL("http://jabber.org/protocol/http-auth"), QSL("XEP-0072")},
+    {QSL("http://jabber.org/protocol/httpbind"), QSL("XEP-0124")},
+    {QSL("http://jabber.org/protocol/ibb"), QSL("XEP-0047")},
+    {QSL("http://jabber.org/protocol/mood"), QSL("XEP-0107")},
+    {QSL("http://jabber.org/protocol/muc"), QSL("XEP-0045")},
+    {QSL("http://jabber.org/protocol/offline"), QSL("XEP-0013")},
+    {QSL("http://jabber.org/protocol/physloc"), QSL("XEP-0080")},
+    {QSL("http://jabber.org/protocol/pubsub"), QSL("XEP-0060")},
+    {QSL("http://jabber.org/protocol/rsm"), QSL("XEP-0059")},
+    {QSL("http://jabber.org/protocol/rosterx"), QSL("XEP-0144")},
+    {QSL("http://jabber.org/protocol/sipub"), QSL("XEP-0137")},
+    {QSL("http://jabber.org/protocol/soap"), QSL("XEP-0072")},
+    {QSL("http://jabber.org/protocol/stats"), QSL("XEP-0039")},
+    {QSL("http://jabber.org/protocol/soap"), QSL("XEP-0072")},
+    {QSL("http://jabber.org/protocol/waitinglist"), QSL("XEP-0130")},
+    {QSL("http://jabber.org/protocol/xhtml-im"), QSL("XEP-0071")},
+    {QSL("http://jabber.org/protocol/xdata-layout"), QSL("XEP-0141")},
+    {QSL("http://jabber.org/protocol/xdata-validate"), QSL("XEP-0122")},
 
-                                  {QSL("jabber:component:accept"), QSL("XEP-0114")},
-                                  {QSL("jabber:component:connect"), QSL("XEP-0114")},
-                                  {QSL("jabber:iq:auth"), QSL("XEP-0078")},
-                                  {QSL("jabber:iq:browse"), QSL("XEP-0011")},
-                                  {QSL("jabber:iq:gateway"), QSL("XEP-0100")},
-                                  {QSL("jabber:iq:last"), QSL("XEP-0012")},
-                                  {QSL("jabber:iq:oob"), QSL("XEP-0066")},
-                                  {QSL("jabber:iq:pass"), QSL("XEP-0003")},
-                                  {QSL("jabber:iq:private"), QSL("XEP-0049")},
-                                  {QSL("jabber:iq:register"), QSL("XEP-0077")},
-                                  {QSL("jabber:iq:rpc"), QSL("XEP-0009")},
-                                  {QSL("jabber:iq:search"), QSL("XEP-0055")},
-                                  {QSL("jabber:iq:time"), QSL("XEP-0202")},
-                                  {QSL("jabber:iq:version"), QSL("XEP-0092")},
+    {QSL("jabber:component:accept"), QSL("XEP-0114")},
+    {QSL("jabber:component:connect"), QSL("XEP-0114")},
+    {QSL("jabber:iq:auth"), QSL("XEP-0078")},
+    {QSL("jabber:iq:browse"), QSL("XEP-0011")},
+    {QSL("jabber:iq:gateway"), QSL("XEP-0100")},
+    {QSL("jabber:iq:last"), QSL("XEP-0012")},
+    {QSL("jabber:iq:oob"), QSL("XEP-0066")},
+    {QSL("jabber:iq:pass"), QSL("XEP-0003")},
+    {QSL("jabber:iq:private"), QSL("XEP-0049")},
+    {QSL("jabber:iq:register"), QSL("XEP-0077")},
+    {QSL("jabber:iq:rpc"), QSL("XEP-0009")},
+    {QSL("jabber:iq:search"), QSL("XEP-0055")},
+    {QSL("jabber:iq:time"), QSL("XEP-0202")},
+    {QSL("jabber:iq:version"), QSL("XEP-0092")},
 
-                                  {QSL("jabber:x:data"), QSL("XEP-0004")},
-                                  {QSL("jabber:x:delay"), QSL("XEP-0203")},
-                                  {QSL("jabber:x:encrypted"), QSL("XEP-0027")},
-                                  {QSL("jabber:x:event"), QSL("XEP-0022")},
-                                  {QSL("jabber:x:expire"), QSL("XEP-0023")},
-                                  {QSL("jabber:x:oob"), QSL("XEP-0066")},
-                                  {QSL("jabber:x:roster"), QSL("XEP-0093")},
-                                  {QSL("jabber:x:signed"), QSL("XEP-0027")},
+    {QSL("jabber:x:data"), QSL("XEP-0004")},
+    {QSL("jabber:x:delay"), QSL("XEP-0203")},
+    {QSL("jabber:x:encrypted"), QSL("XEP-0027")},
+    {QSL("jabber:x:event"), QSL("XEP-0022")},
+    {QSL("jabber:x:expire"), QSL("XEP-0023")},
+    {QSL("jabber:x:oob"), QSL("XEP-0066")},
+    {QSL("jabber:x:roster"), QSL("XEP-0093")},
+    {QSL("jabber:x:signed"), QSL("XEP-0027")},
 
-                                  {QSL("msgoffline"), QSL("XEP-0160")},
+    {QSL("msgoffline"), QSL("XEP-0160")},
 
-                                  {QSL("muc_"), QSL("XEP-0045")},
+    {QSL("muc_"), QSL("XEP-0045")},
 
-                                  {QSL("roster:delimiter"), QSL("XEP-0083")},
+    {QSL("roster:delimiter"), QSL("XEP-0083")},
 
-                                  {QSL("urn:ietf:rfc:3264"), QSL("XEP-0176")},
+    {QSL("urn:ietf:rfc:3264"), QSL("XEP-0176")},
 
-                                  {QSL("urn:xmpp:archive"), QSL("XEP-0136")},
+    {QSL("urn:xmpp:archive"), QSL("XEP-0136")},
 
-                                  {QSL("urn:xmpp:avatar"), QSL("XEP-0084")},
+    {QSL("urn:xmpp:avatar"), QSL("XEP-0084")},
 
-                                  {QSL("urn:xmpp:delay"), QSL("XEP-0203")},
+    {QSL("urn:xmpp:delay"), QSL("XEP-0203")},
 
-                                  {QSL("urn:xmpp:jingle:apps:rtp"), QSL("XEP-0167")},
+    {QSL("urn:xmpp:jingle:apps:rtp"), QSL("XEP-0167")},
 
-                                  {QSL("urn:xmpp:ping"), QSL("XEP-0199")},
-                                  {QSL("urn:xmpp:receipts"), QSL("XEP-0184")},
-                                  {QSL("urn:xmpp:sid:0"), QSL("XEP-0359")},
-                                  {QSL("urn:xmpp:ssn"), QSL("XEP-0155")},
-                                  {QSL("urn:xmpp:time"), QSL("XEP-0202")},
+    {QSL("urn:xmpp:ping"), QSL("XEP-0199")},
+    {QSL("urn:xmpp:receipts"), QSL("XEP-0184")},
+    {QSL("urn:xmpp:sid:0"), QSL("XEP-0359")},
+    {QSL("urn:xmpp:ssn"), QSL("XEP-0155")},
+    {QSL("urn:xmpp:time"), QSL("XEP-0202")},
 
-                                  {QSL("vcard-temp"), QSL("XEP-0054")},
+    {QSL("vcard-temp"), QSL("XEP-0054")},
 
-                                  {QSL("urn:xmpp:caps"), QSL("XEP-0390")},
+    {QSL("urn:xmpp:caps"), QSL("XEP-0390")},
 
-                                  {QSL("urn:xmpp:styling:0"), QSL("XEP-0393")}};
+    {QSL("urn:xmpp:styling:0"), QSL("XEP-0393")}};
 
   return xeps;
 }
@@ -603,15 +606,15 @@ void XmppNetwork::onClientConnected() {
       auto f = info->features();
 
       m_xeps = qlinq::from(f)
-                 .select([](const QString& protocol) -> QString {
-                   QString xep = xep_map.value(protocol);
-                   return xep;
-                 })
-                 .where([](const QString& xep) {
-                   return !xep.isEmpty();
-                 })
-                 .distinct()
-                 .toList();
+        .select([](const QString& protocol) -> QString {
+        QString xep = xep_map.value(protocol);
+        return xep;
+      })
+        .where([](const QString& xep) {
+        return !xep.isEmpty();
+      })
+        .distinct()
+        .toList();
     }
     else if (QXmppError* error = std::get_if<QXmppError>(&result)) {
       QString desc = XmppSimpleError::fromQXmppError(*error).m_description;
@@ -636,7 +639,7 @@ void XmppNetwork::onClientError(const QXmppError& error) {
   qApp->showGuiMessage(Notification::Event::GeneralEvent,
                        GuiMessage(tr("XMPP error"),
                                   tr("XMPP connection to server %1 has error: %2")
-                                    .arg(m_domain, XmppSimpleError::fromQXmppError(error).m_description),
+                                  .arg(m_domain, XmppSimpleError::fromQXmppError(error).m_description),
                                   QSystemTrayIcon::MessageIcon::Critical));
 }
 

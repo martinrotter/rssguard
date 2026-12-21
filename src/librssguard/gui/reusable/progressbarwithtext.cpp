@@ -6,7 +6,9 @@
 
 #include <QLocale>
 
-ProgressBarWithText::ProgressBarWithText(QWidget* parent) : QProgressBar(parent) {}
+ProgressBarWithText::ProgressBarWithText(QWidget* parent)
+  : QProgressBar(parent) {
+}
 
 QString ProgressBarWithText::text() const {
   qint64 total_steps = qint64(maximum()) - minimum();

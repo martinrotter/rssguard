@@ -6,7 +6,7 @@
 #include "services/abstract/rootitem.h"
 
 class RSSGUARD_DLLSPEC RecycleBin : public RootItem {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit RecycleBin(RootItem* parent_item = nullptr);

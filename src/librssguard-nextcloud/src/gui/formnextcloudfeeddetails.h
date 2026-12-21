@@ -12,7 +12,7 @@ class NextcloudFeedDetails;
 class AuthenticationDetails;
 
 class FormNextcloudFeedDetails : public FormFeedDetails {
-    Q_DECLARE_TR_FUNCTIONS(FormNextcloudFeedDetails)
+  Q_DECLARE_TR_FUNCTIONS(FormNextcloudFeedDetails)
 
   public:
     explicit FormNextcloudFeedDetails(ServiceRoot* service_root,

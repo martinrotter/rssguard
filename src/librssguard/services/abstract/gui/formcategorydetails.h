@@ -20,7 +20,7 @@ class QAction;
 class MultiFeedEditCheckBox;
 
 class RSSGUARD_DLLSPEC FormCategoryDetails : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormCategoryDetails(ServiceRoot* service_root,
@@ -98,10 +98,10 @@ inline T* FormCategoryDetails::category() const {
 template <class T>
 inline QList<T*> FormCategoryDetails::categories() const {
   return qlinq::from(m_categories)
-    .select([](Category* fd) {
-      return qobject_cast<T*>(fd);
-    })
-    .toList();
+         .select([](Category* fd) {
+    return qobject_cast<T*>(fd);
+  })
+         .toList();
 }
 
 #endif // FORMCATEGORYDETAILS_H

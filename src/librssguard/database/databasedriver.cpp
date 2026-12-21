@@ -16,7 +16,9 @@
 #include <QSqlError>
 #include <QThread>
 
-DatabaseDriver::DatabaseDriver(QObject* parent) : QObject(parent), m_databaseInitialized(false) {}
+DatabaseDriver::DatabaseDriver(QObject* parent)
+  : QObject(parent), m_databaseInitialized(false) {
+}
 
 QSqlDatabase DatabaseDriver::threadSafeConnection(const QString& connection_name) {
   qlonglong thread_id = getThreadID();
@@ -164,7 +166,7 @@ void DatabaseDriver::updateDatabaseSchema(QSqlDatabase& db, const QString& datab
       // RSS Guard. Abort.
       throw SqlException(SqlException::Type::TooNewIncompatibleDbSchema,
                          tr("database schema is too new, application requires <= %1 but %2 is installed")
-                           .arg(QString::number(current_version), QString::number(installed_db_schema)));
+                         .arg(QString::number(current_version), QString::number(installed_db_schema)));
     }
 
     if (installed_db_schema < current_version) {
@@ -173,7 +175,7 @@ void DatabaseDriver::updateDatabaseSchema(QSqlDatabase& db, const QString& datab
           const QStringList statements =
             prepareScript(APP_SQL_PATH,
                           QSL(APP_DB_UPDATE_FILE_PATTERN)
-                            .arg(QString::number(installed_db_schema), QString::number(installed_db_schema + 1)),
+                          .arg(QString::number(installed_db_schema), QString::number(installed_db_schema + 1)),
                           database_name);
 
           for (const QString& statement : statements) {
@@ -215,10 +217,10 @@ QStringList DatabaseDriver::prepareScript(const QString& base_sql_folder,
   static QRegularExpression condition(QSL("^#(if|elif)\\s+ENGINE\\s*==\\s*([A-Z][A-Z0-9_]*)$"));
 
   struct Conditional {
-      bool m_parentActive;
-      bool m_branchTaken;
-      bool m_elseSeen;
-      int m_line;
+    bool m_parentActive;
+    bool m_branchTaken;
+    bool m_elseSeen;
+    int m_line;
   };
 
   const QString engine = humanDriverType().toUpper();
@@ -240,6 +242,7 @@ QStringList DatabaseDriver::prepareScript(const QString& base_sql_folder,
       if (active) {
         active_sql += lines.at(i) + QL1C('\n');
       }
+
       continue;
     }
 
@@ -247,9 +250,11 @@ QStringList DatabaseDriver::prepareScript(const QString& base_sql_folder,
 
     if (match.hasMatch()) {
       const QString expected_engine = match.captured(2);
+
       if (expected_engine != QSL("SQLITE") && expected_engine != QSL("MARIADB")) {
         fail(tr("unknown engine '%1'").arg(expected_engine), i + 1);
       }
+
       const bool matches = engine == expected_engine;
 
       if (match.captured(1) == QSL("if")) {
@@ -260,6 +265,7 @@ QStringList DatabaseDriver::prepareScript(const QString& base_sql_folder,
         if (conditionals.isEmpty() || conditionals.last().m_elseSeen) {
           fail(tr("unexpected #elif"), i + 1);
         }
+
         auto& conditional = conditionals.last();
         active = conditional.m_parentActive && !conditional.m_branchTaken && matches;
         conditional.m_branchTaken = conditional.m_branchTaken || matches;
@@ -269,6 +275,7 @@ QStringList DatabaseDriver::prepareScript(const QString& base_sql_folder,
       if (conditionals.isEmpty() || conditionals.last().m_elseSeen) {
         fail(tr("unexpected #else"), i + 1);
       }
+
       auto& conditional = conditionals.last();
       active = conditional.m_parentActive && !conditional.m_branchTaken;
       conditional.m_branchTaken = true;
@@ -278,6 +285,7 @@ QStringList DatabaseDriver::prepareScript(const QString& base_sql_folder,
       if (conditionals.isEmpty()) {
         fail(tr("unexpected #endif"), i + 1);
       }
+
       active = conditionals.takeLast().m_parentActive;
     }
     else {
@@ -290,6 +298,7 @@ QStringList DatabaseDriver::prepareScript(const QString& base_sql_folder,
   }
 
   QStringList statements;
+
   for (const QString& statement : active_sql.split(comment_splitter, SPLIT_BEHAVIOR::SkipEmptyParts)) {
     if (!statement.trimmed().isEmpty()) {
       statements.append(statement.trimmed());

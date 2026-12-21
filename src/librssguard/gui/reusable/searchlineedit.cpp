@@ -20,10 +20,10 @@ SearchLineEdit::SearchLineEdit(const QString& object_name,
   setObjectName(object_name);
 
   Qt::CaseSensitivity save_sens = Qt::CaseSensitivity(qApp->settings()
-                                                        ->value(objectName(),
-                                                                QSL("case_sensitivity"),
-                                                                int(Qt::CaseSensitivity::CaseInsensitive))
-                                                        .toInt());
+                                                      ->value(objectName(),
+                                                              QSL("case_sensitivity"),
+                                                              int(Qt::CaseSensitivity::CaseInsensitive))
+                                                      .toInt());
   SearchMode save_mode =
     SearchMode(qApp->settings()->value(objectName(), QSL("search_mode"), int(SearchMode::FixedString)).toInt());
   bool incremental_search = qApp->settings()->value(objectName(), QSL("incremental_search"), true).toBool();

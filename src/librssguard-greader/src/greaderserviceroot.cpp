@@ -22,7 +22,8 @@
 
 #include <QAction>
 
-GreaderServiceRoot::GreaderServiceRoot(RootItem* parent) : ServiceRoot(parent), m_network(new GreaderNetwork(this)) {
+GreaderServiceRoot::GreaderServiceRoot(RootItem* parent)
+  : ServiceRoot(parent), m_network(new GreaderNetwork(this)) {
   setIcon(GreaderEntryPoint().icon());
   m_network->setRoot(this);
 }
@@ -117,8 +118,8 @@ void GreaderServiceRoot::setCustomDatabaseData(const QVariantHash& data) {
 }
 
 void GreaderServiceRoot::aboutToBeginFeedFetching(const QList<Feed*>& feeds,
-                                                  const QHash<QString, QHash<BagOfMessages, QStringList>>&
-                                                    stated_messages,
+                                                  const QHash<QString, QHash<BagOfMessages, QStringList> >&
+                                                  stated_messages,
                                                   const QHash<QString, QStringList>& tagged_messages) {
   if (m_network->intelligentSynchronization()) {
     m_network->prepareFeedFetching(this, feeds, stated_messages, tagged_messages, networkProxy());
@@ -218,7 +219,7 @@ void GreaderServiceRoot::exportFeeds() {
 
 QList<Message> GreaderServiceRoot::obtainNewMessages(Feed* feed,
                                                      const QHash<ServiceRoot::BagOfMessages, QStringList>&
-                                                       stated_messages,
+                                                     stated_messages,
                                                      const QHash<QString, QStringList>& tagged_messages) {
   QList<Message> msgs;
 
@@ -307,7 +308,7 @@ bool GreaderServiceRoot::saveAllCachedData() {
     }
   }
 
-  QMapIterator<RootItem::Importance, QList<Message>> j(msg_cache.m_cachedStatesImportant);
+  QMapIterator<RootItem::Importance, QList<Message> > j(msg_cache.m_cachedStatesImportant);
 
   // Save the actual data important/not important.
   while (j.hasNext()) {

@@ -12,29 +12,32 @@
 #include <QWindow>
 
 class DimmingOverlay final : public QWidget {
-    Q_OBJECT
-    Q_PROPERTY(qreal opacity READ opacity WRITE setOpacity)
+  Q_OBJECT
+  Q_PROPERTY(qreal opacity READ opacity WRITE setOpacity)
 
   public:
-    explicit DimmingOverlay(QWidget& window) : QWidget(&window), m_fade(this, "opacity", this) {
+    explicit DimmingOverlay(QWidget& window)
+      : QWidget(&window), m_fade(this, "opacity", this) {
       setAttribute(Qt::WA_TransparentForMouseEvents);
       setGeometry(window.rect());
       window.installEventFilter(this);
       m_fade.setEasingCurve(QEasingCurve::OutCubic);
       connect(&m_fade, &QPropertyAnimation::finished, this, [this]() {
-        if (m_opacity == 0) {
-          hide();
-        }
-      });
+      if (m_opacity == 0) {
+        hide();
+      }
+    });
     }
 
     void transition(const QColor& color, qreal target, int duration) {
       m_color = color;
+
       if (duration > 0 && m_fade.state() == QAbstractAnimation::Running && m_fade.endValue().toReal() == target) {
         return;
       }
 
       m_fade.stop();
+
       if (target > 0 && isHidden()) {
         show();
         raise();
@@ -42,6 +45,7 @@ class DimmingOverlay final : public QWidget {
 
       if (duration == 0) {
         m_opacity = target;
+
         if (target == 0) {
           if (!isHidden()) {
             hide();
@@ -52,6 +56,7 @@ class DimmingOverlay final : public QWidget {
           // The modal can paint before the parent's queued update.
           repaint();
         }
+
         return;
       }
 
@@ -59,6 +64,7 @@ class DimmingOverlay final : public QWidget {
         if (target == 0) {
           hide();
         }
+
         return;
       }
 
@@ -82,6 +88,7 @@ class DimmingOverlay final : public QWidget {
       else if (event->type() == QEvent::ChildPolished) {
         raise();
       }
+
       return false;
     }
 
@@ -131,11 +138,14 @@ WindowDimming::~WindowDimming() {
 
 void WindowDimming::setOptions(Options options) {
   m_options = std::move(options);
+
   if (!m_options.color.isValid()) {
     m_options.color = Qt::black;
   }
+
   m_options.opacity = qBound(0, m_options.opacity, 100);
   m_options.fadeDuration = qBound(0, m_options.fadeDuration, 1000);
+
   for (auto window = m_windows.begin(); window != m_windows.end(); ++window) {
     updateOverlay(*window.key(), window.value(), 0);
   }
@@ -143,11 +153,13 @@ void WindowDimming::setOptions(Options options) {
 
 bool WindowDimming::eventFilter(QObject* watched, QEvent* event) {
   const auto type = event->type();
+
   if (type != QEvent::WindowBlocked && type != QEvent::WindowUnblocked) {
     return false;
   }
 
   const auto* handle = qobject_cast<QWindow*>(watched);
+
   if (handle == nullptr || !handle->isTopLevel()) {
     return false;
   }
@@ -160,26 +172,31 @@ bool WindowDimming::eventFilter(QObject* watched, QEvent* event) {
       break;
     }
   }
+
   return false;
 }
 
 WindowDimming::WindowState& WindowDimming::stateFor(QWidget& window) {
   auto state = m_windows.find(&window);
+
   if (state == m_windows.end()) {
     state = m_windows.insert(&window, WindowState{});
     connect(&window, &QObject::destroyed, this, [this, owner = &window] {
       m_windows.remove(owner);
     });
   }
+
   return state.value();
 }
 
 void WindowDimming::updateOverlay(QWidget& window, WindowState& state, int duration) {
   const bool dimmed = m_options.enabled && (state.blocked || state.requests > 0);
   const qreal target = dimmed ? m_options.opacity / 100.0 : 0.0;
+
   if (target > 0 && !state.overlay) {
     state.overlay = new DimmingOverlay(window);
   }
+
   if (state.overlay) {
     state.overlay->transition(m_options.color, target, duration);
   }

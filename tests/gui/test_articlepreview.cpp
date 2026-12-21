@@ -85,6 +85,7 @@ namespace {
         if (m_contentsOnOpen.isEmpty()) {
           return std::nullopt;
         }
+
         ++m_openCalls;
         Message changed(message);
         changed.m_contents = m_contentsOnOpen;
@@ -105,27 +106,31 @@ namespace {
         if (event->type() == QEvent::Show) {
           ++count;
         }
+
         return false;
       }
   };
 
   class DownloadLinkServer : public QTcpServer {
     public:
-      explicit DownloadLinkServer(bool stall_first_body) : m_stallFirstBody(stall_first_body) {
+      explicit DownloadLinkServer(bool stall_first_body)
+        : m_stallFirstBody(stall_first_body) {
         connect(this, &QTcpServer::newConnection, this, [this]() {
-          while (hasPendingConnections()) {
-            auto* socket = nextPendingConnection();
-            connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
-            connect(socket, &QTcpSocket::readyRead, socket, [this, socket, request = QByteArray()]() mutable {
-              request += socket->readAll();
-              if (!request.contains("\r\n\r\n")) {
-                return;
-              }
-              QObject::disconnect(socket, &QTcpSocket::readyRead, nullptr, nullptr);
-              respond(socket, request.split(' ').value(1));
-            });
-          }
-        });
+        while (hasPendingConnections()) {
+          auto* socket = nextPendingConnection();
+          connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
+          connect(socket, &QTcpSocket::readyRead, socket, [this, socket, request = QByteArray()]() mutable {
+            request += socket->readAll();
+
+            if (!request.contains("\r\n\r\n")) {
+              return;
+            }
+
+            QObject::disconnect(socket, &QTcpSocket::readyRead, nullptr, nullptr);
+            respond(socket, request.split(' ').value(1));
+          });
+        }
+      });
       }
 
       QUrl url(const QString& path) const {
@@ -153,14 +158,16 @@ namespace {
           socket->write("HTTP/1.1 200 OK\r\nContent-Type: " + type + "\r\n" + disposition +
                         "Cache-Control: no-store\r\nContent-Length: " + QByteArray::number(m_archive.size()) +
                         "\r\nConnection: close\r\n\r\n");
+
           if (m_stallFirstBody && m_fileRequests == 1) {
             // Leave most of the body unwritten. The viewer should stop at the response headers.
             connect(socket, &QTcpSocket::disconnected, this, [this]() {
-              m_probeClosed = true;
-            });
+            m_probeClosed = true;
+          });
             socket->write(m_archive.left(2));
             return;
           }
+
           socket->write(m_archive);
         }
         else if (path == "/page.zip") {
@@ -172,6 +179,7 @@ namespace {
         else {
           socket->write("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
         }
+
         socket->disconnectFromHost();
       }
 
@@ -199,61 +207,72 @@ namespace {
         if (event->type() != QEvent::Show) {
           return false;
         }
+
         auto* box = qobject_cast<QMessageBox*>(watched);
+
         if (box && box->windowTitle() == QCoreApplication::translate("WebFactory", "File download")) {
           QTimer::singleShot(0, this, [this, box = QPointer<QMessageBox>(box)]() {
-            if (box.isNull()) {
-              return;
-            }
-            ++m_offerCount;
-            m_offerText = box->text();
-            QAbstractButton* chosen = nullptr;
-            for (auto* button : box->buttons()) {
-              if (box->standardButton(button) == QMessageBox::NoButton) {
-                m_actions.append(button->text());
-                if (button->text() == m_action) {
-                  chosen = button;
-                }
+          if (box.isNull()) {
+            return;
+          }
+
+          ++m_offerCount;
+          m_offerText = box->text();
+          QAbstractButton* chosen = nullptr;
+
+          for (auto* button : box->buttons()) {
+            if (box->standardButton(button) == QMessageBox::NoButton) {
+              m_actions.append(button->text());
+
+              if (button->text() == m_action) {
+                chosen = button;
               }
             }
-            if (chosen) {
-              chosen->click();
-            }
-            if (box && box->isVisible()) {
-              box->reject();
-            }
-          });
+          }
+
+          if (chosen) {
+            chosen->click();
+          }
+
+          if (box && box->isVisible()) {
+            box->reject();
+          }
+        });
         }
         else if (box && box->windowTitle() == QObject::tr("Cannot download file")) {
           m_error = box->text() + QSL("\n") + box->detailedText();
           QTimer::singleShot(0, box, &QDialog::reject);
         }
         else if (auto* dialog = qobject_cast<QFileDialog*>(watched);
-                 dialog && dialog->acceptMode() == QFileDialog::AcceptSave) {
+                 dialog&& dialog->acceptMode() == QFileDialog::AcceptSave) {
           QTimer::singleShot(0, this, [this, dialog = QPointer<QFileDialog>(dialog)]() {
-            if (dialog.isNull()) {
-              return;
-            }
-            ++m_saveDialogCount;
-            m_requestsAtPicker = m_server.m_fileRequests;
-            m_suggestedName = QFileInfo(dialog->selectedFiles().value(0)).fileName();
-            if (m_path.isEmpty()) {
-              dialog->reject();
-              return;
-            }
+          if (dialog.isNull()) {
+            return;
+          }
 
-            // This case starts with an existing destination to check that Cancel preserves it.
-            if (m_cancelTransfer) {
-              dialog->setOption(QFileDialog::DontConfirmOverwrite);
-            }
-            const QFileInfo target(m_path);
-            dialog->setDirectory(target.absolutePath());
-            dialog->selectFile(target.fileName());
-            static_cast<QDialog*>(dialog.data())->accept();
-            if (dialog && dialog->isVisible()) {
-              dialog->reject();
-            }
-          });
+          ++m_saveDialogCount;
+          m_requestsAtPicker = m_server.m_fileRequests;
+          m_suggestedName = QFileInfo(dialog->selectedFiles().value(0)).fileName();
+
+          if (m_path.isEmpty()) {
+            dialog->reject();
+            return;
+          }
+
+          // This case starts with an existing destination to check that Cancel preserves it.
+          if (m_cancelTransfer) {
+            dialog->setOption(QFileDialog::DontConfirmOverwrite);
+          }
+
+          const QFileInfo target(m_path);
+          dialog->setDirectory(target.absolutePath());
+          dialog->selectFile(target.fileName());
+          static_cast<QDialog*>(dialog.data())->accept();
+
+          if (dialog && dialog->isVisible()) {
+            dialog->reject();
+          }
+        });
         }
         else if (auto* progress = qobject_cast<QDialog*>(watched);
                  m_cancelTransfer && progress && progress->windowTitle() == QObject::tr("Download file")) {
@@ -261,17 +280,18 @@ namespace {
             if (button->text() == QCoreApplication::translate("FormProgressWorker", "&Cancel")) {
               auto* timer = new QTimer(progress);
               connect(timer, &QTimer::timeout, button, [this, timer, button]() {
-                if (m_server.m_fileRequests > 0) {
-                  timer->stop();
-                  m_transferCanceled = button->isEnabled();
-                  button->click();
-                }
-              });
+              if (m_server.m_fileRequests > 0) {
+                timer->stop();
+                m_transferCanceled = button->isEnabled();
+                button->click();
+              }
+            });
               timer->start(10);
               break;
             }
           }
         }
+
         return false;
       }
 
@@ -297,7 +317,7 @@ namespace {
 } // namespace
 
 class TestArticlePreview : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void initTestCase();
@@ -410,13 +430,16 @@ void TestArticlePreview::delayedTabLoadPreservesVisibility() {
   QVERIFY(page->isHidden());
   QSignalSpy loaded(dynamic_cast<QObject*>(browser->viewer()), SIGNAL(loadingFinished(bool)));
   QVERIFY(loaded.isValid());
+
   if (selection != 0) {
     tabs->setCurrentIndex(index);
     QVERIFY(page->isVisible());
+
     if (selection == 2) {
       tabs->setCurrentIndex(0);
     }
   }
+
   ShowEventCounter shows;
   page->installEventFilter(&shows);
   QTRY_COMPARE(loaded.count(), 1);
@@ -524,12 +547,14 @@ void TestArticlePreview::fullPageHtmlUsesItsOwnDocument() {
   QVERIFY(browser != nullptr);
   auto* viewer = browser->viewer();
   QCOMPARE(viewer->htmlForMessage(article, m_feed, m_feed), article.m_contents);
+
   if (auto* text_browser = dynamic_cast<TextBrowserViewer*>(viewer)) {
     QCOMPARE(text_browser->documentTitle(), QSL("Saved page title"));
   }
   else {
     QTRY_VERIFY(viewer->html().contains(QSL("<title>Saved page title</title>")));
   }
+
   QTRY_VERIFY(viewer->plainText().contains(QSL("Saved navigation")));
   QVERIFY(viewer->plainText().contains(QSL("Saved page heading")));
   QVERIFY(!viewer->plainText().contains(article.m_title));
@@ -557,7 +582,7 @@ void TestArticlePreview::linklessArticleUsesMatchingFeedBaseUrl() {
   auto* feed = new Feed(&account);
   feed->setId(42);
   feed->setSource(QSL("https://reader:secret@example.invalid:8443/feeds/%1/news.xml?token=secret#section")
-                    .arg(unicode_path_segment));
+                  .arg(unicode_path_segment));
   account.appendChild(feed);
 
   auto message = m_message;
@@ -610,9 +635,11 @@ void TestArticlePreview::followsArticlePreviewLinks() {
 
   WebBrowser browser;
   auto* text = dynamic_cast<TextBrowserViewer*>(browser.viewer());
+
   if (text == nullptr) {
     QSKIP("The link click uses the QTextBrowser article viewer.");
   }
+
   browser.resize(600, 400);
   browser.show();
   browser.loadMessage(article, &account, feed);
@@ -626,6 +653,7 @@ void TestArticlePreview::followsArticlePreviewLinks() {
   QSignalSpy clicked(text, &QTextBrowser::anchorClicked);
   QTest::mouseClick(text->viewport(), Qt::LeftButton, Qt::NoModifier, position);
   QCOMPARE(clicked.size(), 1);
+
   if (absolute_link || has_base) {
     QCOMPARE(text->url(), destination);
     QVERIFY(text->plainText().contains(QSL("Clicked destination")));
@@ -651,6 +679,7 @@ void TestArticlePreview::offersBinaryArticleLinks() {
   WebBrowser browser;
   auto* text = dynamic_cast<TextBrowserViewer*>(browser.viewer());
   const bool redirected = link_path == QSL("/go");
+
   if (redirected && text == nullptr) {
     QSKIP("The original URL is retained by the text viewer's redirect handling.");
   }
@@ -707,6 +736,7 @@ void TestArticlePreview::offersBinaryArticleLinks() {
   QCOMPARE(dialogs.m_actions, (QStringList{download_action, copy_action}));
   QVERIFY(dialogs.m_offerText.contains(expected_name));
   QCOMPARE(server.m_redirectRequests, redirected ? 1 : 0);
+
   if (text != nullptr) {
     QTRY_VERIFY(server.m_probeClosed);
   }
@@ -793,12 +823,14 @@ void TestArticlePreview::embeddedPreviewAfterClear() {
   QFETCH(bool, valid_item);
   auto* feeds = m_window->tabWidget()->feedMessageViewer();
   auto* preview = feeds->messagesBrowser();
+
   for (int pass = 0; pass < 2; ++pass) {
     QVERIFY(QMetaObject::invokeMethod(preview, "clear", Qt::DirectConnection));
     QVERIFY(preview->isHidden());
     QVERIFY(displayArticle(valid_item ? m_feed : nullptr));
     QCOMPARE(preview->isVisible(), valid_item);
     QCOMPARE(preview->isHidden(), !valid_item);
+
     if (valid_item) {
       QVERIFY(feeds->webBrowser()->isVisible());
       QVERIFY(feeds->webBrowser()->viewer()->plainText().contains(QSL("Article preview regression test.")));
@@ -846,6 +878,7 @@ void TestArticlePreview::customPreviewScrollRouting() {
   QVERIFY(scroll_down != nullptr && scroll_up != nullptr);
   QCOMPARE(scroll_down->isEnabled(), has_browser);
   QCOMPARE(scroll_up->isEnabled(), has_browser);
+
   if (has_browser) {
     QTRY_VERIFY(browser->isVisible());
     scroll_down->trigger();
@@ -854,9 +887,11 @@ void TestArticlePreview::customPreviewScrollRouting() {
     scroll_up->trigger();
     QTRY_COMPARE(browser->verticalScrollBarPosition(), 0.0);
   }
+
   preview->hide();
   QCOMPARE(feeds->webBrowser(), browser);
   QVERIFY(!scroll_down->isEnabled());
+
   if (has_browser) {
     browser->setVerticalScrollBarPosition(100.0);
     const double position = browser->verticalScrollBarPosition();
@@ -866,6 +901,7 @@ void TestArticlePreview::customPreviewScrollRouting() {
     QVERIFY(QMetaObject::invokeMethod(tabs, "scrollDownCurrentBrowser", Qt::DirectConnection));
     QCOMPARE(browser->verticalScrollBarPosition(), position);
   }
+
   preview->show();
   QCOMPARE(feeds->webBrowser(), browser);
   QCOMPARE(scroll_down->isEnabled(), has_browser);
@@ -881,15 +917,19 @@ void TestArticlePreview::customPreviewScrollRouting() {
 
 bool TestArticlePreview::selectContent(int content, bool hidden) {
   auto* preview = m_window->tabWidget()->feedMessageViewer()->messagesBrowser();
+
   if (content == 1 || content == 2) {
     m_account->m_previewer = std::make_unique<TestMessagePreviewer>(content == 1);
   }
+
   const bool loaded =
     content == 3 ? QMetaObject::invokeMethod(preview, "showItemDetails", Qt::DirectConnection, Q_ARG(RootItem*, m_feed))
                  : displayArticle(m_feed);
+
   if (hidden) {
     preview->hide();
   }
+
   return loaded;
 }
 
@@ -897,6 +937,7 @@ void TestArticlePreview::defaultBrowserWarmup_data() {
   QTest::addColumn<int>("content");
   QTest::addColumn<bool>("hidden");
   const QStringList names{QSL("default"), QSL("custom-browser"), QSL("custom-no-browser"), QSL("item-details")};
+
   for (int content = 0; content < names.size(); ++content) {
     for (bool hidden : {false, true}) {
       const auto name = names.at(content) + (hidden ? QSL("-hidden") : QSL("-visible"));
@@ -920,6 +961,7 @@ void TestArticlePreview::defaultBrowserWarmup() {
   QTRY_VERIFY(default_browser->viewer()->plainText().trimmed().isEmpty());
   QCOMPARE(feeds->webBrowser(), selected_browser);
   QCOMPARE(feeds->messagesBrowser()->isHidden(), hidden);
+
   if (content == 1) {
     QTRY_VERIFY(selected_browser->viewer()->plainText().contains(QSL("Article preview regression test.")));
   }
@@ -972,14 +1014,18 @@ int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   prepareProfile(directory.path());
   QStringList arguments{QString::fromLocal8Bit(argv[0]), QSL("--data"), directory.path(), QSL("--no-single-instance")};
+
   if (!qEnvironmentVariableIsSet("RSSGUARD_TEST_WEBENGINE")) {
     arguments.append(QSL("--force-text-browser"));
   }
+
   Application application(QSL("rssguard-article-preview-test"), argc, argv, arguments);
   application.setQuitOnLastWindowClosed(false);
   application.setFeedReader(new FeedReader(&application));

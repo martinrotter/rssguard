@@ -13,7 +13,7 @@
 #define MAX_WAIT    (1000 * 15) // In seconds.
 
 class AutoSaver : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit AutoSaver(QObject* parent,

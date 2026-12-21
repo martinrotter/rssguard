@@ -27,9 +27,10 @@
 
 TtRssNetworkFactory::TtRssNetworkFactory()
   : m_bareUrl(QString()), m_fullUrl(QString()), m_username(QString()), m_password(QString()),
-    m_batchSize(TTRSS_DEFAULT_MESSAGES), m_forceServerSideUpdate(false), m_intelligentSynchronization(false),
-    m_authIsUsed(false), m_authUsername(QString()), m_authPassword(QString()), m_sessionId(QString()),
-    m_lastError(QNetworkReply::NetworkError::NoError) {}
+  m_batchSize(TTRSS_DEFAULT_MESSAGES), m_forceServerSideUpdate(false), m_intelligentSynchronization(false),
+  m_authIsUsed(false), m_authUsername(QString()), m_authPassword(QString()), m_sessionId(QString()),
+  m_lastError(QNetworkReply::NetworkError::NoError) {
+}
 
 QString TtRssNetworkFactory::url() const {
   return m_bareUrl;
@@ -87,7 +88,7 @@ TtRssLoginResponse TtRssNetworkFactory::login(const QNetworkProxy& proxy) {
   json[QSL("password")] = m_password;
 
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, TTRSS_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -97,8 +98,8 @@ TtRssLoginResponse TtRssNetworkFactory::login(const QNetworkProxy& proxy) {
   NetworkResult network_reply =
     NetworkFactory::performNetworkOperation(m_fullUrl,
                                             qApp->settings()
-                                              ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
-                                              .toInt(),
+                                            ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
+                                            .toInt(),
                                             QJsonDocument(json).toJson(QJsonDocument::JsonFormat::Compact),
                                             result_raw,
                                             QNetworkAccessManager::Operation::PostOperation,
@@ -128,7 +129,7 @@ TtRssResponse TtRssNetworkFactory::logout(const QNetworkProxy& proxy) {
     json[QSL("op")] = QSL("logout");
     json[QSL("sid")] = m_sessionId;
     QByteArray result_raw;
-    QList<QPair<QByteArray, QByteArray>> headers;
+    QList<QPair<QByteArray, QByteArray> > headers;
 
     headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, TTRSS_CONTENT_TYPE_JSON);
     headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -138,8 +139,8 @@ TtRssResponse TtRssNetworkFactory::logout(const QNetworkProxy& proxy) {
     NetworkResult network_reply =
       NetworkFactory::performNetworkOperation(m_fullUrl,
                                               qApp->settings()
-                                                ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
-                                                .toInt(),
+                                              ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
+                                              .toInt(),
                                               QJsonDocument(json).toJson(QJsonDocument::JsonFormat::Compact),
                                               result_raw,
                                               QNetworkAccessManager::Operation::PostOperation,
@@ -175,7 +176,7 @@ TtRssGetLabelsResponse TtRssNetworkFactory::getLabels(const QNetworkProxy& proxy
 
   const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, TTRSS_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -232,7 +233,7 @@ TtRssResponse TtRssNetworkFactory::shareToPublished(const TtRssNoteToPublish& no
 
   const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, TTRSS_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -287,7 +288,7 @@ TtRssGetFeedsCategoriesResponse TtRssNetworkFactory::getFeedsCategories(const QN
   json[QSL("include_empty")] = true;
   const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, TTRSS_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -349,7 +350,7 @@ TtRssGetCompactHeadlinesResponse TtRssNetworkFactory::getCompactHeadlines(int fe
 
   const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, TTRSS_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -413,7 +414,7 @@ TtRssGetHeadlinesResponse TtRssNetworkFactory::getArticle(const QStringList& art
 
   const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, TTRSS_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -482,7 +483,7 @@ TtRssGetHeadlinesResponse TtRssNetworkFactory::getHeadlines(int feed_id,
 
   const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, TTRSS_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -542,7 +543,7 @@ TtRssResponse TtRssNetworkFactory::setArticleLabel(const QStringList& article_id
 
   const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, TTRSS_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -603,7 +604,7 @@ TtRssUpdateArticleResponse TtRssNetworkFactory::updateArticles(const QStringList
 
   const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, TTRSS_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -669,7 +670,7 @@ TtRssSubscribeToFeedResponse TtRssNetworkFactory::subscribeToFeed(const QString&
 
   const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, TTRSS_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -723,7 +724,7 @@ TtRssUnsubscribeFeedResponse TtRssNetworkFactory::unsubscribeFeed(int feed_id, c
   json[QSL("feed_id")] = feed_id;
   const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, TTRSS_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -865,7 +866,9 @@ QString TtRssResponse::toString() const {
   return QJsonDocument(m_rawContent).toJson(QJsonDocument::JsonFormat::Compact);
 }
 
-TtRssLoginResponse::TtRssLoginResponse(const QString& raw_content) : TtRssResponse(raw_content) {}
+TtRssLoginResponse::TtRssLoginResponse(const QString& raw_content)
+  : TtRssResponse(raw_content) {
+}
 
 TtRssLoginResponse::~TtRssLoginResponse() = default;
 int TtRssLoginResponse::apiLevel() const {
@@ -905,7 +908,8 @@ bool TtRssResponse::hasError() const {
 }
 
 TtRssGetFeedsCategoriesResponse::TtRssGetFeedsCategoriesResponse(const QString& raw_content)
-  : TtRssResponse(raw_content) {}
+  : TtRssResponse(raw_content) {
+}
 
 TtRssGetFeedsCategoriesResponse::~TtRssGetFeedsCategoriesResponse() = default;
 
@@ -922,7 +926,7 @@ RootItem* TtRssGetFeedsCategoriesResponse::feedsCategories(TtRssNetworkFactory* 
     // We have data, construct object tree according to data.
     QJsonArray items_to_process =
       m_rawContent[QSL("content")].toObject()[QSL("categories")].toObject()[QSL("items")].toArray();
-    QVector<QPair<RootItem*, QJsonValue>> pairs;
+    QVector<QPair<RootItem*, QJsonValue> > pairs;
     pairs.reserve(items_to_process.size());
 
     for (const QJsonValue& item : std::as_const(items_to_process)) {
@@ -975,7 +979,7 @@ RootItem* TtRssGetFeedsCategoriesResponse::feedsCategories(TtRssNetworkFactory* 
             if (!icon_path.isEmpty()) {
               QString full_icon_address = QUrl(base_address).resolved(icon_path).toString();
               QPixmap icon;
-              QList<QPair<QByteArray, QByteArray>> headers;
+              QList<QPair<QByteArray, QByteArray> > headers;
 
               if (network->authIsUsed()) {
                 headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -1019,11 +1023,15 @@ RootItem* TtRssGetFeedsCategoriesResponse::feedsCategories(TtRssNetworkFactory* 
   return parent;
 }
 
-TtRssGetHeadlinesResponse::TtRssGetHeadlinesResponse(const QString& raw_content) : TtRssResponse(raw_content) {}
+TtRssGetHeadlinesResponse::TtRssGetHeadlinesResponse(const QString& raw_content)
+  : TtRssResponse(raw_content) {
+}
 
 TtRssGetHeadlinesResponse::~TtRssGetHeadlinesResponse() = default;
 
-TtRssGetArticleResponse::TtRssGetArticleResponse(const QString& raw_content) : TtRssResponse(raw_content) {}
+TtRssGetArticleResponse::TtRssGetArticleResponse(const QString& raw_content)
+  : TtRssResponse(raw_content) {
+}
 
 QList<Message> TtRssGetArticleResponse::messages(ServiceRoot* root) const {
   return {};
@@ -1101,7 +1109,9 @@ QList<Message> TtRssGetHeadlinesResponse::messages(ServiceRoot* root) const {
   return messages;
 }
 
-TtRssUpdateArticleResponse::TtRssUpdateArticleResponse(const QString& raw_content) : TtRssResponse(raw_content) {}
+TtRssUpdateArticleResponse::TtRssUpdateArticleResponse(const QString& raw_content)
+  : TtRssResponse(raw_content) {
+}
 
 TtRssUpdateArticleResponse::~TtRssUpdateArticleResponse() = default;
 
@@ -1123,7 +1133,9 @@ int TtRssUpdateArticleResponse::articlesUpdated() const {
   }
 }
 
-TtRssSubscribeToFeedResponse::TtRssSubscribeToFeedResponse(const QString& raw_content) : TtRssResponse(raw_content) {}
+TtRssSubscribeToFeedResponse::TtRssSubscribeToFeedResponse(const QString& raw_content)
+  : TtRssResponse(raw_content) {
+}
 
 TtRssSubscribeToFeedResponse::~TtRssSubscribeToFeedResponse() = default;
 int TtRssSubscribeToFeedResponse::code() const {
@@ -1135,7 +1147,9 @@ int TtRssSubscribeToFeedResponse::code() const {
   }
 }
 
-TtRssUnsubscribeFeedResponse::TtRssUnsubscribeFeedResponse(const QString& raw_content) : TtRssResponse(raw_content) {}
+TtRssUnsubscribeFeedResponse::TtRssUnsubscribeFeedResponse(const QString& raw_content)
+  : TtRssResponse(raw_content) {
+}
 
 TtRssUnsubscribeFeedResponse::~TtRssUnsubscribeFeedResponse() = default;
 QString TtRssUnsubscribeFeedResponse::code() const {
@@ -1153,7 +1167,9 @@ QString TtRssUnsubscribeFeedResponse::code() const {
   return QString();
 }
 
-TtRssGetLabelsResponse::TtRssGetLabelsResponse(const QString& raw_content) : TtRssResponse(raw_content) {}
+TtRssGetLabelsResponse::TtRssGetLabelsResponse(const QString& raw_content)
+  : TtRssResponse(raw_content) {
+}
 
 QList<RootItem*> TtRssGetLabelsResponse::labels() const {
   QList<RootItem*> labels;
@@ -1189,7 +1205,8 @@ QList<RootItem*> TtRssGetLabelsResponse::labels() const {
 }
 
 TtRssGetCompactHeadlinesResponse::TtRssGetCompactHeadlinesResponse(const QString& raw_content)
-  : TtRssResponse(raw_content) {}
+  : TtRssResponse(raw_content) {
+}
 
 TtRssGetCompactHeadlinesResponse::~TtRssGetCompactHeadlinesResponse() = default;
 

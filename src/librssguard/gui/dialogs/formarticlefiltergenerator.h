@@ -11,7 +11,7 @@
 class QComboBox;
 
 class FormArticleFilterGenerator : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     // Returns an empty string when the generator is cancelled.
@@ -21,16 +21,16 @@ class FormArticleFilterGenerator : public QDialog {
 
   private:
     struct Field {
-        QString m_expression;
-        QString m_title;
-        int m_type;
-        bool m_writable;
+      QString m_expression;
+      QString m_title;
+      int m_type;
+      bool m_writable;
     };
 
     struct Action {
-        QString m_method;
-        QString m_valueMode;
-        QString m_title;
+      QString m_method;
+      QString m_valueMode;
+      QString m_title;
     };
 
     class ConditionRow;

@@ -6,11 +6,13 @@
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/iconfactory.h>
 
-XmppCategory::XmppCategory(Type type, RootItem* parent) : Category(parent), m_type(type) {
+XmppCategory::XmppCategory(Type type, RootItem* parent)
+  : Category(parent), m_type(type) {
   updateTitleAndIcon();
 }
 
-XmppCategory::XmppCategory(const XmppCategory& other) : Category(other) {
+XmppCategory::XmppCategory(const XmppCategory& other)
+  : Category(other) {
   setType(other.type());
 }
 

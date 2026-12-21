@@ -17,7 +17,8 @@
 #include <QSessionManager>
 
 ApplicationLifecycle::ApplicationLifecycle(Application* application)
-  : QObject(), m_application(application), m_quitLogicDone(false) {}
+  : QObject(), m_application(application), m_quitLogicDone(false) {
+}
 
 void ApplicationLifecycle::onCommitData(QSessionManager& manager) {
   qDebugNN << LOGSEC_CORE << "OS asked application to commit its data.";

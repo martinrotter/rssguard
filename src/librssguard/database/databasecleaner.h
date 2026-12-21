@@ -9,16 +9,16 @@
 #include <QSqlDatabase>
 
 struct CleanerOrders {
-    bool m_removeReadMessages = false;
-    bool m_shrinkDatabase = true;
-    bool m_removeOldMessages = true;
-    bool m_removeRecycleBin = true;
-    bool m_removeStarredMessages = false;
-    int m_barrierForRemovingOldMessagesInDays = DEFAULT_DAYS_TO_DELETE_MSG;
+  bool m_removeReadMessages = false;
+  bool m_shrinkDatabase = true;
+  bool m_removeOldMessages = true;
+  bool m_removeRecycleBin = true;
+  bool m_removeStarredMessages = false;
+  int m_barrierForRemovingOldMessagesInDays = DEFAULT_DAYS_TO_DELETE_MSG;
 };
 
 class RSSGUARD_DLLSPEC DatabaseCleaner : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class Timing {

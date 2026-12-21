@@ -13,7 +13,7 @@ class StandardFeed;
 class StandardServiceRoot;
 
 class QuiteRssImport : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit QuiteRssImport(StandardServiceRoot* account, QObject* parent = nullptr);

@@ -25,9 +25,10 @@
 
 NextcloudNetworkFactory::NextcloudNetworkFactory()
   : m_url(QString()), m_fixedUrl(QString()), m_downloadOnlyUnreadMessages(false), m_forceServerSideUpdate(false),
-    m_authUsername(QString()), m_authPassword(QString()), m_batchSize(NEXTCLOUD_DEFAULT_BATCH_SIZE),
-    m_urlUser(QString()), m_urlStatus(QString()), m_urlFolders(QString()), m_urlFeeds(QString()),
-    m_urlMessages(QString()), m_urlFeedsUpdate(QString()), m_urlDeleteFeed(QString()), m_urlRenameFeed(QString()) {}
+  m_authUsername(QString()), m_authPassword(QString()), m_batchSize(NEXTCLOUD_DEFAULT_BATCH_SIZE),
+  m_urlUser(QString()), m_urlStatus(QString()), m_urlFolders(QString()), m_urlFeeds(QString()),
+  m_urlMessages(QString()), m_urlFeedsUpdate(QString()), m_urlDeleteFeed(QString()), m_urlRenameFeed(QString()) {
+}
 
 NextcloudNetworkFactory::~NextcloudNetworkFactory() = default;
 
@@ -83,7 +84,7 @@ void NextcloudNetworkFactory::setAuthPassword(const QString& auth_password) {
 
 QString NextcloudNetworkFactory::status(const QNetworkProxy& custom_proxy) {
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, NEXTCLOUD_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -93,8 +94,8 @@ QString NextcloudNetworkFactory::status(const QNetworkProxy& custom_proxy) {
   NetworkResult network_reply =
     NetworkFactory::performNetworkOperation(m_urlStatus,
                                             qApp->settings()
-                                              ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
-                                              .toInt(),
+                                            ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
+                                            .toInt(),
                                             QByteArray(),
                                             result_raw,
                                             QNetworkAccessManager::Operation::GetOperation,
@@ -117,7 +118,7 @@ QString NextcloudNetworkFactory::status(const QNetworkProxy& custom_proxy) {
 
 RootItem* NextcloudNetworkFactory::feedsCategories(const QNetworkProxy& custom_proxy) {
   QByteArray content_categories;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, NEXTCLOUD_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -127,8 +128,8 @@ RootItem* NextcloudNetworkFactory::feedsCategories(const QNetworkProxy& custom_p
   NetworkResult network_reply =
     NetworkFactory::performNetworkOperation(m_urlFolders,
                                             qApp->settings()
-                                              ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
-                                              .toInt(),
+                                            ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
+                                            .toInt(),
                                             QByteArray(),
                                             content_categories,
                                             QNetworkAccessManager::Operation::GetOperation,
@@ -149,8 +150,8 @@ RootItem* NextcloudNetworkFactory::feedsCategories(const QNetworkProxy& custom_p
 
   network_reply = NetworkFactory::performNetworkOperation(m_urlFeeds,
                                                           qApp->settings()
-                                                            ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
-                                                            .toInt(),
+                                                          ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
+                                                          .toInt(),
                                                           QByteArray(),
                                                           content_feeds,
                                                           QNetworkAccessManager::Operation::GetOperation,
@@ -173,14 +174,14 @@ RootItem* NextcloudNetworkFactory::feedsCategories(const QNetworkProxy& custom_p
     throw NetworkException(QNetworkReply::NetworkError::UnknownContentError,
                            QCoreApplication::translate("NextcloudNetworkFactory",
                                                        "Cannot parse Nextcloud folders JSON response: %1")
-                             .arg(folders_parse_error.errorString()));
+                           .arg(folders_parse_error.errorString()));
   }
 
   if (!folders_doc.isObject() || !folders_doc.object().value(QSL("folders")).isArray()) {
     throw NetworkException(QNetworkReply::NetworkError::UnknownContentError,
                            QCoreApplication::
-                             translate("NextcloudNetworkFactory",
-                                       "Nextcloud folders response does not contain a JSON array of folders."));
+                           translate("NextcloudNetworkFactory",
+                                     "Nextcloud folders response does not contain a JSON array of folders."));
   }
 
   QJsonParseError feeds_parse_error;
@@ -189,7 +190,7 @@ RootItem* NextcloudNetworkFactory::feedsCategories(const QNetworkProxy& custom_p
   if (feeds_parse_error.error != QJsonParseError::NoError) {
     throw NetworkException(QNetworkReply::NetworkError::UnknownContentError,
                            QObject::tr("Cannot parse Nextcloud feeds JSON response: %1")
-                             .arg(feeds_parse_error.errorString()));
+                           .arg(feeds_parse_error.errorString()));
   }
 
   if (!feeds_doc.isObject() || !feeds_doc.object().value(QSL("feeds")).isArray()) {
@@ -270,7 +271,7 @@ RootItem* NextcloudNetworkFactory::feedsCategories(const QNetworkProxy& custom_p
 void NextcloudNetworkFactory::deleteFeed(const QString& feed_id, const QNetworkProxy& custom_proxy) {
   QString final_url = m_urlDeleteFeed.arg(feed_id);
   QByteArray raw_output;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, NEXTCLOUD_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -280,8 +281,8 @@ void NextcloudNetworkFactory::deleteFeed(const QString& feed_id, const QNetworkP
   NetworkResult network_reply =
     NetworkFactory::performNetworkOperation(final_url,
                                             qApp->settings()
-                                              ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
-                                              .toInt(),
+                                            ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
+                                            .toInt(),
                                             QByteArray(),
                                             raw_output,
                                             QNetworkAccessManager::Operation::DeleteOperation,
@@ -303,7 +304,7 @@ void NextcloudNetworkFactory::createFeed(const QString& url, int parent_id, cons
   json[QSL("folderId")] = parent_id == 0 ? QJsonValue(QJsonValue::Type::Null) : parent_id;
 
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, NEXTCLOUD_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -313,8 +314,8 @@ void NextcloudNetworkFactory::createFeed(const QString& url, int parent_id, cons
   NetworkResult network_reply =
     NetworkFactory::performNetworkOperation(m_urlFeeds,
                                             qApp->settings()
-                                              ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
-                                              .toInt(),
+                                            ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
+                                            .toInt(),
                                             QJsonDocument(json).toJson(QJsonDocument::JsonFormat::Compact),
                                             result_raw,
                                             QNetworkAccessManager::Operation::PostOperation,
@@ -339,7 +340,7 @@ QList<Message> NextcloudNetworkFactory::getMessages(int feed_id, const QNetworkP
                                         QString::number(0),
                                         m_downloadOnlyUnreadMessages ? QSL("false") : QSL("true"));
   QByteArray result_raw;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, NEXTCLOUD_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -349,8 +350,8 @@ QList<Message> NextcloudNetworkFactory::getMessages(int feed_id, const QNetworkP
   NetworkResult network_reply =
     NetworkFactory::performNetworkOperation(final_url,
                                             qApp->settings()
-                                              ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
-                                              .toInt(),
+                                            ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
+                                            .toInt(),
                                             QByteArray(),
                                             result_raw,
                                             QNetworkAccessManager::Operation::GetOperation,
@@ -436,7 +437,7 @@ QList<Message> NextcloudNetworkFactory::getMessages(int feed_id, const QNetworkP
 QNetworkReply::NetworkError NextcloudNetworkFactory::triggerFeedUpdate(int feed_id, const QNetworkProxy& custom_proxy) {
   // Now, we can trigger the update.
   QByteArray raw_output;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, NEXTCLOUD_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -446,8 +447,8 @@ QNetworkReply::NetworkError NextcloudNetworkFactory::triggerFeedUpdate(int feed_
   NetworkResult network_reply =
     NetworkFactory::performNetworkOperation(m_urlFeedsUpdate.arg(authUsername(), QString::number(feed_id)),
                                             qApp->settings()
-                                              ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
-                                              .toInt(),
+                                            ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
+                                            .toInt(),
                                             QByteArray(),
                                             raw_output,
                                             QNetworkAccessManager::Operation::GetOperation,
@@ -485,7 +486,7 @@ NetworkResult NextcloudNetworkFactory::markMessagesRead(RootItem::ReadStatus sta
 
   json[QSL("itemIds")] = ids;
 
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, NEXTCLOUD_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -496,8 +497,8 @@ NetworkResult NextcloudNetworkFactory::markMessagesRead(RootItem::ReadStatus sta
 
   return NetworkFactory::performNetworkOperation(final_url,
                                                  qApp->settings()
-                                                   ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
-                                                   .toInt(),
+                                                 ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
+                                                 .toInt(),
                                                  QJsonDocument(json).toJson(QJsonDocument::JsonFormat::Compact),
                                                  output,
                                                  QNetworkAccessManager::Operation::PostOperation,
@@ -528,7 +529,7 @@ NetworkResult NextcloudNetworkFactory::markMessagesStarred(RootItem::Importance 
 
   json[QSL("itemIds")] = ids;
 
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, NEXTCLOUD_CONTENT_TYPE_JSON);
   headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
@@ -539,8 +540,8 @@ NetworkResult NextcloudNetworkFactory::markMessagesStarred(RootItem::Importance 
 
   return NetworkFactory::performNetworkOperation(final_url,
                                                  qApp->settings()
-                                                   ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
-                                                   .toInt(),
+                                                 ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
+                                                 .toInt(),
                                                  QJsonDocument(json).toJson(QJsonDocument::JsonFormat::Compact),
                                                  output,
                                                  QNetworkAccessManager::Operation::PostOperation,
@@ -568,7 +569,7 @@ void NextcloudNetworkFactory::setDownloadOnlyUnreadMessages(bool dowload_only_un
 }
 
 void NextcloudNetworkFactory::obtainIcons(const QList<Feed*>& feeds, const QNetworkProxy& custom_proxy) {
-  QList<QPair<QByteArray, QByteArray>> headers = {
+  QList<QPair<QByteArray, QByteArray> > headers = {
     NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
                                             m_authUsername,
                                             m_authPassword)};
@@ -580,74 +581,74 @@ void NextcloudNetworkFactory::obtainIcons(const QList<Feed*>& feeds, const QNetw
 #endif
     feeds,
     [&](Feed* fd) {
-      QString favicon_direct = fd->property("favicon").toString();
-      QByteArray icon_data;
-      QPixmap icon_pixmap;
+    QString favicon_direct = fd->property("favicon").toString();
+    QByteArray icon_data;
+    QPixmap icon_pixmap;
 
-      /*
-      if (!favicon_direct.isEmpty()) {
-        auto network_res = NetworkFactory::performNetworkOperation(favicon_direct,
+    /*
+       if (!favicon_direct.isEmpty()) {
+       auto network_res = NetworkFactory::performNetworkOperation(favicon_direct,
+                                                                 timeout,
+                                                                 QByteArray(),
+                                                                 icon_data,
+                                                                 QNetworkAccessManager::Operation::GetOperation,
+                                                                 headers);
+
+       if (network_res.m_networkError == QNetworkReply::NetworkError::NoError) {
+        // Icon downloaded, set it up.
+        QPixmap icon_pixmap;
+
+        icon_pixmap.loadFromData(icon_data);
+
+        qDebugNN << LOGSEC_NEXTCLOUD << "Image dimensions when fetching via direct URL"
+                 << QUOTE_W_SPACE(favicon_direct) << "are" << QUOTE_W_SPACE_DOT(icon_pixmap.size());
+
+        fd->setIcon(QIcon(icon_pixmap));
+        return;
+       }
+       else {
+        qCriticalNN << LOGSEC_NEXTCLOUD << "Failed to fetch direct icon for" << QUOTE_W_SPACE_DOT(fd->source());
+       }
+       }
+     */
+    if (!fd->source().isEmpty()) {
+      // Built-in functionality.
+      auto builtin_res =
+        NetworkFactory::downloadIcon({IconLocation(fd->source(), false)}, timeout, icon_pixmap, {}, custom_proxy);
+
+      if (builtin_res != QNetworkReply::NetworkError::NoError || icon_pixmap.isNull()) {
+        QString hashed_url =
+          QCryptographicHash::hash(fd->source().toUtf8(), QCryptographicHash::Algorithm::Md5).toHex();
+        auto network_res = NetworkFactory::performNetworkOperation(QSL("%1/%2").arg(m_urlFavIcon, hashed_url),
                                                                    timeout,
                                                                    QByteArray(),
                                                                    icon_data,
                                                                    QNetworkAccessManager::Operation::GetOperation,
-                                                                   headers);
+                                                                   headers,
+                                                                   false,
+                                                                   {},
+                                                                   {},
+                                                                   custom_proxy);
 
         if (network_res.m_networkError == QNetworkReply::NetworkError::NoError) {
           // Icon downloaded, set it up.
-          QPixmap icon_pixmap;
-
           icon_pixmap.loadFromData(icon_data);
-
-          qDebugNN << LOGSEC_NEXTCLOUD << "Image dimensions when fetching via direct URL"
-                   << QUOTE_W_SPACE(favicon_direct) << "are" << QUOTE_W_SPACE_DOT(icon_pixmap.size());
-
-          fd->setIcon(QIcon(icon_pixmap));
-          return;
         }
         else {
-          qCriticalNN << LOGSEC_NEXTCLOUD << "Failed to fetch direct icon for" << QUOTE_W_SPACE_DOT(fd->source());
+          qCriticalNN << LOGSEC_NEXTCLOUD << "Failed to fetch icon for" << QUOTE_W_SPACE_DOT(fd->source());
         }
       }
-      */
-      if (!fd->source().isEmpty()) {
-        // Built-in functionality.
-        auto builtin_res =
-          NetworkFactory::downloadIcon({IconLocation(fd->source(), false)}, timeout, icon_pixmap, {}, custom_proxy);
 
-        if (builtin_res != QNetworkReply::NetworkError::NoError || icon_pixmap.isNull()) {
-          QString hashed_url =
-            QCryptographicHash::hash(fd->source().toUtf8(), QCryptographicHash::Algorithm::Md5).toHex();
-          auto network_res = NetworkFactory::performNetworkOperation(QSL("%1/%2").arg(m_urlFavIcon, hashed_url),
-                                                                     timeout,
-                                                                     QByteArray(),
-                                                                     icon_data,
-                                                                     QNetworkAccessManager::Operation::GetOperation,
-                                                                     headers,
-                                                                     false,
-                                                                     {},
-                                                                     {},
-                                                                     custom_proxy);
+      if (!icon_pixmap.isNull()) {
+        if (icon_pixmap.size().width() > 64 || icon_pixmap.size().height() > 64) {
+          qDebugNN << LOGSEC_NEXTCLOUD << "Image dimensions are too big, scaling down the icon for"
+                   << QUOTE_W_SPACE_DOT(fd->source());
 
-          if (network_res.m_networkError == QNetworkReply::NetworkError::NoError) {
-            // Icon downloaded, set it up.
-            icon_pixmap.loadFromData(icon_data);
-          }
-          else {
-            qCriticalNN << LOGSEC_NEXTCLOUD << "Failed to fetch icon for" << QUOTE_W_SPACE_DOT(fd->source());
-          }
+          icon_pixmap = icon_pixmap.scaled(64, 64, Qt::AspectRatioMode::KeepAspectRatio);
         }
 
-        if (!icon_pixmap.isNull()) {
-          if (icon_pixmap.size().width() > 64 || icon_pixmap.size().height() > 64) {
-            qDebugNN << LOGSEC_NEXTCLOUD << "Image dimensions are too big, scaling down the icon for"
-                     << QUOTE_W_SPACE_DOT(fd->source());
-
-            icon_pixmap = icon_pixmap.scaled(64, 64, Qt::AspectRatioMode::KeepAspectRatio);
-          }
-
-          fd->setIcon(QIcon(icon_pixmap));
-        }
+        fd->setIcon(QIcon(icon_pixmap));
       }
-    });
+    }
+  });
 }

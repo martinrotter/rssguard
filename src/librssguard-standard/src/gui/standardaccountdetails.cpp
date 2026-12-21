@@ -13,7 +13,8 @@
 #include <QImageReader>
 #include <QMenu>
 
-StandardAccountDetails::StandardAccountDetails(QWidget* parent) : QWidget(parent) {
+StandardAccountDetails::StandardAccountDetails(QWidget* parent)
+  : QWidget(parent) {
   m_ui.setupUi(this);
   m_ui.m_spinFeedSpacing->setMaximum(MAX_SPACING_SECONDS);
 
@@ -32,11 +33,11 @@ StandardAccountDetails::StandardAccountDetails(QWidget* parent) : QWidget(parent
   m_ui.m_btnIcon->setMenu(icon_menu);
 
   m_ui.m_helpFeedSpacing
-    ->setHelpText(tr("When you fetch many feeds from same website/host, then %1 could be (likely "
-                     "temporarily) banned for making too many network requests at once.\n\n"
-                     "If that is the case, then you need to set some time gaps when fetching those feeds.")
-                    .arg(QSL(APP_NAME)),
-                  false);
+  ->setHelpText(tr("When you fetch many feeds from same website/host, then %1 could be (likely "
+                   "temporarily) banned for making too many network requests at once.\n\n"
+                   "If that is the case, then you need to set some time gaps when fetching those feeds.")
+                .arg(QSL(APP_NAME)),
+                false);
 
   connect(m_ui.m_spinFeedSpacing,
           QOverload<int>::of(&QSpinBox::valueChanged),

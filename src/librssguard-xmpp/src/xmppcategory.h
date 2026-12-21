@@ -6,7 +6,7 @@
 #include <librssguard/services/abstract/category.h>
 
 class XmppCategory : public Category {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum Type {

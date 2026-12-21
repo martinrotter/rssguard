@@ -23,19 +23,19 @@ class QMouseEvent;
 class QRegion;
 
 class RSSGUARD_DLLSPEC SearchListPopup : public QFrame {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     struct Row {
-        int id = -1;
-        QString title;
-        QString detail;
-        QString section;
-        QIcon icon;
-        QString trailingText;
-        QColor iconAccent;
-        bool enabled = true;
-        std::optional<bool> checked;
+      int id = -1;
+      QString title;
+      QString detail;
+      QString section;
+      QIcon icon;
+      QString trailingText;
+      QColor iconAccent;
+      bool enabled = true;
+      std::optional<bool> checked;
     };
 
     enum class Dismissal {

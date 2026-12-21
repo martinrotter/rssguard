@@ -39,7 +39,8 @@ class RSSGUARD_DLLSPEC FileDialog {
                                 QFileDialog::Options options = QFileDialog::Options());
 
   private:
-    FileDialog() {}
+    FileDialog() {
+    }
 };
 
 #endif // FILEDIALOG_H

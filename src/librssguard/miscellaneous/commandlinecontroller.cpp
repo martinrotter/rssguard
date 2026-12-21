@@ -18,7 +18,8 @@
 CommandLineController::CommandLineController(Application* application,
                                              ApplicationPaths* paths,
                                              const QStringList& raw_arguments)
-  : m_application(application), m_paths(paths), m_rawArguments(raw_arguments), m_allowMultipleInstances(false) {}
+  : m_application(application), m_paths(paths), m_rawArguments(raw_arguments), m_allowMultipleInstances(false) {
+}
 
 void CommandLineController::parseMyArguments(const QStringList& arguments, QString& custom_user_agent) {
   fillParser(m_parser);
@@ -97,20 +98,22 @@ void CommandLineController::parseOtherInstanceArguments(const QString& message) 
     }
 
     const QString processed_url = m_application->web()->processFeedUriScheme(argument.trimmed());
+
     if (QUrl::fromUserInput(processed_url).scheme().isEmpty()) {
       continue;
     }
 
     auto service_root =
       qlinq::from(m_application->feedReader()->feedsModel()->serviceRoots()).firstOrDefault([](ServiceRoot* root) {
-        return root->supportsFeedAdding();
-      });
+      return root->supportsFeedAdding();
+    });
 
     if (service_root.has_value()) {
       service_root.value()->addNewFeed(nullptr, processed_url);
     }
     else {
       QList<GuiAction> actions;
+
       if (auto* main_form = m_application->mainForm(); main_form != nullptr) {
         actions.append(GuiAction(QObject::tr("Add account…"), main_form, [main_form]() {
           main_form->display();
@@ -119,12 +122,12 @@ void CommandLineController::parseOtherInstanceArguments(const QString& message) 
       }
 
       m_application
-        ->showGuiMessage(Notification::Event::GeneralEvent,
-                         {QObject::tr("Cannot add feed"),
-                          QObject::tr("Feed cannot be added because there is no active account which can add feeds."),
-                          QSystemTrayIcon::MessageIcon::Warning},
-                         GuiMessageDestination::configuredNotification(),
-                         actions);
+      ->showGuiMessage(Notification::Event::GeneralEvent,
+                       {QObject::tr("Cannot add feed"),
+                        QObject::tr("Feed cannot be added because there is no active account which can add feeds."),
+                        QSystemTrayIcon::MessageIcon::Warning},
+                       GuiMessageDestination::configuredNotification(),
+                       actions);
     }
   }
 }
@@ -132,7 +135,7 @@ void CommandLineController::parseOtherInstanceArguments(const QString& message) 
 bool CommandLineController::isAlreadyRunning() {
   return !m_allowMultipleInstances &&
          m_application->sendMessage((QStringList() << QSL("-%1").arg(QSL(CLI_IS_RUNNING)) << m_rawArguments.mid(1))
-                                      .join(QSL(ARGUMENTS_LIST_SEPARATOR)));
+                                    .join(QSL(ARGUMENTS_LIST_SEPARATOR)));
 }
 
 QCommandLineParser* CommandLineController::parser() {
@@ -167,7 +170,7 @@ void CommandLineController::fillParser(QCommandLineParser& parser) const {
                                        QSL("user-agent"));
   QCommandLineOption custom_threads(QSL(CLI_THREADS),
                                     QSL("Specify number of threads. Note that number cannot be higher than %1.")
-                                      .arg(MAX_THREADPOOL_THREADS),
+                                    .arg(MAX_THREADPOOL_THREADS),
                                     QSL("count"));
   QCommandLineOption memory_diagnostics(QSL(CLI_MEMORY_DIAGNOSTICS),
                                         QSL("Periodically log process-tree and WebEngine memory diagnostics. "

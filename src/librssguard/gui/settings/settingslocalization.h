@@ -10,7 +10,7 @@
 #include <QNetworkReply>
 
 class SettingsLocalization : public SettingsPanel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SettingsLocalization(Settings* settings, QWidget* parent = nullptr);

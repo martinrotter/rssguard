@@ -26,10 +26,11 @@
 #include <QTest>
 
 namespace {
-
   class TestServiceRoot : public ServiceRoot {
     public:
-      TestServiceRoot() : ServiceRoot(false, nullptr) {}
+      TestServiceRoot()
+        : ServiceRoot(false, nullptr) {
+      }
 
       bool isSyncable() const override {
         return m_syncable;
@@ -57,15 +58,15 @@ namespace {
     filter.setName(QSL("Test filter"));
     filter.setScript(QSL("function filterMessage() { %1; return Msg.Accept; }").arg(body));
   }
-
 } // namespace
 
 class TestFiltering : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     TestFiltering(DatabaseFactory& database, Settings& settings)
-      : m_database(database), m_settings(settings), m_paths(&settings), m_localization(&settings) {}
+      : m_database(database), m_settings(settings), m_paths(&settings), m_localization(&settings) {
+    }
 
   private slots:
     void initTestCase();
@@ -98,7 +99,7 @@ class TestFiltering : public QObject {
     Message message(const QString& id) const;
     Message storedMessage(int id) const;
     std::unique_ptr<FilteringSystem> system(FilteringSystem::FiteringUseCase mode =
-                                              FilteringSystem::FiteringUseCase::NewArticles);
+                                            FilteringSystem::FiteringUseCase::NewArticles);
 
     DatabaseFactory& m_database;
     Settings& m_settings;
@@ -159,7 +160,7 @@ Message TestFiltering::storedMessage(int id) const {
   return m_database.worker()->read<Message>([id](const QSqlDatabase& db) {
     SqlQuery query(db);
     query.prepare(QSL("SELECT %1 FROM Messages WHERE id = :id;")
-                    .arg(DatabaseQueries::messageTableAttributes().join(QSL(", "))));
+                  .arg(DatabaseQueries::messageTableAttributes().join(QSL(", "))));
     query.bindValue(QSL(":id"), id);
     query.exec();
     return query.next() ? Message::fromSqlQuery(query, {}) : Message();
@@ -260,7 +261,8 @@ void TestFiltering::writesArticleCustomData() {
   QCOMPARE(batch.first().m_customData, note);
 
   filtering->setMessage(&batch.first());
-  setScript(read, QSL("if (msg.customData !== '  Filter note\\nSecond line  ') throw new Error('Expected the saved note')"));
+  setScript(read,
+            QSL("if (msg.customData !== '  Filter note\\nSecond line  ') throw new Error('Expected the saved note')"));
   QCOMPARE(filtering->filterMessage(read), FilterMessage::FilteringAction::Accept);
   setScript(clear, QSL("msg.customData = ''"));
   QCOMPARE(filtering->filterMessage(clear), FilterMessage::FilteringAction::Accept);
@@ -341,6 +343,7 @@ void TestFiltering::rejectsInvalidArticleJsonAssignments() {
   setScript(array, QSL("msg.jsonData = [1]"));
   setScript(text, QSL("msg.jsonData = '{\"old\": false}'"));
   setScript(cyclic, QSL("const data = {}; data.self = data; msg.jsonData = data"));
+
   for (const auto* filter : {&array, &text, &cyclic}) {
     QVERIFY_EXCEPTION_THROWN(filtering->filterMessage(*filter), FilteringException);
     QCOMPARE(incoming.jsonData(), original);
@@ -418,9 +421,11 @@ void TestFiltering::detachedLookupCannotOverwriteIncomingArticle() {
 
 void TestFiltering::exactDuplicateCheckReportsMatches() {
   QList<Message> seed{message(QSL("duplicate-check-first")), message(QSL("duplicate-check-second"))};
+
   for (auto& article : seed) {
     article.m_author = QSL("Duplicate check author");
   }
+
   QVERIFY(DatabaseQueries::updateMessages(&m_database, &m_settings, seed, m_feed, false, true).succeeded());
   QVERIFY(seed.first().m_id > 0);
 
@@ -472,9 +477,11 @@ void TestFiltering::winklerDuplicateCacheDropsPurgedArticles() {
   QList<Message> seed{message(QSL("purge-cache-oldest")),
                       message(QSL("purge-cache-middle")),
                       message(QSL("purge-cache-newest"))};
+
   for (auto& article : seed) {
     article.m_title = QSL("Candidate for the purge cache test");
   }
+
   DatabaseQueries::updateMessages(&m_database, &m_settings, seed, m_feed, false, true).throwIfFailed();
 
   Message incoming = message(QSL("purge-cache-incoming"));
@@ -493,7 +500,9 @@ void TestFiltering::winklerDuplicateCacheDropsPurgedArticles() {
     return qMakePair(incoming.m_customId, incoming.m_author);
   };
   const auto purge = [&](const Message& article) {
-    m_database.worker()->write([&](const QSqlDatabase& db) { DatabaseQueries::purgeMessage(db, article.m_id); });
+    m_database.worker()->write([&](const QSqlDatabase& db) {
+      DatabaseQueries::purgeMessage(db, article.m_id);
+    });
     filtering->removeDuplicateCandidate(article.m_id);
   };
 
@@ -513,12 +522,14 @@ void TestFiltering::overwriteReachesDatabase_data() {
   QTest::addColumn<bool>("overwrite");
   QTest::addColumn<bool>("manual");
   QTest::addColumn<bool>("new_article");
+
   for (bool overwrite : {false, true}) {
     for (bool manual : {false, true}) {
       for (bool new_article : {false, true}) {
         if (manual && new_article) {
           continue;
         }
+
         QTest::newRow(qPrintable(QSL("overwrite%1-manual%2-new%3").arg(overwrite).arg(manual).arg(new_article)))
           << overwrite << manual << new_article;
       }
@@ -534,9 +545,11 @@ void TestFiltering::overwriteReachesDatabase() {
   Message original = message(id);
   original.m_isImportant = true;
   QList<Message> seed{original};
+
   if (!new_article) {
     DatabaseQueries::updateMessages(&m_database, &m_settings, seed, m_feed, false, true);
   }
+
   QList<Message> incoming{manual ? storedMessage(seed.first().m_id) : message(id)};
   auto filtering =
     system(manual ? FilteringSystem::FiteringUseCase::ExistingArticles : FilteringSystem::FiteringUseCase::NewArticles);
@@ -545,7 +558,7 @@ void TestFiltering::overwriteReachesDatabase() {
   setScript(filter,
             QSL("msg.isRead = true; msg.isImportant = false; msg.score = 9;"
                 "msg.enclosures[0].mimeType = 'audio/ogg'; msg.overwrite = %1")
-              .arg(overwrite ? QSL("true") : QSL("false")));
+            .arg(overwrite ? QSL("true") : QSL("false")));
   QCOMPARE(filtering->filterMessage(filter), FilterMessage::FilteringAction::Accept);
   filtering->setMessage(nullptr);
   const auto updated = DatabaseQueries::updateMessages(&m_database, &m_settings, incoming, m_feed, false, false);
@@ -588,6 +601,7 @@ void TestFiltering::refreshKeepsRecycleBinState() {
   DatabaseQueries::updateMessages(&m_database, &m_settings, seed, m_feed, false, true).throwIfFailed();
   const int id = seed.first().m_id;
   QVERIFY(id > 0);
+
   if (!delete_during_update) {
     m_database.worker()->write([id](const QSqlDatabase& db) {
       DatabaseQueries::deleteOrRestoreMessagesToFromBin(db, {QString::number(id)}, true);
@@ -595,9 +609,11 @@ void TestFiltering::refreshKeepsRecycleBinState() {
   }
 
   QList<Message> incoming{message(custom_id)};
+
   if (title_changed) {
     incoming.first().m_title = QSL("Revised title");
   }
+
   if (!script.isEmpty()) {
     auto filtering = system();
     filtering->setMessage(&incoming.first());
@@ -617,10 +633,12 @@ void TestFiltering::refreshKeepsRecycleBinState() {
       SqlQuery query(db);
       query.exec(QSL("CREATE TEMP TRIGGER trash_before_title_update BEFORE UPDATE OF title ON Messages "
                      "WHEN OLD.id = %1 BEGIN UPDATE Messages SET is_deleted = 1 WHERE id = OLD.id; END;")
-                   .arg(id));
+                 .arg(id));
     });
   }
+
   const auto updated = DatabaseQueries::updateMessages(&m_database, &m_settings, incoming, m_feed, false, false);
+
   if (delete_during_update) {
     m_database.worker()->write([](const QSqlDatabase& db) {
       SqlQuery query(db);
@@ -645,17 +663,18 @@ void TestFiltering::workflowsShareSavePolicy_data() {
   QTest::addColumn<bool>("mark_unread");
   QTest::addColumn<QString>("change");
   const QStringList changes{QSL("accept"), QSL("states"), QSL("body"), QSL("title-read"), QSL("body-read")};
+
   for (bool manual : {false, true}) {
     for (bool overwrite : {false, true}) {
       for (bool ignore_body : {false, true}) {
         for (bool mark_unread : {false, true}) {
           for (const QString& change : changes) {
             QTest::newRow(qPrintable(QSL("%1-manual%2-overwrite%3-ignore%4-mark%5")
-                                       .arg(change)
-                                       .arg(manual)
-                                       .arg(overwrite)
-                                       .arg(ignore_body)
-                                       .arg(mark_unread)))
+                                     .arg(change)
+                                     .arg(manual)
+                                     .arg(overwrite)
+                                     .arg(ignore_body)
+                                     .arg(mark_unread)))
               << manual << overwrite << ignore_body << mark_unread << change;
           }
         }
@@ -686,15 +705,19 @@ void TestFiltering::workflowsShareSavePolicy() {
   const bool title_changed = change == QL1S("title-read");
   const bool states_changed = change == QL1S("states") || change.endsWith(QL1S("-read"));
   QString script;
+
   if (body_changed) {
     script += QSL("msg.contents = 'Replacement body';");
   }
+
   if (title_changed) {
     script += QSL("msg.title = 'Replacement title';");
   }
+
   if (states_changed) {
     script += QSL("msg.isRead = true; msg.score = 17;");
   }
+
   script += QSL("msg.overwrite = %1;").arg(overwrite ? QSL("true") : QSL("false"));
   MessageFilter filter;
   setScript(filter, script);
@@ -739,7 +762,7 @@ void TestFiltering::rejectedOverwriteDoesNotSave() {
   MessageFilter filter;
   filter.setName(id);
   filter.setScript(QSL("function filterMessage() { msg.isRead = true; msg.overwrite = true; return Msg.%1; }")
-                     .arg(decision));
+                   .arg(decision));
   const auto result = filtering->filterMessage(filter);
   QVERIFY(result != FilterMessage::FilteringAction::Accept);
   filtering->setMessage(nullptr);
@@ -751,9 +774,11 @@ void TestFiltering::rejectedOverwriteDoesNotSave() {
 int main(int argc, char* argv[]) {
   QCoreApplication application(argc, argv);
   QTemporaryDir data_directory;
+
   if (!data_directory.isValid() || !QDir().mkpath(data_directory.filePath(QSL("config")))) {
     return EXIT_FAILURE;
   }
+
   QSettings::setDefaultFormat(QSettings::IniFormat);
   QCoreApplication::setApplicationName(QSL(APP_NAME));
   QCoreApplication::setApplicationVersion(QSL(APP_VERSION));
@@ -769,9 +794,11 @@ int main(int argc, char* argv[]) {
     TestFiltering test(database, settings);
     result = QTest::qExec(&test, argc, argv);
   }
+
   for (const QString& connection : QSqlDatabase::connectionNames()) {
     QSqlDatabase::removeDatabase(connection);
   }
+
   return result;
 }
 

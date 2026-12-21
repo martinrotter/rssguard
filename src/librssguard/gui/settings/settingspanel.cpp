@@ -6,7 +6,8 @@
 
 SettingsPanel::SettingsPanel(Settings* settings, QWidget* parent)
   : QWidget(parent), m_requiresRestart(false), m_isDirty(false), m_isLoading(false), m_isLoaded(false),
-    m_settings(settings), m_uiLoaded(false) {}
+  m_settings(settings), m_uiLoaded(false) {
+}
 
 void SettingsPanel::loadUi() {
   m_uiLoaded = true;

@@ -28,7 +28,9 @@
 #include <QQmlEngine>
 #endif
 
-FilterMechanism::FilterMechanism(QObject* parent) : QObject(parent) {}
+FilterMechanism::FilterMechanism(QObject* parent)
+  : QObject(parent) {
+}
 
 void FilterMechanism::setSystem(FilteringSystem* system) {
   m_system = system;
@@ -38,10 +40,13 @@ FilteringSystem* FilterMechanism::system() const {
   return m_system;
 }
 
-FilterMessage::FilterMessage(QObject* parent) : FilterMechanism(parent), m_message(nullptr) {}
+FilterMessage::FilterMessage(QObject* parent)
+  : FilterMechanism(parent), m_message(nullptr) {
+}
 
 FilterMessage::FilterMessage(const Message& message, QObject* parent)
-  : FilterMechanism(parent), m_ownedMessage(message), m_message(&m_ownedMessage.value()) {}
+  : FilterMechanism(parent), m_ownedMessage(message), m_message(&m_ownedMessage.value()) {
+}
 
 void FilterMessage::setMessage(Message* message) {
   m_ownedMessage.reset();
@@ -131,6 +136,7 @@ void FilterMessage::setUrl(const QString& url) {
   if (m_message->m_url != url && m_message->m_contentsKind >= Message::ContentsKind::FetchedHtml) {
     m_message->m_contentsKind = Message::ContentsKind::Adjusted;
   }
+
   m_message->m_url = url;
 }
 
@@ -150,6 +156,7 @@ void FilterMessage::setContents(const QString& contents) {
   if (m_message->m_contents != contents) {
     m_message->m_contentsKind = Message::ContentsKind::Adjusted;
   }
+
   m_message->m_contents = contents;
 }
 
@@ -259,12 +266,14 @@ void FilterMessage::setJsonData(const QJSValue& value) {
   auto& engine = system()->engine();
   const auto json = engine.globalObject().property(QSL("JSON"));
   const auto encoded = json.property(QSL("stringify")).call({value});
+
   if (encoded.isError()) {
     engine.throwError(QJSValue::TypeError, encoded.property(QSL("message")).toString());
     return;
   }
 
   const auto document = encoded.isString() ? QJsonDocument::fromJson(encoded.toString().toUtf8()) : QJsonDocument();
+
   if (!document.isObject()) {
     engine.throwError(QJSValue::TypeError, tr("Expected a JSON object for article JSON data."));
     return;
@@ -303,12 +312,12 @@ bool jaro_winkler_can_have_distance_at_most(const QString& str1, const QString& 
 }
 
 struct JaroWinklerWorkspace {
-    std::vector<bool> m_matchedCharacters;
-    std::vector<QChar> m_matchingCharacters;
+  std::vector<bool> m_matchedCharacters;
+  std::vector<QChar> m_matchingCharacters;
 
 #ifndef QT_NO_DEBUG
-    qsizetype m_callCount{0};
-    qsizetype m_windowCharacterChecks{0};
+  qsizetype m_callCount{0};
+  qsizetype m_windowCharacterChecks{0};
 #endif
 };
 
@@ -394,12 +403,12 @@ double jaro_winkler_distance(const QString& first, const QString& second, JaroWi
 }
 
 #define JARO_WINKLER_DECIDE(attr_check, dupl_check, thres, my_msg_prop, other_msg_prop) \
-  if (Globals::hasFlag(attr_check, dupl_check)) {                                       \
-    double dst = jaro_winkler_distance(my_msg_prop, other_msg_prop, workspace);         \
-    if (dst > thres) {                                                                  \
-      continue;                                                                         \
-    }                                                                                   \
-  }
+        if (Globals::hasFlag(attr_check, dupl_check)) {                                       \
+          double dst = jaro_winkler_distance(my_msg_prop, other_msg_prop, workspace);         \
+          if (dst > thres) {                                                                  \
+            continue;                                                                         \
+          }                                                                                   \
+        }
 
 int FilterMessage::winklerDuplicateId(DuplicityCheck criteria, double threshold) const {
   try {
@@ -535,10 +544,10 @@ std::optional<Message> FilterMessage::databaseMessage(const QString& where_claus
     labels.insert(label->customId(), label);
   }
 
-  return system()->database()->worker()->read<std::optional<Message>>([&](const QSqlDatabase& db) {
+  return system()->database()->worker()->read<std::optional<Message> >([&](const QSqlDatabase& db) {
     SqlQuery query(db);
     query.prepare(QSL("SELECT %1 FROM Messages WHERE %2 ORDER BY Messages.id DESC LIMIT 1;")
-                    .arg(DatabaseQueries::messageTableAttributes().join(QSL(", ")), where_clause));
+                  .arg(DatabaseQueries::messageTableAttributes().join(QSL(", ")), where_clause));
 
     for (const auto& bind : bind_values) {
       query.bindValue(bind.first, bind.second);
@@ -642,10 +651,10 @@ QList<Label*> FilterMessage::assignedLabels() const {
 QList<MessageCategory*> FilterMessage::categories() const {
   auto cats = m_message->m_categories;
   auto categories = qlinq::from(cats)
-                      .select([](const QSharedPointer<MessageCategory>& cat) {
-                        return cat.data();
-                      })
-                      .toList();
+    .select([](const QSharedPointer<MessageCategory>& cat) {
+    return cat.data();
+  })
+    .toList();
 
   return categories;
 }
@@ -653,10 +662,10 @@ QList<MessageCategory*> FilterMessage::categories() const {
 QList<MessageEnclosure*> FilterMessage::enclosures() const {
   auto enc = m_message->m_enclosures;
   auto enclosures = qlinq::from(enc)
-                      .select([](const QSharedPointer<MessageEnclosure>& cat) {
-                        return cat.data();
-                      })
-                      .toList();
+    .select([](const QSharedPointer<MessageEnclosure>& cat) {
+    return cat.data();
+  })
+    .toList();
 
   return enclosures;
 }
@@ -665,7 +674,9 @@ bool FilterMessage::hasEnclosures() const {
   return !m_message->m_enclosures.isEmpty();
 }
 
-FilterUtils::FilterUtils(QObject* parent) : FilterMechanism(parent) {}
+FilterUtils::FilterUtils(QObject* parent)
+  : FilterMechanism(parent) {
+}
 
 FilterUtils::~FilterUtils() {
   qDebugNN << "Destroying FilterUtils instance.";
@@ -684,8 +695,8 @@ QString jsonProcessXmlElement(const QDomElement& elem) {
 
   for (int i = 0; i < elem.attributes().size(); i++) {
     attrs << QSL("\"%1\": \"%2\"")
-               .arg(jsonEscapeString(elem.attributes().item(i).toAttr().name()),
-                    jsonEscapeString(elem.attributes().item(i).toAttr().value()));
+      .arg(jsonEscapeString(elem.attributes().item(i).toAttr().name()),
+           jsonEscapeString(elem.attributes().item(i).toAttr().value()));
   }
 
   QStringList elems;
@@ -869,7 +880,8 @@ QString FilterFeed::customId() const {
 }
 
 FilterRun::FilterRun(QObject* parent)
-  : FilterMechanism(parent), m_indexOfCurrentFilter(0), m_totalCountOfFilters(0), m_numberOfAcceptedMessages(0) {}
+  : FilterMechanism(parent), m_indexOfCurrentFilter(0), m_totalCountOfFilters(0), m_numberOfAcceptedMessages(0) {
+}
 
 int FilterRun::numberOfAcceptedMessages() const {
   return m_numberOfAcceptedMessages;

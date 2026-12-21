@@ -20,7 +20,8 @@
 #include <librssguard/network-web/oauth2service.h>
 #endif
 
-FeedlyServiceRoot::FeedlyServiceRoot(RootItem* parent) : ServiceRoot(parent), m_network(new FeedlyNetwork(this)) {
+FeedlyServiceRoot::FeedlyServiceRoot(RootItem* parent)
+  : ServiceRoot(parent), m_network(new FeedlyNetwork(this)) {
   setIcon(FeedlyEntryPoint().icon());
   m_network->setService(this);
 }
@@ -82,7 +83,7 @@ void FeedlyServiceRoot::setCustomDatabaseData(const QVariantHash& data) {
 
 QList<Message> FeedlyServiceRoot::obtainNewMessages(Feed* feed,
                                                     const QHash<ServiceRoot::BagOfMessages, QStringList>&
-                                                      stated_messages,
+                                                    stated_messages,
                                                     const QHash<QString, QStringList>& tagged_messages) {
   Q_UNUSED(tagged_messages)
 
@@ -162,7 +163,7 @@ bool FeedlyServiceRoot::saveAllCachedData() {
     }
   }
 
-  QMapIterator<RootItem::Importance, QList<Message>> j(msg_cache.m_cachedStatesImportant);
+  QMapIterator<RootItem::Importance, QList<Message> > j(msg_cache.m_cachedStatesImportant);
 
   // Save the actual data important/not important.
   while (j.hasNext()) {

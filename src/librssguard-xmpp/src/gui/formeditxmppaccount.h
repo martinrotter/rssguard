@@ -10,7 +10,7 @@ class XmppServiceRoot;
 class XmppAccountDetails;
 
 class FormEditXmppAccount : public FormAccountDetails {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormEditXmppAccount(QWidget* parent = nullptr);

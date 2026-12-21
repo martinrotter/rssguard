@@ -123,10 +123,10 @@ void ColorIconToolButton::getIconFromUrl() {
 void ColorIconToolButton::askForIcon() {
   auto supported_formats = QImageReader::supportedImageFormats();
   auto list_formats = qlinq::from(supported_formats)
-                        .select([](const QByteArray& frmt) {
-                          return QSL("*.%1").arg(QString::fromLocal8Bit(frmt));
-                        })
-                        .toList();
+    .select([](const QByteArray& frmt) {
+    return QSL("*.%1").arg(QString::fromLocal8Bit(frmt));
+  })
+    .toList();
 
   QString fil = FileDialog::openFileName(this,
                                          tr("Select icon file"),

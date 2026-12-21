@@ -11,9 +11,9 @@ class Category;
 class RootItem;
 
 class TtRssFeedDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormTtRssFeedDetails;
+  friend class FormTtRssFeedDetails;
 
   public:
     explicit TtRssFeedDetails(QWidget* parent = nullptr);

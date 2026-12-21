@@ -11,10 +11,10 @@
 #include <QStringList>
 
 struct RSSGUARD_DLLSPEC CacheSnapshot {
-    QMap<QString, QStringList> m_cachedLabelAssignments;
-    QMap<QString, QStringList> m_cachedLabelDeassignments;
-    QMap<RootItem::ReadStatus, QStringList> m_cachedStatesRead;
-    QMap<RootItem::Importance, QList<Message>> m_cachedStatesImportant;
+  QMap<QString, QStringList> m_cachedLabelAssignments;
+  QMap<QString, QStringList> m_cachedLabelDeassignments;
+  QMap<RootItem::ReadStatus, QStringList> m_cachedStatesRead;
+  QMap<RootItem::Importance, QList<Message> > m_cachedStatesImportant;
 };
 
 class RSSGUARD_DLLSPEC CacheForServiceRoot {
@@ -60,7 +60,7 @@ class RSSGUARD_DLLSPEC CacheForServiceRoot {
     QMap<RootItem::ReadStatus, QStringList> m_cachedStatesRead;
 
     // Map of cached important/unimportant changes.
-    QMap<RootItem::Importance, QList<Message>> m_cachedStatesImportant;
+    QMap<RootItem::Importance, QList<Message> > m_cachedStatesImportant;
 };
 
 #endif // CACHEFORSERVICEROOT_H

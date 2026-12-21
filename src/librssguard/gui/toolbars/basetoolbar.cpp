@@ -13,7 +13,8 @@
 #include <QPainter>
 #include <QWidgetAction>
 
-BaseToolBar::BaseToolBar(const QString& title, QWidget* parent) : QToolBar(title, parent) {
+BaseToolBar::BaseToolBar(const QString& title, QWidget* parent)
+  : QToolBar(title, parent) {
   // Update right margin of filter textbox.
   QMargins margins = contentsMargins();
 
@@ -112,10 +113,10 @@ void BaseToolBar::saveToolButtonSelection(const QString& button_name,
                                           const QList<QAction*>& actions) const {
   QStringList action_names = savedActions();
   QStringList opts = qlinq::from(actions)
-                       .select([](const QAction* act) {
-                         return act->objectName();
-                       })
-                       .toList();
+    .select([](const QAction* act) {
+    return act->objectName();
+  })
+    .toList();
 
   for (QString& action_name : action_names) {
     if (action_name.startsWith(button_name)) {

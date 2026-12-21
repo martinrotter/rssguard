@@ -10,7 +10,7 @@ class RootItem;
 class Feed;
 
 class RSSGUARD_DLLSPEC CustomMessagePreviewer : public TabContent {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit CustomMessagePreviewer(QWidget* parent = nullptr);

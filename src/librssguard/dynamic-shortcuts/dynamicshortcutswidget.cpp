@@ -12,7 +12,8 @@
 #include <QLabel>
 #include <QSignalBlocker>
 
-DynamicShortcutsWidget::DynamicShortcutsWidget(QWidget* parent) : QWidget(parent) {
+DynamicShortcutsWidget::DynamicShortcutsWidget(QWidget* parent)
+  : QWidget(parent) {
   // Create layout for this control and set is as active.
   m_layout = new QGridLayout(this);
   m_layout->setContentsMargins({});
@@ -32,7 +33,7 @@ DynamicShortcutsWidget::~DynamicShortcutsWidget() {
 
 void DynamicShortcutsWidget::updateShortcuts() {
   const QPointer<DynamicShortcutsWidget> self(this);
-  QList<QPointer<ShortcutCatcher>> bindings;
+  QList<QPointer<ShortcutCatcher> > bindings;
 
   for (ShortcutCatcher* catcher : std::as_const(m_actionBindings)) {
     bindings.append(catcher);
@@ -132,7 +133,7 @@ void DynamicShortcutsWidget::onShortcutChanged(const QKeySequence& sequence) {
   const QKeySequence previous = m_stagedShortcuts.value(catcher);
   const QPointer<DynamicShortcutsWidget> self(this);
   const QPointer<ShortcutCatcher> edited(catcher);
-  QList<QPointer<ShortcutCatcher>> conflicts;
+  QList<QPointer<ShortcutCatcher> > conflicts;
   QStringList details;
 
   for (ShortcutCatcher* other : std::as_const(m_actionBindings)) {
@@ -149,7 +150,7 @@ void DynamicShortcutsWidget::onShortcutChanged(const QKeySequence& sequence) {
                                        QMessageBox::Icon::Warning,
                                        tr("Conflicting shortcuts"),
                                        tr("The shortcut %1 conflicts with other assignments.")
-                                         .arg(sequence.toString(QKeySequence::NativeText)),
+                                       .arg(sequence.toString(QKeySequence::NativeText)),
                                        tr("Keep the new assignment and clear all conflicting shortcuts?"),
                                        details.join(QL1C('\n')),
                                        QMessageBox::Yes | QMessageBox::No,
@@ -191,16 +192,16 @@ void DynamicShortcutsWidget::updateConflictWarning() {
       if (first->action() != nullptr && second->action() != nullptr &&
           ShortcutPriority::sequencesConflict(first->shortcut(), second->shortcut())) {
         conflicts.append(tr("%1 (%2) conflicts with %3 (%4)")
-                           .arg(first->action()->text().remove(QSL("&")),
-                                first->shortcut().toString(QKeySequence::NativeText),
-                                second->action()->text().remove(QSL("&")),
-                                second->shortcut().toString(QKeySequence::NativeText)));
+                         .arg(first->action()->text().remove(QSL("&")),
+                              first->shortcut().toString(QKeySequence::NativeText),
+                              second->action()->text().remove(QSL("&")),
+                              second->shortcut().toString(QKeySequence::NativeText)));
       }
     }
   }
 
   m_conflictWarning
-    ->setText(tr("Conflicting assignments need to be changed or cleared:\n%1").arg(conflicts.join(QL1C('\n'))));
+  ->setText(tr("Conflicting assignments need to be changed or cleared:\n%1").arg(conflicts.join(QL1C('\n'))));
   m_conflictWarning->setVisible(!conflicts.isEmpty());
 
   if (!conflicts.isEmpty()) {

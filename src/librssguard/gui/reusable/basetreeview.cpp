@@ -17,7 +17,8 @@
 #include <QSet>
 #include <QSignalBlocker>
 
-BaseTreeView::BaseTreeView(QWidget* parent) : QTreeView(parent), m_lastWheelTime(0), m_scrollSpeedFactor(1.0) {
+BaseTreeView::BaseTreeView(QWidget* parent)
+  : QTreeView(parent), m_lastWheelTime(0), m_scrollSpeedFactor(1.0) {
   setAllColumnsShowFocus(true);
   setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
   header()->setContextMenuPolicy(Qt::ContextMenuPolicy::CustomContextMenu);

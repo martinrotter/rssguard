@@ -14,7 +14,7 @@
 #define TRAY_ICON_BUBBLE_TIMEOUT 2000
 
 class TrayIconMenu : public QMenu {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit TrayIconMenu(const QString& title, QWidget* parent);
@@ -24,7 +24,7 @@ class TrayIconMenu : public QMenu {
 };
 
 class TrayIcon : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class Status {

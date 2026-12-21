@@ -33,9 +33,11 @@ class FeedIconSelection {
       if (!enabled) {
         return std::nullopt;
       }
+
       if (!m_individual) {
         return shared; // A null shared icon deliberately restores the default icon.
       }
+
       const auto icon = m_icons.constFind(index);
       return icon == m_icons.cend() ? std::nullopt : std::optional<QIcon>(icon.value());
     }

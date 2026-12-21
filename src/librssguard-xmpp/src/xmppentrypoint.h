@@ -6,9 +6,9 @@
 #include <librssguard/services/abstract/serviceentrypoint.h>
 
 class XmppEntryPoint : public QObject, public ServiceEntryPoint {
-    Q_OBJECT
-    Q_PLUGIN_METADATA(IID "io.github.martinrotter.rssguard.xmpp" FILE "plugin.json")
-    Q_INTERFACES(ServiceEntryPoint)
+  Q_OBJECT
+  Q_PLUGIN_METADATA(IID "io.github.martinrotter.rssguard.xmpp" FILE "plugin.json")
+  Q_INTERFACES(ServiceEntryPoint)
 
   public:
     explicit XmppEntryPoint(QObject* parent = nullptr);

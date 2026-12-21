@@ -9,7 +9,7 @@
 #include <QSqlDatabase>
 
 class RSSGUARD_DLLSPEC DatabaseDriver : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class DriverType {

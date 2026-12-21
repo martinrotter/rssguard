@@ -14,14 +14,15 @@
 #include <QXmppClient.h>
 #include <QXmppUtils.h>
 
-XmppAccountDetails::XmppAccountDetails(QWidget* parent) : QWidget(parent) {
+XmppAccountDetails::XmppAccountDetails(QWidget* parent)
+  : QWidget(parent) {
   m_ui.setupUi(this);
 
   m_ui.m_lblTestResult->label()->setWordWrap(true);
 
   m_ui.m_txtAdditionalServices
-    ->setPlaceholderText(tr("IDs of extra services (which contain PubSub nodes) to use for discovery, "
-                            "one ID per line, for example news.movim.eu"));
+  ->setPlaceholderText(tr("IDs of extra services (which contain PubSub nodes) to use for discovery, "
+                          "one ID per line, for example news.movim.eu"));
 
   m_ui.m_helpAdditionalNodes->setHelpText(tr("Four kinds of nodes are supported (each on its own line):"
                                              "<ul>"
@@ -84,12 +85,12 @@ void XmppAccountDetails::performTest(const QNetworkProxy& proxy) {
 
   factory->xmppClient()->connectToServer(configuration);
 
-  connect(factory->xmppClient(), &QXmppClient::connected, this, [=, this]() {
+  connect(factory->xmppClient(), &QXmppClient::connected, this, [ =, this]() {
     m_ui.m_lblTestResult->setStatus(WidgetWithStatus::StatusType::Ok, tr("You are good to go!"), tr("Yeah."));
     factory->deleteLater();
   });
 
-  connect(factory->xmppClient(), &QXmppClient::errorOccurred, this, [=, this](const QXmppError& error) {
+  connect(factory->xmppClient(), &QXmppClient::errorOccurred, this, [ =, this](const QXmppError& error) {
     if (error.isNetworkError()) {
       std::optional<QNetworkReply::NetworkError> net_err = error.value<QNetworkReply::NetworkError>();
       m_ui.m_lblTestResult->setStatus(WidgetWithStatus::StatusType::Error,
@@ -105,18 +106,18 @@ void XmppAccountDetails::performTest(const QNetworkProxy& proxy) {
     else if (error.isStanzaError()) {
       std::optional<QXmppStanza::Error> sta_err = error.value<QXmppStanza::Error>();
       m_ui.m_lblTestResult
-        ->setStatus(WidgetWithStatus::StatusType::Error,
-                    tr("Client error: '%1 - %2'.").arg(QString::number((*sta_err).type()), (*sta_err).text()),
-                    tr("Client error"));
+      ->setStatus(WidgetWithStatus::StatusType::Error,
+                  tr("Client error: '%1 - %2'.").arg(QString::number((*sta_err).type()), (*sta_err).text()),
+                  tr("Client error"));
     }
     else {
       std::optional<QXmpp::AuthenticationError> auth_err = error.value<QXmpp::AuthenticationError>();
 
       if (auth_err.has_value()) {
         m_ui.m_lblTestResult
-          ->setStatus(WidgetWithStatus::StatusType::Error,
-                      tr("Auth error: '%1 - %2'.").arg(QString::number((*auth_err).type), (*auth_err).text),
-                      tr("Auth error"));
+        ->setStatus(WidgetWithStatus::StatusType::Error,
+                    tr("Auth error: '%1 - %2'.").arg(QString::number((*auth_err).type), (*auth_err).text),
+                    tr("Auth error"));
       }
       else {
         m_ui.m_lblTestResult->setStatus(WidgetWithStatus::StatusType::Error,
@@ -129,17 +130,17 @@ void XmppAccountDetails::performTest(const QNetworkProxy& proxy) {
   });
 
   /*
-  factory.setUrl(m_ui.m_txtUrl->lineEdit()->text());
-  factory.setAuthIsUsed(m_ui.m_gbHttpAuthentication->isChecked());
-  factory.setAuthUsername(m_ui.m_txtHttpUsername->lineEdit()->text());
-  factory.setAuthPassword(m_ui.m_txtHttpPassword->lineEdit()->text());
-  factory.setForceServerSideUpdate(m_ui.m_checkServerSideUpdate->isChecked());
-  factory.setBatchSize(m_ui.m_spinLimitMessages->value());
+     factory.setUrl(m_ui.m_txtUrl->lineEdit()->text());
+     factory.setAuthIsUsed(m_ui.m_gbHttpAuthentication->isChecked());
+     factory.setAuthUsername(m_ui.m_txtHttpUsername->lineEdit()->text());
+     factory.setAuthPassword(m_ui.m_txtHttpPassword->lineEdit()->text());
+     factory.setForceServerSideUpdate(m_ui.m_checkServerSideUpdate->isChecked());
+     factory.setBatchSize(m_ui.m_spinLimitMessages->value());
 
-  XmppLoginResponse result = factory.login(proxy);
+     XmppLoginResponse result = factory.login(proxy);
 
-  if (result.isLoaded()) {
-    if (result.hasError()) {
+     if (result.isLoaded()) {
+     if (result.hasError()) {
       QString error = result.error();
 
       if (error == QSL(XMPP_API_DISABLED)) {
@@ -157,34 +158,34 @@ void XmppAccountDetails::performTest(const QNetworkProxy& proxy) {
                                         tr("Other error occurred, contact developers."),
                                         tr("Other error occurred, contact developers."));
       }
-    }
-    else if (result.apiLevel() < XMPP_MINIMAL_API_LEVEL) {
+     }
+     else if (result.apiLevel() < XMPP_MINIMAL_API_LEVEL) {
       m_ui.m_lblTestResult->setStatus(WidgetWithStatus::StatusType::Error,
                                       tr("Installed version: %1, required at least: %2.")
                                         .arg(QString::number(result.apiLevel()),
                                              QString::number(XMPP_MINIMAL_API_LEVEL)),
                                       tr("Selected Tiny Tiny RSS server is running unsupported version of API."));
-    }
-    else {
+     }
+     else {
       m_ui.m_lblTestResult->setStatus(WidgetWithStatus::StatusType::Ok,
                                       tr("Installed version: %1, required at least: %2.")
                                         .arg(QString::number(result.apiLevel()),
                                              QString::number(XMPP_MINIMAL_API_LEVEL)),
                                       tr("Tiny Tiny RSS server is okay."));
-    }
-  }
-  else if (factory.lastError() != QNetworkReply::NoError) {
-    m_ui.m_lblTestResult
+     }
+     }
+     else if (factory.lastError() != QNetworkReply::NoError) {
+     m_ui.m_lblTestResult
       ->setStatus(WidgetWithStatus::StatusType::Error,
                   tr("Network error: '%1'.").arg(NetworkFactory::networkErrorText(factory.lastError())),
                   tr("Network error, have you entered correct Tiny Tiny RSS API endpoint and password?"));
-  }
-  else {
-    m_ui.m_lblTestResult->setStatus(WidgetWithStatus::StatusType::Error,
+     }
+     else {
+     m_ui.m_lblTestResult->setStatus(WidgetWithStatus::StatusType::Error,
                                     tr("Unspecified error, did you enter correct URL?"),
                                     tr("Unspecified error, did you enter correct URL?"));
-  }
-*/
+     }
+   */
 }
 
 void XmppAccountDetails::onUsernameEdited() {

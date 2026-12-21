@@ -38,7 +38,7 @@ class QNetworkReply;
 class QNetworkRequest;
 
 class RSSGUARD_DLLSPEC OAuth2Service : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit OAuth2Service(const QString& auth_url,

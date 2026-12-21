@@ -10,7 +10,8 @@
 
 #define USE_ACC_PROXY_IDX 666
 
-NetworkProxyDetails::NetworkProxyDetails(QWidget* parent) : QWidget(parent), m_ui(new Ui::NetworkProxyDetails()) {
+NetworkProxyDetails::NetworkProxyDetails(QWidget* parent)
+  : QWidget(parent), m_ui(new Ui::NetworkProxyDetails()) {
   m_ui->setupUi(this);
 }
 
@@ -80,8 +81,8 @@ void NetworkProxyDetails::onProxyTypeChanged(int index) {
   int dat_num = m_ui->m_cmbProxyType->itemData(index).toInt();
   const QNetworkProxy::ProxyType selected_type = static_cast<QNetworkProxy::ProxyType>(dat_num);
   const bool is_proxy_selected = selected_type != QNetworkProxy::ProxyType::NoProxy &&
-                                 selected_type != QNetworkProxy::ProxyType::DefaultProxy &&
-                                 dat_num != USE_ACC_PROXY_IDX;
+    selected_type != QNetworkProxy::ProxyType::DefaultProxy &&
+    dat_num != USE_ACC_PROXY_IDX;
 
   m_ui->m_proxyDetails->setEnabled(is_proxy_selected);
 }

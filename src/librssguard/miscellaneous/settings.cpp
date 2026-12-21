@@ -15,7 +15,7 @@
 
 Settings::Settings(const QString& file_name, Format format, SettingsProperties::SettingsType type, QObject* parent)
   : QSettings(file_name, format, parent), m_lock(QReadWriteLock(QReadWriteLock::RecursionMode::Recursive)),
-    m_initializationStatus(type) {
+  m_initializationStatus(type) {
   const auto* application = qobject_cast<QApplication*>(QCoreApplication::instance());
 
   if (application != nullptr) {
@@ -51,12 +51,12 @@ QSettings::Status Settings::checkSettings() {
 bool Settings::initiateRestoration(const QString& settings_backup_file_path) {
   return IOFactory::copyFile(settings_backup_file_path,
                              QFileInfo(fileName()).absolutePath() + QDir::separator() + BACKUP_NAME_SETTINGS +
-                               BACKUP_SUFFIX_SETTINGS);
+                             BACKUP_SUFFIX_SETTINGS);
 }
 
 void Settings::finishRestoration(const QString& desired_settings_file_path) {
   const QString backup_settings_file = QFileInfo(desired_settings_file_path).absolutePath() + QDir::separator() +
-                                       BACKUP_NAME_SETTINGS + BACKUP_SUFFIX_SETTINGS;
+    BACKUP_NAME_SETTINGS + BACKUP_SUFFIX_SETTINGS;
 
   if (QFile::exists(backup_settings_file)) {
     qWarningNN << LOGSEC_CORE << "Backup settings file" << QUOTE_W_SPACE(QDir::toNativeSeparators(backup_settings_file))

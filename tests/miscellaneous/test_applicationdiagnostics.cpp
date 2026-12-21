@@ -43,11 +43,13 @@ namespace {
 
       QString snapshot(const QString& reason) const {
         const std::lock_guard<std::mutex> lock(messages_mutex);
+
         for (const QString& message : captured_messages) {
           if (message.contains(QStringLiteral("reason=\"%1\"").arg(reason))) {
             return message;
           }
         }
+
         return {};
       }
 
@@ -56,21 +58,23 @@ namespace {
   };
 
   struct NativeResources {
-      HDC m_dc = CreateCompatibleDC(nullptr);
-      HBITMAP m_bitmap = CreateBitmap(2, 2, 1, 32, nullptr);
-      HWND m_window = CreateWindowExW(0, L"STATIC", L"", WS_POPUP, 0, 0, 2, 2, nullptr, nullptr, nullptr, nullptr);
+    HDC m_dc = CreateCompatibleDC(nullptr);
+    HBITMAP m_bitmap = CreateBitmap(2, 2, 1, 32, nullptr);
+    HWND m_window = CreateWindowExW(0, L"STATIC", L"", WS_POPUP, 0, 0, 2, 2, nullptr, nullptr, nullptr, nullptr);
 
-      ~NativeResources() {
-        if (m_window != nullptr) {
-          DestroyWindow(m_window);
-        }
-        if (m_bitmap != nullptr) {
-          DeleteObject(m_bitmap);
-        }
-        if (m_dc != nullptr) {
-          DeleteDC(m_dc);
-        }
+    ~NativeResources() {
+      if (m_window != nullptr) {
+        DestroyWindow(m_window);
       }
+
+      if (m_bitmap != nullptr) {
+        DeleteObject(m_bitmap);
+      }
+
+      if (m_dc != nullptr) {
+        DeleteDC(m_dc);
+      }
+    }
   };
 
   qint64 metric(const QString& snapshot, const QString& name) {
@@ -81,7 +85,7 @@ namespace {
 } // namespace
 
 class TestApplicationDiagnostics : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void startupLogging_data();
@@ -116,9 +120,11 @@ void TestApplicationDiagnostics::startupLogging() {
   settings.setValue(GROUP(General) + QSL("/") + General::ShowSplashScreen, false);
   settings.setValue(GROUP(General) + QSL("/") + General::UpdateOnStartup, false);
   settings.setValue(GROUP(GUI) + QSL("/") + GUI::UseToastNotifications, false);
+
   if (disable_debug.isValid()) {
     settings.setValue(GROUP(General) + QSL("/") + General::DisableDebugOutput, disable_debug);
   }
+
   settings.sync();
   QCOMPARE(settings.status(), QSettings::NoError);
 
@@ -180,6 +186,7 @@ void TestApplicationDiagnostics::recordsGuiResourceCountsAndPeaks() {
   QVERIFY2(!baseline.isEmpty(), "The baseline diagnostics snapshot was not logged.");
   QVERIFY2(!allocated.isEmpty(), "The allocation diagnostics snapshot was not logged.");
   QVERIFY2(!released.isEmpty(), "The release diagnostics snapshot was not logged.");
+
   for (const QString& name : {QStringLiteral("gdi"), QStringLiteral("user")}) {
     const QString current = QStringLiteral("self_%1_objects").arg(name);
     const QString peak = QStringLiteral("self_peak_%1_objects").arg(name);
@@ -190,6 +197,7 @@ void TestApplicationDiagnostics::recordsGuiResourceCountsAndPeaks() {
     QVERIFY(metric(released, current) < metric(allocated, current));
     QVERIFY(metric(released, peak) >= metric(allocated, peak));
   }
+
 #else
   QSKIP("GDI and USER resource counts are only available on Windows.");
 #endif
@@ -203,9 +211,11 @@ int main(int argc, char* argv[]) {
     qWarning("bootstrap-warning-probe");
     QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
     QStringList arguments{QString::fromLocal8Bit(argv[0])};
+
     for (int i = 2; i < argc; ++i) {
       arguments.append(QString::fromLocal8Bit(argv[i]));
     }
+
     Application application(QStringLiteral("rssguard-startup-log-test"), argc, argv, arguments);
     qDebug("initialized-debug-probe");
     qInfo("initialized-info-probe");
@@ -213,11 +223,14 @@ int main(int argc, char* argv[]) {
     qCritical("initialized-critical-probe");
     return 0;
   }
+
   QCoreApplication application(argc, argv);
+
   if (application.arguments().contains(QStringLiteral("--fatal-handler-probe"))) {
     Application::performLogging(QtFatalMsg, QMessageLogContext(), QStringLiteral("fatal-handler-probe"));
     return fatal_handler_returned;
   }
+
   TestApplicationDiagnostics tests;
   return QTest::qExec(&tests, argc, argv);
 }

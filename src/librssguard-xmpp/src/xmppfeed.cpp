@@ -18,7 +18,8 @@
 #include <QXmppMucManager.h>
 #include <QXmppUtils.h>
 
-XmppFeed::XmppFeed(RootItem* parent) : Feed(parent), m_mucRoom(nullptr) {
+XmppFeed::XmppFeed(RootItem* parent)
+  : Feed(parent), m_mucRoom(nullptr) {
   // QTimer::singleShot(5000, this, &XmppFeed::obtainArticles);
 }
 
@@ -32,13 +33,13 @@ bool XmppFeed::canBeDeleted() const {
 
 void XmppFeed::deleteItem() {
   /*
-  serviceRoot()->network()->subscriptionEdit(QSL(XMPP_API_EDIT_SUBSCRIPTION_DELETE),
+     serviceRoot()->network()->subscriptionEdit(QSL(XMPP_API_EDIT_SUBSCRIPTION_DELETE),
                                              customId(),
                                              {},
                                              {},
                                              {},
                                              serviceRoot()->networkProxy());
-*/
+   */
   removeItself();
   serviceRoot()->requestItemRemoval(this, false);
 }
@@ -57,8 +58,8 @@ void XmppFeed::obtainPubSubArticles(bool notify_on_finish) {
     return;
   }
 
-  serviceRoot()->network()->pubSubManager()->requestItemIds(service, customId()).then(this, [=, this](auto result) {
-    if (auto items = std::get_if<QVector<QString>>(&result)) {
+  serviceRoot()->network()->pubSubManager()->requestItemIds(service, customId()).then(this, [ =, this](auto result) {
+    if (auto items = std::get_if<QVector<QString> >(&result)) {
       // Determine IDs we do not have yet.
       QSet<QString> set_existing(existing_article_ids.cbegin(), existing_article_ids.cend());
       QSet<QString> set_new(items->cbegin(), items->cend());
@@ -71,26 +72,28 @@ void XmppFeed::obtainPubSubArticles(bool notify_on_finish) {
       QStringList list_do_download(set_to_download.cbegin(), set_to_download.cend());
 
       serviceRoot()
-        ->network()
-        ->pubSubManager()
-        ->requestItems<AtomPubSubBaseItem>(service, customId(), list_do_download.mid(0, 10))
-        .then(this, [=, this](auto items_result) {
-          if (auto items = std::get_if<QXmppPubSubManager::Items<AtomPubSubBaseItem>>(&items_result)) {
-            for (const auto& item : items->items) {
-              Message msg = item.message();
+      ->network()
+      ->pubSubManager()
+      ->requestItems<AtomPubSubBaseItem>(service, customId(), list_do_download.mid(0, 10))
+      .then(this, [ =, this](auto items_result) {
+        if (auto items = std::get_if<QXmppPubSubManager::Items<AtomPubSubBaseItem> >(&items_result)) {
+          for (const auto& item : items->items) {
+            Message msg = item.message();
 
-              if (msg.m_customId.isEmpty()) {
-                continue;
-              }
-
-              m_articles.append(msg);
+            if (msg.m_customId.isEmpty()) {
+              continue;
             }
 
-            if (notify_on_finish) {
-              emit serviceRoot() -> feedFetchRequested({this});
-            }
-          };
-        });
+            m_articles.append(msg);
+          }
+
+          if (notify_on_finish) {
+            emit serviceRoot()->feedFetchRequested({this});
+          }
+        }
+
+        ;
+      });
     }
     else if (QXmppError* error = std::get_if<QXmppError>(&result)) {
       QString desc = XmppSimpleError::fromQXmppError(*error).m_description;
@@ -108,30 +111,30 @@ void XmppFeed::obtainArchivedArticles(bool notify_on_finish) {
   QString param_jid = type() == XmppCategory::Type::SingleUserChats ? customId() : QString();
 
   serviceRoot()
-    ->network()
-    ->mamManager()
-    ->retrieveMessages(param_to, QString(), param_jid)
-    .then(this, [=, this](auto result) {
-      if (auto data = std::get_if<QXmppMamManager::RetrievedMessages>(&result)) {
-        for (const QXmppMessage& msg : data->messages) {
-          Message m = articleFromXmppMessage(type(), msg);
+  ->network()
+  ->mamManager()
+  ->retrieveMessages(param_to, QString(), param_jid)
+  .then(this, [ =, this](auto result) {
+    if (auto data = std::get_if<QXmppMamManager::RetrievedMessages>(&result)) {
+      for (const QXmppMessage& msg : data->messages) {
+        Message m = articleFromXmppMessage(type(), msg);
 
-          if ((msg.type() != QXmppMessage::Type::Chat && msg.type() != QXmppMessage::Type::GroupChat) ||
-              m.m_contents.isEmpty() || m.m_title.isEmpty() || m.m_customId.isEmpty()) {
-            continue;
-          }
-
-          m_articles.append(m);
+        if ((msg.type() != QXmppMessage::Type::Chat && msg.type() != QXmppMessage::Type::GroupChat) ||
+            m.m_contents.isEmpty() || m.m_title.isEmpty() || m.m_customId.isEmpty()) {
+          continue;
         }
 
-        if (notify_on_finish) {
-          emit serviceRoot() -> feedFetchRequested({this});
-        }
+        m_articles.append(m);
       }
-      else if (auto err = std::get_if<QXmppError>(&result)) {
-        qDebug() << "MAM error:" << err->description;
+
+      if (notify_on_finish) {
+        emit serviceRoot()->feedFetchRequested({this});
       }
-    });
+    }
+    else if (auto err = std::get_if<QXmppError>(&result)) {
+      qDebug() << "MAM error:" << err->description;
+    }
+  });
 }
 
 void XmppFeed::obtainArticles(bool notify_on_finish) {

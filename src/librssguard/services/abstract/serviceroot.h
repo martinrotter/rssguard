@@ -33,16 +33,16 @@ class CacheForServiceRoot;
 class FormAccountDetails;
 
 struct FeedFetchResult {
-    QList<Message> messages;
-    // Empty for services without persistent refresh state. Discard on failure/cancellation.
-    std::function<void()> afterMessagesStored;
+  QList<Message> messages;
+  // Empty for services without persistent refresh state. Discard on failure/cancellation.
+  std::function<void()> afterMessagesStored;
 };
 
 // THIS IS the root node of the service.
 // NOTE: The root usually contains some core functionality of the
 // service like service account username/password etc.
 class RSSGUARD_DLLSPEC ServiceRoot : public RootItem {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     using SyncInResult = std::variant<RootItem*, ApplicationException>;
@@ -51,7 +51,6 @@ class RSSGUARD_DLLSPEC ServiceRoot : public RootItem {
       Adding = 1,
       Editing = 2,
       Deleting = 4,
-
       // NOTE: Service fetches list of labels from remote source
       // and does not use local offline labels.
       Synchronised = 8
@@ -95,8 +94,8 @@ class RSSGUARD_DLLSPEC ServiceRoot : public RootItem {
     // Services can opt into comparing article contents on every update.
     virtual bool alwaysDetectsArticleContentChanges() const;
     virtual void aboutToBeginFeedFetching(const QList<Feed*>& feeds,
-                                          const QHash<QString, QHash<ServiceRoot::BagOfMessages, QStringList>>&
-                                            stated_messages,
+                                          const QHash<QString, QHash<ServiceRoot::BagOfMessages, QStringList> >&
+                                          stated_messages,
                                           const QHash<QString, QStringList>& tagged_messages);
 
     // Returns list of specific actions for "Add new item" main window menu.
@@ -142,7 +141,7 @@ class RSSGUARD_DLLSPEC ServiceRoot : public RootItem {
 
     virtual FeedFetchResult obtainNewMessagesForUpdate(Feed* feed,
                                                        const QHash<ServiceRoot::BagOfMessages, QStringList>&
-                                                         stated_messages,
+                                                       stated_messages,
                                                        const QHash<QString, QStringList>& tagged_messages);
 
     // Services may return a modified copy of the same article when it is opened.
@@ -277,7 +276,7 @@ class RSSGUARD_DLLSPEC ServiceRoot : public RootItem {
     // associated with this account.
     void cleanAllItemsFromModel(bool clean_labels_too);
     void appendCommonNodes();
-    void startSyncInTask(std::function<RootItem*()> task);
+    void startSyncInTask(std::function<RootItem* ()> task);
 
   signals:
     // Called when the account requests article fetch

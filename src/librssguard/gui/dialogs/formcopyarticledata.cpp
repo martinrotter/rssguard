@@ -11,7 +11,8 @@
 #include <QPushButton>
 #include <QScrollBar>
 
-FormCopyArticleData::FormCopyArticleData(QAbstractTableModel* model, QWidget* parent) : QDialog(parent) {
+FormCopyArticleData::FormCopyArticleData(QAbstractTableModel* model, QWidget* parent)
+  : QDialog(parent) {
   m_ui.setupUi(this);
   GuiUtilities::applyDialogProperties(*this, qApp->icons()->fromTheme(QSL("edit-copy")), tr("Copy article data"));
   setWindowFlags(Qt::WindowType::WindowMinimizeButtonHint | windowFlags());
@@ -21,26 +22,27 @@ FormCopyArticleData::FormCopyArticleData(QAbstractTableModel* model, QWidget* pa
   m_ui.m_help->setHelpText(help_text, false, true);
 
   m_ui.m_txtPattern
-    ->setPlainText(qApp->settings()->value(GROUP(Messages), SETTING(Messages::CopyArticlePattern)).toString());
+  ->setPlainText(qApp->settings()->value(GROUP(Messages), SETTING(Messages::CopyArticlePattern)).toString());
   m_ui.m_cbEscapeCsv
-    ->setChecked(qApp->settings()->value(GROUP(Messages), SETTING(Messages::CopyArticleEscapeCsv)).toBool());
+  ->setChecked(qApp->settings()->value(GROUP(Messages), SETTING(Messages::CopyArticleEscapeCsv)).toBool());
 }
 
 QString FormCopyArticleData::helpText(QAbstractTableModel* model) const {
   QString help = tr("These placeholders are replaced by real article data of selected articles. Each article is placed "
                     "on its own line.") +
-                 QSL("<br/><br/>");
+    QSL("<br/><br/>");
 
   for (int clmn = 0; clmn < model->columnCount(); clmn++) {
     help.append(QSL("<b>%%1%</b> - %2<br/>")
-                  .arg(QString::number(clmn),
-                       model->headerData(clmn, Qt::Orientation::Horizontal, Qt::ItemDataRole::EditRole).toString()));
+                .arg(QString::number(clmn),
+                     model->headerData(clmn, Qt::Orientation::Horizontal, Qt::ItemDataRole::EditRole).toString()));
   }
 
   return help;
 }
 
-FormCopyArticleData::~FormCopyArticleData() {}
+FormCopyArticleData::~FormCopyArticleData() {
+}
 
 std::optional<PatternDecision> FormCopyArticleData::pattern() {
   auto res = exec();

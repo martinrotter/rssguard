@@ -27,15 +27,15 @@ FilteringSystem::FilteringSystem(FiteringUseCase mode,
                                  GuiNotificationCoordinator* gui_notif,
                                  QObject* parent)
   : QObject(parent), m_mode(mode), m_feed(feed), m_account(account), m_applicationPaths(app),
-    m_databaseFactory(db_factory), m_iconFactory(icon_factory), m_localization(localization),
-    m_guiNotifications(gui_notif) {
+  m_databaseFactory(db_factory), m_iconFactory(icon_factory), m_localization(localization),
+  m_guiNotifications(gui_notif) {
   initializeEngine();
 
   m_availableLabels =
     (m_account != nullptr && m_account->labelsNode() != nullptr) ? m_account->labelsNode()->labels() : QList<Label*>();
 
   FilterMechanism* filter_mechanisms[] =
-    {&m_filterMessage, &m_filterFeed, &m_filterAccount, &m_filterApp, &m_filterRun, &m_filterFs, &m_filterUtils};
+  {&m_filterMessage, &m_filterFeed, &m_filterAccount, &m_filterApp, &m_filterRun, &m_filterFs, &m_filterUtils};
 
   for (FilterMechanism* mechanism : filter_mechanisms) {
     mechanism->setSystem(this);
@@ -64,10 +64,10 @@ void FilteringSystem::pushMessageStatesToServices(QList<Message>& read_msgs,
   if (!important_msgs.isEmpty()) {
     // Now we push new read states to the service.
     auto chngs = qlinq::from(important_msgs)
-                   .select([](const Message& msg) {
-                     return RootItem::ImportanceChange(msg, RootItem::Importance::Important);
-                   })
-                   .toList();
+      .select([](const Message& msg) {
+      return RootItem::ImportanceChange(msg, RootItem::Importance::Important);
+    })
+      .toList();
 
     account->onBeforeSwitchMessageImportance(item, chngs);
   }
@@ -124,7 +124,9 @@ FilterMessage::FilteringAction FilteringSystem::filterMessage(const MessageFilte
 
   if (filter_output.isNumber()) {
     const double action = filter_output.toNumber();
-    if (action == int(FilterMessage::FilteringAction::Accept) || action == int(FilterMessage::FilteringAction::Ignore) ||
+
+    if (action == int(FilterMessage::FilteringAction::Accept) ||
+        action == int(FilterMessage::FilteringAction::Ignore) ||
         action == int(FilterMessage::FilteringAction::Purge)) {
       return FilterMessage::FilteringAction(int(action));
     }
@@ -136,7 +138,7 @@ FilterMessage::FilteringAction FilteringSystem::filterMessage(const MessageFilte
 }
 
 const QList<FilteringSystem::DuplicateCandidate>& FilteringSystem::duplicateCandidates(FilterMessage::DuplicityCheck
-                                                                                         criteria) {
+                                                                                       criteria) {
   const bool all_feeds_same_account = Globals::hasFlag(criteria, FilterMessage::DuplicityCheck::AllFeedsSameAccount);
   bool& loaded = all_feeds_same_account ? m_accountDuplicateCandidatesLoaded : m_feedDuplicateCandidatesLoaded;
   QList<DuplicateCandidate>& candidates =
@@ -205,7 +207,10 @@ void FilteringSystem::removeDuplicateCandidate(int message_id) {
     const auto candidate = std::lower_bound(candidates.cbegin(),
                                             candidates.cend(),
                                             message_id,
-                                            [](const DuplicateCandidate& entry, int id) { return entry.m_id > id; });
+                                            [](const DuplicateCandidate& entry, int id) {
+      return entry.m_id > id;
+    });
+
     if (candidate != candidates.cend() && candidate->m_id == message_id) {
       candidates.removeAt(candidate - candidates.cbegin());
     }
@@ -231,7 +236,7 @@ QJSValue FilteringSystem::prepareFilter(const MessageFilter& filter) {
   // Keep each filter script in its own scope so helper functions/variables from
   // one filter do not overwrite helpers from another filter in the shared engine.
   const QString filter_script = QSL("(function() {\n%1\n; return filterMessage;\n})()")
-                                  .arg(m_applicationPaths->replaceUserDataFolderPlaceholder(filter.script(), true));
+    .arg(m_applicationPaths->replaceUserDataFolderPlaceholder(filter.script(), true));
   QJSValue filter_func = m_engine.evaluate(filter_script, filter.name());
 
   if (filter_func.isError()) {

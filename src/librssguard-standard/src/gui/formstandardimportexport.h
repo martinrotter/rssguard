@@ -17,7 +17,7 @@ namespace Ui {
 class StandardServiceRoot;
 
 class FormStandardImportExport : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class ConversionType {

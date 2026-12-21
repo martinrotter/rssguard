@@ -24,31 +24,37 @@ class TokenEndpoint : public QTcpServer {
   public:
     TokenEndpoint() {
       connect(this, &QTcpServer::newConnection, this, [this]() {
-        auto* socket = nextPendingConnection();
-        connect(socket, &QTcpSocket::disconnected, socket, &QTcpSocket::deleteLater);
-        connect(socket, &QTcpSocket::readyRead, socket, [this, socket, request = QByteArray()]() mutable {
-          request += socket->readAll();
-          const auto headers_end = request.indexOf("\r\n\r\n");
-          if (headers_end < 0) {
-            return;
+      auto* socket = nextPendingConnection();
+      connect(socket, &QTcpSocket::disconnected, socket, &QTcpSocket::deleteLater);
+      connect(socket, &QTcpSocket::readyRead, socket, [this, socket, request = QByteArray()]() mutable {
+        request += socket->readAll();
+        const auto headers_end = request.indexOf("\r\n\r\n");
+
+        if (headers_end < 0) {
+          return;
+        }
+
+        int content_length = -1;
+
+        for (const auto& header : request.left(headers_end).split('\n')) {
+          if (header.toLower().startsWith("content-length:")) {
+            content_length = header.mid(15).trimmed().toInt();
           }
-          int content_length = -1;
-          for (const auto& header : request.left(headers_end).split('\n')) {
-            if (header.toLower().startsWith("content-length:")) {
-              content_length = header.mid(15).trimmed().toInt();
-            }
-          }
-          if (content_length < 0 || request.size() - headers_end - 4 < content_length) {
-            return;
-          }
-          m_request = request;
-          if (!m_stall) {
-            socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: " +
-                          QByteArray::number(m_body.size()) + "\r\n\r\n" + m_body);
-            socket->disconnectFromHost();
-          }
-        });
+        }
+
+        if (content_length < 0 || request.size() - headers_end - 4 < content_length) {
+          return;
+        }
+
+        m_request = request;
+
+        if (!m_stall) {
+          socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: " +
+                        QByteArray::number(m_body.size()) + "\r\n\r\n" + m_body);
+          socket->disconnectFromHost();
+        }
       });
+    });
     }
 
     QString tokenUrl() const {
@@ -65,7 +71,7 @@ class TokenEndpoint : public QTcpServer {
 };
 
 class TestOAuthLoopback : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void publishesActualEphemeralPort() {
@@ -111,9 +117,11 @@ void TestOAuthLoopback::tokenExchange() {
                       QSL("fixture-client"),
                       {},
                       QSL("fixture-scope"));
+
   if (pkce) {
     oauth.setPkceEnabled(true);
   }
+
   oauth.setRedirectUrl(QSL("http://127.0.0.1:0"), true);
   const QUrlQuery first(oauth.createAuthorizationUrl());
   const QUrlQuery second(oauth.createAuthorizationUrl());
@@ -128,6 +136,7 @@ void TestOAuthLoopback::tokenExchange() {
   QCOMPARE(form.queryItemValue(QSL("code")), QSL("fixture-code"));
   QCOMPARE(form.queryItemValue(QSL("redirect_uri")), second.queryItemValue(QSL("redirect_uri")));
   QCOMPARE(form.hasQueryItem(QSL("code_verifier")), pkce);
+
   if (pkce) {
     QCOMPARE(OAuth2Service::pkceChallenge(form.queryItemValue(QSL("code_verifier"))),
              second.queryItemValue(QSL("code_challenge")));
@@ -145,6 +154,7 @@ void TestOAuthLoopback::tokenExchange() {
     R"({"access_token":"replacement","expires_in":1.5})",
     R"({"access_token":"replacement","expires_in":"3600"})",
   };
+
   for (const auto& reply : malformed) {
     failures.clear();
     endpoint.m_body = reply;
@@ -198,7 +208,8 @@ void TestOAuthLoopback::tokenRequestTimeout() {
 
   request_tokens(QSL("first-code"));
   QTRY_VERIFY_WITH_TIMEOUT(!endpoint.m_request.isEmpty(), 5000);
-  QCOMPARE(endpoint.form().queryItemValue(QSL("grant_type")), refresh ? QSL("refresh_token") : QSL("authorization_code"));
+  QCOMPARE(endpoint.form().queryItemValue(QSL("grant_type")),
+           refresh ? QSL("refresh_token") : QSL("authorization_code"));
   QTRY_COMPARE_WITH_TIMEOUT(failures.size(), 1, 5000);
   QCOMPARE(failures.first().at(1).toString(), NetworkFactory::networkErrorText(QNetworkReply::TimeoutError));
   QVERIFY(tokens.isEmpty());
@@ -214,6 +225,7 @@ void TestOAuthLoopback::tokenRequestTimeout() {
   QCOMPARE(failures.size(), 1);
   QCOMPARE(oauth.accessToken(), QSL("fixture-access"));
   QCOMPARE(oauth.refreshToken(), QSL("fixture-refresh"));
+
   if (refresh) {
     QCOMPARE(endpoint.form().queryItemValue(QSL("refresh_token")), QSL("previous-refresh"));
   }
@@ -249,9 +261,11 @@ void TestOAuthLoopback::tokenRequestProxyCanBeReset() {
 int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   QStringList arguments{QString::fromLocal8Bit(argv[0]),
                         QSL("--data"),
                         directory.path(),

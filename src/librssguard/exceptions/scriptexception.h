@@ -8,7 +8,7 @@
 #include <QCoreApplication>
 
 class RSSGUARD_DLLSPEC ScriptException : public ApplicationException {
-    Q_DECLARE_TR_FUNCTIONS(ScriptException)
+  Q_DECLARE_TR_FUNCTIONS(ScriptException)
 
   public:
     enum class Reason {
@@ -21,8 +21,12 @@ class RSSGUARD_DLLSPEC ScriptException : public ApplicationException {
 
     explicit ScriptException(Reason reason = Reason::OtherError, const QString& message = QString());
 
-    void raise() const override { throw *this; }
-    ScriptException* clone() const override { return new ScriptException(*this); }
+    void raise() const override {
+      throw *this;
+    }
+    ScriptException* clone() const override {
+      return new ScriptException(*this);
+    }
 
     Reason reason() const;
 

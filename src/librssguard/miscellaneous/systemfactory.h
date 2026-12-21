@@ -35,7 +35,7 @@ class RSSGUARD_DLLSPEC UpdateInfo {
 Q_DECLARE_METATYPE(UpdateInfo)
 
 class RSSGUARD_DLLSPEC SystemFactory : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     // Specifies possible states of auto-start functionality.

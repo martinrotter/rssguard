@@ -39,14 +39,17 @@ namespace {
   QString navigationMimeType(const QString& content_type, const QUrl& final_url, const QUrl& original_url) {
     const QString type = content_type.section(QL1C(';'), 0, 0).trimmed().toLower();
     const auto scheme = final_url.scheme();
+
     if ((scheme != QL1S("http") && scheme != QL1S("https")) ||
         (!type.isEmpty() && type != QL1S("application/octet-stream"))) {
       return type;
     }
 
     const QMimeDatabase database;
+
     for (const auto& candidate : {final_url, original_url}) {
       const auto inferred = database.mimeTypeForFile(candidate.fileName(), QMimeDatabase::MatchExtension);
+
       if (!inferred.isDefault()) {
         return inferred.name();
       }
@@ -57,6 +60,7 @@ namespace {
 
   bool shouldOfferDownload(const QNetworkReply& reply, const QUrl& original_url) {
     const QString disposition = QString::fromLatin1(reply.rawHeader("Content-Disposition"));
+
     if (disposition.section(QL1C(';'), 0, 0).trimmed().compare(QL1S("attachment"), Qt::CaseInsensitive) == 0) {
       return true;
     }
@@ -73,16 +77,16 @@ namespace {
   }
 
   struct ImageImportMetadata {
-      QString m_originalAlt;
-      int m_maximumHeight;
-      qreal m_fitWidthPercentage;
-      bool m_hasOriginalAlt;
+    QString m_originalAlt;
+    int m_maximumHeight;
+    qreal m_fitWidthPercentage;
+    bool m_hasOriginalAlt;
   };
 
   struct ImageHtmlEdit {
-      qsizetype m_offset;
-      qsizetype m_length;
-      QByteArray m_html;
+    qsizetype m_offset;
+    qsizetype m_length;
+    QByteArray m_html;
   };
 
   void collectImageImportMetadata(GumboNode* node,
@@ -198,9 +202,9 @@ namespace {
     }
 
     struct ImageFormatEdit {
-        int m_position;
-        int m_length;
-        QTextImageFormat m_format;
+      int m_position;
+      int m_length;
+      QTextImageFormat m_format;
     };
 
     QList<ImageFormatEdit> edits;
@@ -234,6 +238,7 @@ namespace {
         if (image_metadata->m_fitWidthPercentage > 0.0) {
           format.setProperty(TextBrowserImageHandler::FitWidthPercentageProperty, image_metadata->m_fitWidthPercentage);
         }
+
         edits.append({fragment.position(), fragment.length(), format});
       }
     }
@@ -263,7 +268,7 @@ QString TextBrowserImageCache::cacheFilePath(const QUrl& image_url) {
   const QByteArray hash =
     QCryptographicHash::hash(image_url.toString(QUrl::ComponentFormattingOption::FullyEncoded).toUtf8(),
                              QCryptographicHash::Algorithm::Md5)
-      .toHex();
+    .toHex();
 
   return cacheRootFolder() + QDir::separator() + QString(QUrl::toPercentEncoding(host)) + QDir::separator() +
          QString::fromLatin1(hash);
@@ -298,7 +303,8 @@ void TextBrowserImageCache::cleanup() {
 TextBrowserImageDownloader::TextBrowserImageDownloader(QList<QUrl> image_urls,
                                                        QNetworkProxy custom_proxy,
                                                        QObject* parent)
-  : QObject(parent), m_imageUrls(std::move(image_urls)), m_customProxy(std::move(custom_proxy)) {}
+  : QObject(parent), m_imageUrls(std::move(image_urls)), m_customProxy(std::move(custom_proxy)) {
+}
 
 void TextBrowserImageDownloader::cancel() {
   m_cancelled = true;
@@ -742,6 +748,7 @@ void TextBrowserViewer::loadUrl(const QUrl& url) {
   const auto generation = ++m_navigationGeneration;
   const QPointer<TextBrowserViewer> guard(this);
   emit loadingStarted();
+
   if (guard.isNull() || generation != m_navigationGeneration) {
     return;
   }
@@ -772,7 +779,8 @@ void TextBrowserViewer::loadUrl(const QUrl& url) {
 
   if (response.m_bodySkipped) {
     emit loadingFinished(true);
-    offerDownload(original_url, WebFactory::suggestedDownloadFileName(original_url, response.m_url, response.m_headers));
+    offerDownload(original_url,
+                  WebFactory::suggestedDownloadFileName(original_url, response.m_url, response.m_headers));
     return;
   }
 
@@ -881,12 +889,12 @@ bool TextBrowserViewer::startImageDownloading() {
           &TextBrowserImageDownloader::imageDownloaded,
           this,
           [this, generation](const QUrl& image_url, const QImage& image) {
-            if (m_imageDownloadGeneration != generation) {
-              return;
-            }
+    if (m_imageDownloadGeneration != generation) {
+      return;
+    }
 
-            m_downloadedImages.insert(image_url, image);
-          });
+    m_downloadedImages.insert(image_url, image);
+  });
   connect(downloader, &TextBrowserImageDownloader::downloadProgress, this, [this, generation](int progress) {
     if (m_imageDownloadGeneration != generation) {
       return;
@@ -1021,7 +1029,8 @@ QNetworkProxy TextBrowserViewer::networkProxyForCurrentRoot() const {
                                  : m_selectedItem->account()->networkProxyForItem(m_feed.data());
 }
 
-TextBrowserDocument::TextBrowserDocument(TextBrowserViewer* parent) : QTextDocument(parent) {
+TextBrowserDocument::TextBrowserDocument(TextBrowserViewer* parent)
+  : QTextDocument(parent) {
   m_viewer = parent;
 }
 

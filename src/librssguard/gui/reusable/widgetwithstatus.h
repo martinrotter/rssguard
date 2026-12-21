@@ -10,7 +10,7 @@ class PlainToolButton;
 class QHBoxLayout;
 
 class RSSGUARD_DLLSPEC WidgetWithStatus : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class StatusType {

@@ -12,7 +12,7 @@ namespace Ui {
 }
 
 class SearchTextWidget : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SearchTextWidget(QWidget* parent = nullptr);

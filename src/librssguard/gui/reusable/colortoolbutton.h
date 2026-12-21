@@ -9,7 +9,7 @@
 #include <QToolButton>
 
 class RSSGUARD_DLLSPEC ColorIconToolButton : public QToolButton {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit ColorIconToolButton(QWidget* parent = nullptr);

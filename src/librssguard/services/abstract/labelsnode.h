@@ -7,7 +7,7 @@
 #include "services/abstract/rootitem.h"
 
 class RSSGUARD_DLLSPEC LabelsNode : public RootItem {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit LabelsNode(RootItem* parent_item = nullptr);

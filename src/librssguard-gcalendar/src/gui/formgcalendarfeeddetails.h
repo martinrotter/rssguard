@@ -8,7 +8,7 @@
 class GCalendarReminderDetails;
 
 class FormGCalendarFeedDetails : public FormFeedDetails {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormGCalendarFeedDetails(ServiceRoot* account, QWidget* parent = nullptr);

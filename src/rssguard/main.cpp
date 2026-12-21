@@ -58,25 +58,25 @@ int main(int argc, char* argv[]) {
 #endif
   /*
    * This is disabled because it has bad side effects - not working redirection etc.
-#if defined(Q_OS_WIN)
-  // NOTE: Attaches console on Windows so that when RSS Guard is launched from console, stderr and stdout are visible.
-  if (AttachConsole(ATTACH_PARENT_PROCESS)) {
-    FILE* fp = nullptr;
+   #if defined(Q_OS_WIN)
+     // NOTE: Attaches console on Windows so that when RSS Guard is launched from console, stderr and stdout are visible.
+     if (AttachConsole(ATTACH_PARENT_PROCESS)) {
+     FILE* fp = nullptr;
 
-    // Redirect stdout.
-    if (freopen_s(&fp, "CONOUT$", "w", stdout) != 0) {
+     // Redirect stdout.
+     if (freopen_s(&fp, "CONOUT$", "w", stdout) != 0) {
       fp = nullptr;
-    }
+     }
 
-    // Redirect stderr.
-    if (freopen_s(&fp, "CONOUT$", "w", stderr) != 0) {
+     // Redirect stderr.
+     if (freopen_s(&fp, "CONOUT$", "w", stderr) != 0) {
       fp = nullptr;
-    }
+     }
 
-    SetConsoleOutputCP(CP_UTF8);
-  }
-#endif
-  */
+     SetConsoleOutputCP(CP_UTF8);
+     }
+   #endif
+   */
 
   qInstallMessageHandler(Application::performLogging);
   std::set_terminate(exception_handler);
@@ -100,6 +100,7 @@ int main(int argc, char* argv[]) {
   if (high_dpi_existing_env.isEmpty()) {
     qputenv("QT_ENABLE_HIGHDPI_SCALING", "1");
   }
+
 #else
   qputenv("QT_AUTO_SCREEN_SCALE_FACTOR", "1");
 #endif
@@ -167,9 +168,9 @@ int main(int argc, char* argv[]) {
 
   // Register needed metatypes.
   qRegisterMetaType<QNetworkAccessManager::Operation>("QNetworkAccessManager::Operation");
-  qRegisterMetaType<QList<Message>>("QList<Message>");
-  qRegisterMetaType<QList<RootItem*>>("QList<RootItem*>");
-  qRegisterMetaType<QList<Label*>>("QList<Label*>");
+  qRegisterMetaType<QList<Message> >("QList<Message>");
+  qRegisterMetaType<QList<RootItem*> >("QList<RootItem*>");
+  qRegisterMetaType<QList<Label*> >("QList<Label*>");
   qRegisterMetaType<Label*>("Label*");
 
   // Set window icon, particularly for Linux/Wayland.
@@ -191,12 +192,14 @@ int main(int argc, char* argv[]) {
   FormMain main_window;
 
 #if defined(Q_OS_WIN) && defined(WEB_ARTICLE_VIEWER_WEBENGINE)
+
   if (!qApp->cmdParser()->isSet(QSL(CLI_FORCETEXT_LONG))) {
     application.showSplashMessage(Application::tr("Spinning up QtWebEngine-based browser..."));
 
     // Initialize the WebEngine compositor while the splash screen still covers the main window.
     main_window.tabWidget()->feedMessageViewer()->warmUpBrowser();
   }
+
 #endif
 
   application.showSplashMessage(Application::tr("Loading shortcuts..."));
@@ -220,7 +223,7 @@ int main(int argc, char* argv[]) {
   main_window.tabWidget()->feedMessageViewer()->feedsView()->restoreLastSelectedItem();
 
   qApp
-    ->parseCmdArgumentsFromOtherInstance(qApp->cmdParser()->positionalArguments().join(QSL(ARGUMENTS_LIST_SEPARATOR)));
+  ->parseCmdArgumentsFromOtherInstance(qApp->cmdParser()->positionalArguments().join(QSL(ARGUMENTS_LIST_SEPARATOR)));
 
   application.finishSplash(&main_window);
   MemoryDiagnostics::requestSnapshot(QSL("application-ready"));

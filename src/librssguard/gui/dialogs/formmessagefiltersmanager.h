@@ -17,7 +17,7 @@ class MessagesForFiltersModel;
 class JsSyntaxHighlighter;
 
 class FormMessageFiltersManager : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormMessageFiltersManager(FeedReader* reader,

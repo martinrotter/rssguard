@@ -14,9 +14,9 @@ class XmppServiceRoot;
 class QXmppMucManager;
 
 class XmppFeed : public Feed {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormXmppFeedDetails;
+  friend class FormXmppFeedDetails;
 
   public:
     explicit XmppFeed(RootItem* parent = nullptr);

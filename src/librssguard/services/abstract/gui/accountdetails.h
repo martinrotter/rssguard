@@ -10,9 +10,9 @@ namespace Ui {
 }
 
 class RSSGUARD_DLLSPEC AccountDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormAccountDetails;
+  friend class FormAccountDetails;
 
   public:
     explicit AccountDetails(QWidget* parent = nullptr);

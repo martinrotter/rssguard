@@ -14,7 +14,7 @@ class StandardFeedNetworkDetails;
 class StandardFeed;
 
 class FormStandardFeedDetails : public FormFeedDetails {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormStandardFeedDetails(ServiceRoot* service_root,

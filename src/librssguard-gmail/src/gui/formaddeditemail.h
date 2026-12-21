@@ -16,7 +16,7 @@ class GmailServiceRoot;
 class EmailRecipientControl;
 
 class FormAddEditEmail : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class Mode {

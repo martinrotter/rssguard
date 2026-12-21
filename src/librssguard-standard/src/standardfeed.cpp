@@ -34,17 +34,18 @@
 #include <QCommandLineParser>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QPixmap>
 #include <QPointer>
 #include <QProcess>
 #include <QProcessEnvironment>
-#include <QPixmap>
 #include <QScopedPointer>
 #include <QStringLiteral>
 #include <QVariant>
 #include <QXmlStreamReader>
 #include <QtGlobal>
 
-StandardFeed::StandardFeed(RootItem* parent_item) : Feed(parent_item) {
+StandardFeed::StandardFeed(RootItem* parent_item)
+  : Feed(parent_item) {
   m_type = Type::Rss0X;
   m_sourceType = SourceType::Url;
   m_encoding = m_postProcessScript = QString();
@@ -63,7 +64,8 @@ StandardFeed::StandardFeed(RootItem* parent_item) : Feed(parent_item) {
   m_publishedInsteadOfUpdatedTime = ArticleDateTimeBehavior::Published;
 }
 
-StandardFeed::StandardFeed(const StandardFeed& other) : Feed(other) {
+StandardFeed::StandardFeed(const StandardFeed& other)
+  : Feed(other) {
   m_customDatabaseData = other.m_customDatabaseData;
   m_type = other.type();
   m_postProcessScript = other.postProcessScript();
@@ -119,17 +121,17 @@ QString StandardFeed::additionalTooltip() const {
                           "Report empty feed as broken: %8\n"
                           "Feed timeout: %9\n"
                           "Content format: %10")
-                         .arg(encoding(),
-                              StandardFeed::typeToString(type()),
-                              m_postProcessScript.isEmpty() ? QSL("-") : m_postProcessScript,
-                              !dontUseRawXmlSaving() ? tr("yes") : tr("no"),
-                              fetchCommentsEnabled() ? tr("yes") : tr("no"),
-                              getHttpDescription(),
-                              ignore_all_cookies ? tr("yes (application setting)")
+    .arg(encoding(),
+         StandardFeed::typeToString(type()),
+         m_postProcessScript.isEmpty() ? QSL("-") : m_postProcessScript,
+         !dontUseRawXmlSaving() ? tr("yes") : tr("no"),
+         fetchCommentsEnabled() ? tr("yes") : tr("no"),
+         getHttpDescription(),
+         ignore_all_cookies ? tr("yes (application setting)")
                                                  : (ignoreCookies() ? tr("yes") : tr("no")),
-                              reportAsBrokenIfEmpty() ? tr("yes") : tr("no"),
-                              updateTimeout() > 0 ? tr("%1 ms").arg(updateTimeout()) : tr("application default"),
-                              contentFormatLabel(contentFormat(), /*inline_label=*/true));
+         reportAsBrokenIfEmpty() ? tr("yes") : tr("no"),
+         updateTimeout() > 0 ? tr("%1 ms").arg(updateTimeout()) : tr("application default"),
+         contentFormatLabel(contentFormat(), /*inline_label=*/ true));
 
   return source_str + QSL("\n\n") + Feed::additionalTooltip();
 }
@@ -270,7 +272,7 @@ void StandardFeed::setCustomDatabaseData(const QVariantHash& data) {
                                                                         : ArticleDownloadTiming::DuringRefresh);
 
   setPublishedInsteadOfUpdatedTime(static_cast<ArticleDateTimeBehavior>(data[QSL("published_instead_of_updated")]
-                                                                          .toInt()));
+                                                                        .toInt()));
 
   setUseAccountProxy(data[QSL("use_account_proxy")].toBool());
 
@@ -369,18 +371,20 @@ StandardFeed::Metadata StandardFeed::fetchMetadata(const FeedIconRequest& reques
                                  request.m_timeout);
   const QScopedPointer<StandardFeed> parsed(guessed.first);
   QString source = parsed->source();
+
   if (source.isEmpty() && guessed.second.m_url.isValid()) {
     source = guessed.second.m_url.toString();
   }
+
   const QImage icon = FeedParser::fetchFeedIcon(candidates,
-                                               request.m_sourceType,
-                                               request.m_source,
-                                               request.m_headers,
-                                               request.m_proxy,
-                                               nullptr,
-                                               request.m_timeout,
-                                               request.m_http2Status,
-                                               request.m_ignoreCookies);
+                                                request.m_sourceType,
+                                                request.m_source,
+                                                request.m_headers,
+                                                request.m_proxy,
+                                                nullptr,
+                                                request.m_timeout,
+                                                request.m_http2Status,
+                                                request.m_ignoreCookies);
   return {parsed->title(), parsed->description(), parsed->type(), parsed->encoding(), source, icon};
 }
 
@@ -427,11 +431,11 @@ QPair<StandardFeed*, NetworkResult> StandardFeed::guessFeed(StandardFeed::Source
                                                             const QString& post_process_script,
                                                             StandardServiceRoot* account,
                                                             NetworkFactory::NetworkFactory::NetworkAuthentication
-                                                              protection,
+                                                            protection,
                                                             bool fetch_icons,
                                                             const QString& username,
                                                             const QString& password,
-                                                            const QList<QPair<QByteArray, QByteArray>>& http_headers,
+                                                            const QList<QPair<QByteArray, QByteArray> >& http_headers,
                                                             const QNetworkProxy& custom_proxy,
                                                             NetworkFactory::Http2Status http2_status,
                                                             bool ignore_cookies,
@@ -440,16 +444,18 @@ QPair<StandardFeed*, NetworkResult> StandardFeed::guessFeed(StandardFeed::Source
   if (timeout <= 0) {
     timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   }
+
   QByteArray feed_contents;
   NetworkResult network_result;
 
   if (source_type == StandardFeed::SourceType::Url) {
     QString host = QUrl(source).host();
+
     if (account != nullptr) {
       account->spaceHost(host, source);
     }
 
-    QList<QPair<QByteArray, QByteArray>> headers = http_headers;
+    QList<QPair<QByteArray, QByteArray> > headers = http_headers;
     headers << NetworkFactory::generateBasicAuthHeader(protection, username, password);
 
     network_result =
@@ -511,7 +517,7 @@ QPair<StandardFeed*, NetworkResult> StandardFeed::guessFeed(StandardFeed::Source
 
   StandardFeed* feed = nullptr;
   QList<IconLocation> icon_possible_locations;
-  QList<QSharedPointer<FeedParser>> parsers;
+  QList<QSharedPointer<FeedParser> > parsers;
 
   parsers.append(QSharedPointer<FeedParser>(new AtomParser({})));
   parsers.append(QSharedPointer<FeedParser>(new RssParser({})));
@@ -519,9 +525,9 @@ QPair<StandardFeed*, NetworkResult> StandardFeed::guessFeed(StandardFeed::Source
   parsers.append(QSharedPointer<FeedParser>(new IcalParser({})));
   parsers.append(QSharedPointer<FeedParser>(new GemlogParser({})));
   QSharedPointer<FeedParser> mediawiki_parser(new MediaWikiParser({}));
-  mediawiki_parser->setResourceHandler([=](const QUrl& url) {
+  mediawiki_parser->setResourceHandler([ = ](const QUrl& url) {
     QByteArray data;
-    QList<QPair<QByteArray, QByteArray>> headers = http_headers;
+    QList<QPair<QByteArray, QByteArray> > headers = http_headers;
     headers << NetworkFactory::generateBasicAuthHeader(protection, username, password);
     const NetworkResult result =
       NetworkFactory::performNetworkOperation(url.toString(),
@@ -628,8 +634,9 @@ bool StandardFeed::performDragDropChange(RootItem* target_item) {
                           QSystemTrayIcon::MessageIcon::Critical},
                          {},
                          {{tr("Open application log"), qApp, [error = ex.message()]() {
-                             qApp->displayLogMessage(tr("Cannot move feed: %1").arg(error));
-                           }}});
+          qApp->displayLogMessage(tr("Cannot move feed: %1").arg(error));
+        }
+                         }});
     return false;
   }
 }
@@ -804,6 +811,7 @@ StandardFeed::HttpValidator StandardFeed::httpValidator() const {
 
 void StandardFeed::setLastEtag(const QString& etag, std::optional<quint64> expected_revision) {
   QMutexLocker lock(&m_validatorMutex);
+
   if (!expected_revision || *expected_revision == m_validator.revision) {
     // A purge or edit must invalidate a pending first fetch even when the old ETag was empty.
     ++m_validator.revision;
@@ -876,9 +884,9 @@ QByteArray StandardFeed::runScriptProcess(const QStringList& cmd_args,
     if (!raw_error.simplified().isEmpty()) {
       qWarningNN << LOGSEC_STANDARD
                  << "Received error output from "
-                    "custom script even if it "
-                    "reported that it exited "
-                    "normally:"
+        "custom script even if it "
+        "reported that it exited "
+        "normally:"
                  << QUOTE_W_SPACE_DOT(raw_error);
     }
 
@@ -932,8 +940,8 @@ QString StandardFeed::idealHttpAcceptForFeedType(Type type) {
   }
 }
 
-QList<QPair<QByteArray, QByteArray>> StandardFeed::httpHeadersToList(const QVariantHash& headers) {
-  QList<QPair<QByteArray, QByteArray>> hdrs_list;
+QList<QPair<QByteArray, QByteArray> > StandardFeed::httpHeadersToList(const QVariantHash& headers) {
+  QList<QPair<QByteArray, QByteArray> > hdrs_list;
 
   for (auto i = headers.cbegin(), end = headers.cend(); i != end; i++) {
     hdrs_list.append({i.key().toLocal8Bit(), i.value().toString().toLocal8Bit()});

@@ -8,7 +8,7 @@
 #include <QVariant>
 
 class TestCommandSearch : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void stripsMnemonicsAndPreservesEscapedAmpersands();

@@ -22,7 +22,7 @@ using RootItemPtr = RootItem*;
 
 FeedsProxyModel::FeedsProxyModel(FeedsModel* source_model, QObject* parent)
   : FilteringProxyModel(parent), m_sourceModel(source_model), m_selectedItem(nullptr), m_sortAlphabetically(false),
-    m_filter(FeedListFilter::NoFiltering) {
+  m_filter(FeedListFilter::NoFiltering) {
   setObjectName(QSL("FeedsProxyModel"));
 
   initializeFilters();
@@ -46,8 +46,8 @@ FeedsProxyModel::FeedsProxyModel(FeedsModel* source_model, QObject* parent)
           &QAbstractItemModel::rowsAboutToBeRemoved,
           this,
           [this](const QModelIndex& parent, int first, int last) {
-            forgetFilteredItems(parent, first, last);
-          });
+    forgetFilteredItems(parent, first, last);
+  });
 
   // Describes priorities of node types for sorting.
   // Smaller index means that item is "smaller" which
@@ -91,13 +91,13 @@ QModelIndexList FeedsProxyModel::match(const QModelIndex& start,
 #endif
       regular_expression = QRegularExpression(entered_text,
                                               QRegularExpression::PatternOption::CaseInsensitiveOption |
-                                                QRegularExpression::PatternOption::UseUnicodePropertiesOption);
+                                              QRegularExpression::PatternOption::UseUnicodePropertiesOption);
       break;
 
     case Qt::MatchFlag::MatchWildcard:
       regular_expression = QRegularExpression(RegexFactory::wildcardToRegularExpression(entered_text),
                                               QRegularExpression::PatternOption::CaseInsensitiveOption |
-                                                QRegularExpression::PatternOption::UseUnicodePropertiesOption);
+                                              QRegularExpression::PatternOption::UseUnicodePropertiesOption);
       break;
 
     default:
@@ -121,7 +121,6 @@ QModelIndexList FeedsProxyModel::match(const QModelIndex& start,
           result.append(idx);
         }
       }
-
       // QString based matching.
       else {
         QString item_text = item_value.toString();
@@ -132,6 +131,7 @@ QModelIndexList FeedsProxyModel::match(const QModelIndex& start,
 #else
           case Qt::MatchFlag::MatchRegExp:
 #endif
+
             if (regular_expression.match(item_text).hasMatch()) {
               result.append(idx);
             }
@@ -293,7 +293,7 @@ bool FeedsProxyModel::dropMimeData(const QMimeData* data,
       if ((dragged_item == target_item || dragged_item->parent() == target_item) && !order_change) {
         qDebugNN << LOGSEC_FEEDMODEL
                  << "Dragged item is equal to target item or its parent is equal to target item. Cancelling drag-drop "
-                    "action.";
+          "action.";
         return false;
       }
 
@@ -387,6 +387,7 @@ bool FeedsProxyModel::lessThan(const QModelIndex& left, const QModelIndex& right
     // by item counts, depending on the sort column.
     const bool left_pinned = left_item->keepOnTop();
     const bool right_pinned = right_item->keepOnTop();
+
     if (left_pinned != right_pinned) {
       return sortOrder() == Qt::SortOrder::AscendingOrder ? left_pinned : right_pinned;
     }
@@ -568,11 +569,12 @@ bool FeedsProxyModel::filterAcceptsRowInternal(const QModelIndex& source_index, 
   // Either basic model matching is successful or "everywhere" is enabled
   // and we find something in item's description.
   bool should_show = QSortFilterProxyModel::filterAcceptsRow(source_index.row(), source_index.parent());
+
   if (!should_show && filterKeyColumn() < 0) {
     const auto expression = filterRegularExpression();
     should_show = expression.isValid() &&
-                  expression.match(item->data(FDS_MODEL_TITLE_INDEX, Qt::ItemDataRole::ToolTipRole).toString())
-                    .hasMatch();
+      expression.match(item->data(FDS_MODEL_TITLE_INDEX, Qt::ItemDataRole::ToolTipRole).toString())
+      .hasMatch();
   }
 
   return should_show && matchesSelectedFilters(m_filter, m_filters, item);
@@ -632,11 +634,13 @@ void FeedsProxyModel::setSelectedItem(const RootItem* selected_item) {
   // Selection can change during row removal. Refresh after the proxy finishes updating its row mappings.
   QTimer::singleShot(0, this, [this, previous_selected_item]() {
     const auto* item = previous_selected_item.data();
+
     if (item == nullptr || item == m_selectedItem || item->isAboutToBeDeleted()) {
       return;
     }
 
     const auto source_idx = m_sourceModel->indexForItem(item);
+
     if (source_idx.isValid()) {
       m_sourceModel->reloadChangedLayout({source_idx});
     }

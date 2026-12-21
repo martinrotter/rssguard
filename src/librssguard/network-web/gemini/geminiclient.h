@@ -17,39 +17,39 @@
 //! Cryptographic user identitiy consisting
 //! of a key-certificate pair and some user information.
 struct CryptoIdentity {
-    //! The certificate that is used for cryptography
-    QSslCertificate certificate;
+  //! The certificate that is used for cryptography
+  QSslCertificate certificate;
 
-    //! The actual private key that is used for cryptography
-    QSslKey private_key;
+  //! The actual private key that is used for cryptography
+  QSslKey private_key;
 
-    //! The title with which the identity is presented to the user.
-    QString display_name;
+  //! The title with which the identity is presented to the user.
+  QString display_name;
 
-    //! Notes that the user can have per identity for improved identity management
-    QString user_notes;
+  //! Notes that the user can have per identity for improved identity management
+  QString user_notes;
 
-    //! True for long-lived identities
-    bool is_persistent = false;
+  //! True for long-lived identities
+  bool is_persistent = false;
 
-    //! If not empty, Kristall will check
-    QString host_filter = "";
+  //! If not empty, Kristall will check
+  QString host_filter = "";
 
-    //! When this is set to true and the host_filter is not empty,
-    //! the certificate will be automatically enabled for hosts matching the filter.
-    bool auto_enable = false;
+  //! When this is set to true and the host_filter is not empty,
+  //! the certificate will be automatically enabled for hosts matching the filter.
+  bool auto_enable = false;
 
-    bool isValid() const;
+  bool isValid() const;
 
-    //! returns true if a host does not match the filter criterion
-    bool isHostFiltered(const QUrl& url) const;
+  //! returns true if a host does not match the filter criterion
+  bool isHostFiltered(const QUrl& url) const;
 
-    //! returns true when the identity should be enabled on url
-    bool isAutomaticallyEnabledOn(const QUrl& url) const;
+  //! returns true when the identity should be enabled on url
+  bool isAutomaticallyEnabledOn(const QUrl& url) const;
 };
 
 class GeminiClient : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class RequestState {
@@ -57,7 +57,6 @@ class GeminiClient : public QObject {
       Started = 1,
       HostFound = 2,
       Connected = 3,
-
       StartedWeb = 255,
     };
 

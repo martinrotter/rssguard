@@ -11,9 +11,9 @@ class Category;
 class RootItem;
 
 class NextcloudFeedDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormNextcloudFeedDetails;
+  friend class FormNextcloudFeedDetails;
 
   public:
     explicit NextcloudFeedDetails(QWidget* parent = nullptr);

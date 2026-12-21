@@ -26,19 +26,21 @@
 #include <QTimer>
 
 namespace {
-
   // Seed an account and feed, then reopen them through the real standard plugin.
   class SeedAccount : public ServiceRoot {
     public:
-      QString code() const override { return QSL(SERVICE_CODE_STD_RSS); }
+      QString code() const override {
+        return QSL(SERVICE_CODE_STD_RSS);
+      }
       QList<Message> obtainNewMessages(Feed*, const QHash<BagOfMessages, QStringList>&,
-                                       const QHash<QString, QStringList>&) override { return {}; }
+                                       const QHash<QString, QStringList>&) override {
+        return {};
+      }
   };
-
 } // namespace
 
 class TestFeedValidators : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void commitOnlyAfterSuccessfulStorage();
@@ -52,7 +54,7 @@ void TestFeedValidators::commitOnlyAfterSuccessfulStorage() {
   const QString source = QSL("http://127.0.0.1:%1/feed").arg(server.serverPort());
   QByteArray etag = "\"one\"";
   const QByteArray valid_body = "<rss version=\"2.0\"><channel><title>Test</title><item>"
-                                "<title>Article</title><guid>id-1</guid></item></channel></rss>";
+    "<title>Article</title><guid>id-1</guid></item></channel></rss>";
   QByteArray body = valid_body;
   bool redirect_metadata = false;
   QList<QByteArray> requests;
@@ -61,21 +63,28 @@ void TestFeedValidators::commitOnlyAfterSuccessfulStorage() {
     connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
     connect(socket, &QTcpSocket::readyRead, socket, [&, socket, request = QByteArray()]() mutable {
       request += socket->readAll();
+
       if (!request.contains("\r\n\r\n")) {
         return;
       }
+
       if (redirect_metadata && request.startsWith("GET /feed HTTP/")) {
-        socket->write("HTTP/1.1 301 Moved Permanently\r\nLocation: /new-feed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+        socket->write(
+          "HTTP/1.1 301 Moved Permanently\r\nLocation: /new-feed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
         socket->disconnectFromHost();
         return;
       }
+
       QByteArray validator;
+
       for (const QByteArray& line : request.split('\n')) {
         if (line.toLower().startsWith("if-none-match:")) {
           validator = line.mid(line.indexOf(':') + 1).trimmed();
         }
       }
+
       requests.append(validator);
+
       if (!etag.isEmpty() && validator == etag) {
         socket->write("HTTP/1.1 304 Not Modified\r\nConnection: close\r\n\r\n");
       }
@@ -84,6 +93,7 @@ void TestFeedValidators::commitOnlyAfterSuccessfulStorage() {
         socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/rss+xml\r\n" + header +
                       "Content-Length: " + QByteArray::number(body.size()) + "\r\nConnection: close\r\n\r\n" + body);
       }
+
       socket->disconnectFromHost();
     });
   });
@@ -237,6 +247,7 @@ void TestFeedValidators::calendarEventsPopulateArticles() {
 
   std::unique_ptr<ServiceRoot> account;
   const auto roots = plugin->initializeSubtree();
+
   for (auto* root : roots) {
     if (root->accountId() == seed.accountId()) {
       account.reset(root);
@@ -245,6 +256,7 @@ void TestFeedValidators::calendarEventsPopulateArticles() {
       delete root;
     }
   }
+
   QVERIFY(account);
   account->start(false);
   const auto feeds = account->getSubTreeFeeds();
@@ -279,9 +291,11 @@ void TestFeedValidators::calendarEventsPopulateArticles() {
 int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   const QString config = directory.path() + QDir::separator() + QSL(APP_CFG_PATH);
   QDir().mkpath(config);
   QSettings settings(config + QDir::separator() + QSL(APP_CFG_FILE), QSettings::IniFormat);
@@ -295,10 +309,12 @@ int main(int argc, char* argv[]) {
   Application application(QSL("rssguard-validator-test"), argc, argv, arguments);
   auto* reader = new FeedReader(&application);
   application.setFeedReader(reader);
+
   // A scheduled refresh consults the main window. This fixture drives every refresh explicitly.
   for (auto* timer : reader->findChildren<QTimer*>(QString(), Qt::FindDirectChildrenOnly)) {
     timer->stop();
   }
+
   QObject::disconnect(reader, nullptr, nullptr, nullptr); // No frontend notifications in this test.
   TestFeedValidators test;
   const int result = QTest::qExec(&test, argc, argv);

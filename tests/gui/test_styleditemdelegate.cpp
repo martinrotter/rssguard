@@ -26,7 +26,9 @@ namespace {
 
   class WideMarginStyle : public QProxyStyle {
     public:
-      WideMarginStyle() : QProxyStyle(QStringLiteral("Fusion")) {}
+      WideMarginStyle()
+        : QProxyStyle(QStringLiteral("Fusion")) {
+      }
 
       int pixelMetric(PixelMetric metric, const QStyleOption* option, const QWidget* widget) const override {
         return metric == PM_FocusFrameHMargin ? 10 : QProxyStyle::pixelMetric(metric, option, widget);
@@ -41,18 +43,20 @@ namespace {
 
     qreal height = 0;
     layout.beginLayout();
+
     for (QTextLine line = layout.createLine(); line.isValid(); line = layout.createLine()) {
       line.setLineWidth(width);
       line.setPosition(QPointF(0, height));
       height += line.height();
     }
+
     layout.endLayout();
     return qCeil(height);
   }
 } // namespace
 
 class TestStyledItemDelegate : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void wrapsAtPaintedWidth_data();
@@ -100,9 +104,9 @@ void TestStyledItemDelegate::wrapsAtPaintedWidth() {
     const int actual_height = delegate.sizeHint(option, title).height();
     QVERIFY2(actual_height >= required_height + 6,
              qPrintable(QStringLiteral("Title cropped at width %1: needs %2 pixels, got %3")
-                          .arg(width)
-                          .arg(required_height + 6)
-                          .arg(actual_height)));
+                        .arg(width)
+                        .arg(required_height + 6)
+                        .arg(actual_height)));
   }
 }
 
@@ -158,6 +162,7 @@ void TestStyledItemDelegate::resizesWhenReadStateChanges() {
   int read_height = 0;
   int unread_height = 0;
   int width = 90;
+
   for (; width <= 250; ++width) {
     view.setColumnWidth(1, width);
     // Use the delegate's resolved font and style, which can differ from a standalone QTextLayout's font fallback.
@@ -165,10 +170,12 @@ void TestStyledItemDelegate::resizesWhenReadStateChanges() {
     read_height = view.itemDelegate()->sizeHint(option, title).height();
     model.setData(title, bold, Qt::ItemDataRole::FontRole);
     unread_height = view.itemDelegate()->sizeHint(option, title).height();
+
     if (unread_height > read_height) {
       break;
     }
   }
+
   QVERIFY2(width <= 250, "No column width produces a taller unread title with the current font and style");
   model.setData(title, regular, Qt::ItemDataRole::FontRole);
   view.show();

@@ -12,10 +12,10 @@ class Category;
 class RootItem;
 
 class StandardFeedNetworkDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormStandardFeedDetails;
-    friend class StandardFeedDetails;
+  friend class FormStandardFeedDetails;
+  friend class StandardFeedDetails;
 
   public:
     explicit StandardFeedNetworkDetails(QWidget* parent = nullptr);

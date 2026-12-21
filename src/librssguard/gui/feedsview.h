@@ -7,8 +7,8 @@
 #include "gui/reusable/basetreeview.h"
 #include "gui/toolbars/feedstoolbar.h"
 
-#include <QStyledItemDelegate>
 #include <QPersistentModelIndex>
+#include <QStyledItemDelegate>
 #include <QTimer>
 
 class FeedsProxyModel;
@@ -17,7 +17,7 @@ class Category;
 class StyledItemDelegate;
 
 class RSSGUARD_DLLSPEC FeedsView : public BaseTreeView {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FeedsView(QWidget* parent = nullptr);

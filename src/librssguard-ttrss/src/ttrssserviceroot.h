@@ -13,7 +13,7 @@ class TtRssFeed;
 class TtRssNetworkFactory;
 
 class TtRssServiceRoot : public ServiceRoot, public CacheForServiceRoot {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit TtRssServiceRoot(RootItem* parent = nullptr);
@@ -31,8 +31,8 @@ class TtRssServiceRoot : public ServiceRoot, public CacheForServiceRoot {
     virtual bool supportsFeedAdding() const;
     virtual bool supportsCategoryAdding() const;
     QList<QAction*> feedContextActions(const QList<RootItem*>& selected_items,
-                                      RootItem* focused_item,
-                                      QObject& action_owner) override;
+                                       RootItem* focused_item,
+                                       QObject& action_owner) override;
     virtual void addNewFeed(RootItem* selected_item, const QString& url = QString());
     virtual QString additionalTooltip() const;
     virtual bool saveAllCachedData();

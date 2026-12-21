@@ -9,7 +9,7 @@
 #include "ui_toastnotification.h"
 
 class ToastNotification : public BaseToastNotification {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit ToastNotification(Notification::Event event,

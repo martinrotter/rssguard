@@ -9,7 +9,8 @@
 
 #include <QRegularExpression>
 
-FormAddEditProbe::FormAddEditProbe(QWidget* parent) : QDialog(parent), m_editableProbe(nullptr) {
+FormAddEditProbe::FormAddEditProbe(QWidget* parent)
+  : QDialog(parent), m_editableProbe(nullptr) {
   m_ui.setupUi(this);
 
   m_ui.m_btnColor->setColorOnlyMode(false);

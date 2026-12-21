@@ -15,7 +15,8 @@
 #endif
 
 SettingsMediaPlayer::SettingsMediaPlayer(Settings* settings, QWidget* parent)
-  : SettingsPanel(settings, parent), m_ui(nullptr) {}
+  : SettingsPanel(settings, parent), m_ui(nullptr) {
+}
 
 SettingsMediaPlayer::~SettingsMediaPlayer() {
   if (m_ui != nullptr) {
@@ -43,16 +44,16 @@ void SettingsMediaPlayer::loadSettings() {
 #if defined(ENABLE_MEDIAPLAYER_LIBMPV)
   m_ui->m_txtBackend->setText(QSL("libmpv"));
   m_ui->m_helpInfo->setHelpText(tr("You use modern libmpv-based media player backend with API version %1.")
-                                  .arg(mpv_client_api_version()),
+                                .arg(mpv_client_api_version()),
                                 false);
   m_ui->m_stackedDetails->setCurrentWidget(m_ui->m_pageLibmpv);
 
   m_ui->m_gbMpvCustomConfigFolder
-    ->setChecked(settings()->value(GROUP(VideoPlayer), SETTING(VideoPlayer::MpvUseCustomConfigFolder)).toBool());
+  ->setChecked(settings()->value(GROUP(VideoPlayer), SETTING(VideoPlayer::MpvUseCustomConfigFolder)).toBool());
   m_ui->m_txtMpvConfigFolder->setText(QDir::toNativeSeparators(settings()
-                                                                 ->value(GROUP(VideoPlayer),
-                                                                         SETTING(VideoPlayer::MpvCustomConfigFolder))
-                                                                 .toString()));
+                                                               ->value(GROUP(VideoPlayer),
+                                                                       SETTING(VideoPlayer::MpvCustomConfigFolder))
+                                                               .toString()));
 
   connect(m_ui->m_btnMpvConfigFolder, &QPushButton::clicked, this, &SettingsMediaPlayer::selectMpvConfigFolder);
 #elif defined(ENABLE_MEDIAPLAYER_QTMULTIMEDIA)
@@ -66,7 +67,7 @@ void SettingsMediaPlayer::loadSettings() {
   m_ui->m_helpInfo->setHelpText(tr("You do not have any media player available. Media player is only supported on "
                                    "modern platforms where needed libraries are available. You must manually recompile "
                                    "%1 to be able to use media player.")
-                                  .arg(QSL(APP_NAME)),
+                                .arg(QSL(APP_NAME)),
                                 true);
   m_ui->m_stackedDetails->setCurrentWidget(m_ui->m_pageNothing);
 #endif
@@ -100,6 +101,7 @@ void SettingsMediaPlayer::saveSettings() {
   if (m_ui->m_gbMpvCustomConfigFolder->isChecked()) {
     LibMpvBackend::installCustomConfig(m_ui->m_txtMpvConfigFolder->text());
   }
+
 #elif defined(ENABLE_MEDIAPLAYER_QTMULTIMEDIA)
 
 #else

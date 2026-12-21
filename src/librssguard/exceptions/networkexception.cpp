@@ -7,7 +7,8 @@
 NetworkException::NetworkException(QNetworkReply::NetworkError error, const QString& message)
   : ApplicationException(message.simplified().isEmpty() ? NetworkFactory::networkErrorText(error)
                                                         : message.simplified()),
-    m_networkError(error) {}
+  m_networkError(error) {
+}
 
 QNetworkReply::NetworkError NetworkException::networkError() const {
   return m_networkError;

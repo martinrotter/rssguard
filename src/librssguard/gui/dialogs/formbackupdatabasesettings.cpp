@@ -102,9 +102,9 @@ void FormBackupDatabaseSettings::checkBackupNames(const QString& name) {
 
 void FormBackupDatabaseSettings::checkOkButton() {
   m_ui->m_buttonBox->button(QDialogButtonBox::StandardButton::Ok)
-    ->setDisabled(m_ui->m_txtBackupName->lineEdit()->text().simplified().isEmpty() ||
-                  m_ui->m_lblSelectFolder->label()->text().simplified().isEmpty() ||
-                  (!m_ui->m_checkBackupDatabase->isChecked() && !m_ui->m_checkBackupSettings->isChecked()));
+  ->setDisabled(m_ui->m_txtBackupName->lineEdit()->text().simplified().isEmpty() ||
+                m_ui->m_lblSelectFolder->label()->text().simplified().isEmpty() ||
+                (!m_ui->m_checkBackupDatabase->isChecked() && !m_ui->m_checkBackupSettings->isChecked()));
 }
 
 void FormBackupDatabaseSettings::hideEvent(QHideEvent* event) {

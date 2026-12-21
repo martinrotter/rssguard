@@ -10,7 +10,7 @@
 class QWidgetAction;
 
 class FeedsToolBar : public BaseToolBar {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FeedsToolBar(const QString& title, QWidget* parent = nullptr);

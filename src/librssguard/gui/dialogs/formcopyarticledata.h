@@ -11,12 +11,12 @@
 #include <QDialog>
 
 struct PatternDecision {
-    QString m_pattern;
-    bool m_escapeCsv;
+  QString m_pattern;
+  bool m_escapeCsv;
 };
 
 class FormCopyArticleData : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormCopyArticleData(QAbstractTableModel* model, QWidget* parent = nullptr);

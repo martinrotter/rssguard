@@ -37,10 +37,10 @@ void DatabaseFactory::determineDriver(const QString& driver_id, const QString& u
   }
 
   m_dbDriver = qlinq::from(m_allDbDrivers)
-                 .firstOrDefault([driver_id](DatabaseDriver* driv) {
-                   return QString::compare(driv->qtDriverCode(), driver_id, Qt::CaseSensitivity::CaseInsensitive) == 0;
-                 })
-                 .value_or(nullptr);
+    .firstOrDefault([driver_id](DatabaseDriver* driv) {
+    return QString::compare(driv->qtDriverCode(), driver_id, Qt::CaseSensitivity::CaseInsensitive) == 0;
+  })
+    .value_or(nullptr);
 
   if (m_dbDriver == nullptr) {
     qFatal("DB driver for '%s' was not found.", qPrintable(driver_id));
@@ -51,12 +51,12 @@ void DatabaseFactory::determineDriver(const QString& driver_id, const QString& u
 
     if (m_dbDriver->driverType() != DatabaseDriver::DriverType::SQLite) {
       MsgBox::
-        show(nullptr,
-             QMessageBox::Icon::Critical,
-             tr("Cannot connect to database"),
-             tr("Connection to your database was not established with error: %1. \n\nMaybe change used database name "
-                "in settings and try again. Falling back to SQLite.")
-               .arg(ex.message()));
+      show(nullptr,
+           QMessageBox::Icon::Critical,
+           tr("Cannot connect to database"),
+           tr("Connection to your database was not established with error: %1. \n\nMaybe change used database name "
+              "in settings and try again. Falling back to SQLite.")
+           .arg(ex.message()));
 
       m_dbDriver = qlinq::from(m_allDbDrivers).first([](DatabaseDriver* driv) {
         return driv->driverType() == DatabaseDriver::DriverType::SQLite;
@@ -105,10 +105,10 @@ DatabaseDriver* DatabaseFactory::driver() const {
 
 DatabaseDriver* DatabaseFactory::driverForType(DatabaseDriver::DriverType d) const {
   return qlinq::from(m_allDbDrivers)
-    .firstOrDefault([d](DatabaseDriver* driv) {
-      return driv->driverType() == d;
-    })
-    .value_or(nullptr);
+         .firstOrDefault([d](DatabaseDriver* driv) {
+    return driv->driverType() == d;
+  })
+         .value_or(nullptr);
 }
 
 QString DatabaseFactory::escapeQuery(const QString& query) {

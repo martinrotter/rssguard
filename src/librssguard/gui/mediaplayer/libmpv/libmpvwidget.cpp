@@ -22,8 +22,8 @@ static void wakeup(void* ctx) {
 LibMpvWidget::LibMpvWidget(mpv_handle* mpv_handle, QWidget* parent)
   : BASE_WIDGET(parent), m_mpvHandle(mpv_handle)
 #if defined(MEDIAPLAYER_LIBMPV_OPENGL)
-    ,
-    m_mpvGL(nullptr)
+  ,
+  m_mpvGL(nullptr)
 #endif
 {
 #if !defined(MEDIAPLAYER_LIBMPV_OPENGL)
@@ -111,24 +111,28 @@ void LibMpvWidget::initializeGL() {
 
 #if QT_VERSION_MAJOR == 6 && defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
 #if defined(QT_FEATURE_xcb) && QT_CONFIG(xcb)
+
   if (QGuiApplication::platformName() == QStringLiteral("xcb")) {
     display.type = MPV_RENDER_PARAM_X11_DISPLAY;
     display.data = qApp->nativeInterface<QNativeInterface::QX11Application>()->display();
   }
+
 #endif
 
 #if defined(QT_FEATURE_wayland) && QT_CONFIG(wayland)
+
   if (qApp->isWayland()) {
     display.type = MPV_RENDER_PARAM_WL_DISPLAY;
     display.data = qApp->nativeInterface<QNativeInterface::QWaylandApplication>()->display();
   }
+
 #endif
 #endif
 
   mpv_render_param params[]{{MPV_RENDER_PARAM_API_TYPE, const_cast<char*>(MPV_RENDER_API_TYPE_OPENGL)},
-                            {MPV_RENDER_PARAM_OPENGL_INIT_PARAMS, &gl_init_params},
-                            display,
-                            {MPV_RENDER_PARAM_INVALID, nullptr}};
+    {MPV_RENDER_PARAM_OPENGL_INIT_PARAMS, &gl_init_params},
+    display,
+    {MPV_RENDER_PARAM_INVALID, nullptr}};
 
   if (mpv_render_context_create(&m_mpvGL, m_mpvHandle, params) < 0) {
     qFatal("failed to initialize mpv GL context");
@@ -146,8 +150,8 @@ void LibMpvWidget::paintGL() {
   int flip_y{1};
 
   mpv_render_param params[] = {{MPV_RENDER_PARAM_OPENGL_FBO, &mpfbo},
-                               {MPV_RENDER_PARAM_FLIP_Y, &flip_y},
-                               {MPV_RENDER_PARAM_INVALID, nullptr}};
+    {MPV_RENDER_PARAM_FLIP_Y, &flip_y},
+    {MPV_RENDER_PARAM_INVALID, nullptr}};
 
   mpv_render_context_render(m_mpvGL, params);
 }

@@ -23,12 +23,12 @@ class QSqlDatabase;
 // NOTE: This class is derived to add functionality for
 // all other non-root items of FeedsModel.
 class RSSGUARD_DLLSPEC RootItem : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
-    // Added for message filtering with labels.
-    Q_PROPERTY(QString title READ title)
-    Q_PROPERTY(int id READ id)
-    Q_PROPERTY(QString customId READ customId)
+  // Added for message filtering with labels.
+  Q_PROPERTY(QString title READ title)
+  Q_PROPERTY(int id READ id)
+  Q_PROPERTY(QString customId READ customId)
 
   public:
     enum class ReadStatus {
@@ -67,7 +67,7 @@ class RSSGUARD_DLLSPEC RootItem : public QObject {
     };
 
     // First item here represents ID (int, primary key) of the parent item.
-    using Assignment = QList<QPair<int, RootItem*>>;
+    using Assignment = QList<QPair<int, RootItem*> >;
     using AssignmentItem = QPair<int, RootItem*>;
     using ImportanceChange = QPair<Message, RootItem::Importance>;
 

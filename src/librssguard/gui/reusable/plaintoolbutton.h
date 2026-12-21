@@ -6,7 +6,7 @@
 #include <QToolButton>
 
 class RSSGUARD_DLLSPEC PlainToolButton : public QToolButton {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit PlainToolButton(QWidget* parent = nullptr);

@@ -12,7 +12,9 @@
 
 #include <QMessageBox>
 
-GmailEntryPoint::GmailEntryPoint(QObject* parent) : QObject(parent) {}
+GmailEntryPoint::GmailEntryPoint(QObject* parent)
+  : QObject(parent) {
+}
 
 GmailEntryPoint::~GmailEntryPoint() {
   qDebugNN << LOGSEC_GMAIL << "Destructing" << QUOTE_W_SPACE(QSL(SERVICE_CODE_GMAIL)) << "plugin.";

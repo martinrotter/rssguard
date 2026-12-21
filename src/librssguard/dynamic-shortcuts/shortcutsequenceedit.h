@@ -8,7 +8,8 @@
 
 class ShortcutSequenceEdit : public QKeySequenceEdit {
   public:
-    explicit ShortcutSequenceEdit(QWidget* parent = nullptr) : QKeySequenceEdit(parent) {
+    explicit ShortcutSequenceEdit(QWidget* parent = nullptr)
+      : QKeySequenceEdit(parent) {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
       setFinishingKeyCombinations({});
 #endif

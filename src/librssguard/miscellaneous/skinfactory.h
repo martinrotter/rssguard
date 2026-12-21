@@ -21,43 +21,32 @@ class RootItem;
 class WebViewer;
 
 class SkinEnums : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class PaletteColors {
       // Paint foreground of some interesting items (feeds with new articles, etc.).
       FgInteresting = 1,
-
       // Paint foreground of some interesting items WHEN SELECTED (feeds with new articles, etc.).
       FgSelectedInteresting = 2,
-
       // Paint foreground of some errored items (feeds with error, etc.).
       FgError = 3,
-
       // Paint foreground of some errored items WHEN SELECTED (feeds with error, etc.).
       FgSelectedError = 4,
-
       // OK-ish color (background of list with test results of article filter).
       Allright = 5,
-
       // Foreground color of items with new articles.
       FgNewMessages = 6,
-
       // Foreground color of selected items with new articles.
       FgSelectedNewMessages = 7,
-
       // Foreground color of disabled items.
       FgDisabledFeed = 8,
-
       // Background of folder items.
       BgFolder = 9,
-
       // Background of folder items when selected.
       BgSelectedFolder = 10,
-
       // Foreground color of article counts in feed list.
       FgArticleCounts = 11,
-
       // Foreground color of article counts in feed list when selected.
       FgSelectedArticleCounts = 12
     };
@@ -68,27 +57,27 @@ class SkinEnums : public QObject {
 };
 
 struct RSSGUARD_DLLSPEC Skin {
-    QString m_skinFolder;
-    QString m_baseName;
-    QString m_visibleName;
-    QString m_author;
-    QString m_version;
-    QString m_description;
-    QString m_rawData;
-    QString m_rawForcedData;
-    QString m_layoutMarkupWrapper;
-    QString m_enclosureImageMarkup;
-    QString m_layoutMarkup;
-    QString m_enclosureMarkup;
-    QHash<SkinEnums::PaletteColors, QColor> m_colorPalette;
-    QStringList m_forcedStyles;
-    bool m_forcedSkinColors = false;
-    bool m_hasStylePalette = false;
-    bool m_fitImagesToWidth = false;
-    QPalette m_stylePalette;
+  QString m_skinFolder;
+  QString m_baseName;
+  QString m_visibleName;
+  QString m_author;
+  QString m_version;
+  QString m_description;
+  QString m_rawData;
+  QString m_rawForcedData;
+  QString m_layoutMarkupWrapper;
+  QString m_enclosureImageMarkup;
+  QString m_layoutMarkup;
+  QString m_enclosureMarkup;
+  QHash<SkinEnums::PaletteColors, QColor> m_colorPalette;
+  QStringList m_forcedStyles;
+  bool m_forcedSkinColors = false;
+  bool m_hasStylePalette = false;
+  bool m_fitImagesToWidth = false;
+  QPalette m_stylePalette;
 
-    bool hasPalette() const;
-    QVariant colorForModel(SkinEnums::PaletteColors type, bool use_skin_colors = true) const;
+  bool hasPalette() const;
+  QVariant colorForModel(SkinEnums::PaletteColors type, bool use_skin_colors = true) const;
 };
 
 uint qHash(const SkinEnums::PaletteColors& key);
@@ -96,7 +85,7 @@ uint qHash(const SkinEnums::PaletteColors& key);
 Q_DECLARE_METATYPE(Skin)
 
 class RSSGUARD_DLLSPEC SkinFactory : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SkinFactory(Application* application);

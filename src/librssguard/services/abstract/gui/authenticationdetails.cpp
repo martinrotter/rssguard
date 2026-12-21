@@ -67,7 +67,7 @@ NetworkFactory::NetworkFactory::NetworkAuthentication AuthenticationDetails::aut
 
 void AuthenticationDetails::onUsernameChanged(const QString& new_username) {
   bool is_username_ok = authenticationType() == NetworkFactory::NetworkAuthentication::NoAuthentication ||
-                        !new_username.simplified().isEmpty();
+    !new_username.simplified().isEmpty();
 
   m_ui->m_txtUsername->setStatus(is_username_ok ? LineEditWithStatus::StatusType::Ok
                                                 : LineEditWithStatus::StatusType::Warning,
@@ -77,7 +77,7 @@ void AuthenticationDetails::onUsernameChanged(const QString& new_username) {
 
 void AuthenticationDetails::onPasswordChanged(const QString& new_password) {
   bool is_password_ok = authenticationType() == NetworkFactory::NetworkAuthentication::NoAuthentication ||
-                        !new_password.simplified().isEmpty();
+    !new_password.simplified().isEmpty();
 
   m_ui->m_txtPassword->setStatus(is_password_ok ? LineEditWithStatus::StatusType::Ok
                                                 : LineEditWithStatus::StatusType::Warning,

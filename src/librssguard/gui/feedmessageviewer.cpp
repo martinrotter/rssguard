@@ -36,7 +36,6 @@
 #include <QWidgetAction>
 
 namespace {
-
   void openFeedHomepage(const Feed* feed) {
     if (feed == nullptr) {
       return;
@@ -61,15 +60,14 @@ namespace {
 
     qApp->web()->openUrlInExternalBrowser(feed_homepage);
   }
-
 } // namespace
 
 FeedMessageViewer::FeedMessageViewer(QWidget* parent)
   : TabContent(parent), m_toolBarsEnabled(true), m_listHeadersEnabled(true),
-    m_toolBarFeeds(new FeedsToolBar(tr("Toolbar for feeds"), this)),
-    m_toolBarMessages(new MessagesToolBar(tr("Toolbar for articles"), this)), m_messagesView(new MessagesView(this)),
-    m_feedsView(new FeedsView(this)), m_messagesBrowser(new MessagePreviewer(this)),
-    m_splitterStateSaver(this, QSL("saveSplitterStates"), 5, 1) {
+  m_toolBarFeeds(new FeedsToolBar(tr("Toolbar for feeds"), this)),
+  m_toolBarMessages(new MessagesToolBar(tr("Toolbar for articles"), this)), m_messagesView(new MessagesView(this)),
+  m_feedsView(new FeedsView(this)), m_messagesBrowser(new MessagePreviewer(this)),
+  m_splitterStateSaver(this, QSL("saveSplitterStates"), 5, 1) {
   initialize();
   initializeViews();
   createConnections();
@@ -124,6 +122,7 @@ void FeedMessageViewer::loadSize() {
 
   // Restore offsets of splitters.
   const auto feed_sizes = toList<int>(settings->value(GROUP(GUI), SETTING(GUI::SplitterFeeds)));
+
   if (feed_sizes.value(0) > 0) {
     m_feedSplitter->setSizes(feed_sizes);
   }
@@ -188,6 +187,7 @@ void FeedMessageViewer::saveFeedSplitterState() {
   }
 
   const auto sizes = m_feedSplitter->sizes();
+
   if (sizes.value(0) > 0) {
     qApp->settings()->setValue(GROUP(GUI), GUI::SplitterFeeds, toVariant(sizes));
   }
@@ -248,6 +248,7 @@ void FeedMessageViewer::switchFeedComponentVisibility() {
   if (was_visible && !visible) {
     saveFeedSplitterState();
   }
+
   m_feedsWidget->setVisible(visible);
 }
 
@@ -382,7 +383,7 @@ void FeedMessageViewer::onMessageRemoved(RootItem* root) {
 void FeedMessageViewer::createConnections() {
   m_toolBarFeeds->searchBox()->setListFilteredTooltip(tr("Some feeds are hidden by current search or filtering."));
   m_toolBarMessages->searchBox()
-    ->setListFilteredTooltip(tr("Some articles are hidden by current search or filtering."));
+  ->setListFilteredTooltip(tr("Some articles are hidden by current search or filtering."));
 
   connect(m_feedsView->model(),
           &FeedsProxyModel::filteredOutItemsChanged,
@@ -454,6 +455,7 @@ void FeedMessageViewer::selectNextUnreadArticle() {
   };
 
   const auto next = m_messagesView->nextUnreadArticle();
+
   if (next.isValid()) {
     select_article(next);
     return;
@@ -466,6 +468,7 @@ void FeedMessageViewer::selectNextUnreadArticle() {
   const int original_article_id =
     selected_article.sibling(selected_article.row(), MSG_MDL_ID_INDEX).data(Qt::EditRole).toInt();
   QList<int> selected_ids;
+
   for (const auto& index : m_messagesView->selectionModel()->selectedRows(MSG_MDL_ID_INDEX)) {
     selected_ids.append(index.data(Qt::EditRole).toInt());
   }
@@ -474,18 +477,21 @@ void FeedMessageViewer::selectNextUnreadArticle() {
   auto* feed_proxy = m_feedsView->model();
   const auto start = feed_proxy->mapFromSource(feeds->indexForItem(m_feedsView->selectedItem()));
   const auto candidates = m_feedsView->unreadItemsAfter(start);
+
   for (const auto& candidate : candidates) {
     if (!candidate.isValid()) {
       continue;
     }
 
     auto* item = feeds->itemForIndex(feed_proxy->mapToSource(candidate));
+
     if (item == original_item) {
       continue;
     }
 
     m_messagesView->loadItem(item);
     const auto article = m_messagesView->nextUnreadArticle(original_article_id);
+
     if (article.isValid()) {
       m_feedsView->scrollTo(candidate);
       {
@@ -501,9 +507,11 @@ void FeedMessageViewer::selectNextUnreadArticle() {
 
   if (articles->loadedItem() != original_item) {
     m_messagesView->loadItem(original_item);
+
     if (articles->lazyLoading() && articles->rowCount() < original_row_count) {
       articles->fetchMoreArticles(original_row_count - articles->rowCount());
     }
+
     m_messagesView->restoreArticleSelection(selected_ids, original_article_id);
   }
 }

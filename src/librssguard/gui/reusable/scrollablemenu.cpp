@@ -11,9 +11,13 @@
 
 #define ACTIONS_PAGE_SIZE 20
 
-ScrollableMenu::ScrollableMenu(QWidget* parent) : NonClosableMenu(parent) {}
+ScrollableMenu::ScrollableMenu(QWidget* parent)
+  : NonClosableMenu(parent) {
+}
 
-ScrollableMenu::ScrollableMenu(const QString& title, QWidget* parent) : NonClosableMenu(title, parent) {}
+ScrollableMenu::ScrollableMenu(const QString& title, QWidget* parent)
+  : NonClosableMenu(title, parent) {
+}
 
 void ScrollableMenu::setActions(const QList<QAction*>& actions, bool close_on_trigger) {
   m_actions = actions;
@@ -95,6 +99,7 @@ void ScrollableMenu::setPage(int page) {
     QAction* last_separator = actions().at(actions().size() - 2);
     int first_index = page * ACTIONS_PAGE_SIZE;
     bool end_of_actions = false;
+
     for (int i = 0; i < ACTIONS_PAGE_SIZE; i++) {
       int idx = i + first_index;
 
@@ -114,9 +119,9 @@ void ScrollableMenu::setPage(int page) {
     m_actDown->setEnabled(!end_of_actions);
     m_actUp->setEnabled(first_index > 0);
     setPageName(tr("%1 %2/%3")
-                  .arg(title().isEmpty() ? tr("Page") : title(),
-                       QString::number(page + 1),
-                       QString::number(int(std::ceil(m_actions.size() * 1.0 / ACTIONS_PAGE_SIZE)))));
+                .arg(title().isEmpty() ? tr("Page") : title(),
+                     QString::number(page + 1),
+                     QString::number(int(std::ceil(m_actions.size() * 1.0 / ACTIONS_PAGE_SIZE)))));
   }
 }
 

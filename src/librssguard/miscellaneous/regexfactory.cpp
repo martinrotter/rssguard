@@ -79,6 +79,7 @@ QString RegexFactory::wildcardToRegularExpression(const QString& pattern) {
       case '/':
         rx += QLatin1String("[/\\\\]");
         break;
+
 #endif
       case '$':
       case '(':
@@ -103,18 +104,21 @@ QString RegexFactory::wildcardToRegularExpression(const QString& pattern) {
             ++i;
           }
 
-          if (i < wclen && wc[i] == QLatin1Char(']'))
+          if (i < wclen && wc[i] == QLatin1Char(']')) {
             rx += wc[i++];
+          }
 
           while (i < wclen && wc[i] != QLatin1Char(']')) {
             // The '/' appearing in a character class invalidates the
             // regular expression parsing. It also concerns '\\' on
             // Windows OS types.
-            if (wc[i] == QLatin1Char('/') || wc[i] == nativePathSeparator)
+            if (wc[i] == QLatin1Char('/') || wc[i] == nativePathSeparator) {
               return rx;
+            }
 
-            if (wc[i] == QLatin1Char('\\'))
+            if (wc[i] == QLatin1Char('\\')) {
               rx += QLatin1Char('\\');
+            }
 
             rx += wc[i++];
           }

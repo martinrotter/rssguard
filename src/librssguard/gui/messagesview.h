@@ -16,16 +16,14 @@
 class MessagesProxyModel;
 
 class MessagesView : public BaseTreeView {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class ArticleMarkingPolicy {
       // Article is marked as read right when selected.
       MarkImmediately = 0,
-
       // Article is marked as read with some configured delay.
       MarkWithDelay = 1,
-
       // Article is never marked as read on selection.
       MarkOnlyManually = 2
     };

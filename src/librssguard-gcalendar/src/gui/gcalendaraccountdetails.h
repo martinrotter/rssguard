@@ -12,7 +12,7 @@
 #include <QWidget>
 
 class GCalendarAccountDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit GCalendarAccountDetails(QWidget* parent = nullptr, GCalendarNetworkFactory::Transport transport = {});
@@ -35,7 +35,7 @@ class GCalendarAccountDetails : public QWidget {
 
   private:
     struct TestResult {
-        QString m_error;
+      QString m_error;
     };
     void validateFields();
     void setTesting(bool testing);

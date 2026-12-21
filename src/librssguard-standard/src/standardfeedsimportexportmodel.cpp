@@ -48,11 +48,11 @@ namespace {
 
 FeedsImportExportModel::FeedsImportExportModel(StandardServiceRoot* account, QObject* parent)
   : AccountCheckSortedModel(parent), m_account(account), m_mode(Mode::Import), m_newRoot(nullptr) {
-  connect(&m_watcherLookup, &QFutureWatcher<bool>::progressValueChanged, this, [=](int prog) {
+  connect(&m_watcherLookup, &QFutureWatcher<bool>::progressValueChanged, this, [ = ](int prog) {
     emit parsingProgress(prog, m_lookup.size());
   });
 
-  connect(&m_watcherLookup, &QFutureWatcher<bool>::finished, this, [=]() {
+  connect(&m_watcherLookup, &QFutureWatcher<bool>::finished, this, [ = ]() {
     auto res = m_watcherLookup.future().results();
     int number_error = qlinq::from(res).count(false);
 
@@ -396,7 +396,7 @@ void FeedsImportExportModel::importAsOPML20(const QByteArray& data,
   total = opml_document.elementsByTagName(QSL("outline")).size();
 
   QList<FeedLookup> lookup;
-  QList<QPair<qsizetype, QStringList>> category_paths;
+  QList<QPair<qsizetype, QStringList> > category_paths;
 
   while (!elements_to_process.isEmpty()) {
     RootItem* active_model_item = model_items.pop();
@@ -429,7 +429,7 @@ void FeedsImportExportModel::importAsOPML20(const QByteArray& data,
               qApp->icons()->fromByteArray(child_element.attributeNS(QSL(APP_URL), QSL("icon")).toLocal8Bit());
             feed_data[QSL("sourceType")] =
               QVariant::fromValue(StandardFeed::SourceType(child_element.attributeNS(QSL(APP_URL), QSL("xmlUrlType"))
-                                                             .toInt()));
+                                                           .toInt()));
             feed_data[QSL("postProcessScript")] = child_element.attributeNS(QSL(APP_URL), QSL("postProcess"));
 
             f.custom_proxy = custom_proxy;
@@ -497,8 +497,10 @@ void FeedsImportExportModel::importAsOPML20(const QByteArray& data,
 
     for (const QString& name : entry.second) {
       auto* category = qlinq::from(parent->childItems(RootItem::Kind::Category))
-                         .firstOrDefault([&name](const RootItem* child) { return child->title() == name; })
-                         .value_or(nullptr);
+        .firstOrDefault([&name](const RootItem* child) {
+        return child->title() == name;
+      })
+        .value_or(nullptr);
 
       if (category == nullptr) {
         category = new StandardCategory(parent);
@@ -515,7 +517,7 @@ void FeedsImportExportModel::importAsOPML20(const QByteArray& data,
   m_lookup.clear();
   m_lookup.append(lookup);
 
-  std::function<bool(const FeedLookup&)> func = [=](const FeedLookup& lookup) -> bool {
+  std::function<bool(const FeedLookup&)> func = [ = ](const FeedLookup& lookup) -> bool {
     return produceFeed(lookup);
   };
 
@@ -587,7 +589,7 @@ void FeedsImportExportModel::importAsTxtURLPerLine(const QByteArray& data,
   m_lookup.clear();
   m_lookup.append(lookup);
 
-  std::function<bool(const FeedLookup&)> func = [=](const FeedLookup& lookup) -> bool {
+  std::function<bool(const FeedLookup&)> func = [ = ](const FeedLookup& lookup) -> bool {
     return produceFeed(lookup);
   };
 

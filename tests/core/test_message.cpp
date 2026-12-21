@@ -7,7 +7,7 @@
 #include <QTest>
 
 class TestMessage : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void serializesEnclosures();
@@ -18,7 +18,7 @@ class TestMessage : public QObject {
 };
 
 void TestMessage::serializesEnclosures() {
-  QList<QSharedPointer<MessageEnclosure>> source;
+  QList<QSharedPointer<MessageEnclosure> > source;
 
   source.append(QSharedPointer<MessageEnclosure>::create(QStringLiteral("https://example.com/audio.mp3"),
                                                          QStringLiteral("audio/mpeg")));
@@ -26,7 +26,7 @@ void TestMessage::serializesEnclosures() {
                                                          QStringLiteral("image/png")));
 
   const QString serialized = Enclosures::encodeEnclosuresToString(source);
-  const QList<QSharedPointer<MessageEnclosure>> restored = Enclosures::decodeEnclosuresFromString(serialized);
+  const QList<QSharedPointer<MessageEnclosure> > restored = Enclosures::decodeEnclosuresFromString(serialized);
 
   QCOMPARE(restored.size(), source.size());
   QCOMPARE(restored.at(0)->url(), source.at(0)->url());
@@ -60,9 +60,9 @@ void TestMessage::decodesLabelsInFirstOccurrenceOrder() {
   Label first;
   Label second;
   const QHash<QString, Label*> labels{{QStringLiteral("first"), &first},
-                                     {QStringLiteral("alias"), &first},
-                                     {QStringLiteral("second"), &second},
-                                     {QStringLiteral("unloaded"), nullptr}};
+    {QStringLiteral("alias"), &first},
+    {QStringLiteral("second"), &second},
+    {QStringLiteral("unloaded"), nullptr}};
   const QList<Label*> expected{&second, &first};
   const QList<Label*> single{&first};
 

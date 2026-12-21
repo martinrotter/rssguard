@@ -9,11 +9,13 @@
 #include "services/abstract/feed.h"
 #include "services/abstract/serviceroot.h"
 
-Category::Category(RootItem* parent) : RootItem(parent) {
+Category::Category(RootItem* parent)
+  : RootItem(parent) {
   setKind(RootItem::Kind::Category);
 }
 
-Category::Category(const Category& other) : RootItem(other) {
+Category::Category(const Category& other)
+  : RootItem(other) {
   setKind(RootItem::Kind::Category);
 }
 
@@ -61,7 +63,7 @@ void Category::updateCounts() {
     return;
   }
 
-  auto counts = qApp->database()->worker()->read<QMap<int, ArticleCounts>>([&](const QSqlDatabase& db) {
+  auto counts = qApp->database()->worker()->read<QMap<int, ArticleCounts> >([&](const QSqlDatabase& db) {
     return DatabaseQueries::getMessageCountsForFeeds(db, account()->textualFeedIds(feeds));
   });
 
@@ -88,9 +90,9 @@ QString Category::additionalTooltip() const {
   return tr("Number of feeds: %1\n"
             "Number of folders: %2\n"
             "Number of disabled feeds: %3")
-    .arg(QString::number(getSubTreeFeeds().size()),
-         QString::number(getSubTreeCategories().size() - 1),
-         QString::number(getSubTree<RootItem>([](const RootItem* ri) {
-                           return ri->kind() == RootItem::Kind::Feed && ri->toFeed()->isSwitchedOff();
-                         }).size()));
+         .arg(QString::number(getSubTreeFeeds().size()),
+              QString::number(getSubTreeCategories().size() - 1),
+              QString::number(getSubTree<RootItem>([](const RootItem* ri) {
+    return ri->kind() == RootItem::Kind::Feed && ri->toFeed()->isSwitchedOff();
+  }).size()));
 }

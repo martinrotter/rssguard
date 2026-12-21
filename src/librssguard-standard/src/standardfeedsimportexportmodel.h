@@ -13,19 +13,19 @@ class StandardFeed;
 class StandardServiceRoot;
 
 struct FeedLookup {
-    RootItem* parent;
-    QVariantMap custom_data;
-    QString url;
-    bool fetch_metadata_online = true;
-    bool do_not_fetch_titles = false;
-    bool do_not_fetch_icons = false;
-    bool add_errored_feeds = true;
-    QNetworkProxy custom_proxy;
-    QString post_process_script;
+  RootItem* parent;
+  QVariantMap custom_data;
+  QString url;
+  bool fetch_metadata_online = true;
+  bool do_not_fetch_titles = false;
+  bool do_not_fetch_icons = false;
+  bool add_errored_feeds = true;
+  QNetworkProxy custom_proxy;
+  QString post_process_script;
 };
 
 class FeedsImportExportModel : public AccountCheckSortedModel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class Mode {

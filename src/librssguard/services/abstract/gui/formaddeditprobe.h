@@ -15,7 +15,7 @@ class Search;
 class ServiceRoot;
 
 class RSSGUARD_DLLSPEC FormAddEditProbe : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormAddEditProbe(QWidget* parent = nullptr);

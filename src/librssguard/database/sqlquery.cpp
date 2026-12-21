@@ -5,7 +5,8 @@
 #include "definitions/definitions.h"
 #include "exceptions/sqlexception.h"
 
-SqlQuery::SqlQuery(const QSqlDatabase& db) : QSqlQuery(db) {
+SqlQuery::SqlQuery(const QSqlDatabase& db)
+  : QSqlQuery(db) {
   setForwardOnly(true);
 }
 

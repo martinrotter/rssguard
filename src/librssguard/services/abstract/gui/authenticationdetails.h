@@ -13,7 +13,7 @@ namespace Ui {
 }
 
 class RSSGUARD_DLLSPEC AuthenticationDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit AuthenticationDetails(bool only_basic, QWidget* parent = nullptr);

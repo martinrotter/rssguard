@@ -17,13 +17,13 @@ class TrayIconMenu;
 class QWidgetAction;
 
 class RSSGUARD_DLLSPEC FormMain : public QMainWindow {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class TabWidget;
-    friend class WebBrowser;
-    friend class MessagesView;
-    friend class FeedsView;
-    friend class CommandPalette;
+  friend class TabWidget;
+  friend class WebBrowser;
+  friend class MessagesView;
+  friend class FeedsView;
+  friend class CommandPalette;
 
   public:
     explicit FormMain(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowType::Widget);

@@ -15,7 +15,7 @@ class StandardFeed;
 class StandardServiceRoot;
 
 class RssGuard4Import : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit RssGuard4Import(StandardServiceRoot* account, QObject* parent = nullptr);

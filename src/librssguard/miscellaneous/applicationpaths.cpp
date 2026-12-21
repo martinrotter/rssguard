@@ -9,7 +9,9 @@
 #include <QStandardPaths>
 #include <QVersionNumber>
 
-ApplicationPaths::ApplicationPaths(Settings* settings) : m_settings(settings) {}
+ApplicationPaths::ApplicationPaths(Settings* settings)
+  : m_settings(settings) {
+}
 
 QString ApplicationPaths::tempFolder() const {
   return IOFactory::getSystemFolder(QStandardPaths::StandardLocation::TempLocation);

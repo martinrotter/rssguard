@@ -10,7 +10,7 @@
 class Settings;
 
 class SettingsNotifications : public SettingsPanel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SettingsNotifications(Settings* settings, QWidget* parent = nullptr);

@@ -33,7 +33,8 @@ BaseLineEdit::BaseLineEdit(QWidget* parent)
   setClearButtonEnabled(true);
 }
 
-BaseLineEdit::~BaseLineEdit() {}
+BaseLineEdit::~BaseLineEdit() {
+}
 
 void BaseLineEdit::focusInEvent(QFocusEvent* event) {
   QLineEdit::focusInEvent(event);

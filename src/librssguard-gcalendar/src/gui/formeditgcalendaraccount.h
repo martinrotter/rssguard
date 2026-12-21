@@ -9,7 +9,7 @@ class GCalendarAccountDetails;
 class GCalendarReminderDetails;
 
 class FormEditGCalendarAccount : public FormAccountDetails {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormEditGCalendarAccount(QWidget* parent = nullptr);

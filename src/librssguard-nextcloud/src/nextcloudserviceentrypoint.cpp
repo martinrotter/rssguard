@@ -11,7 +11,9 @@
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/iconfactory.h>
 
-NextcloudServiceEntryPoint::NextcloudServiceEntryPoint(QObject* parent) : QObject(parent) {}
+NextcloudServiceEntryPoint::NextcloudServiceEntryPoint(QObject* parent)
+  : QObject(parent) {
+}
 
 NextcloudServiceEntryPoint::~NextcloudServiceEntryPoint() {
   qDebugNN << LOGSEC_NEXTCLOUD << "Destructing" << QUOTE_W_SPACE(QSL(SERVICE_CODE_NEXTCLOUD)) << "plugin.";
@@ -38,7 +40,7 @@ QString NextcloudServiceEntryPoint::code() const {
 QString NextcloudServiceEntryPoint::description() const {
   return QObject::tr("The News app is an RSS/Atom feed aggregator. "
                      "It is part of Nextcloud suite. This plugin implements %1 API.")
-    .arg(QSL(NEXTCLOUD_API_VERSION));
+         .arg(QSL(NEXTCLOUD_API_VERSION));
 }
 
 QString NextcloudServiceEntryPoint::author() const {

@@ -34,7 +34,6 @@
 #include <QTest>
 
 namespace {
-
   constexpr int existing_per_lookup = 3000;
   constexpr int new_per_lookup = 1000;
   constexpr int lookup_kind_count = 3;
@@ -42,7 +41,9 @@ namespace {
 
   class TestServiceRoot : public ServiceRoot {
     public:
-      TestServiceRoot() : ServiceRoot(false, nullptr) {}
+      TestServiceRoot()
+        : ServiceRoot(false, nullptr) {
+      }
 
       virtual bool isSyncable() const override {
         return m_isSyncable;
@@ -95,10 +96,10 @@ namespace {
   }
 
   struct DatabaseState {
-      int m_messageCount = -1;
-      int m_updatedDirectCount = -1;
-      int m_updatedCustomCount = -1;
-      int m_updatedAnonymousCount = -1;
+    int m_messageCount = -1;
+    int m_updatedDirectCount = -1;
+    int m_updatedCustomCount = -1;
+    int m_updatedAnonymousCount = -1;
   };
 
   int scalarQuery(const QSqlDatabase& database, const QString& sql) {
@@ -110,15 +111,15 @@ namespace {
 
     return query.value(0).toInt();
   }
-
 } // namespace
 
 class TestDatabaseQueries : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit TestDatabaseQueries(DatabaseFactory& database, Settings& settings)
-      : m_database(database), m_settings(settings) {}
+      : m_database(database), m_settings(settings) {
+    }
 
   private slots:
     void initTestCase();
@@ -252,7 +253,9 @@ void TestDatabaseQueries::ordinaryReadsWaitForBusyReaderPool() {
   std::array<std::future<void>, reader_count> blockers;
   std::future<bool> typed_read;
   std::future<bool> void_read;
-  auto release_on_exit = qScopeGuard([&] { release_readers.release(reader_count); });
+  auto release_on_exit = qScopeGuard([&] {
+    release_readers.release(reader_count);
+  });
 
   for (int i = 0; i < reader_count; ++i) {
     blockers[i] = std::async(std::launch::async, [&, i] {
@@ -263,6 +266,7 @@ void TestDatabaseQueries::ordinaryReadsWaitForBusyReaderPool() {
       });
     });
   }
+
   QVERIFY2(occupied.tryAcquire(reader_count, 5000), "Could not occupy every database reader thread.");
 
   typed_read = std::async(std::launch::async, [&] {
@@ -272,7 +276,9 @@ void TestDatabaseQueries::ordinaryReadsWaitForBusyReaderPool() {
   void_read = std::async(std::launch::async, [&] {
     bool on_reader = false;
     callers_ready.release();
-    worker->read([&](const QSqlDatabase& db) { on_reader = on_reader_thread(db); });
+    worker->read([&](const QSqlDatabase& db) {
+      on_reader = on_reader_thread(db);
+    });
     return on_reader;
   });
   QVERIFY2(callers_ready.tryAcquire(2, 5000), "Could not start the competing read callers.");
@@ -284,6 +290,7 @@ void TestDatabaseQueries::ordinaryReadsWaitForBusyReaderPool() {
   for (auto& blocker : blockers) {
     blocker.get();
   }
+
   QVERIFY2(typed_read.get(), "The typed read ran outside the database reader pool.");
   QVERIFY2(void_read.get(), "The void read ran outside the database reader pool.");
 }
@@ -478,7 +485,7 @@ void TestDatabaseQueries::updatesExistingArticles() {
 
   for (int i = 0; i < update_only_article_count; ++i) {
     seeded_messages
-      .append(makeMessage(QSL("update-only"), i, m_feed->id(), m_account->accountId(), QSL("update-only-%1").arg(i)));
+    .append(makeMessage(QSL("update-only"), i, m_feed->id(), m_account->accountId(), QSL("update-only-%1").arg(i)));
   }
 
   const MessageUpdateReport seeded =
@@ -533,7 +540,7 @@ void TestDatabaseQueries::matchesCustomIdsAcrossSynchronizedAccount() {
 
   for (int i = 0; i < synchronized_article_count; ++i) {
     seeded_messages
-      .append(makeMessage(QSL("synchronized"), i, m_feed->id(), m_account->accountId(), QSL("synchronized-%1").arg(i)));
+    .append(makeMessage(QSL("synchronized"), i, m_feed->id(), m_account->accountId(), QSL("synchronized-%1").arg(i)));
   }
 
   const MessageUpdateReport seeded =
@@ -571,7 +578,7 @@ void TestDatabaseQueries::matchesCustomIdsAcrossSynchronizedAccount() {
     return scalarQuery(database,
                        QSL("SELECT COUNT(*) FROM Messages "
                            "WHERE custom_id LIKE 'synchronized-%' AND feed = %1;")
-                         .arg(m_secondFeed->id()));
+                       .arg(m_secondFeed->id()));
   });
 
   QCOMPARE(synchronized_rows, synchronized_article_count);
@@ -583,16 +590,18 @@ void TestDatabaseQueries::messageStateBagsMatchSeparateQueries() {
   using Bag = ServiceRoot::BagOfMessages;
   using Bags = QHash<Bag, QStringList>;
   struct Result {
-      Bags empty;
-      Bags combined;
-      Bags separate;
+    Bags empty;
+    Bags combined;
+    Bags separate;
   };
 
   const auto result = m_database.worker()->write<Result>([&](const QSqlDatabase& db) {
     SqlQuery query(db);
     query.exec(QSL("CREATE TEMP TABLE Messages (feed INTEGER, custom_id TEXT, "
                    "is_read INTEGER, is_important INTEGER, is_deleted INTEGER, is_pdeleted INTEGER);"));
-    const auto drop_table = qScopeGuard([&query]() { query.exec(QSL("DROP TABLE temp.Messages;"), false); });
+    const auto drop_table = qScopeGuard([&query]() {
+      query.exec(QSL("DROP TABLE temp.Messages;"), false);
+    });
 
     Result bags;
     bags.empty = DatabaseQueries::messageStateBags(db, m_feed);
@@ -600,18 +609,21 @@ void TestDatabaseQueries::messageStateBagsMatchSeparateQueries() {
                    "(%1, 'purged', 1, 1, 1, 1), (%1, 'unread', 0, 1, 0, 0), "
                    "(%1, NULL, 0, 0, 0, 0), (%1, '', 0, 0, 0, 0), "
                    "(%1, 'nonbinary', 0.5, 0.5, 0, 0), (%2, 'other feed', 1, 1, 0, 0);")
-                 .arg(m_feed->id())
-                 .arg(m_secondFeed->id()));
+               .arg(m_feed->id())
+               .arg(m_secondFeed->id()));
 
     bags.combined = DatabaseQueries::messageStateBags(db, m_feed);
+
     for (const auto key : {Bag::Read, Bag::Unread, Bag::Starred}) {
       bags.separate.insert(key, DatabaseQueries::bagOfMessages(db, key, m_feed));
     }
+
     return bags;
   });
 
   QCOMPARE(result.empty.size(), 3);
   QCOMPARE(result.combined.size(), 3);
+
   for (const auto key : {Bag::Read, Bag::Unread, Bag::Starred}) {
     QVERIFY(result.empty.contains(key));
     QVERIFY(result.empty.value(key).isEmpty());
@@ -621,16 +633,21 @@ void TestDatabaseQueries::messageStateBagsMatchSeparateQueries() {
     separate.sort();
     QCOMPARE(combined, separate);
   }
+
   QCOMPARE(result.combined.value(Bag::Read).count(QSL("shared")), 2);
   const auto unread = result.combined.value(Bag::Unread);
-  QCOMPARE(std::count_if(unread.cbegin(), unread.cend(), [](const QString& id) { return id.isNull(); }), 1);
-  QCOMPARE(std::count_if(unread.cbegin(), unread.cend(), [](const QString& id) { return !id.isNull() && id.isEmpty(); }),
+  QCOMPARE(std::count_if(unread.cbegin(), unread.cend(), [](const QString& id) {
+    return id.isNull();
+  }), 1);
+  QCOMPARE(std::count_if(unread.cbegin(), unread.cend(), [](const QString& id) {
+    return !id.isNull() && id.isEmpty();
+  }),
            1);
 }
 
 void TestDatabaseQueries::loadsFeedCustomDataWithoutReloading() {
   const QVariantHash data{{QSL("mediawiki"), QVariantHash{{QSL("version"), 1}, {QSL("cursor"), QSL("opaque token")}}},
-                          {QSL("unrelated"), QSL("keep")}};
+    {QSL("unrelated"), QSL("keep")}};
   const auto live_before = m_feed->customDatabaseData();
   m_database.worker()->write([&](const QSqlDatabase& db) {
     DatabaseQueries::storeCustomData(db, QSL("Feeds"), m_feed->id(), data);
@@ -650,7 +667,8 @@ void TestDatabaseQueries::loadsFeedCustomDataWithoutReloading() {
 }
 
 void TestDatabaseQueries::loadsStoredContentsKind() {
-  QList<Message> batch{makeMessage(QSL("contents-kind"), 0, m_feed->id(), m_account->accountId(), QSL("contents-kind"))};
+  QList<Message> batch{makeMessage(QSL("contents-kind"), 0, m_feed->id(), m_account->accountId(),
+                                   QSL("contents-kind"))};
   DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, true).throwIfFailed();
   const int id = batch.first().m_id;
   QVERIFY(id > 0);
@@ -831,10 +849,11 @@ void TestDatabaseQueries::articleWriteErrorsPropagate() {
   const auto trigger = [&](const QString& operation) {
     m_database.worker()->write([&](const QSqlDatabase& db) {
       QSqlQuery query(db);
+
       if (!query.exec(QSL("CREATE TEMP TRIGGER test_article_write_failure BEFORE %1 ON Messages "
                           "WHEN NEW.custom_id = 'write-failure' "
                           "BEGIN SELECT RAISE(ABORT, 'simulated article failure'); END;")
-                        .arg(operation))) {
+                      .arg(operation))) {
         throw SqlException(query.lastError());
       }
     });
@@ -848,14 +867,14 @@ void TestDatabaseQueries::articleWriteErrorsPropagate() {
 
   trigger(QSL("INSERT"));
   QVERIFY_EXCEPTION_THROWN(DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, true)
-                             .throwIfFailed(),
+                           .throwIfFailed(),
                            SqlException);
   drop_trigger();
   QCOMPARE(DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, true).m_all.size(), 1);
   batch.first().m_title = QSL("Updated title");
   trigger(QSL("UPDATE"));
   QVERIFY_EXCEPTION_THROWN(DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, true, false)
-                             .throwIfFailed(),
+                           .throwIfFailed(),
                            SqlException);
   drop_trigger();
 }
@@ -871,7 +890,7 @@ Message TestDatabaseQueries::storedMessage(int id) {
   return m_database.worker()->read<Message>([id](const QSqlDatabase& db) {
     SqlQuery query(db);
     query.prepare(QSL("SELECT %1 FROM Messages WHERE id = :id;")
-                    .arg(DatabaseQueries::messageTableAttributes().join(QSL(", "))));
+                  .arg(DatabaseQueries::messageTableAttributes().join(QSL(", "))));
     query.bindValue(QSL(":id"), id);
     query.exec();
     return query.next() ? Message::fromSqlQuery(query, {}) : Message();
@@ -885,11 +904,13 @@ QVariantList TestDatabaseQueries::storedRow(int id) {
     query.bindValue(QSL(":id"), id);
     query.exec();
     QVariantList values;
+
     if (query.next()) {
       for (int i = 0; i < query.record().count(); ++i) {
         values.append(query.value(i));
       }
     }
+
     return values;
   });
 }
@@ -911,23 +932,25 @@ void TestDatabaseQueries::overwriteAndOrdinaryPolicies_data() {
                             QSL("date-backwards"),
                             QSL("made-up-date"),
                             QSL("forced")};
+
   for (bool syncable : {false, true}) {
     for (bool ignore : {false, true}) {
       for (bool mark : {false, true}) {
         for (bool overwrite : {false, true}) {
           for (const QString& change : changes) {
             QTest::newRow(qPrintable(QSL("%1-sync%2-ignore%3-mark%4-overwrite%5")
-                                       .arg(change)
-                                       .arg(syncable)
-                                       .arg(ignore)
-                                       .arg(mark)
-                                       .arg(overwrite)))
+                                     .arg(change)
+                                     .arg(syncable)
+                                     .arg(ignore)
+                                     .arg(mark)
+                                     .arg(overwrite)))
               << syncable << ignore << mark << overwrite << change << false;
           }
         }
       }
     }
   }
+
   QTest::newRow("service-compares-body") << false << true << false << false << QSL("body") << true;
   QTest::newRow("service-compares-body-mark-unread") << false << true << true << false << QSL("body") << true;
   QTest::newRow("service-skips-unchanged-body") << false << true << false << false << QSL("unchanged") << true;
@@ -955,6 +978,7 @@ void TestDatabaseQueries::overwriteAndOrdinaryPolicies() {
   incoming.m_retrieved = original.m_retrieved.addSecs(90);
   bool ordinary_update = false;
   const bool forced = change == QL1S("forced");
+
   if (change == QL1S("states") || forced) {
     incoming.m_isRead = incoming.m_isImportant = false;
     incoming.m_score = 0;
@@ -962,9 +986,11 @@ void TestDatabaseQueries::overwriteAndOrdinaryPolicies() {
   }
   else if (change == QL1S("body")) {
     incoming.m_contents = QSL("New body");
+
     if (always_detect_contents) {
       incoming.m_isRead = incoming.m_isImportant = false;
     }
+
     ordinary_update = always_detect_contents || !ignore_body;
   }
   else if (change == QL1S("title")) {
@@ -973,6 +999,7 @@ void TestDatabaseQueries::overwriteAndOrdinaryPolicies() {
   }
   else if (change.startsWith(QL1S("date-")) || change == QL1S("made-up-date")) {
     qint64 delta = 1;
+
     if (change == QL1S("date-threshold")) {
       delta = MSG_DATETIME_DIFF_THRESSHOLD;
     }
@@ -985,10 +1012,12 @@ void TestDatabaseQueries::overwriteAndOrdinaryPolicies() {
     else if (change == QL1S("made-up-date")) {
       delta = 60000;
     }
+
     incoming.m_created = original.m_created.addMSecs(delta);
     incoming.m_createdFromFeed = change != QL1S("made-up-date");
     ordinary_update = syncable || change == QL1S("date-large") || change == QL1S("date-backwards");
   }
+
   QList<Message> batch{incoming};
   const QVariantList before_preview = storedRow(seed.first().m_id);
   const auto preview = DatabaseQueries::previewMessageUpdates(&m_database, &m_settings, batch, m_feed);
@@ -999,7 +1028,7 @@ void TestDatabaseQueries::overwriteAndOrdinaryPolicies() {
   const bool preview_saved = overwrite || (forced ? syncable : ordinary_update);
   QCOMPARE(preview.first().m_decision.m_action, preview_saved ? MessageSaveAction::Update : MessageSaveAction::Skip);
   QCOMPARE(preview.first().m_decision.m_reason,
-           overwrite       ? MessageSaveReason::ExplicitOverwrite
+           overwrite ? MessageSaveReason::ExplicitOverwrite
            : preview_saved ? MessageSaveReason::OrdinaryUpdate
                            : MessageSaveReason::NoUpdateTrigger);
   QCOMPARE(storedRow(seed.first().m_id), before_preview);
@@ -1024,6 +1053,7 @@ void TestDatabaseQueries::overwriteAndOrdinaryPolicies() {
   QCOMPARE(stored.m_isRead, expected_read);
   QCOMPARE(stored.m_isImportant, expected_star);
   QCOMPARE(updated.m_unread.size(), saved && !expected_read ? 1 : 0);
+
   if (!forced) {
     const Message& expected = preview.first().m_expectedStored;
     QCOMPARE(stored.m_title, expected.m_title);
@@ -1037,6 +1067,7 @@ void TestDatabaseQueries::overwriteAndOrdinaryPolicies() {
     QCOMPARE(stored.m_isDeleted, expected.m_isDeleted);
     QCOMPARE(stored.m_score, expected.m_score);
   }
+
   QVERIFY(!stored.m_overwrite);
 }
 
@@ -1045,6 +1076,7 @@ void TestDatabaseQueries::permanentDeletionWins_data() {
   QTest::addColumn<bool>("syncable");
   QTest::addColumn<bool>("trashed");
   QTest::addColumn<int>("mode");
+
   for (const QString& lookup : {QSL("custom"), QSL("primary"), QSL("attributes")}) {
     for (bool syncable : {false, true}) {
       for (bool trashed : {false, true}) {
@@ -1073,6 +1105,7 @@ void TestDatabaseQueries::permanentDeletionWins() {
   const int id = seed.first().m_id;
   m_database.worker()->write([&](const QSqlDatabase& db) {
     DatabaseQueries::permanentlyDeleteMessages(db, {QString::number(id)});
+
     if (lookup != QL1S("custom")) {
       SqlQuery query(db);
       query.exec(QSL("UPDATE Messages SET custom_id = '' WHERE id = %1;").arg(id));
@@ -1088,12 +1121,14 @@ void TestDatabaseQueries::permanentDeletionWins() {
   incoming.m_contents = QSL("Replacement body");
   incoming.m_created = incoming.m_created.addDays(1);
   incoming.m_retrieved = incoming.m_retrieved.addDays(1);
+
   if (lookup == QL1S("primary")) {
     incoming.m_id = id;
   }
   else if (lookup == QL1S("attributes")) {
     incoming.m_customId.clear();
   }
+
   // Both label passes must be skipped, not just the article UPDATE.
   Label unused_label(QSL("Unused"), QIcon());
   incoming.m_assignedLabelsByFilter.append(&unused_label);
@@ -1121,6 +1156,7 @@ void TestDatabaseQueries::notificationsExcludeTrash_data() {
   QTest::addColumn<bool>("trashed");
   QTest::addColumn<bool>("read");
   QTest::addColumn<bool>("syncable");
+
   for (bool fresh : {false, true}) {
     for (bool trash : {false, true}) {
       for (bool read : {false, true}) {
@@ -1143,9 +1179,11 @@ void TestDatabaseQueries::notificationsExcludeTrash() {
   Message original = makeMessage(key, 0, m_feed->id(), m_account->accountId(), key);
   original.m_isDeleted = !trashed;
   QList<Message> seed{original};
+
   if (!new_article) {
     DatabaseQueries::updateMessages(&m_database, &m_settings, seed, m_feed, false, true);
   }
+
   Message incoming = original;
   incoming.m_overwrite = true;
   incoming.m_isRead = read;
@@ -1155,6 +1193,7 @@ void TestDatabaseQueries::notificationsExcludeTrash() {
   QCOMPARE(updated.m_all.size(), 1);
   QCOMPARE(updated.m_unread.size(), !read && !trashed ? 1 : 0);
   QCOMPARE(storedMessage(batch.first().m_id).m_isDeleted, trashed);
+
   if (!new_article) {
     QCOMPARE(batch.first().m_id, seed.first().m_id);
   }
@@ -1169,7 +1208,7 @@ void TestDatabaseQueries::deletionDuringWriteIsNotReported() {
     query.exec(QSL("CREATE TEMP TRIGGER delete_before_article_update BEFORE UPDATE ON Messages "
                    "WHEN OLD.id = %1 AND NEW.is_pdeleted = 0 BEGIN "
                    "UPDATE Messages SET is_pdeleted = 1 WHERE id = OLD.id; SELECT RAISE(IGNORE); END;")
-                 .arg(id));
+               .arg(id));
   });
   batch.first().m_title = QSL("Must not be saved");
   batch.first().m_overwrite = true;
@@ -1210,8 +1249,8 @@ void TestDatabaseQueries::guardedLabelWritesPreservePermanentDeletion() {
     return m_database.worker()->read<int>([&](const QSqlDatabase& db) {
       return scalarQuery(db,
                          QSL("SELECT COUNT(*) FROM LabelsInMessages WHERE label = %1 AND message = %2;")
-                           .arg(label.id())
-                           .arg(id));
+                         .arg(label.id())
+                         .arg(id));
     });
   };
   QCOMPARE(has_label(batch.first().m_id), 0);
@@ -1242,6 +1281,7 @@ void TestDatabaseQueries::forcedImportDoesNotOverwritePermanentRecord() {
 }
 void TestDatabaseQueries::boundInsertPreservesLiteralsAndGeneratedIds() {
   QList<Message> batch;
+
   for (int i = 0; i < 2; ++i) {
     auto message = makeMessage(QSL("bound-insert"), i, m_feed->id(), m_account->accountId(),
                                QSL("bound-literal-%1:account_id").arg(i));
@@ -1250,6 +1290,7 @@ void TestDatabaseQueries::boundInsertPreservesLiteralsAndGeneratedIds() {
     message.m_customData = QSL("Apostrophe ' and :score");
     batch.append(message);
   }
+
   batch[0].setJsonData({{QSL("description"), QSL("Apostrophe ' and :score")}});
   batch[1].setJsonData({});
   // Deliberately introduce a gap between IDs generated by the two inserts.
@@ -1268,6 +1309,7 @@ void TestDatabaseQueries::boundInsertPreservesLiteralsAndGeneratedIds() {
   QVERIFY2(report.succeeded(), qPrintable(report.m_error));
   QCOMPARE(report.count(MessageWriteOutcome::Inserted), 2);
   QVERIFY(batch.at(1).m_id > batch.at(0).m_id + 1);
+
   for (int i = 0; i < batch.size(); ++i) {
     const auto stored = storedMessage(report.m_results.at(i).m_id);
     QCOMPARE(stored.m_id, batch.at(i).m_id);
@@ -1277,6 +1319,7 @@ void TestDatabaseQueries::boundInsertPreservesLiteralsAndGeneratedIds() {
     QCOMPARE(stored.m_customData, batch.at(i).m_customData);
     QCOMPARE(stored.jsonData(), batch.at(i).jsonData());
   }
+
   QVERIFY(m_database.worker()->read<bool>([id = batch.last().m_id](const QSqlDatabase& db) {
     SqlQuery query(db);
     query.exec(QSL("SELECT json_data IS NULL FROM Messages WHERE id = %1;").arg(id));
@@ -1286,10 +1329,12 @@ void TestDatabaseQueries::boundInsertPreservesLiteralsAndGeneratedIds() {
 
 void TestDatabaseQueries::partialInsertFailureRollsBackOnlyFailedBatch() {
   QList<Message> batch;
+
   for (int i = 0; i <= 2000; ++i) {
     batch.append(makeMessage(QSL("atomic-insert"), i, m_feed->id(), m_account->accountId(),
                              QSL("atomic-insert-%1").arg(i)));
   }
+
   m_database.worker()->write([](const QSqlDatabase& db) {
     SqlQuery query(db);
     query.exec(QSL("CREATE TEMP TRIGGER fail_insert_batch BEFORE INSERT ON Messages "
@@ -1305,11 +1350,13 @@ void TestDatabaseQueries::partialInsertFailureRollsBackOnlyFailedBatch() {
   QCOMPARE(report.count(MessageWriteOutcome::Failed), 1000);
   QCOMPARE(report.count(MessageWriteOutcome::NotAttempted), 1);
   QCOMPARE(report.m_all.size(), 1000);
+
   for (int i = 1000; i < batch.size(); ++i) {
     QCOMPARE(batch.at(i).m_id, 0);
     QVERIFY(!batch.at(i).m_insertedUpdated);
     QCOMPARE(report.m_results.at(i).m_id, 0);
   }
+
   const int stored = m_database.worker()->read<int>([](const QSqlDatabase& db) {
     return scalarQuery(db, QSL("SELECT COUNT(*) FROM Messages WHERE custom_id LIKE 'atomic-insert-%';"));
   });
@@ -1319,16 +1366,20 @@ void TestDatabaseQueries::partialInsertFailureRollsBackOnlyFailedBatch() {
 
 void TestDatabaseQueries::failedCommitDoesNotPublishUpdates() {
   QList<Message> batch;
+
   for (int i = 0; i < 2; ++i) {
     batch.append(makeMessage(QSL("commit-failure"), i, m_feed->id(), m_account->accountId(),
                              QSL("commit-failure-%1").arg(i)));
   }
+
   DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, true).throwIfFailed();
   const auto old = batch;
+
   for (auto& message : batch) {
     message.m_title += QSL(" changed");
     message.m_insertedUpdated = false;
   }
+
   // Both UPDATE statements succeed. SQLite rejects the deferred constraint at COMMIT.
   const int foreign_keys = m_database.worker()->write<int>([](const QSqlDatabase& db) {
     const int previous = scalarQuery(db, QSL("PRAGMA foreign_keys;"));
@@ -1347,6 +1398,7 @@ void TestDatabaseQueries::failedCommitDoesNotPublishUpdates() {
     query.exec(QSL("DROP TRIGGER fail_at_commit;"));
     query.exec(QSL("DROP TABLE commit_child;"));
     query.exec(QSL("DROP TABLE commit_parent;"));
+
     if (!foreign_keys) {
       query.exec(QSL("PRAGMA foreign_keys=OFF;"));
     }
@@ -1355,6 +1407,7 @@ void TestDatabaseQueries::failedCommitDoesNotPublishUpdates() {
   QVERIFY(report.m_all.isEmpty());
   QVERIFY(report.m_unread.isEmpty());
   QCOMPARE(report.count(MessageWriteOutcome::Failed), 2);
+
   for (int i = 0; i < batch.size(); ++i) {
     QVERIFY(!batch.at(i).m_insertedUpdated);
     QCOMPARE(storedMessage(batch.at(i).m_id).m_title, old.at(i).m_title);
@@ -1370,6 +1423,7 @@ void TestDatabaseQueries::partialWriteFailureRetainsReceipts_data() {
 void TestDatabaseQueries::partialWriteFailureRetainsReceipts() {
   QFETCH(QString, conflict);
   QList<Message> batch;
+
   // One complete 128-row transaction, a successful update in the next one, then an error.
   for (int i = 0; i < 131; ++i) {
     batch.append(makeMessage(QSL("partial-report"),
@@ -1378,16 +1432,19 @@ void TestDatabaseQueries::partialWriteFailureRetainsReceipts() {
                              m_account->accountId(),
                              QSL("partial-report-%1-%2").arg(conflict).arg(i)));
   }
+
   DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, true).throwIfFailed();
+
   for (auto& message : batch) {
     message.m_title += QSL(" updated");
   }
+
   m_database.worker()->write([&](const QSqlDatabase& db) {
     SqlQuery query(db);
     query.exec(QSL("CREATE TEMP TRIGGER fail_partial_report_update BEFORE UPDATE ON Messages "
                    "WHEN OLD.id = %1 BEGIN SELECT RAISE(%2, 'simulated update failure'); END;")
-                 .arg(batch.at(129).m_id)
-                 .arg(conflict));
+               .arg(batch.at(129).m_id)
+               .arg(conflict));
   });
   const auto report = DatabaseQueries::updateMessages(&m_database, &m_settings, batch, m_feed, false, false);
   m_database.worker()->write([](const QSqlDatabase& db) {
@@ -1402,10 +1459,12 @@ void TestDatabaseQueries::partialWriteFailureRetainsReceipts() {
   QCOMPARE(report.m_results.at(129).m_outcome, MessageWriteOutcome::Failed);
   QCOMPARE(report.m_results.at(130).m_outcome, MessageWriteOutcome::NotAttempted);
   QCOMPARE(report.m_all.size(), 129);
+
   for (int i : {0, 127, 128}) {
     QCOMPARE(report.m_all.at(i).m_id, batch.at(i).m_id);
     QCOMPARE(storedMessage(batch.at(i).m_id).m_title, batch.at(i).m_title);
   }
+
   for (int i : {129, 130}) {
     QVERIFY(storedMessage(batch.at(i).m_id).m_title != batch.at(i).m_title);
   }
@@ -1413,6 +1472,7 @@ void TestDatabaseQueries::partialWriteFailureRetainsReceipts() {
 
 void TestDatabaseQueries::receiptsKeepInputPositions() {
   QList<Message> batch;
+
   for (int i = 0; i < 3; ++i) {
     batch.append(makeMessage(QSL("receipt-position"),
                              i,
@@ -1420,6 +1480,7 @@ void TestDatabaseQueries::receiptsKeepInputPositions() {
                              m_account->accountId(),
                              QSL("receipt-position-%1").arg(i)));
   }
+
   batch[1].m_title.clear();
   const auto preview = DatabaseQueries::previewMessageUpdates(&m_database, &m_settings, batch, m_feed);
   QCOMPARE(preview.size(), 3);
@@ -1435,9 +1496,11 @@ void TestDatabaseQueries::receiptsKeepInputPositions() {
   QCOMPARE(report.m_results.at(1).m_outcome, MessageWriteOutcome::Skipped);
   QCOMPARE(report.m_results.at(1).m_decision.m_reason, MessageSaveReason::InvalidArticle);
   QCOMPARE(report.m_results.at(2).m_outcome, MessageWriteOutcome::Inserted);
+
   for (int i = 0; i < 3; ++i) {
     QCOMPARE(report.m_results.at(i).m_inputIndex, i);
   }
+
   QCOMPARE(report.m_results.at(0).m_id, batch.at(0).m_id);
   QCOMPARE(report.m_results.at(2).m_id, batch.at(2).m_id);
   QVERIFY(batch.at(0).m_id != batch.at(2).m_id);
@@ -1459,6 +1522,7 @@ void TestDatabaseQueries::receiptsKeepInputPositions() {
 
 void TestDatabaseQueries::directIdLookupKeepsInputsAcrossBatches() {
   QList<Message> seed;
+
   for (int i = 0; i < 3; ++i) {
     seed.append(makeMessage(QSL("direct-batch"),
                             i,
@@ -1466,6 +1530,7 @@ void TestDatabaseQueries::directIdLookupKeepsInputsAcrossBatches() {
                             m_account->accountId(),
                             QSL("direct-batch-%1").arg(i)));
   }
+
   seed[0].m_isRead = true;
   seed[0].m_isImportant = true;
   DatabaseQueries::updateMessages(&m_database, &m_settings, seed, m_feed, false, true).throwIfFailed();
@@ -1475,26 +1540,33 @@ void TestDatabaseQueries::directIdLookupKeepsInputsAcrossBatches() {
   const auto deleted_before = storedRow(seed.last().m_id);
 
   QList<Message> batch;
+
   for (int i = 0; i < 205; ++i) {
     Message incoming = seed.at(i % 2);
+
     if (i == 1 || i == 200) {
       incoming = seed.last();
       incoming.m_overwrite = true;
     }
+
     incoming.m_title = QSL("Direct replacement %1").arg(i);
     incoming.m_isRead = false;
     incoming.m_isImportant = false;
+
     if (i == 0) {
       // A valid direct ID takes precedence over a different existing custom ID.
       incoming.m_customId = seed.at(1).m_customId;
     }
+
     if (i == 203) {
       // A missing direct ID must not fall back to this existing custom ID.
       incoming.m_id = 2000000000;
       incoming.m_customId = seed.first().m_customId;
       incoming.m_title.clear();
     }
+
     batch.append(incoming);
+
     if (i == 50) {
       // Interleaving another lookup kind must not shift direct-ID input positions.
       Message custom_lookup = seed.at(1);
@@ -1507,10 +1579,12 @@ void TestDatabaseQueries::directIdLookupKeepsInputsAcrossBatches() {
   const auto preview = DatabaseQueries::previewMessageUpdates(&m_database, &m_settings, batch, m_feed);
   QCOMPARE(preview.size(), batch.size());
   QHash<int, QString> last_titles;
+
   for (int i = 0; i < batch.size(); ++i) {
     const auto& incoming = batch.at(i);
     const auto& result = preview.at(i);
     QCOMPARE(result.m_inputIndex, i);
+
     if (incoming.m_title.isEmpty()) {
       QCOMPARE(result.m_id, 0);
       QCOMPARE(result.m_decision.m_reason, MessageSaveReason::InvalidArticle);
@@ -1535,14 +1609,17 @@ void TestDatabaseQueries::directIdLookupKeepsInputsAcrossBatches() {
   QCOMPARE(report.m_results.size(), batch.size());
   QCOMPARE(report.count(MessageWriteOutcome::Updated), batch.size() - 3);
   QCOMPARE(report.count(MessageWriteOutcome::Skipped), 3);
+
   for (int i = 0; i < batch.size(); ++i) {
     QCOMPARE(report.m_results.at(i).m_inputIndex, i);
     QCOMPARE(report.m_results.at(i).m_id, preview.at(i).m_id);
     QCOMPARE(report.m_results.at(i).m_decision.m_reason, preview.at(i).m_decision.m_reason);
   }
+
   for (auto expected = last_titles.constBegin(); expected != last_titles.constEnd(); ++expected) {
     QCOMPARE(storedMessage(expected.key()).m_title, expected.value());
   }
+
   QCOMPARE(storedMessage(seed.first().m_id).m_customId, seed.first().m_customId);
   QCOMPARE(storedRow(seed.last().m_id), deleted_before);
 }
@@ -1557,15 +1634,17 @@ void TestDatabaseQueries::previewKeepsBodiesAndLabels() {
   QFETCH(bool, ignore_body);
   m_settings.setValue(GROUP(Messages), Messages::IgnoreContentsChanges, ignore_body);
   QList<Message> seed;
+
   for (int i = 0; i < 2; ++i) {
     Message message = makeMessage(QSL("preview-labels"),
-                                    i,
-                                    m_feed->id(),
-                                    m_account->accountId(),
-                                    QSL("preview-labels-%1").arg(i));
+                                  i,
+                                  m_feed->id(),
+                                  m_account->accountId(),
+                                  QSL("preview-labels-%1").arg(i));
     message.m_contents = QString(8192, QL1C('a'));
     seed.append(message);
   }
+
   DatabaseQueries::updateMessages(&m_database, &m_settings, seed, m_feed, false, true).throwIfFailed();
   Label retained(QSL("Retained preview label %1").arg(ignore_body), QIcon());
   Label removed(QSL("Removed preview label %1").arg(ignore_body), QIcon());
@@ -1583,16 +1662,20 @@ void TestDatabaseQueries::previewKeepsBodiesAndLabels() {
       label->setId(create_label.lastInsertId().toInt());
       DatabaseQueries::assignLabelToMessages(m_database.driver(), db, label, seed);
     }
+
     DatabaseQueries::permanentlyDeleteMessages(db, {QString::number(seed.last().m_id)});
   });
   const auto active_before = storedRow(seed.first().m_id);
   const auto deleted_before = storedRow(seed.last().m_id);
   QList<Message> incoming = seed;
+
   for (Message& message : incoming) {
     message.m_contents = QString(8192, QL1C('b'));
     message.m_assignedLabels = {&retained, &removed};
   }
+
   const auto unchanged_labels = DatabaseQueries::previewMessageUpdates(&m_database, &m_settings, incoming, m_feed);
+
   for (const auto& result : unchanged_labels) {
     QVERIFY(!result.m_labelsChanged);
     QCOMPARE(result.m_expectedStored.m_assignedLabels.size(), 2);
@@ -1603,6 +1686,7 @@ void TestDatabaseQueries::previewKeepsBodiesAndLabels() {
   for (Message& message : incoming) {
     message.m_deassignedLabelsByFilter = {&removed};
   }
+
   const auto preview = DatabaseQueries::previewMessageUpdates(&m_database, &m_settings, incoming, m_feed);
   QCOMPARE(preview.first().m_decision.m_action, ignore_body ? MessageSaveAction::Skip : MessageSaveAction::Update);
   QCOMPARE(preview.first().m_expectedStored.m_contents,

@@ -31,16 +31,15 @@
 FeedlyNetwork::FeedlyNetwork(QObject* parent)
   : QObject(parent), m_service(nullptr),
 #if defined(FEEDLY_OFFICIAL_SUPPORT)
-    m_oauth(new OAuth2Service(QSL(FEEDLY_API_URL_BASE) + QSL(FEEDLY_API_URL_AUTH),
-                              QSL(FEEDLY_API_URL_BASE) + QSL(FEEDLY_API_URL_TOKEN),
-                              TextFactory::decrypt(QSL(FEEDLY_CLIENT_ID), OAUTH_DECRYPTION_KEY),
-                              TextFactory::decrypt(QSL(FEEDLY_CLIENT_SECRET), OAUTH_DECRYPTION_KEY),
-                              QSL(FEEDLY_API_SCOPE),
-                              this)),
+  m_oauth(new OAuth2Service(QSL(FEEDLY_API_URL_BASE) + QSL(FEEDLY_API_URL_AUTH),
+                            QSL(FEEDLY_API_URL_BASE) + QSL(FEEDLY_API_URL_TOKEN),
+                            TextFactory::decrypt(QSL(FEEDLY_CLIENT_ID), OAUTH_DECRYPTION_KEY),
+                            TextFactory::decrypt(QSL(FEEDLY_CLIENT_SECRET), OAUTH_DECRYPTION_KEY),
+                            QSL(FEEDLY_API_SCOPE),
+                            this)),
 #endif
-    m_username(QString()), m_developerAccessToken(QString()), m_batchSize(FEEDLY_DEFAULT_BATCH_SIZE),
-    m_downloadOnlyUnreadMessages(false), m_intelligentSynchronization(true) {
-
+  m_username(QString()), m_developerAccessToken(QString()), m_batchSize(FEEDLY_DEFAULT_BATCH_SIZE),
+  m_downloadOnlyUnreadMessages(false), m_intelligentSynchronization(true) {
 #if defined(FEEDLY_OFFICIAL_SUPPORT)
   m_oauth->setRedirectUrl(QSL(OAUTH_REDIRECT_URI) + QL1C(':') + QString::number(FEEDLY_API_REDIRECT_URI_PORT), true);
 
@@ -462,11 +461,11 @@ QList<Message> FeedlyNetwork::decodeStreamContents(const QByteArray& stream_cont
       const QString& enc_href = enc_obj[QSL("href")].toString();
 
       if (!qlinq::from(message.m_enclosures)
-             .any([enc_href](const QSharedPointer<MessageEnclosure>& existing_enclosure) {
-               return existing_enclosure->url() == enc_href;
-             })) {
+          .any([enc_href](const QSharedPointer<MessageEnclosure>& existing_enclosure) {
+        return existing_enclosure->url() == enc_href;
+      })) {
         message.m_enclosures
-          .append(QSharedPointer<MessageEnclosure>(new MessageEnclosure(enc_href, enc_obj[QSL("type")].toString())));
+        .append(QSharedPointer<MessageEnclosure>(new MessageEnclosure(enc_href, enc_obj[QSL("type")].toString())));
       }
     }
 
@@ -594,8 +593,8 @@ RootItem* FeedlyNetwork::decodeCollections(const QByteArray& json,
       if (obtain_icons) {
         QPixmap icon;
         auto result = NetworkFactory::downloadIcon({{fee_obj[QSL("iconUrl")].toString(), true},
-                                                    {fee_obj[QSL("website")].toString(), false},
-                                                    {fee_obj[QSL("logo")].toString(), true}},
+                                                     {fee_obj[QSL("website")].toString(), false},
+                                                     {fee_obj[QSL("logo")].toString(), true}},
                                                    timeout,
                                                    icon,
                                                    {},
@@ -748,12 +747,13 @@ void FeedlyNetwork::onTokensError(const QString& error, const QString& error_des
                         QSystemTrayIcon::MessageIcon::Critical},
                        {},
                        {{tr("Login"), this, [this]() {
-                          m_oauth->setAccessToken(QString());
-                          m_oauth->setRefreshToken(QString());
+        m_oauth->setAccessToken(QString());
+        m_oauth->setRefreshToken(QString());
 
-                          // m_oauth->logout(false);
-                          m_oauth->login();
-                        }}});
+        // m_oauth->logout(false);
+        m_oauth->login();
+      }
+                       }});
 }
 
 void FeedlyNetwork::onAuthFailed() {
@@ -763,9 +763,10 @@ void FeedlyNetwork::onAuthFailed() {
                         QSystemTrayIcon::MessageIcon::Critical},
                        {},
                        {{tr("Login"), this, [this]() {
-                          // m_oauth->logout(false);
-                          m_oauth->login();
-                        }}});
+        // m_oauth->logout(false);
+        m_oauth->login();
+      }
+                       }});
 }
 
 void FeedlyNetwork::onTokensRetrieved(const QString& access_token, const QString& refresh_token, int expires_in) {
@@ -820,9 +821,11 @@ QString FeedlyNetwork::fullUrl(FeedlyNetwork::Service service) const {
 
 QString FeedlyNetwork::bearer() const {
 #if defined(FEEDLY_OFFICIAL_SUPPORT)
+
   if (m_developerAccessToken.simplified().isEmpty()) {
     return m_oauth->bearer().toLocal8Bit();
   }
+
 #endif
 
   return QSL("Bearer %1").arg(m_developerAccessToken);

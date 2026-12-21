@@ -6,7 +6,7 @@
 #include "database/databasedriver.h"
 
 class SqliteDriver : public DatabaseDriver {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SqliteDriver(const QString& database_directory, QObject* parent = nullptr);

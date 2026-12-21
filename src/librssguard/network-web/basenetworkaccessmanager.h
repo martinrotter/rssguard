@@ -9,7 +9,7 @@
 
 // This is base class for all network access managers.
 class BaseNetworkAccessManager : public QNetworkAccessManager {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit BaseNetworkAccessManager(QObject* parent = nullptr);

@@ -19,7 +19,7 @@ class QDialogButtonBox;
 class MultiFeedEditCheckBox;
 
 class RSSGUARD_DLLSPEC FormFeedDetails : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormFeedDetails(ServiceRoot* service_root, QWidget* parent = nullptr);
@@ -108,10 +108,10 @@ inline T* FormFeedDetails::feed() const {
 template <class T>
 inline QList<T*> FormFeedDetails::feeds() const {
   QList<T*> fds = qlinq::from(m_feeds)
-                    .select([](Feed* fd) {
-                      return qobject_cast<T*>(fd);
-                    })
-                    .toList();
+    .select([](Feed* fd) {
+    return qobject_cast<T*>(fd);
+  })
+    .toList();
 
   return fds;
 }

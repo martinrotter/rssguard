@@ -36,6 +36,7 @@ QString GeminiParser::geminiToHtml(const QByteArray& gemini_data) {
           body += beginBlock(State::Pre);
           break;
       }
+
       continue;
     }
 
@@ -78,7 +79,7 @@ QString GeminiParser::geminiToHtml(const QByteArray& gemini_data) {
              "</head>"
              "<body>%2</body>"
              "</html>")
-    .arg(title.toHtmlEscaped(), body);
+         .arg(title.toHtmlEscaped(), body);
 }
 
 QString GeminiParser::beginBlock(State new_mode) {
@@ -128,14 +129,15 @@ QString GeminiParser::endBlock(State new_mode) {
   return to_return;
 }
 
-GeminiParser::GeminiParser() {}
+GeminiParser::GeminiParser() {
+}
 
 QString GeminiParser::parseLink(const QRegularExpressionMatch& mtch) const {
   QString link = mtch.captured(1);
   QString name = mtch.captured(2);
 
   return QSL("<p>&#128279; <a href=\"%1\">%2</a></p>\n")
-    .arg(link.toHtmlEscaped(), (name.isEmpty() ? link : name).toHtmlEscaped());
+         .arg(link.toHtmlEscaped(), (name.isEmpty() ? link : name).toHtmlEscaped());
 }
 
 QString GeminiParser::parseHeading(const QRegularExpressionMatch& mtch, QString* clean_header) const {

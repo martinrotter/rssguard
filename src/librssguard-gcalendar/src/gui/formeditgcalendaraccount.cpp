@@ -14,7 +14,7 @@
 
 FormEditGCalendarAccount::FormEditGCalendarAccount(QWidget* parent)
   : FormAccountDetails(qApp->icons()->miscIcon(QSL("gcalendar")), parent), m_details(new GCalendarAccountDetails(this)),
-    m_remindersDetails(new GCalendarReminderDetails(GCalendarReminderDetails::Scope::Account, this)) {
+  m_remindersDetails(new GCalendarReminderDetails(GCalendarReminderDetails::Scope::Account, this)) {
   insertScrollableCustomTab(m_details, tr("Calendar setup"), 0);
 
   connect(m_details->m_ui.m_btnTestSetup, &QPushButton::clicked, this, [this]() {
@@ -30,6 +30,7 @@ bool FormEditGCalendarAccount::loadAccountData() {
   if (!FormAccountDetails::loadAccountData()) {
     return false;
   }
+
   const auto data = account<GCalendarServiceRoot>()->customDatabaseData();
   const auto calendar = account<GCalendarServiceRoot>()->calendarSettings();
   const auto reminders = account<GCalendarServiceRoot>()->reminderSettings();
@@ -39,7 +40,7 @@ bool FormEditGCalendarAccount::loadAccountData() {
   m_details->m_ui.m_spinHistoryDays->setValue(calendar.value(QSL("history_days")).toInt(30));
   m_details->m_ui.m_spinFutureDays->setValue(calendar.value(QSL("future_days")).toInt(365));
   m_details->m_ui.m_cbRefreshCalendarListOnStartup
-    ->setChecked(calendar.value(QSL("refresh_calendar_list_on_startup")).toBool(false));
+  ->setChecked(calendar.value(QSL("refresh_calendar_list_on_startup")).toBool(false));
   m_remindersDetails->loadAccount(reminders);
   return true;
 }
@@ -54,6 +55,7 @@ void FormEditGCalendarAccount::apply() {
   if (m_details->isTesting()) {
     throw ApplicationException(tr("Wait for the setup test to finish before saving."));
   }
+
   const auto reminders = m_remindersDetails->accountSettings(account<GCalendarServiceRoot>()->reminderSettings());
   auto* calendar = account<GCalendarServiceRoot>();
   const auto previous_data = calendar->customDatabaseData();

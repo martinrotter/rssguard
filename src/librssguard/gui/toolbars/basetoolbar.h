@@ -51,7 +51,7 @@ class BaseBar {
 };
 
 class BaseToolBar : public QToolBar, public BaseBar {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class SearchFields {

@@ -35,7 +35,7 @@ FormAddEditEmail::FormAddEditEmail(GmailServiceRoot* root, QWidget* parent)
   m_ui.m_btnAdder->setToolTip(tr("Add new recipient."));
   m_ui.m_btnAdder->setFocusPolicy(Qt::FocusPolicy::NoFocus);
 
-  connect(m_ui.m_btnAdder, &PlainToolButton::clicked, this, [=]() {
+  connect(m_ui.m_btnAdder, &PlainToolButton::clicked, this, [ = ]() {
     addRecipientRow();
   });
 
@@ -44,7 +44,7 @@ FormAddEditEmail::FormAddEditEmail(GmailServiceRoot* root, QWidget* parent)
           this,
           &FormAddEditEmail::onOkClicked);
 
-  const auto recipients = qApp->database()->worker()->read<QList<GmailRecipient>>([&](const QSqlDatabase& db) {
+  const auto recipients = qApp->database()->worker()->read<QList<GmailRecipient> >([&](const QSqlDatabase& db) {
     return m_root->getAllGmailRecipients(db);
   });
 
@@ -118,7 +118,7 @@ QString FormAddEditEmail::messageHeader(Mode mode, const Message& original_messa
     return QSL("<pre>"
                "---------- %1 ----------"
                "</pre>")
-      .arg(tr("Original message"));
+           .arg(tr("Original message"));
   }
   else {
     const QString to_header =
@@ -131,11 +131,11 @@ QString FormAddEditEmail::messageHeader(Mode mode, const Message& original_messa
                "Subject: %4<br/>"
                "To: %5"
                "</pre>")
-      .arg(tr("Forwarded message"),
-           original_message.m_author,
-           original_message.m_created.toString(),
-           original_message.m_title,
-           to_header);
+           .arg(tr("Forwarded message"),
+                original_message.m_author,
+                original_message.m_created.toString(),
+                original_message.m_title,
+                to_header);
   }
 }
 
@@ -202,8 +202,8 @@ void FormAddEditEmail::onOkClicked() {
 
     msg["Subject"] =
       QSL("=?utf-8?B?%1?=")
-        .arg(QString(m_ui.m_txtSubject->text().toUtf8().toBase64(QByteArray::Base64Option::Base64UrlEncoding)))
-        .toStdString();
+      .arg(QString(m_ui.m_txtSubject->text().toUtf8().toBase64(QByteArray::Base64Option::Base64UrlEncoding)))
+      .toStdString();
 
     msg.set_html(m_ui.m_txtMessage->toHtml().toStdString());
     msg.set_header(HTTP_HEADERS_CONTENT_TYPE, "text/html; charset=utf-8");
@@ -229,8 +229,8 @@ EmailRecipientControl* FormAddEditEmail::addRecipientRow(const QString& recipien
           &EmailRecipientControl::recipientSelected,
           this,
           [this, mail_rec](const QString& message_custom_id, const QString& selected_recipient) {
-            resolveRecipientFromMetadata(mail_rec, message_custom_id, selected_recipient);
-          });
+    resolveRecipientFromMetadata(mail_rec, message_custom_id, selected_recipient);
+  });
 
   mail_rec->setPossibleRecipientsModel(&m_possibleRecipientsModel);
   m_ui.m_layout->insertRow(m_ui.m_layout->count() - 5, mail_rec);

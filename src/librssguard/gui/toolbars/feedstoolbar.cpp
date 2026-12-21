@@ -14,7 +14,8 @@
 #include <QScopedValueRollback>
 #include <QWidgetAction>
 
-FeedsToolBar::FeedsToolBar(const QString& title, QWidget* parent) : BaseToolBar(title, parent) {
+FeedsToolBar::FeedsToolBar(const QString& title, QWidget* parent)
+  : BaseToolBar(title, parent) {
   // Update right margin of filter textbox.
   QMargins margins = contentsMargins();
 
@@ -51,6 +52,7 @@ void FeedsToolBar::saveAndSetActions(const QStringList& actions) {
 
 QList<QAction*> FeedsToolBar::convertActions(const QStringList& actions) {
   QScopedValueRollback<bool> restoring(m_restoringFilter, true);
+
   for (QAction* action : m_filterActions) {
     action->setChecked(false);
   }
@@ -133,16 +135,17 @@ void FeedsToolBar::handleMessageFilterChange(QAction* action) {
   }
 
   const auto mode = m_filterMatchModes->checkedAction()->data().value<FilteringProxyModel::FilterMatchMode>();
+
   if (action != nullptr && action->actionGroup() == m_filterMatchModes) {
     qApp->settings()->setValue(GROUP(GUI), GUI::FeedsFilterMatchMode, static_cast<int>(mode));
   }
 
   auto task = FeedsProxyModel::FeedListFilter::NoFiltering;
   auto checked_tasks = qlinq::from(m_filterActions)
-                         .where([this](QAction* act) {
-                           return act != m_actionNoFiltering && act->isChecked();
-                         })
-                         .toList();
+    .where([this](QAction* act) {
+    return act != m_actionNoFiltering && act->isChecked();
+  })
+    .toList();
 
   if (action == m_actionNoFiltering || checked_tasks.isEmpty()) {
     checked_tasks.clear();
@@ -166,12 +169,15 @@ void FeedsToolBar::handleMessageFilterChange(QAction* action) {
   }
 
   QStringList tooltip{m_filterMatchModes->checkedAction()->text()};
+
   for (QAction* criterion : checked_tasks) {
     tooltip.append(criterion->text());
   }
+
   if (checked_tasks.isEmpty()) {
     tooltip.append(m_actionNoFiltering->text());
   }
+
   m_btnMessageFilter->setToolTip(tooltip.join(QL1C('\n')));
 
   saveToolButtonSelection(QSL(FILTER_ACTION_NAME), GUI::FeedsToolbarActions, checked_tasks);
@@ -184,9 +190,9 @@ QStringList FeedsToolBar::defaultActions() const {
 
 QStringList FeedsToolBar::savedActions() const {
   return qApp->settings()
-    ->value(GROUP(GUI), SETTING(GUI::FeedsToolbarActions))
-    .toString()
-    .split(QChar(','), SPLIT_BEHAVIOR::SkipEmptyParts);
+         ->value(GROUP(GUI), SETTING(GUI::FeedsToolbarActions))
+         .toString()
+         .split(QChar(','), SPLIT_BEHAVIOR::SkipEmptyParts);
 }
 
 QList<QAction*> FeedsToolBar::extraActions() const {
@@ -296,9 +302,9 @@ void FeedsToolBar::initializeFilter() {
     addFilterMatchModeActions(m_menuMessageFilter,
                               static_cast<
                                 FilteringProxyModel::FilterMatchMode>(qApp->settings()
-                                                                        ->value(GROUP(GUI),
-                                                                                SETTING(GUI::FeedsFilterMatchMode))
-                                                                        .toInt()));
+                                                                      ->value(GROUP(GUI),
+                                                                              SETTING(GUI::FeedsFilterMatchMode))
+                                                                      .toInt()));
 
   m_btnMessageFilter = new QToolButton(this);
   m_btnMessageFilter->setToolTip(tr("Display all feeds"));
@@ -314,7 +320,7 @@ void FeedsToolBar::initializeFilter() {
   m_actionMessageFilter->setProperty("name", tr("Feed list filter"));
 
   connect(m_menuMessageFilter, &QMenu::triggered, this, &FeedsToolBar::handleMessageFilterChange);
-  connect(this, &FeedsToolBar::toolButtonStyleChanged, this, [=](Qt::ToolButtonStyle style) {
+  connect(this, &FeedsToolBar::toolButtonStyleChanged, this, [ = ](Qt::ToolButtonStyle style) {
     m_btnMessageFilter->setToolButtonStyle(style);
   });
 }

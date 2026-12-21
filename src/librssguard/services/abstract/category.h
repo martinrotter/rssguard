@@ -6,7 +6,7 @@
 #include "services/abstract/rootitem.h"
 
 class RSSGUARD_DLLSPEC Category : public RootItem {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit Category(RootItem* parent = nullptr);

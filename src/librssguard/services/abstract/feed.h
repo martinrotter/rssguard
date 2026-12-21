@@ -13,24 +13,24 @@
 
 // Base class for "feed" nodes.
 class RSSGUARD_DLLSPEC Feed : public RootItem {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     struct ArticleIgnoreLimit {
-        // Ignoring articles.
-        bool m_avoidOldArticles = false;
-        bool m_addAnyArticlesToDb = false;
-        QDateTime m_dtToAvoid = QDateTime();
-        int m_hoursToAvoid = 0;
+      // Ignoring articles.
+      bool m_avoidOldArticles = false;
+      bool m_addAnyArticlesToDb = false;
+      QDateTime m_dtToAvoid = QDateTime();
+      int m_hoursToAvoid = 0;
 
-        // Limitting articles.
-        bool m_customizeLimitting = false;
-        int m_keepCountOfArticles = 0;
-        bool m_doNotRemoveStarred = true;
-        bool m_doNotRemoveUnread = true;
-        bool m_moveToBinDontPurge = false;
+      // Limitting articles.
+      bool m_customizeLimitting = false;
+      int m_keepCountOfArticles = 0;
+      bool m_doNotRemoveStarred = true;
+      bool m_doNotRemoveUnread = true;
+      bool m_moveToBinDontPurge = false;
 
-        static ArticleIgnoreLimit fromSettings();
+      static ArticleIgnoreLimit fromSettings();
     };
 
     // Specifies the auto-download strategy for the feed.
@@ -107,8 +107,8 @@ class RSSGUARD_DLLSPEC Feed : public RootItem {
     void setExcludesFromGlobalUnreadCount(bool exclude);
 
     void appendMessageFilter(MessageFilter* filter);
-    const QList<QPointer<MessageFilter>>& messageFilters() const;
-    void setMessageFilters(const QList<QPointer<MessageFilter>>& messageFilters);
+    const QList<QPointer<MessageFilter> >& messageFilters() const;
+    void setMessageFilters(const QList<QPointer<MessageFilter> >& messageFilters);
     void removeMessageFilter(MessageFilter* filter);
 
     QDateTime lastUpdated() const;
@@ -153,7 +153,7 @@ class RSSGUARD_DLLSPEC Feed : public RootItem {
 
     int m_totalCount{};
     int m_unreadCount{};
-    QList<QPointer<MessageFilter>> m_messageFilters;
+    QList<QPointer<MessageFilter> > m_messageFilters;
 };
 
 Q_DECLARE_METATYPE(Feed::AutoUpdateType)

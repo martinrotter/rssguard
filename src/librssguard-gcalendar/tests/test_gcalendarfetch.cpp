@@ -25,8 +25,8 @@
 #include <QDir>
 #include <QJsonArray>
 #include <QJsonDocument>
-#include <QSettings>
 #include <QScopeGuard>
+#include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -36,15 +36,17 @@ namespace {
   QJsonObject testEvent(const QString& id) {
     const auto start = QDateTime::currentDateTimeUtc().addDays(1);
     return {{QSL("id"), id},
-            {QSL("summary"), id},
-            {QSL("etag"), QSL("original")},
-            {QSL("start"), QJsonObject{{QSL("dateTime"), start.toString(Qt::ISODate)}}},
-            {QSL("end"), QJsonObject{{QSL("dateTime"), start.addSecs(3600).toString(Qt::ISODate)}}}};
+      {QSL("summary"), id},
+      {QSL("etag"), QSL("original")},
+      {QSL("start"), QJsonObject{{QSL("dateTime"), start.toString(Qt::ISODate)}}},
+      {QSL("end"), QJsonObject{{QSL("dateTime"), start.addSecs(3600).toString(Qt::ISODate)}}}};
   }
 
   class Account : public GCalendarServiceRoot {
     public:
-      explicit Account(const GCalendarNetworkFactory::Transport& transport) : GCalendarServiceRoot(nullptr, transport) {}
+      explicit Account(const GCalendarNetworkFactory::Transport& transport)
+        : GCalendarServiceRoot(nullptr, transport) {
+      }
 
       virtual void start(bool) override {
         GCalendarServiceRoot::start(false);
@@ -56,7 +58,7 @@ namespace {
 } // namespace
 
 class TestGCalendarFetch : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void persistedAccountUsesGuiThread();
@@ -81,18 +83,22 @@ void TestGCalendarFetch::persistedAccountUsesGuiThread() {
 
   GCalendarEntryPoint entry_point;
   const auto accounts = entry_point.initializeSubtree();
-  const auto delete_loaded = qScopeGuard([&]() { qDeleteAll(accounts); });
+  const auto delete_loaded = qScopeGuard([&]() {
+    qDeleteAll(accounts);
+  });
   QCOMPARE(accounts.size(), 1);
   auto* account = accounts.first();
   QCOMPARE(account->accountId(), stored.accountId());
   QCOMPARE(account->title(), stored.title());
   QCOMPARE(account->thread(), qApp->thread());
+
   for (const auto* item : account->childItems()) {
     QCOMPARE(item->thread(), qApp->thread());
   }
 
   const auto actions = account->serviceMenu();
   QVERIFY(!actions.isEmpty());
+
   for (const auto* action : actions) {
     QCOMPARE(action->parent(), static_cast<QObject*>(account));
     QCOMPARE(action->thread(), qApp->thread());
@@ -103,7 +109,9 @@ void TestGCalendarFetch::persistedAccountUsesGuiThread() {
   QVERIFY(timer != nullptr);
   QCOMPARE(timer->thread(), qApp->thread());
   bool callback_delivered = false;
-  QVERIFY(QMetaObject::invokeMethod(account, [&]() { callback_delivered = true; }, Qt::QueuedConnection));
+  QVERIFY(QMetaObject::invokeMethod(account, [&]() {
+    callback_delivered = true;
+  }, Qt::QueuedConnection));
   QTRY_VERIFY(callback_delivered);
 }
 
@@ -129,7 +137,7 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
   QJsonObject edited = first;
   edited[QSL("reminders")] =
     QJsonObject{{QSL("useDefault"), false},
-                {QSL("overrides"), QJsonArray{QJsonObject{{QSL("method"), QSL("popup")}, {QSL("minutes"), 30}}}}};
+    {QSL("overrides"), QJsonArray{QJsonObject{{QSL("method"), QSL("popup")}, {QSL("minutes"), 30}}}}};
   auto written = edited;
   written[QSL("location")] = QSL("From the editor");
   written[QSL("etag")] = QSL("saved");
@@ -140,6 +148,7 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
   std::atomic_bool update{false};
   auto* account = new Account([&](const auto& request, const auto&) -> GCalendarNetworkFactory::Response {
     QJsonObject result;
+
     if (request.m_method == "PATCH") {
       result = written;
     }
@@ -153,6 +162,7 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
       const QJsonObject cancelled{{QSL("id"), QSL("second")}, {QSL("status"), QSL("cancelled")}};
       result = {{QSL("kind"), QSL("calendar#events")}, {QSL("items"), QJsonArray{update ? cancelled : second}}};
     }
+
     return {NetworkResult(QNetworkReply::NoError, 200, {}, {}), QJsonDocument(result).toJson(), {}};
   });
   account->applySettings(QSL("Calendar fixture"), QSL("fixture-client"), {}, 30, 365, {});
@@ -164,13 +174,17 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
     if (update_lock->isLocked()) {
       QSignalSpy unlocked(update_lock, &Mutex::unlocked);
       reader->stopRunningFeedUpdate();
+
       if (unlocked.isEmpty() && !unlocked.wait(refresh_timeout)) {
         qFatal("Calendar fixture timed out waiting for the feed operation to release the update lock.");
       }
     }
+
     QMetaObject::invokeMethod(m_view, "loadItem", Qt::DirectConnection, Q_ARG(RootItem*, nullptr));
     account->stop();
-    qApp->database()->worker()->write([&](const QSqlDatabase& db) { DatabaseQueries::deleteAccount(db, account); });
+    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+      DatabaseQueries::deleteAccount(db, account);
+    });
     reader->feedsModel()->removeItem(account, false);
   });
 
@@ -193,7 +207,7 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
   QCOMPARE(feeds.value(QSL("first"))->countOfAllMessages(), 1);
   QCOMPARE(feeds.value(QSL("second"))->countOfAllMessages(), 1);
   const auto stored = [&]() {
-    return qApp->database()->worker()->read<QList<Message>>([&](const QSqlDatabase& db) {
+    return qApp->database()->worker()->read<QList<Message> >([&](const QSqlDatabase& db) {
       return DatabaseQueries::getUndeletedMessagesForFeed(db, feeds.value(QSL("first"))->id(), {});
     });
   };
@@ -204,6 +218,7 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
     DatabaseQueries::markMessagesReadUnread(db, {QString::number(id)}, RootItem::ReadStatus::Read);
     DatabaseQueries::markMessageImportant(db, id, RootItem::Importance::Important);
     SqlQuery query(db);
+
     if (missing_json) {
       query.exec(QSL("UPDATE Messages SET json_data = NULL WHERE id = %1;").arg(id));
     }
@@ -219,6 +234,7 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
 
   QVERIFY(QMetaObject::invokeMethod(m_view, "loadItem", Qt::DirectConnection, Q_ARG(RootItem*, account)));
   QVERIFY(m_view->model()->rowCount() >= 2);
+
   for (int row = 0; row < m_view->model()->rowCount(); ++row) {
     if (m_view->model()->index(row, MSG_MDL_ID_INDEX).data(Qt::EditRole).toInt() == previous.first().m_id) {
       const auto title = m_view->model()->index(row, MSG_MDL_TITLE_INDEX);
@@ -226,6 +242,7 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
       break;
     }
   }
+
   QVERIFY(m_view->currentIndex().isValid());
   QSignalSpy resets(m_view->sourceModel(), &QAbstractItemModel::modelReset);
   update = true;
@@ -242,6 +259,7 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
   QVERIFY(after.first().m_isImportant);
   QCOMPARE(CalendarEvent::fromMessage(after.first()).m_resource, edited);
   QCOMPARE(after.first().m_contents, previous.first().m_contents);
+
   if (!missing_json) {
     QVERIFY(after.first().jsonData().value(QSL("additional_field")).toBool());
   }
@@ -278,13 +296,14 @@ void TestGCalendarFetch::discoveryAndBatchFetch() {
     QVERIFY(stored_edit.first().m_isImportant);
     QCOMPARE(CalendarEvent::fromMessage(stored_edit.first()).m_resource, written);
     QVERIFY(QDateTime::fromString(stored_edit.first().jsonData().value(QSL("keep_until")).toString(),
-                                 Qt::ISODateWithMs).isValid());
+                                  Qt::ISODateWithMs).isValid());
   }
 }
 
 int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
@@ -317,4 +336,3 @@ int main(int argc, char* argv[]) {
 }
 
 #include "test_gcalendarfetch.moc"
-

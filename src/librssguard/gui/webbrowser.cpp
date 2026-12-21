@@ -28,19 +28,19 @@
 
 WebBrowser::WebBrowser(WebViewer* viewer, QWidget* parent)
   : TabContent(parent), m_layout(new QVBoxLayout(this)), m_toolBar(new QToolBar(tr("Navigation panel"), this)),
-    m_webView(viewer), m_searchWidget(new SearchTextWidget(this)),
-    m_actionOpenInSystemBrowser(new QAction(qApp->icons()->fromTheme(QSL("document-open")),
-                                            tr("Open in system web browser"),
-                                            this)),
-    m_actionReload(new QAction(qApp->icons()->fromTheme(QSL("view-refresh")), tr("Reload"), this)),
-    m_actionGoBack(new QAction(qApp->icons()->fromTheme(QSL("draw-arrow-back")), tr("Go back"), this)),
-    m_actionGoForward(new QAction(qApp->icons()->fromTheme(QSL("draw-arrow-forward")), tr("Go forward"), this)),
-    m_txtLocation(new BaseLineEdit(this))
+  m_webView(viewer), m_searchWidget(new SearchTextWidget(this)),
+  m_actionOpenInSystemBrowser(new QAction(qApp->icons()->fromTheme(QSL("document-open")),
+                                          tr("Open in system web browser"),
+                                          this)),
+  m_actionReload(new QAction(qApp->icons()->fromTheme(QSL("view-refresh")), tr("Reload"), this)),
+  m_actionGoBack(new QAction(qApp->icons()->fromTheme(QSL("draw-arrow-back")), tr("Go back"), this)),
+  m_actionGoForward(new QAction(qApp->icons()->fromTheme(QSL("draw-arrow-forward")), tr("Go forward"), this)),
+  m_txtLocation(new BaseLineEdit(this))
 #if defined(ENABLE_MEDIAPLAYER)
-    ,
-    m_actionPlayPageInMediaPlayer(new QAction(qApp->icons()->fromTheme(QSL("player_play"), QSL("media-playback-start")),
-                                              tr("Play current URL in media player"),
-                                              this))
+  ,
+  m_actionPlayPageInMediaPlayer(new QAction(qApp->icons()->fromTheme(QSL("player_play"), QSL("media-playback-start")),
+                                            tr("Play current URL in media player"),
+                                            this))
 #endif
 {
   if (m_webView == nullptr) {
@@ -76,16 +76,16 @@ void WebBrowser::bindWebView() {
 
   connect(qobj_viewer, SIGNAL(linkMouseHighlighted(QUrl)), this, SLOT(onLinkMouseHighlighted(QUrl)));
   connect(qobj_viewer,
-          SIGNAL(linkMouseClicked(QUrl, LinkNavigationHints)),
+          SIGNAL(linkMouseClicked(QUrl,LinkNavigationHints)),
           this,
-          SLOT(onLinkMouseClicked(QUrl, LinkNavigationHints)));
+          SLOT(onLinkMouseClicked(QUrl,LinkNavigationHints)));
   connect(qobj_viewer, SIGNAL(pageTitleChanged(QString)), this, SLOT(onTitleChanged(QString)));
   connect(qobj_viewer, SIGNAL(pageUrlChanged(QUrl)), this, SLOT(updateUrl(QUrl)));
   connect(qobj_viewer, SIGNAL(pageIconChanged(QIcon)), this, SLOT(onIconChanged(QIcon)));
   connect(qobj_viewer, SIGNAL(loadingStarted()), this, SLOT(onLoadingStarted()));
   connect(qobj_viewer, SIGNAL(loadingProgress(int)), this, SLOT(onLoadingProgress(int)));
   connect(qobj_viewer, SIGNAL(loadingFinished(bool)), this, SLOT(onLoadingFinished(bool)));
-  connect(qobj_viewer, SIGNAL(openUrlInNewTab(bool, QUrl)), this, SLOT(onOpenUrlInNewTab(bool, QUrl)));
+  connect(qobj_viewer, SIGNAL(openUrlInNewTab(bool,QUrl)), this, SLOT(onOpenUrlInNewTab(bool,QUrl)));
 }
 
 void WebBrowser::createConnections() {
@@ -118,7 +118,8 @@ void WebBrowser::createConnections() {
 #endif
 }
 
-WebBrowser::~WebBrowser() {}
+WebBrowser::~WebBrowser() {
+}
 
 void WebBrowser::focusLocation() {
   m_txtLocation->setFocus(Qt::FocusReason::OtherFocusReason);
@@ -175,7 +176,7 @@ void WebBrowser::scrollDown() {
   m_webView->scrollVerticallyByPage(true);
 }
 
-void WebBrowser::setMediaEnclosures(const QList<QSharedPointer<MessageEnclosure>>& enclosures) {
+void WebBrowser::setMediaEnclosures(const QList<QSharedPointer<MessageEnclosure> >& enclosures) {
 #if defined(ENABLE_MEDIAPLAYER)
   m_menuPlayEnclosures->clear();
 
@@ -269,7 +270,7 @@ void WebBrowser::loadUrlOrSearchPhrase(const QString& text) {
   if (!text.startsWith(QSL("chrom")) && !text.startsWith(QSL("qrc:")) &&
       (!url.isValid() || url.host().isEmpty() || !text.contains(QL1C('.')))) {
     url = QUrl::fromUserInput(QSL("https://www.google.com/search?q=%1")
-                                .arg(QString::fromUtf8(QUrl::toPercentEncoding(text.trimmed()))));
+                              .arg(QString::fromUtf8(QUrl::toPercentEncoding(text.trimmed()))));
   }
 
   loadUrl(url);
@@ -496,14 +497,14 @@ void WebBrowser::onLoadingFinished(bool success) {
     const bool display_url = url.isValid() && url.scheme() != QSL("data") && url != QUrl(QSL("about:blank"));
 
     if (display_url) {
-      QTimer::singleShot(200, this, [=]() {
+      QTimer::singleShot(200, this, [ = ]() {
         qApp->showGuiMessage(Notification::Event::GeneralEvent,
                              GuiMessage(url.toString(), url.toString()),
                              GuiMessageDestination(false, false, true));
       });
     }
     else {
-      QTimer::singleShot(200, this, [=]() {
+      QTimer::singleShot(200, this, [ = ]() {
         qApp->showGuiMessage(Notification::Event::GeneralEvent,
                              GuiMessage({}, {}),
                              GuiMessageDestination(false, false, true));
@@ -511,7 +512,7 @@ void WebBrowser::onLoadingFinished(bool success) {
     }
   }
   else {
-    QTimer::singleShot(200, this, [=]() {
+    QTimer::singleShot(200, this, [ = ]() {
       qApp->showGuiMessage(Notification::Event::GeneralEvent,
                            GuiMessage({}, {}),
                            GuiMessageDestination(false, false, true));

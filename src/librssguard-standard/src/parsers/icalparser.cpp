@@ -12,9 +12,11 @@
 #include <librssguard/miscellaneous/textfactory.h>
 
 IcalParser::IcalParser(const QString& data)
-  : FeedParser(data, DataType::Other), m_iCalendar(Icalendar(m_data.toUtf8())) {}
+  : FeedParser(data, DataType::Other), m_iCalendar(Icalendar(m_data.toUtf8())) {
+}
 
-IcalParser::~IcalParser() {}
+IcalParser::~IcalParser() {
+}
 
 QList<GuessedFeedWithIcons> IcalParser::discoverFeeds(ServiceRoot* root,
                                                       const QUrl& url,
@@ -115,11 +117,11 @@ QString IcalParser::objMessageDescription(const QVariant& msg_element) {
                      "UID: %5<br/>"
                      "<br/>"
                      "%1")
-                   .arg(comp.description(),
-                        QLocale().toString(son, formaton),
-                        QLocale().toString(soff, formatoff),
-                        comp.location(),
-                        comp.uid());
+    .arg(comp.description(),
+         QLocale().toString(son, formaton),
+         QLocale().toString(soff, formatoff),
+         comp.location(),
+         comp.uid());
 
   return body;
 }
@@ -148,10 +150,11 @@ QString IcalParser::objMessageRawContents(const QVariant& msg_element) const {
   const auto comp = msg_element.value<EventComponent>();
 
   return QString::fromUtf8(QJsonDocument(QJsonObject::fromVariantMap(comp.properties()))
-                             .toJson(QJsonDocument::JsonFormat::Indented));
+                           .toJson(QJsonDocument::JsonFormat::Indented));
 }
 
-Icalendar::Icalendar(const QByteArray& data) : FeedParser(QString::fromUtf8(data), FeedParser::DataType::Other) {
+Icalendar::Icalendar(const QByteArray& data)
+  : FeedParser(QString::fromUtf8(data), FeedParser::DataType::Other) {
   if (!data.isEmpty()) {
     processLines(m_data);
   }
@@ -168,7 +171,7 @@ void Icalendar::setTitle(const QString& title) {
 void Icalendar::processLines(const QString& data) {
   static QRegularExpression regex("^BEGIN:(\\w+)\\r?$(.+?)(?=^BEGIN|^END)",
                                   QRegularExpression::PatternOption::MultilineOption |
-                                    QRegularExpression::PatternOption::DotMatchesEverythingOption);
+                                  QRegularExpression::PatternOption::DotMatchesEverythingOption);
 
   auto all_matches = regex.globalMatch(data);
 
@@ -226,7 +229,7 @@ void Icalendar::processComponentTimezone(const QString& body) {
 QVariantMap Icalendar::tokenizeBody(const QString& body) const {
   static QRegularExpression regex("^(?=[A-Z-]+(?:;[A-Z-]+=[A-Z0-9_+./-]+)?:)",
                                   QRegularExpression::PatternOption::MultilineOption |
-                                    QRegularExpression::PatternOption::CaseInsensitiveOption);
+                                  QRegularExpression::PatternOption::CaseInsensitiveOption);
   static const QRegularExpression line_break(QSL("\\r?\\n\\s?"));
   auto all_matches = body.split(regex);
   QVariantMap res;

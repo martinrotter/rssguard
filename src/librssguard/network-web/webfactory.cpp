@@ -358,11 +358,11 @@ namespace {
 WebFactory::WebFactory(QObject* parent)
   : QObject(parent)
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
-    ,
-    m_geminiHandler(new GeminiSchemeHandler(this))
+  ,
+  m_geminiHandler(new GeminiSchemeHandler(this))
 #endif
-    ,
-    m_customUserAgent(QString()) {
+  ,
+  m_customUserAgent(QString()) {
   bool valid_zoom;
   const qreal saved_zoom = qApp->settings()->value(GROUP(Messages), SETTING(Messages::Zoom)).toDouble(&valid_zoom);
 
@@ -535,6 +535,7 @@ void WebFactory::onDownloadRequested(QWebEngineDownloadItem* download) {
 #else
 void WebFactory::onDownloadRequested(QWebEngineDownloadRequest* download) {
 #endif
+
   if (download->isSavePageDownload() ||
       download->mimeType().contains(QSL("pdf"), Qt::CaseSensitivity::CaseInsensitive)) {
     download->accept();
@@ -764,8 +765,8 @@ void PacServer::answerClient(QTcpSocket* socket, const HttpRequest& request) {
                           "Content-Type: text/plain; charset=utf-8\r\n"
                           "Content-Length: %1\r\n"
                           "\r\n")
-                        .arg(QString::number(http_payload.size()))
-                        .toUtf8();
+        .arg(QString::number(http_payload.size()))
+        .toUtf8();
 
       qWarningNN << LOGSEC_NETWORK << "PAC server rejected request with unsupported method"
                  << QUOTE_W_SPACE_DOT(int(request.m_method));
@@ -779,8 +780,8 @@ void PacServer::answerClient(QTcpSocket* socket, const HttpRequest& request) {
                           "Content-Type: text/plain; charset=utf-8\r\n"
                           "Content-Length: %1\r\n"
                           "\r\n")
-                        .arg(QString::number(http_payload.size()))
-                        .toUtf8();
+        .arg(QString::number(http_payload.size()))
+        .toUtf8();
 
       qWarningNN << LOGSEC_NETWORK << "PAC server rejected request for unknown path" << QUOTE_W_SPACE_DOT(request_path);
     }
@@ -792,8 +793,8 @@ void PacServer::answerClient(QTcpSocket* socket, const HttpRequest& request) {
                           "Content-Type: application/x-ns-proxy-autoconfig; charset=utf-8\r\n"
                           "Content-Length: %1\r\n"
                           "\r\n")
-                        .arg(QString::number(http_payload.size()))
-                        .toUtf8();
+        .arg(QString::number(http_payload.size()))
+        .toUtf8();
 
       qDebugNN << LOGSEC_NETWORK << "PAC server loaded PAC file from" << QUOTE_W_SPACE(WebFactory::proxiesPacFilePath())
                << "with size" << NONQUOTE_W_SPACE_DOT(http_payload.size());
@@ -808,8 +809,8 @@ void PacServer::answerClient(QTcpSocket* socket, const HttpRequest& request) {
                         "Content-Type: text/plain; charset=utf-8\r\n"
                         "Content-Length: %1\r\n"
                         "\r\n")
-                      .arg(QString::number(http_payload.size()))
-                      .toUtf8();
+      .arg(QString::number(http_payload.size()))
+      .toUtf8();
 
     qWarningNN << LOGSEC_NETWORK << "PAC server failed to read PAC file:" << QUOTE_W_SPACE_DOT(ex.message());
   }
@@ -868,8 +869,8 @@ bool WebFactory::sendMessageViaEmail(const Message& message) {
     // Send it via mailto protocol.
     // NOTE: http://en.wikipedia.org/wiki/Mailto
     return QDesktopServices::openUrl(QSL("mailto:?subject=%1&body=%2")
-                                       .arg(QString(QUrl::toPercentEncoding(message.m_title)),
-                                            QString(QUrl::toPercentEncoding(stripTags(message.m_contents)))));
+                                     .arg(QString(QUrl::toPercentEncoding(message.m_title)),
+                                          QString(QUrl::toPercentEncoding(stripTags(message.m_contents)))));
   }
 }
 
@@ -893,6 +894,7 @@ QString WebFactory::suggestedDownloadFileName(const QUrl& original_url,
                                               const QUrl& final_url,
                                               const QMap<QString, QString>& headers) {
   const QString header_name = fileNameFromContentDisposition(headers);
+
   if (!header_name.isEmpty()) {
     return header_name;
   }
@@ -912,6 +914,7 @@ bool WebFactory::downloadUrlToFile(const QUrl& url, const QString& file_name_hin
 
   try {
     QString suggested_file_name = sanitizeDownloadFileName(file_name_hint);
+
     if (suggested_file_name.isEmpty()) {
       suggested_file_name = suggestedDownloadFileNameFromUrl(url);
     }
@@ -923,6 +926,7 @@ bool WebFactory::downloadUrlToFile(const QUrl& url, const QString& file_name_hin
                                                             suggestedFilterFromFileName(suggested_file_name),
                                                             nullptr,
                                                             GENERAL_REMEMBERED_PATH);
+
     if (save_file_name.isEmpty()) {
       return false;
     }
@@ -942,78 +946,85 @@ bool WebFactory::downloadUrlToFile(const QUrl& url, const QString& file_name_hin
       QObject::tr("Download file"),
       true,
       [&](QFutureWatcher<void>& rprt) {
-        auto file = std::make_unique<QSaveFile>(save_file_name);
-        file->setDirectWriteFallback(false);
-        if (!file->open(QIODevice::WriteOnly)) {
-          file_error = QObject::tr("Cannot open file '%1' for writing.").arg(save_file_name) +
-                       QL1C('\n') + file->errorString();
-          return;
+      auto file = std::make_unique<QSaveFile>(save_file_name);
+      file->setDirectWriteFallback(false);
+
+      if (!file->open(QIODevice::WriteOnly)) {
+        file_error = QObject::tr("Cannot open file '%1' for writing.").arg(save_file_name) +
+          QL1C('\n') + file->errorString();
+        return;
+      }
+
+      Downloader dwnl;
+      QEventLoop loop;
+      bool finished = false;
+      QObject::connect(&wrkr, &FormProgressWorker::cancelRequested, &dwnl, &Downloader::cancel,
+                       Qt::QueuedConnection);
+
+      emit rprt.progressRangeChanged(0, 0);
+
+      bool range_adjusted = false;
+      int progress_maximum = 0;
+      const auto bytesToKilobytes = [](qint64 bytes) {
+        const qint64 kilobytes = std::clamp<qint64>(bytes / 1000, 0, std::numeric_limits<int>::max());
+
+        return int(kilobytes);
+      };
+
+      QObject::connect(&dwnl, &Downloader::completed, &loop, [&]() {
+        finished = true;
+        loop.quit();
+      });
+      QObject::connect(&dwnl, &Downloader::progress, &dwnl, [&](qint64 bytes_received, qint64 bytes_total) {
+        if (!range_adjusted && bytes_total > 0) {
+          range_adjusted = true;
+          progress_maximum = std::max(1, bytesToKilobytes(bytes_total));
+          emit rprt.progressRangeChanged(0, progress_maximum);
         }
 
-        Downloader dwnl;
-        QEventLoop loop;
-        bool finished = false;
-        QObject::connect(&wrkr, &FormProgressWorker::cancelRequested, &dwnl, &Downloader::cancel,
-                         Qt::QueuedConnection);
-
-        emit rprt.progressRangeChanged(0, 0);
-
-        bool range_adjusted = false;
-        int progress_maximum = 0;
-        const auto bytesToKilobytes = [](qint64 bytes) {
-          const qint64 kilobytes = std::clamp<qint64>(bytes / 1000, 0, std::numeric_limits<int>::max());
-
-          return int(kilobytes);
-        };
-
-        QObject::connect(&dwnl, &Downloader::completed, &loop, [&]() {
-          finished = true;
-          loop.quit();
-        });
-        QObject::connect(&dwnl, &Downloader::progress, &dwnl, [&](qint64 bytes_received, qint64 bytes_total) {
-          if (!range_adjusted && bytes_total > 0) {
-            range_adjusted = true;
-            progress_maximum = std::max(1, bytesToKilobytes(bytes_total));
-            emit rprt.progressRangeChanged(0, progress_maximum);
-          }
-
-          emit rprt.progressValueChanged(progress_maximum > 0
+        emit rprt.progressValueChanged(progress_maximum > 0
                                            ? std::min(bytesToKilobytes(bytes_received), progress_maximum)
                                            : bytesToKilobytes(bytes_received));
-        });
-
-        if (canceled.load()) {
-          return;
-        }
-
-        dwnl.downloadFile(url.toString(), file.get());
-        if (!finished) {
-          loop.exec();
-        }
-
-        download_error = dwnl.lastOutputError();
-        if (download_error == QNetworkReply::NoError) {
-          // Let the GUI decide whether to commit after the worker and dialog are finished.
-          file->moveToThread(gui_thread);
-          completed_file = std::move(file);
-        }
-      },
-      [](int progress) {
-        return QObject::tr("Downloaded %1 kB...").arg(progress);
       });
+
+      if (canceled.load()) {
+        return;
+      }
+
+      dwnl.downloadFile(url.toString(), file.get());
+
+      if (!finished) {
+        loop.exec();
+      }
+
+      download_error = dwnl.lastOutputError();
+
+      if (download_error == QNetworkReply::NoError) {
+        // Let the GUI decide whether to commit after the worker and dialog are finished.
+        file->moveToThread(gui_thread);
+        completed_file = std::move(file);
+      }
+    },
+      [](int progress) {
+      return QObject::tr("Downloaded %1 kB...").arg(progress);
+    });
 
     if (canceled.load() || result != QDialog::Accepted) {
       return false;
     }
+
     if (!file_error.isEmpty()) {
       throw ApplicationException(file_error);
     }
+
     if (download_error != QNetworkReply::NoError) {
       throw NetworkException(download_error, QObject::tr("Failed to download file '%1'.").arg(url.toString()));
     }
+
     if (!completed_file || !completed_file->commit()) {
       throw ApplicationException(QObject::tr("Cannot write downloaded file data."));
     }
+
     return true;
   }
   catch (const NetworkException& net_ex) {
@@ -1057,7 +1068,7 @@ bool WebFactory::openUrlInExternalBrowser(const QList<QUrl>& urls,
     custom_browser_enabled
       ? qApp->settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalBrowserArguments)).toString()
       : QString();
-  QHash<QString, std::optional<ExternalTool>> external_tools_for_hosts;
+  QHash<QString, std::optional<ExternalTool> > external_tools_for_hosts;
 
   for (const QUrl& url : urls) {
     QString my_url = url.toString(QUrl::ComponentFormattingOption::FullyEncoded);
@@ -1125,15 +1136,15 @@ bool WebFactory::openUrlInExternalBrowser(const QList<QUrl>& urls,
                  tr("Navigate to website(s) manually"),
                  tr("%1 was unable to launch your web browser with the given URL, you need to open the "
                     "below website URLs in your web browser manually.")
-                   .arg(QSL(APP_NAME)),
+                 .arg(QSL(APP_NAME)),
                  {},
                  failed_urls.join(QSL("\r\n")),
                  QMessageBox::StandardButton::Ok);
   }
   else if (can_bring_forward_after) {
     if (qApp->settings()
-          ->value(GROUP(Messages), SETTING(Messages::BringAppToFrontAfterMessageOpenedExternally))
-          .toBool()) {
+        ->value(GROUP(Messages), SETTING(Messages::BringAppToFrontAfterMessageOpenedExternally))
+        .toBool()) {
       QTimer::singleShot(1000, this, []() {
         qApp->mainForm()->display();
       });
@@ -1202,6 +1213,7 @@ QString WebFactory::unescapeHtml(const QString& html,
                                  char32_t minimum_numeric_code_point,
                                  bool unescape_named_entities) {
   const int first_ampersand = html.indexOf(QL1C('&'));
+
   if (first_ampersand < 0) {
     return html;
   }

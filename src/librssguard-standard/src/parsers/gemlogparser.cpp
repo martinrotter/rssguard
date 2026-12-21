@@ -12,7 +12,8 @@
 #include <librssguard/miscellaneous/textfactory.h>
 #include <qtlinq/qtlinq.h>
 
-GemlogParser::GemlogParser(const QString& data) : FeedParser(data, DataType::Other) {
+GemlogParser::GemlogParser(const QString& data)
+  : FeedParser(data, DataType::Other) {
   m_entries = extractFeedEntries(data);
 
   if (m_entries.isEmpty()) {
@@ -20,7 +21,8 @@ GemlogParser::GemlogParser(const QString& data) : FeedParser(data, DataType::Oth
   }
 }
 
-GemlogParser::~GemlogParser() {}
+GemlogParser::~GemlogParser() {
+}
 
 QList<GuessedFeedWithIcons> GemlogParser::discoverFeeds(ServiceRoot* root,
                                                         const QUrl& url,

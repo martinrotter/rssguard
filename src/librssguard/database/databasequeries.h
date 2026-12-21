@@ -267,7 +267,7 @@ class RSSGUARD_DLLSPEC DatabaseQueries {
 
 template <typename T>
 QList<ServiceRoot*> DatabaseQueries::getAccounts(const QString& code) {
-  const auto rows = qApp->database()->worker()->read<QList<QSqlRecord>>([&](const QSqlDatabase& db) {
+  const auto rows = qApp->database()->worker()->read<QList<QSqlRecord> >([&](const QSqlDatabase& db) {
     return getAccountRows(db, code);
   });
   return createAccounts<T>(rows);

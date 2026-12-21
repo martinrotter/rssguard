@@ -17,10 +17,10 @@ class QPoint;
 class TreeViewColumnsMenu;
 
 class RSSGUARD_DLLSPEC BaseTreeView : public QTreeView {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
-    using ColumnSortStates = QList<QPair<int, Qt::SortOrder>>;
+    using ColumnSortStates = QList<QPair<int, Qt::SortOrder> >;
 
     explicit BaseTreeView(QWidget* parent = nullptr);
 

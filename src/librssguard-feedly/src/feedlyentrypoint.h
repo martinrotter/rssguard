@@ -6,9 +6,9 @@
 #include <librssguard/services/abstract/serviceentrypoint.h>
 
 class FeedlyEntryPoint : public QObject, public ServiceEntryPoint {
-    Q_OBJECT
-    Q_PLUGIN_METADATA(IID "io.github.martinrotter.rssguard.feedly" FILE "plugin.json")
-    Q_INTERFACES(ServiceEntryPoint)
+  Q_OBJECT
+  Q_PLUGIN_METADATA(IID "io.github.martinrotter.rssguard.feedly" FILE "plugin.json")
+  Q_INTERFACES(ServiceEntryPoint)
 
   public:
     explicit FeedlyEntryPoint(QObject* parent = nullptr);

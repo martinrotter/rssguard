@@ -12,7 +12,9 @@
 #include <QFileInfo>
 #include <QTranslator>
 
-Localization::Localization(Settings* settings, QObject* parent) : QObject(parent), m_settings(settings) {}
+Localization::Localization(Settings* settings, QObject* parent)
+  : QObject(parent), m_settings(settings) {
+}
 
 Localization::~Localization() = default;
 

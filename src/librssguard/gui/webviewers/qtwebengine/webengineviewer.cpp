@@ -40,13 +40,13 @@
 
 WebEngineViewer::WebEngineViewer(QWidget* parent)
   : QWebEngineView(parent), m_browser(nullptr),
-    m_actionPrintToPdf(new QAction(qApp->icons()->fromTheme(QSL("document-print")), tr("Print to PDF"), this)),
-    m_actionSaveFullPage(new QAction(qApp->icons()->fromTheme(QSL("document-save-as"), QSL("download")),
-                                     tr("Save complete webpage"),
-                                     this)),
-    m_actionDiagGpu(new QAction(qApp->icons()->fromTheme(QSL("video-display"), QSL("dialog-information")),
-                                tr("GPU"),
-                                this)) {
+  m_actionPrintToPdf(new QAction(qApp->icons()->fromTheme(QSL("document-print")), tr("Print to PDF"), this)),
+  m_actionSaveFullPage(new QAction(qApp->icons()->fromTheme(QSL("document-save-as"), QSL("download")),
+                                   tr("Save complete webpage"),
+                                   this)),
+  m_actionDiagGpu(new QAction(qApp->icons()->fromTheme(QSL("video-display"), QSL("dialog-information")),
+                              tr("GPU"),
+                              this)) {
   // Chromium's focused child reports whether an HTML text input is editable.
   ShortcutPriority::registerInputMethodEditor(this);
   WebEnginePage* page = new WebEnginePage(false, this);
@@ -69,11 +69,12 @@ WebEngineViewer::WebEngineViewer(QWidget* parent)
 
     applyImageSizeLimits(
       [this, success]() {
-        if (success) {
-          cachePageContents();
-        }
-        emit loadingFinished(success);
-      },
+      if (success) {
+        cachePageContents();
+      }
+
+      emit loadingFinished(success);
+    },
       true);
   });
 
@@ -139,6 +140,7 @@ QString WebEngineViewer::htmlForMessage(const Message& message, RootItem* root, 
 
 void WebEngineViewer::loadUrl(const QUrl& url) {
   m_hasImageSizeLimits = false;
+
   if (url.isValid()) {
     ++m_contentGeneration;
     QWebEngineView::load(url);
@@ -210,13 +212,13 @@ void WebEngineViewer::printToPrinter(QPrinter* printer) {
   const QSharedPointer<QPrinter> guarded_printer = currentPrinter();
   applyImageSizeLimits(
     [this, printer, guarded_printer]() {
-      Q_UNUSED(guarded_printer)
-      printPreparedPage(printer);
-    },
+    Q_UNUSED(guarded_printer)
+    printPreparedPage(printer);
+  },
     false,
     [this]() {
-      onPrintingFinished(false);
-    });
+    onPrintingFinished(false);
+  });
 }
 
 void WebEngineViewer::printPreparedPage(QPrinter* printer) {
@@ -242,27 +244,27 @@ void WebEngineViewer::printPreparedPage(QPrinter* printer) {
 
   m_printFinishedConnection =
     connect(this, &WebEngineViewer::printFinished, this, [this, lifetime_guard, guarded_printer](bool success) {
-      Q_UNUSED(guarded_printer)
+    Q_UNUSED(guarded_printer)
 
-      const QSharedPointer<bool> guard = lifetime_guard.toStrongRef();
+    const QSharedPointer<bool> guard = lifetime_guard.toStrongRef();
 
-      if (!guard.isNull()) {
-        disconnect(m_printFinishedConnection);
-        m_printFinishedConnection = {};
-        scheduleImageSizeLimits();
-        onPrintingFinished(success);
-      }
-    });
+    if (!guard.isNull()) {
+      disconnect(m_printFinishedConnection);
+      m_printFinishedConnection = {};
+      scheduleImageSizeLimits();
+      onPrintingFinished(success);
+    }
+  });
 
   QWebEngineView::print(printer);
 #endif
 }
 
 /*
-bool WebEngineViewer::loadExternalResources() const {
-  return page()->settings()->testAttribute(QWebEngineSettings::WebAttribute::AutoLoadImages);
-}
-*/
+   bool WebEngineViewer::loadExternalResources() const {
+   return page()->settings()->testAttribute(QWebEngineSettings::WebAttribute::AutoLoadImages);
+   }
+ */
 
 void WebEngineViewer::setLoadExternalResources(bool load_resources) {
   WebViewer::setLoadExternalResources(load_resources);
@@ -334,43 +336,53 @@ void WebEngineViewer::setHtml(const QString& html, const QUrl& url, RootItem* ro
                                           QRegularExpression::CaseInsensitiveOption);
   QSet<int> heights;
   auto matches = maximum_height.globalMatch(display_html);
+
   while (matches.hasNext()) {
     const int height = matches.next().captured(1).toInt();
+
     if (height > 0) {
       heights.insert(height);
     }
   }
+
   const QRegularExpression fit_width(QSL("\\b%1\\s*=\\s*[\"']([0-9]+)[\"']").arg(width_marker),
                                      QRegularExpression::CaseInsensitiveOption);
   bool has_width_fitting = false;
   auto width_matches = fit_width.globalMatch(display_html);
+
   while (width_matches.hasNext()) {
     const int percentage = width_matches.next().captured(1).toInt();
+
     if (percentage > 0 && percentage <= 100) {
       has_width_fitting = true;
       break;
     }
   }
+
   m_hasImageSizeLimits = !heights.isEmpty() || has_width_fitting;
 
   if (m_hasImageSizeLimits) {
     // Bound the pending layout before the first paint. The helper suspends
     // this gate while measuring and reveals each image after applying its cap.
     QString pending_style = QSL("<style id=\"rssguard-image-limit-pending\">");
+
     if (has_width_fitting) {
       pending_style += QSL("img[%1]:not([data-rssguard-image-ready])"
                            "{visibility:hidden!important;max-width:98%!important;min-width:0!important;}")
-                         .arg(width_marker);
+        .arg(width_marker);
     }
+
     for (int height : std::as_const(heights)) {
       pending_style += QSL("img[%1=\"%2\"]:not([data-rssguard-image-ready])"
                            "{visibility:hidden!important;max-height:%2px!important;min-height:0!important;}")
-                         .arg(marker)
-                         .arg(height);
+        .arg(marker)
+        .arg(height);
     }
+
     pending_style += QSL("</style>");
     const QRegularExpression head(QSL("<head(?:\\s[^>]*)?>"), QRegularExpression::CaseInsensitiveOption);
     const auto head_match = head.match(display_html);
+
     if (head_match.hasMatch()) {
       display_html.insert(head_match.capturedEnd(), pending_style);
     }
@@ -392,19 +404,23 @@ void WebEngineViewer::applyImageSizeLimits(const std::function<void()>& finished
     if (finished) {
       finished();
     }
+
     return;
   }
 
   static const QString script = []() {
     QFile source(QSL(":/scripts/webengine/image-height-limits.js"));
+
     if (!source.open(QIODevice::ReadOnly)) {
       return QString();
     }
+
     return QString::fromUtf8(source.readAll())
-      .replace(QSL("@IMAGE_MAXIMUM_HEIGHT_ATTRIBUTE@"), QLatin1String(ImageMaximumHeightAttribute))
-      .replace(QSL("@IMAGE_FIT_WIDTH_ATTRIBUTE@"), QLatin1String(ImageFitWidthAttribute))
-      .replace(QSL("@IMAGE_WIDTH_FIT_STYLE_ID@"), QLatin1String(ImageWidthFitStyleId));
-  }();
+           .replace(QSL("@IMAGE_MAXIMUM_HEIGHT_ATTRIBUTE@"), QLatin1String(ImageMaximumHeightAttribute))
+           .replace(QSL("@IMAGE_FIT_WIDTH_ATTRIBUTE@"), QLatin1String(ImageFitWidthAttribute))
+           .replace(QSL("@IMAGE_WIDTH_FIT_STYLE_ID@"), QLatin1String(ImageWidthFitStyleId));
+  }
+      ();
   const quint64 content_generation = m_contentGeneration;
   const QWeakPointer<bool> lifetime_guard = m_lifetimeGuard.toWeakRef();
 
@@ -413,22 +429,27 @@ void WebEngineViewer::applyImageSizeLimits(const std::function<void()>& finished
   page()->runJavaScript(script,
                         QWebEngineScript::ApplicationWorld,
                         [this, lifetime_guard, content_generation, finished, cancelled](const QVariant& result) {
-                          const QSharedPointer<bool> guard = lifetime_guard.toStrongRef();
-                          if (guard.isNull()) {
-                            return;
-                          }
-                          if (m_contentGeneration != content_generation) {
-                            if (cancelled) {
-                              cancelled();
-                            }
-                            return;
-                          }
-                          m_hasImageSizeLimits = result.toBool();
-                          m_imageSizeLimitsInitialized = m_hasImageSizeLimits;
-                          if (finished) {
-                            finished();
-                          }
-                        });
+    const QSharedPointer<bool> guard = lifetime_guard.toStrongRef();
+
+    if (guard.isNull()) {
+      return;
+    }
+
+    if (m_contentGeneration != content_generation) {
+      if (cancelled) {
+        cancelled();
+      }
+
+      return;
+    }
+
+    m_hasImageSizeLimits = result.toBool();
+    m_imageSizeLimitsInitialized = m_hasImageSizeLimits;
+
+    if (finished) {
+      finished();
+    }
+  });
 }
 
 void WebEngineViewer::scheduleImageSizeLimits() {
@@ -445,7 +466,7 @@ double WebEngineViewer::verticalScrollBarPosition() const {
 void WebEngineViewer::setVerticalScrollBarPosition(double pos) {
   if (std::isfinite(pos)) {
     page()->runJavaScript(QSL("window.scrollTo({left: 0, top: %1, behavior: 'instant'});")
-                            .arg(QString::number(pos, 'g', 17)),
+                          .arg(QString::number(pos, 'g', 17)),
                           QWebEngineScript::ApplicationWorld);
   }
 }
@@ -453,7 +474,7 @@ void WebEngineViewer::setVerticalScrollBarPosition(double pos) {
 void WebEngineViewer::scrollVerticallyBy(double delta) {
   if (std::isfinite(delta)) {
     page()->runJavaScript(QSL("window.scrollBy({left: 0, top: %1, behavior: 'instant'});")
-                            .arg(QString::number(delta, 'g', 17)),
+                          .arg(QString::number(delta, 'g', 17)),
                           QWebEngineScript::ApplicationWorld);
   }
 }
@@ -461,7 +482,7 @@ void WebEngineViewer::scrollVerticallyBy(double delta) {
 void WebEngineViewer::scrollVerticallyByPage(bool down) {
   // Measure in CSS pixels inside the page, so resize and zoom are respected.
   page()->runJavaScript(QSL("window.scrollBy({left: 0, top: %1 * window.innerHeight, behavior: 'instant'});")
-                          .arg(down ? 0.8 : -0.8),
+                        .arg(down ? 0.8 : -0.8),
                         QWebEngineScript::ApplicationWorld);
 }
 
@@ -588,7 +609,7 @@ void WebEngineViewer::processContextMenu(QMenu* specific_menu, QContextMenuEvent
 
   // Web attributes.
   specific_menu->addMenu(qApp->icons()->fromTheme(QSL("applications-internet")), tr("Web attributes"))
-    ->addActions(qApp->web()->webEngineAttributeActions());
+  ->addActions(qApp->web()->webEngineAttributeActions());
 
   // Diagnostics.
   specific_menu->addMenu(qApp->icons()->fromTheme(QSL("redeyes")), tr("Diagnostics"))->addActions(diagActions());

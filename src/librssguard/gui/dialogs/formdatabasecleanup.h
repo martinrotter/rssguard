@@ -10,7 +10,7 @@
 #include <QDialog>
 
 class FormDatabaseCleanup : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormDatabaseCleanup(QWidget* parent = nullptr);

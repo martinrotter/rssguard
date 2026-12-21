@@ -6,7 +6,8 @@
 
 #include <QStringList>
 
-TimeSpinBox::TimeSpinBox(QWidget* parent) : QDoubleSpinBox(parent) {
+TimeSpinBox::TimeSpinBox(QWidget* parent)
+  : QDoubleSpinBox(parent) {
   setAccelerated(true);
   setMinimum(1.0);
   setMaximum(10000000.0);

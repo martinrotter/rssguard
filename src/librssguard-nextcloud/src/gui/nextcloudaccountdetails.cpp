@@ -9,14 +9,15 @@
 #include <librssguard/exceptions/networkexception.h>
 #include <librssguard/miscellaneous/systemfactory.h>
 
-NextcloudAccountDetails::NextcloudAccountDetails(QWidget* parent) : QWidget(parent) {
+NextcloudAccountDetails::NextcloudAccountDetails(QWidget* parent)
+  : QWidget(parent) {
   m_ui.setupUi(this);
 
   m_ui.m_lblTestResult->label()->setWordWrap(true);
   m_ui.m_lblServerSideUpdateInformation
-    ->setHelpText(tr("Leaving this option on causes that updates "
-                     "of feeds will be probably much slower and may time-out often."),
-                  true);
+  ->setHelpText(tr("Leaving this option on causes that updates "
+                   "of feeds will be probably much slower and may time-out often."),
+                true);
   m_ui.m_txtPassword->lineEdit()->setPlaceholderText(tr("Password for your Nextcloud account"));
   m_ui.m_txtPassword->lineEdit()->setPasswordMode(true);
   m_ui.m_txtUsername->lineEdit()->setPlaceholderText(tr("Username for your Nextcloud account"));
@@ -25,7 +26,7 @@ NextcloudAccountDetails::NextcloudAccountDetails(QWidget* parent) : QWidget(pare
                                   tr("No test done yet."),
                                   tr("Here, results of connection test are shown."));
 
-  connect(m_ui.m_spinLimitMessages, QOverload<int>::of(&QSpinBox::valueChanged), this, [=](int value) {
+  connect(m_ui.m_spinLimitMessages, QOverload<int>::of(&QSpinBox::valueChanged), this, [ = ](int value) {
     if (value <= 0) {
       m_ui.m_spinLimitMessages->setSuffix(QSL(" ") + tr("= unlimited"));
     }
@@ -69,15 +70,15 @@ void NextcloudAccountDetails::performTest(const QNetworkProxy& custom_proxy) {
 
     if (!SystemFactory::isVersionEqualOrNewer(result, QSL(NEXTCLOUD_MIN_VERSION))) {
       m_ui.m_lblTestResult
-        ->setStatus(WidgetWithStatus::StatusType::Error,
-                    tr("Installed version: %1, required at least: %2.").arg(result, QSL(NEXTCLOUD_MIN_VERSION)),
-                    tr("Selected Nextcloud News server is running unsupported version."));
+      ->setStatus(WidgetWithStatus::StatusType::Error,
+                  tr("Installed version: %1, required at least: %2.").arg(result, QSL(NEXTCLOUD_MIN_VERSION)),
+                  tr("Selected Nextcloud News server is running unsupported version."));
     }
     else {
       m_ui.m_lblTestResult
-        ->setStatus(WidgetWithStatus::StatusType::Ok,
-                    tr("Installed version: %1, required at least: %2.").arg(result, QSL(NEXTCLOUD_MIN_VERSION)),
-                    tr("Nextcloud News server is okay."));
+      ->setStatus(WidgetWithStatus::StatusType::Ok,
+                  tr("Installed version: %1, required at least: %2.").arg(result, QSL(NEXTCLOUD_MIN_VERSION)),
+                  tr("Nextcloud News server is okay."));
     }
   }
   catch (const NetworkException& netEx) {

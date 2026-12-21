@@ -64,13 +64,15 @@ void MessagePreviewer::createConnections() {
   fetch_formats->addAction(tr("Readable HTML"), this, [this]() {
     fetchFullMessageContents(ArticleFetchFormat::ReadableHtml);
   });
-  fetch_formats->addAction(tr("Plain text"), this, [this]() { fetchFullMessageContents(ArticleFetchFormat::PlainText); });
+  fetch_formats->addAction(tr("Plain text"), this, [this]() {
+    fetchFullMessageContents(ArticleFetchFormat::PlainText);
+  });
   fetch_formats->addAction(tr("Full page HTML"), this, [this]() {
     fetchFullMessageContents(ArticleFetchFormat::FullPageHtml);
   });
   m_actionFetchFullContents->setMenu(fetch_formats);
   qobject_cast<QToolButton*>(m_toolBar->widgetForAction(m_actionFetchFullContents))
-    ->setPopupMode(QToolButton::ToolButtonPopupMode::InstantPopup);
+  ->setPopupMode(QToolButton::ToolButtonPopupMode::InstantPopup);
 
   m_toolBar->addSeparator();
 
@@ -79,7 +81,7 @@ void MessagePreviewer::createConnections() {
 
   m_actionShowAllLabels->setMenu(m_menuLabels = new LabelsMenu(this));
   qobject_cast<QToolButton*>(m_toolBar->widgetForAction(m_actionShowAllLabels))
-    ->setPopupMode(QToolButton::ToolButtonPopupMode::InstantPopup);
+  ->setPopupMode(QToolButton::ToolButtonPopupMode::InstantPopup);
 
   connect(m_menuLabels, &LabelsMenu::setModelArticleLabelIds, this, [this](const QList<Message>& msgs) {
     // Update live-object label assignment data when changed from labels menu.
@@ -91,15 +93,15 @@ void MessagePreviewer::createConnections() {
 
 MessagePreviewer::MessagePreviewer(QWidget* parent)
   : TabContent(parent), m_mainLayout(new QGridLayout(this)), m_viewerLayout(new QStackedLayout()),
-    m_toolBar(new QToolBar(this)), m_msgBrowser(new WebBrowser(nullptr, this)), m_separator(nullptr),
-    m_itemDetails(new ItemDetails(this)), m_toolbarVisible(true) {
+  m_toolBar(new QToolBar(this)), m_msgBrowser(new WebBrowser(nullptr, this)), m_separator(nullptr),
+  m_itemDetails(new ItemDetails(this)), m_toolbarVisible(true) {
   m_toolBar->setOrientation(Qt::Orientation::Vertical);
 
   /*
-  #if defined(NDEBUG)
-    m_msgBrowser->setLocationBoxVisible(false);
-  #endif
-  */
+   #if defined(NDEBUG)
+     m_msgBrowser->setLocationBoxVisible(false);
+   #endif
+   */
 
   // This layout holds the standard browser, item details and an optional custom previewer.
   m_viewerLayout->addWidget(m_msgBrowser);
@@ -152,6 +154,7 @@ WebBrowser* MessagePreviewer::webBrowser() const {
   if (m_viewerLayout->currentIndex() == INDEX_DEFAULT) {
     return m_msgBrowser;
   }
+
   auto* custom_previewer = qobject_cast<CustomMessagePreviewer*>(m_viewerLayout->currentWidget());
   return custom_previewer != nullptr ? custom_previewer->webBrowser() : nullptr;
 }
@@ -193,7 +196,7 @@ void MessagePreviewer::loadMessage(const Message& message, RootItem* root, Feed*
 
   const bool article_changed = message.m_id != m_message.m_id;
   const bool same_message = !article_changed && message.m_contents == m_message.m_contents &&
-                            message.m_contentsKind == m_message.m_contentsKind && m_root == root;
+    message.m_contentsKind == m_message.m_contentsKind && m_root == root;
 
   m_message = message;
   m_feed = feed;
@@ -225,11 +228,14 @@ void MessagePreviewer::loadMessage(const Message& message, RootItem* root, Feed*
 
       std::optional<Message> modified;
       auto* account = article_feed == nullptr ? nullptr : article_feed->account();
+
       if (article_changed && message.m_id > 0 && account != nullptr) {
         try {
           modified = account->modifyArticleOnOpen(*article_feed, message);
+
           if (modified && (modified->m_id != message.m_id || modified->m_feedId != message.m_feedId ||
-                           modified->m_accountId != message.m_accountId || modified->m_customId != message.m_customId)) {
+                           modified->m_accountId != message.m_accountId ||
+                           modified->m_customId != message.m_customId)) {
             modified.reset();
           }
         }

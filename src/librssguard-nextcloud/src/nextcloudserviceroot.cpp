@@ -106,7 +106,7 @@ bool NextcloudServiceRoot::saveAllCachedData() {
     }
   }
 
-  QMapIterator<RootItem::Importance, QList<Message>> j(msg_cache.m_cachedStatesImportant);
+  QMapIterator<RootItem::Importance, QList<Message> > j(msg_cache.m_cachedStatesImportant);
 
   // Save the actual data important/not important.
   while (j.hasNext()) {
@@ -170,7 +170,7 @@ void NextcloudServiceRoot::setCustomDatabaseData(const QVariantHash& data) {
 
 QList<Message> NextcloudServiceRoot::obtainNewMessages(Feed* feed,
                                                        const QHash<ServiceRoot::BagOfMessages, QStringList>&
-                                                         stated_messages,
+                                                       stated_messages,
                                                        const QHash<QString, QStringList>& tagged_messages) {
   Q_UNUSED(stated_messages)
   Q_UNUSED(tagged_messages)

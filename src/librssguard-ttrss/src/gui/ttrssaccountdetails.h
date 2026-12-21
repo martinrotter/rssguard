@@ -11,9 +11,9 @@
 class TtRssServiceRoot;
 
 class TtRssAccountDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormEditTtRssAccount;
+  friend class FormEditTtRssAccount;
 
   public:
     explicit TtRssAccountDetails(QWidget* parent = nullptr);

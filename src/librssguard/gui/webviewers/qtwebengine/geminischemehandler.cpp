@@ -9,7 +9,8 @@
 #include <QBuffer>
 
 GeminiSchemeHandler::GeminiSchemeHandler(QObject* parent)
-  : QWebEngineUrlSchemeHandler(parent), m_geminiParser(GeminiParser()) {}
+  : QWebEngineUrlSchemeHandler(parent), m_geminiParser(GeminiParser()) {
+}
 
 void GeminiSchemeHandler::requestStarted(QWebEngineUrlRequestJob* request) {
   GeminiClient* gemini_client = new GeminiClient(this);

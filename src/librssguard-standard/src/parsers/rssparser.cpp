@@ -17,9 +17,11 @@
 #include <QTextStream>
 
 RssParser::RssParser(const QString& data)
-  : FeedParser(data), m_wfwNamespace(QSL("http://wellformedweb.org/CommentAPI/")) {}
+  : FeedParser(data), m_wfwNamespace(QSL("http://wellformedweb.org/CommentAPI/")) {
+}
 
-RssParser::~RssParser() {}
+RssParser::~RssParser() {
+}
 
 QList<GuessedFeedWithIcons> RssParser::discoverFeeds(ServiceRoot* root,
                                                      const QUrl& url,
@@ -41,7 +43,7 @@ QList<GuessedFeedWithIcons> RssParser::discoverFeeds(ServiceRoot* root,
   // 3. Test "URL/feed" endpoint.
   // 4. Test "URL/rss" endpoint.
 
-  QList<QPair<QByteArray, QByteArray>> headers = {
+  QList<QPair<QByteArray, QByteArray> > headers = {
     {HTTP_HEADERS_ACCEPT, StandardFeed::idealHttpAcceptForFeedType(StandardFeed::Type::Rss2X).toLocal8Bit()}};
 
   int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
@@ -194,7 +196,7 @@ GuessedFeedWithIcons RssParser::guessFeed(const QByteArray& content, const Netwo
 
   if (!xml_document.setContent(xml_contents_encoded, true, &error_msg, &error_line, &error_column)) {
     throw ApplicationException(QObject::tr("XML is not well-formed, %1, line %2, column %3")
-                                 .arg(error_msg, QString::number(error_line), QString::number(error_column)));
+                               .arg(error_msg, QString::number(error_line), QString::number(error_column)));
   }
 
   QDomElement root_element = xml_document.documentElement();
@@ -362,7 +364,7 @@ QString RssParser::xmlMessageUrl(const QDomElement& msg_element) const {
   return url;
 }
 
-QList<QSharedPointer<MessageEnclosure>> RssParser::xmlMessageEnclosures(const QDomElement& msg_element) const {
+QList<QSharedPointer<MessageEnclosure> > RssParser::xmlMessageEnclosures(const QDomElement& msg_element) const {
   QString elem_enclosure = msg_element.namedItem(QSL("enclosure")).toElement().attribute(QSL("url"));
   QString elem_enclosure_type = msg_element.namedItem(QSL("enclosure")).toElement().attribute(QSL("type"));
 
@@ -374,8 +376,8 @@ QList<QSharedPointer<MessageEnclosure>> RssParser::xmlMessageEnclosures(const QD
   }
 }
 
-QList<QSharedPointer<MessageCategory>> RssParser::xmlMessageCategories(const QDomElement& msg_element) const {
-  QList<QSharedPointer<MessageCategory>> cats;
+QList<QSharedPointer<MessageCategory> > RssParser::xmlMessageCategories(const QDomElement& msg_element) const {
+  QList<QSharedPointer<MessageCategory> > cats;
   QDomNodeList elem_cats = msg_element.toElement().elementsByTagName(QSL("category"));
 
   for (int i = 0; i < elem_cats.size(); i++) {

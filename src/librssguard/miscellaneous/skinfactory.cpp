@@ -32,7 +32,8 @@
 #include <QUrl>
 
 SkinFactory::SkinFactory(Application* application)
-  : QObject(application), m_application(application), m_styleIsFrozen(false), m_forcedSkinColors(false) {}
+  : QObject(application), m_application(application), m_styleIsFrozen(false), m_forcedSkinColors(false) {
+}
 
 void SkinFactory::loadCurrentSkin(bool replace_existing_qss) {
   QList<QString> skin_names_to_try = {selectedSkinName(), QSL(APP_SKIN_DEFAULT)};
@@ -226,6 +227,7 @@ void SkinFactory::loadSkinFromData(const Skin& skin, bool replace_existing_qss) 
       QApplication::setPalette(style_palette);
       QGuiApplication::setPalette(style_palette);
     }
+
     // NOTE: Very hacky way of avoiding automatic "dark mode"
     // palettes in some styles. Also in light mode,
     // colors are now derived from system.
@@ -234,7 +236,7 @@ void SkinFactory::loadSkinFromData(const Skin& skin, bool replace_existing_qss) 
 #if QT_VERSION >= 0x060500 // Qt >= 6.5.0
     else {
       QApplication::
-        setPalette(qt_fusionPalette(false /*QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark*/));
+      setPalette(qt_fusionPalette(false /*QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark*/));
     }
 #endif
   }
@@ -292,8 +294,8 @@ QString SkinFactory::selectedSkinName() const {
 
 QString SkinFactory::prepareHtml(const QString& inner_html) {
   return currentSkin()
-    .m_layoutMarkupWrapper.replace(QSL("%article_title%"), QString())
-    .replace(QSL("%article_body%"), inner_html);
+         .m_layoutMarkupWrapper.replace(QSL("%article_title%"), QString())
+         .replace(QSL("%article_body%"), inner_html);
 }
 
 QString SkinFactory::generateHtmlOfArticle(const Message& message,
@@ -309,7 +311,7 @@ QString SkinFactory::generateHtmlOfArticle(const Message& message,
   const int forced_article_img_height =
     m_application->settings()->value(GROUP(Messages), SETTING(Messages::LimitArticleImagesHeight)).toInt();
   const bool is_plain = message.m_contentsKind == Message::ContentsKind::FetchedText ||
-                        !TextFactory::couldBeHtml(message.m_contents);
+    !TextFactory::couldBeHtml(message.m_contents);
 
   QString messages_layout;
   QString enclosures;
@@ -324,10 +326,10 @@ QString SkinFactory::generateHtmlOfArticle(const Message& message,
       QString enc_tooltip = enclosure->displayName(i, 0).toHtmlEscaped();
 
       enclosures += QString(skin.m_enclosureMarkup)
-                      .replace(QSL("%enclosure_url%"), enc_url)
-                      .replace(QSL("%enclosure_name%"), enc_name)
-                      .replace(QSL("%enclosure_tooltip%"), enc_tooltip)
-                      .replace(QSL("%enclosure_mime%"), enclosure->mimeType());
+        .replace(QSL("%enclosure_url%"), enc_url)
+        .replace(QSL("%enclosure_name%"), enc_name)
+        .replace(QSL("%enclosure_tooltip%"), enc_tooltip)
+        .replace(QSL("%enclosure_mime%"), enclosure->mimeType());
 
       if (display_enclosures && enclosure->mimeType().startsWith(QSL("image/"))) {
         QString image_limits = forced_enclosure_img_height > 0 && viewer != nullptr
@@ -340,9 +342,9 @@ QString SkinFactory::generateHtmlOfArticle(const Message& message,
 
         // Add thumbnail image.
         enclosure_images += QString(skin.m_enclosureImageMarkup)
-                              .replace(QSL("%enclosure_url%"), enc_url)
-                              .replace(QSL("%enclosure_mime%"), enclosure->mimeType())
-                              .replace(QSL("%image_max_height%"), image_limits);
+          .replace(QSL("%enclosure_url%"), enc_url)
+          .replace(QSL("%enclosure_mime%"), enclosure->mimeType())
+          .replace(QSL("%image_max_height%"), image_limits);
       }
 
       i++;
@@ -352,14 +354,14 @@ QString SkinFactory::generateHtmlOfArticle(const Message& message,
   QString msg_date_published =
     m_application->settings()->value(GROUP(Messages), SETTING(Messages::UseCustomDate)).toBool()
       ? message.m_created.toLocalTime()
-          .toString(m_application->settings()->value(GROUP(Messages), SETTING(Messages::CustomDateFormat)).toString())
+    .toString(m_application->settings()->value(GROUP(Messages), SETTING(Messages::CustomDateFormat)).toString())
       : m_application->localization()->loadedLocale().toString(message.m_created.toLocalTime(),
                                                                QLocale::FormatType::ShortFormat);
 
   QString msg_date_retrieved =
     m_application->settings()->value(GROUP(Messages), SETTING(Messages::UseCustomDate)).toBool()
       ? message.m_retrieved.toLocalTime()
-          .toString(m_application->settings()->value(GROUP(Messages), SETTING(Messages::CustomDateFormat)).toString())
+    .toString(m_application->settings()->value(GROUP(Messages), SETTING(Messages::CustomDateFormat)).toString())
       : m_application->localization()->loadedLocale().toString(message.m_retrieved.toLocalTime(),
                                                                QLocale::FormatType::ShortFormat);
 
@@ -380,35 +382,35 @@ QString SkinFactory::generateHtmlOfArticle(const Message& message,
   QString date_tooltip = QSL("Received: %1<br/>Published: %2").arg(msg_date_retrieved, msg_date_published);
 
   messages_layout.append(QString(skin.m_layoutMarkup)
-                           .replace(QSL("%article_contents_kind%"),
-                                    MessagesModel::contentsKindLabel(message.m_contentsKind).toHtmlEscaped())
-                           .replace(QSL("%article_title%"), message.m_title.toHtmlEscaped())
-                           .replace(QSL("%article_author%"),
-                                    message.m_author.isEmpty() ? tr("unknown author") : message.m_author)
-                           .replace(QSL("%article_feed%"), message.m_feedTitle)
-                           .replace(QSL("%article_author_full%"),
-                                    tr("Written by ") +
-                                      (message.m_author.isEmpty() ? tr("unknown author") : message.m_author))
-                           .replace(QSL("%article_url%"), message_url.toString())
-                           .replace(QSL("%article_blanking%"), blanking)
-                           .replace(QSL("%article_contents%"), msg_contents)
-                           .replace(QSL("%article_date%"), msg_date_published)
-                           .replace(QSL("%enclosures_all%"), enclosures)
-                           .replace(QSL("%enclosures_images%"), enclosure_images)
-                           .replace(QSL("%article_id%"), QString::number(message.m_id))
-                           .replace(QSL("%article_rtl%"),
-                                    (message.m_rtlBehavior == RtlBehavior::Everywhere ||
-                                     message.m_rtlBehavior == RtlBehavior::EverywhereExceptFeedList ||
-                                     message.m_rtlBehavior == RtlBehavior::OnlyViewer)
+                         .replace(QSL("%article_contents_kind%"),
+                                  MessagesModel::contentsKindLabel(message.m_contentsKind).toHtmlEscaped())
+                         .replace(QSL("%article_title%"), message.m_title.toHtmlEscaped())
+                         .replace(QSL("%article_author%"),
+                                  message.m_author.isEmpty() ? tr("unknown author") : message.m_author)
+                         .replace(QSL("%article_feed%"), message.m_feedTitle)
+                         .replace(QSL("%article_author_full%"),
+                                  tr("Written by ") +
+                                  (message.m_author.isEmpty() ? tr("unknown author") : message.m_author))
+                         .replace(QSL("%article_url%"), message_url.toString())
+                         .replace(QSL("%article_blanking%"), blanking)
+                         .replace(QSL("%article_contents%"), msg_contents)
+                         .replace(QSL("%article_date%"), msg_date_published)
+                         .replace(QSL("%enclosures_all%"), enclosures)
+                         .replace(QSL("%enclosures_images%"), enclosure_images)
+                         .replace(QSL("%article_id%"), QString::number(message.m_id))
+                         .replace(QSL("%article_rtl%"),
+                                  (message.m_rtlBehavior == RtlBehavior::Everywhere ||
+                                   message.m_rtlBehavior == RtlBehavior::EverywhereExceptFeedList ||
+                                   message.m_rtlBehavior == RtlBehavior::OnlyViewer)
                                       ? QSL("rtl")
                                       : QSL("ltr"))
-                           .replace(QSL("%feed_tooltip%"), feed == nullptr ? QSL("") : feed->source().toHtmlEscaped())
-                           .replace(QSL("%author_tooltip%"), message.m_author.toHtmlEscaped())
-                           .replace(QSL("%date_tooltip%"), date_tooltip.toHtmlEscaped()));
+                         .replace(QSL("%feed_tooltip%"), feed == nullptr ? QSL("") : feed->source().toHtmlEscaped())
+                         .replace(QSL("%author_tooltip%"), message.m_author.toHtmlEscaped())
+                         .replace(QSL("%date_tooltip%"), date_tooltip.toHtmlEscaped()));
 
   QString html = QString(skin.m_layoutMarkupWrapper)
-                   .replace(QSL("%article_title%"), message.m_title)
-                   .replace(QSL("%article_body%"), messages_layout);
+    .replace(QSL("%article_title%"), message.m_title)
+    .replace(QSL("%article_body%"), messages_layout);
 
   return html;
 }
@@ -556,7 +558,7 @@ Skin SkinFactory::skinInfo(const QString& skin_name, bool* ok) const {
       skin.m_fitImagesToWidth = skin.m_layoutMarkupWrapper.contains(QSL("%image_width_fit%"));
       skin.m_layoutMarkupWrapper.replace(QSL("%image_width_fit%"),
                                          QSL("<style id=\"%1\">img { max-width: 98%; }</style>")
-                                           .arg(QLatin1String(WebViewer::ImageWidthFitStyleId)));
+                                         .arg(QLatin1String(WebViewer::ImageWidthFitStyleId)));
 
       try {
         auto custom_css = loadSkinFile(skin_folder_no_sep, QSL("html_style.css"), real_base_skin_folder);
@@ -593,7 +595,7 @@ Skin SkinFactory::skinInfo(const QString& skin_name, bool* ok) const {
 
       if (ok != nullptr) {
         *ok = !skin.m_author.isEmpty() && !skin.m_version.isEmpty() && !skin.m_baseName.isEmpty() &&
-              !skin.m_layoutMarkup.isEmpty();
+          !skin.m_layoutMarkup.isEmpty();
       }
 
       return skin;
@@ -636,11 +638,11 @@ QString SkinFactory::replacePaletteInCss(const QString& css, const QPalette& pal
   static QRegularExpression re(QSL("palette\\((\\w+)\\)"));
   const std::function<QString(const QRegularExpressionMatch&)>& replacer =
     [&palette](const QRegularExpressionMatch& match) {
-      auto role = stringToEnum<QPalette::ColorRole>(match.captured(1));
-      auto color = palette.color(role);
+    auto role = stringToEnum<QPalette::ColorRole>(match.captured(1));
+    auto color = palette.color(role);
 
-      return color.isValid() ? color.name() : QSL("#000000");
-    };
+    return color.isValid() ? color.name() : QSL("#000000");
+  };
 
   QString result;
   int last_pos = 0;
@@ -677,7 +679,7 @@ QList<Skin> SkinFactory::installedSkins() const {
     QDir(APP_SKIN_PATH).entryList(QDir::Filter::Dirs | QDir::Filter::NoDotAndDotDot | QDir::Filter::Readable);
 
   skin_directories.append(QDir(customSkinBaseFolder())
-                            .entryList(QDir::Filter::Dirs | QDir::Filter::NoDotAndDotDot | QDir::Filter::Readable));
+                          .entryList(QDir::Filter::Dirs | QDir::Filter::NoDotAndDotDot | QDir::Filter::Readable));
 
   for (const QString& base_directory : skin_directories) {
     const Skin skin_info = skinInfo(base_directory, &skin_load_ok);

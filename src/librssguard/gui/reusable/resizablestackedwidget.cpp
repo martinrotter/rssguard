@@ -2,7 +2,9 @@
 
 #include "gui/reusable/resizablestackedwidget.h"
 
-ResizableStackedWidget::ResizableStackedWidget(QWidget* parent) : QStackedWidget(parent) {}
+ResizableStackedWidget::ResizableStackedWidget(QWidget* parent)
+  : QStackedWidget(parent) {
+}
 
 QSize ResizableStackedWidget::sizeHint() const {
   return currentWidget()->sizeHint();

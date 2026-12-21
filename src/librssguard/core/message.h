@@ -21,10 +21,10 @@ class Label;
 
 // Represents single enclosure.
 class RSSGUARD_DLLSPEC MessageEnclosure : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
-    Q_PROPERTY(QString url READ url WRITE setUrl)
-    Q_PROPERTY(QString mimeType READ mimeType WRITE setMimeType)
+  Q_PROPERTY(QString url READ url WRITE setUrl)
+  Q_PROPERTY(QString mimeType READ mimeType WRITE setMimeType)
 
   public:
     explicit MessageEnclosure(QString url = QString(), QString mime = QString(), QObject* parent = nullptr);
@@ -46,8 +46,8 @@ class RSSGUARD_DLLSPEC MessageEnclosure : public QObject {
 // Represents single enclosure.
 class RSSGUARD_DLLSPEC Enclosures {
   public:
-    static QList<QSharedPointer<MessageEnclosure>> decodeEnclosuresFromString(const QString& enclosures_data);
-    static QString encodeEnclosuresToString(const QList<QSharedPointer<MessageEnclosure>>& enclosures);
+    static QList<QSharedPointer<MessageEnclosure> > decodeEnclosuresFromString(const QString& enclosures_data);
+    static QString encodeEnclosuresToString(const QList<QSharedPointer<MessageEnclosure> >& enclosures);
 };
 
 class Feed;
@@ -60,9 +60,9 @@ enum class ArticleFetchFormat {
 
 // Represents RSS, JSON or ATOM category (or tag, label - depending on terminology of each entry.
 class RSSGUARD_DLLSPEC MessageCategory : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
-    Q_PROPERTY(QString title READ title)
+  Q_PROPERTY(QString title READ title)
 
   public:
     explicit MessageCategory(const QString& title, QObject* parent = nullptr);
@@ -126,11 +126,11 @@ class RSSGUARD_DLLSPEC Message {
     bool m_isPdeleted;
     double m_score;
     RtlBehavior m_rtlBehavior;
-    QList<QSharedPointer<MessageEnclosure>> m_enclosures;
+    QList<QSharedPointer<MessageEnclosure> > m_enclosures;
 
     // List of assigned labels.
     // This field is only used when fetching entries of a feed.
-    QList<QSharedPointer<MessageCategory>> m_categories;
+    QList<QSharedPointer<MessageCategory> > m_categories;
 
     // List of labels assigned to this message.
     QList<Label*> m_assignedLabels;

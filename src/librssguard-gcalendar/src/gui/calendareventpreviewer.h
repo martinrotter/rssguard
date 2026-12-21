@@ -14,7 +14,7 @@
 class GCalendarServiceRoot;
 
 class CalendarEventPreviewer : public CustomMessagePreviewer {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit CalendarEventPreviewer(GCalendarServiceRoot* account,

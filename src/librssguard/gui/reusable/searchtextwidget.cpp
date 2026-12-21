@@ -7,7 +7,8 @@
 
 #include <QKeyEvent>
 
-SearchTextWidget::SearchTextWidget(QWidget* parent) : QWidget(parent) {
+SearchTextWidget::SearchTextWidget(QWidget* parent)
+  : QWidget(parent) {
   m_ui.setupUi(this);
   setFocusProxy(m_ui.m_txtSearch);
   setFixedHeight(28);

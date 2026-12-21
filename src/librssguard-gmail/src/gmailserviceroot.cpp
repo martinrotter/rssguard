@@ -92,7 +92,7 @@ void GmailServiceRoot::setCustomDatabaseData(const QVariantHash& data) {
 
 QList<Message> GmailServiceRoot::obtainNewMessages(Feed* feed,
                                                    const QHash<ServiceRoot::BagOfMessages, QStringList>&
-                                                     stated_messages,
+                                                   stated_messages,
                                                    const QHash<QString, QStringList>& tagged_messages) {
   Q_UNUSED(tagged_messages)
 
@@ -152,7 +152,8 @@ void GmailServiceRoot::requestSyncIn() {
   });
 }
 
-QList<QAction*> GmailServiceRoot::messageContextActions(const QList<Message>& selected_messages, QObject& action_owner) {
+QList<QAction*> GmailServiceRoot::messageContextActions(const QList<Message>& selected_messages,
+                                                        QObject& action_owner) {
   if (selected_messages.size() != 1 || selected_messages.first().m_accountId != accountId()) {
     return {};
   }
@@ -257,8 +258,8 @@ QString GmailServiceRoot::code() const {
 QString GmailServiceRoot::additionalTooltip() const {
   return tr("Authentication status: %1\n"
             "Login tokens expiration: %2")
-           .arg(network()->oauth()->isFullyLoggedIn() ? tr("logged-in") : tr("NOT logged-in"),
-                network()->oauth()->tokensExpireIn().isValid() ? network()->oauth()->tokensExpireIn().toString()
+         .arg(network()->oauth()->isFullyLoggedIn() ? tr("logged-in") : tr("NOT logged-in"),
+              network()->oauth()->tokensExpireIn().isValid() ? network()->oauth()->tokensExpireIn().toString()
                                                                : QSL("-")) +
          QSL("\n\n") + ServiceRoot::additionalTooltip();
 }
@@ -282,7 +283,7 @@ bool GmailServiceRoot::saveAllCachedData() {
     }
   }
 
-  QMapIterator<RootItem::Importance, QList<Message>> j(msg_cache.m_cachedStatesImportant);
+  QMapIterator<RootItem::Importance, QList<Message> > j(msg_cache.m_cachedStatesImportant);
 
   // Save the actual data important/not important.
   while (j.hasNext()) {

@@ -145,7 +145,8 @@ void TreeViewColumnsMenu::addColumnMenu(int section) {
   connect(act_visible, &QAction::triggered, this, &TreeViewColumnsMenu::showHideColumn);
 
   QAction* act_autosize =
-    menu_column->addAction(qApp->icons()->fromTheme(QSL("zoom-fit-best"), QSL("view-fullscreen")), tr("Autosize column"));
+    menu_column->addAction(qApp->icons()->fromTheme(QSL("zoom-fit-best"), QSL("view-fullscreen")),
+                           tr("Autosize column"));
 
   act_autosize->setData(section);
   act_autosize->setEnabled(header_view->sectionResizeMode(section) == QHeaderView::ResizeMode::Interactive);

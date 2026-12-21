@@ -10,7 +10,7 @@
 class NetworkProxyDetails;
 
 class SettingsNetwork : public SettingsPanel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SettingsNetwork(Settings* settings, QWidget* parent = nullptr);

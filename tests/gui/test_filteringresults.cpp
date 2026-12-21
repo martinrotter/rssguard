@@ -32,7 +32,6 @@
 #include <QTreeView>
 
 namespace {
-
   class TestServiceRoot : public ServiceRoot {
     public:
       QString code() const override {
@@ -40,7 +39,7 @@ namespace {
       }
 
       void aboutToBeginFeedFetching(const QList<Feed*>&,
-                                    const QHash<QString, QHash<BagOfMessages, QStringList>>&,
+                                    const QHash<QString, QHash<BagOfMessages, QStringList> >&,
                                     const QHash<QString, QStringList>&) override {
         if (beforeFetch) {
           beforeFetch();
@@ -53,6 +52,7 @@ namespace {
         if (duringFetch) {
           duringFetch();
         }
+
         return std::exchange(nextFetch, {});
       }
 
@@ -63,14 +63,16 @@ namespace {
 
   class BatchAccount : public ServiceRoot {
     public:
-      explicit BatchAccount(const QString& code) : m_code(code) {}
+      explicit BatchAccount(const QString& code)
+        : m_code(code) {
+      }
 
       virtual QString code() const override {
         return m_code;
       }
 
       virtual void aboutToBeginFeedFetching(const QList<Feed*>&,
-                                            const QHash<QString, QHash<BagOfMessages, QStringList>>&,
+                                            const QHash<QString, QHash<BagOfMessages, QStringList> >&,
                                             const QHash<QString, QStringList>&) override {
         if (m_beforeFetch) {
           m_beforeFetch();
@@ -100,7 +102,9 @@ namespace {
 
   class BatchFeed : public Feed {
     public:
-      explicit BatchFeed(BatchAccount* account) : Feed(account) {}
+      explicit BatchFeed(BatchAccount* account)
+        : Feed(account) {
+      }
 
       virtual void updateCounts() override {
         ++m_recounts;
@@ -121,6 +125,7 @@ namespace {
         return row;
       }
     }
+
     return -1;
   }
 
@@ -146,11 +151,10 @@ namespace {
     settings.setValue(GROUP(GUI) + QSL("/") + GUI::UseToastNotifications, false);
     settings.sync();
   }
-
 } // namespace
 
 class TestFilteringResults : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void initTestCase();
@@ -250,7 +254,7 @@ Message TestFilteringResults::storedArticle(int id) const {
   return qApp->database()->worker()->read<Message>([&](const QSqlDatabase& db) {
     SqlQuery query(db);
     query.prepare(QSL("SELECT %1 FROM Messages WHERE id = :id;")
-                    .arg(DatabaseQueries::messageTableAttributes().join(QSL(", "))));
+                  .arg(DatabaseQueries::messageTableAttributes().join(QSL(", "))));
     query.bindValue(QSL(":id"), id);
     query.exec();
     return query.next() ? Message::fromSqlQuery(query, m_account->labelsNode()->getHashedLabels()) : Message();
@@ -261,12 +265,14 @@ void TestFilteringResults::previewShowsEffectiveValues_data() {
   QTest::addColumn<bool>("title_change");
   QTest::addColumn<bool>("overwrite");
   QTest::addColumn<bool>("force_overwrite");
+
   for (bool title_change : {false, true}) {
     for (bool overwrite : {false, true}) {
       QTest::newRow(qPrintable(QSL("title%1-overwrite%2").arg(title_change).arg(overwrite)))
         << title_change << overwrite << false;
     }
   }
+
   QTest::newRow("force-overwrite-accepted") << false << false << true;
 }
 
@@ -283,8 +289,8 @@ void TestFilteringResults::previewShowsEffectiveValues() {
   setScript(filter,
             QSL("if (msg.overwrite) throw new Error('Overwrite visible to running script');"
                 "msg.isRead = true; msg.isImportant = false; msg.score = 17; %1 msg.overwrite = %2;")
-              .arg(title_change ? QSL("msg.title = 'Changed title';") : QString(),
-                   overwrite ? QSL("true") : QSL("false")));
+            .arg(title_change ? QSL("msg.title = 'Changed title';") : QString(),
+                 overwrite ? QSL("true") : QSL("false")));
   model.testFilter(&filter, m_account.get(), force_overwrite);
   QVERIFY2(model.lastError().isEmpty(), qPrintable(model.lastError()));
   QVERIFY(model.isPreview());
@@ -295,9 +301,11 @@ void TestFilteringResults::previewShowsEffectiveValues() {
   const auto predicted = *row->m_saveResult;
   QCOMPARE(predicted.m_decision.m_action,
            title_change || will_overwrite ? MessageSaveAction::Update : MessageSaveAction::Skip);
+
   if (will_overwrite) {
     QCOMPARE(predicted.m_decision.m_reason, MessageSaveReason::ExplicitOverwrite);
   }
+
   model.setShowStoredValues(false);
   QVERIFY(model.constMessageForRow(0)->m_isRead);
   QVERIFY(!model.constMessageForRow(0)->m_isImportant);
@@ -335,6 +343,7 @@ void TestFilteringResults::previewShowsEffectiveValues() {
 void TestFilteringResults::sortingTracksFilteredValues_data() {
   QTest::addColumn<int>("column");
   QTest::addColumn<bool>("descending");
+
   for (int column : {MFM_MODEL_ISREAD, MFM_MODEL_ISIMPORTANT, MFM_MODEL_ISDELETED, MFM_MODEL_SCORE}) {
     for (bool descending : {false, true}) {
       QTest::newRow(qPrintable(QSL("column%1-descending%2").arg(column).arg(descending))) << column << descending;
@@ -347,12 +356,13 @@ void TestFilteringResults::sortingTracksFilteredValues() {
   QFETCH(bool, descending);
   QList<Message> messages;
   const QList<int> scores{2, 10, 1, 3};
+
   for (int i = 0; i < scores.size(); ++i) {
     Message message = seedArticle(m_feed, QSL("sorting-%1").arg(i), i % 2 != 0);
     qApp->database()->worker()->write([&](const QSqlDatabase& db) {
       SqlQuery query(db);
       query.prepare(QSL("UPDATE Messages SET is_read = :state, is_important = :state, is_deleted = :state, "
-                         "score = :score WHERE id = :id;"));
+                        "score = :score WHERE id = :id;"));
       query.bindValue(QSL(":state"), i % 2);
       query.bindValue(QSL(":score"), scores.at(i));
       query.bindValue(QSL(":id"), message.m_id);
@@ -374,6 +384,7 @@ void TestFilteringResults::sortingTracksFilteredValues() {
 
   const auto verify_order = [&](bool filtered) {
     QList<QVariant> expected;
+
     if (column == MFM_MODEL_SCORE) {
       for (double value : filtered ? QList<double>{90, 97, 98, 99} : QList<double>{1, 2, 3, 10}) {
         expected.append(value);
@@ -382,11 +393,13 @@ void TestFilteringResults::sortingTracksFilteredValues() {
     else {
       expected = {false, false, true, true};
     }
+
     for (int row = 0; row < expected.size(); ++row) {
       const QModelIndex visible = view.model()->index(row, column);
       const QVariant actual = visible.data(MessagesForFiltersModel::SortRole);
       QCOMPARE(actual, expected.at(descending ? expected.size() - row - 1 : row));
       const int source_row = proxy.mapToSource(proxy.index(row, column)).row();
+
       if (column != MFM_MODEL_SCORE) {
         const bool original = source_row % 2 != 0;
         const bool displayed = filtered ? !original : original;
@@ -401,6 +414,7 @@ void TestFilteringResults::sortingTracksFilteredValues() {
   setScript(filter,
             QSL("msg.isRead = !msg.isRead; msg.isImportant = !msg.isImportant; "
                 "msg.isDeleted = !msg.isDeleted; msg.score = 100 - msg.score;"));
+
   for (int run = 0; run < 2; ++run) {
     model.testFilter(&filter, m_account.get());
     QVERIFY2(model.lastError().isEmpty(), qPrintable(model.lastError()));
@@ -442,6 +456,7 @@ void TestFilteringResults::enclosureSnapshotsRemainIndependent() {
 void TestFilteringResults::repeatedTestsKeepSnapshotsIndependent_data() {
   QTest::addColumn<bool>("compact");
   QTest::addColumn<bool>("overwrite");
+
   for (bool compact : {false, true}) {
     for (bool overwrite : {false, true}) {
       QTest::newRow(qPrintable(QSL("compact%1-overwrite%2").arg(compact).arg(overwrite))) << compact << overwrite;
@@ -455,6 +470,7 @@ void TestFilteringResults::repeatedTestsKeepSnapshotsIndependent() {
   Message original = seedArticle(m_feed, QSL("repeated-snapshot"));
   MessagesForFiltersModel model(qApp);
   MessageFilter filter;
+
   if (compact) {
     // Retained Process results deliberately omit bodies and enclosures. Test must
     // reload the saved payload before creating its independent snapshots.
@@ -481,7 +497,7 @@ void TestFilteringResults::repeatedTestsKeepSnapshotsIndependent() {
                 "msg.enclosures[0].url += '?test';"
                 "msg.enclosures[0].mimeType = 'audio/ogg';"
                 "msg.overwrite = %1;")
-              .arg(overwrite ? QSL("true") : QSL("false")));
+            .arg(overwrite ? QSL("true") : QSL("false")));
 
   for (int pass = 0; pass < 2; ++pass) {
     model.testFilter(&filter, m_account.get());
@@ -625,9 +641,11 @@ void TestFilteringResults::mixedFeedsUseTheirOwnContextAndForwardLogs() {
   QCOMPARE(model.constMessageForRow(rowForId(model, second.m_id))->m_title, QSL("Second feed:0"));
   QCOMPARE(logs.count(), 2);
   QStringList logged;
+
   for (const auto& log : logs) {
     logged.append(log.first().toString());
   }
+
   QVERIFY(logged.contains(m_feed->customId()));
   QVERIFY(logged.contains(m_secondFeed->customId()));
 }
@@ -663,20 +681,22 @@ void TestFilteringResults::processingRetainsAcceptedIgnoredAndPurgedResults() {
   QCOMPARE(model.resultForRow(rowForId(model, ignored.m_id))->m_decision.value(),
            FilterMessage::FilteringAction::Ignore);
   QVERIFY(model.resultForRow(rowForId(model, purged.m_id))->m_purged);
+
   for (const Message& article : {accepted, ignored, purged}) {
     const auto expected_color = article.m_id == accepted.m_id ? SkinEnums::PaletteColors::Allright
                                                             : SkinEnums::PaletteColors::FgError;
     QCOMPARE(model.index(rowForId(model, article.m_id), MFM_MODEL_DATABASE).data(Qt::BackgroundRole).value<QColor>(),
              qApp->skins()->colorForModel(expected_color).value<QColor>());
   }
+
   QCOMPARE(logs.count(), 3);
   QVERIFY(!model.summaryText().isEmpty());
   QVERIFY(storedArticle(accepted.m_id).m_isRead);
   QVERIFY(!storedArticle(ignored.m_id).m_isRead);
   QCOMPARE(storedArticle(purged.m_id).m_id, 0);
   QVERIFY(!model.data(model.index(rowForId(model, purged.m_id), MFM_MODEL_DATABASE), Qt::DisplayRole)
-             .toString()
-             .isEmpty());
+          .toString()
+          .isEmpty());
 }
 
 void TestFilteringResults::processingFailureRetainsEarlierFeedResults() {
@@ -781,7 +801,7 @@ void TestFilteringResults::labelFailureRetainsConfirmedArticleUpdate() {
 
   const QString summary = model.summaryText();
   QVERIFY(summary.contains(MessagesForFiltersModel::tr(" Label changes could not be confirmed for %n article(s).",
-                                                      nullptr, 1)));
+                                                       nullptr, 1)));
   QVERIFY(summary.contains(MessagesForFiltersModel::tr(" Run incomplete.")));
   QVERIFY(!summary.contains(model.lastError()));
 }
@@ -797,11 +817,15 @@ void TestFilteringResults::completedFetchReleasesUnreadResults() {
 
   std::optional<FeedDownloadResults> delivered;
   FeedReader reader(qApp);
+
   // A scheduled refresh consults the main window. This fixture drives every refresh explicitly.
   for (auto* timer : reader.findChildren<QTimer*>(QString(), Qt::FindDirectChildrenOnly)) {
     timer->stop();
   }
-  const auto stop_reader = qScopeGuard([&reader]() { reader.quit(); });
+
+  const auto stop_reader = qScopeGuard([&reader]() {
+    reader.quit();
+  });
   connect(&reader, &FeedReader::feedUpdatesFinished, this, [&](const FeedDownloadResults& results) {
     delivered = results;
   });
@@ -811,7 +835,8 @@ void TestFilteringResults::completedFetchReleasesUnreadResults() {
   QVERIFY(!enclosure.isNull());
   delivered.reset();
   // Let the worker finish emitting and release any queued signal arguments.
-  QMetaObject::invokeMethod(reader.feedDownloader(), []() {}, Qt::BlockingQueuedConnection);
+  QMetaObject::invokeMethod(reader.feedDownloader(), []() {
+  }, Qt::BlockingQueuedConnection);
   QCoreApplication::sendPostedEvents(nullptr, QEvent::MetaCall);
   QVERIFY(enclosure.isNull());
 }
@@ -833,9 +858,11 @@ void TestFilteringResults::stoppedFetchPreservesStatusAndTimestamp() {
   m_feed->setStatus(Feed::Status::NetworkError, QSL("prior error"));
 
   FeedReader reader(qApp);
+
   for (auto* timer : reader.findChildren<QTimer*>(QString(), Qt::FindDirectChildrenOnly)) {
     timer->stop();
   }
+
   const auto cleanup = qScopeGuard([&]() {
     resume_fetch.release();
     reader.quit();
@@ -849,7 +876,8 @@ void TestFilteringResults::stoppedFetchPreservesStatusAndTimestamp() {
 
   reader.stopRunningFeedUpdate();
   // The queued Stop call runs on this thread before the barrier.
-  QVERIFY(QMetaObject::invokeMethod(downloader_barrier, []() {}, Qt::BlockingQueuedConnection));
+  QVERIFY(QMetaObject::invokeMethod(downloader_barrier, []() {
+  }, Qt::BlockingQueuedConnection));
   resume_fetch.release();
   QTRY_COMPARE(finished.size(), 1);
   QCOMPARE(m_feed->status(), Feed::Status::NetworkError);
@@ -891,26 +919,30 @@ void TestFilteringResults::feedBatchUpdatesCountsOnce() {
 
   BatchAccount first(QSL("batch-first"));
   BatchAccount second(QSL("batch-second"));
+
   if (change_setting) {
     first.m_beforeFetch = [&]() {
       QMetaObject::invokeMethod(
         qApp,
         [&]() {
-          settings->setValue(GROUP(Feeds), Feeds::UpdateFeedListDuringFetching, !enabled);
-        },
+        settings->setValue(GROUP(Feeds), Feeds::UpdateFeedListDuringFetching, !enabled);
+      },
         Qt::BlockingQueuedConnection);
     };
   }
+
   if (preflight_error) {
     second.m_beforeFetch = [preflight_status]() {
       if (preflight_status == Feed::Status::OtherError) {
         throw ApplicationException(QSL("Controlled preflight error."));
       }
+
       throw FeedFetchException(preflight_status, QSL("Controlled preflight error."));
     };
   }
 
   QList<Feed*> requested;
+
   // Include one more, switched-off feed to verify the limit uses the accepted batch.
   for (int i = 0; i <= batch_size; ++i) {
     auto* account = i % 2 == 0 ? &first : &second;
@@ -921,9 +953,11 @@ void TestFilteringResults::feedBatchUpdatesCountsOnce() {
     account->appendChild(feed);
     requested.append(feed);
   }
+
   qApp->database()->worker()->write([&](const QSqlDatabase& db) {
     DatabaseQueries::createOverwriteAccount(db, &first);
     DatabaseQueries::createOverwriteAccount(db, &second);
+
     for (auto* feed : requested) {
       DatabaseQueries::createOverwriteFeed(db, feed, feed->account()->accountId(), NO_PARENT_CATEGORY);
     }
@@ -946,22 +980,26 @@ void TestFilteringResults::feedBatchUpdatesCountsOnce() {
   });
   std::atomic<int> feed_notifications{0};
   FeedReader reader(qApp);
+
   for (auto* timer : reader.findChildren<QTimer*>(QString(), Qt::FindDirectChildrenOnly)) {
     timer->stop();
   }
+
   const auto stop_reader = qScopeGuard([&reader]() {
     reader.quit();
   });
+
   for (auto* account : {&first, &second}) {
     connect(
       account,
       &ServiceRoot::dataChanged,
       &reader,
       [&]() {
-        ++feed_notifications;
-      },
+      ++feed_notifications;
+    },
       Qt::DirectConnection);
   }
+
   QSignalSpy finished(&reader, &FeedReader::feedUpdatesFinished);
   reader.updateFeeds(requested);
   QTRY_COMPARE(finished.size(), 1);
@@ -973,15 +1011,19 @@ void TestFilteringResults::feedBatchUpdatesCountsOnce() {
   QCOMPARE(second.m_recounts, live_counts || preflight_error ? 0 : 1);
   QCOMPARE(first.unreadNode()->countOfAllMessages(), (batch_size + 1) / 2);
   QCOMPARE(second.unreadNode()->countOfAllMessages(), preflight_error ? 0 : batch_size / 2);
+
   for (int i = 0; i < requested.size(); ++i) {
     auto* feed = static_cast<BatchFeed*>(requested.at(i));
     const bool fetched = i < batch_size && !(preflight_error && i % 2 == 1);
+
     if (i < batch_size) {
       QCOMPARE(feed->status(), fetched ? Feed::Status::NewMessages : preflight_status);
+
       if (!fetched) {
         QVERIFY(feed->statusString().contains(QSL("Controlled preflight error.")));
       }
     }
+
     QCOMPARE(feed->m_recounts, live_counts && fetched ? 1 : 0);
     QCOMPARE(feed->countOfAllMessages(), fetched ? 1 : 0);
     QCOMPARE(feed->countOfUnreadMessages(), fetched ? 1 : 0);
@@ -1082,6 +1124,7 @@ void TestFilteringResults::failedReloadClearsPreviousResults() {
 
   testWhileMessagesUnavailable(model, filter, m_account.get());
   QVERIFY(!model.lastError().isEmpty());
+
   for (int row = 0; row < model.rowCount({}); ++row) {
     QVERIFY(!model.resultForRow(row)->m_decision.has_value());
     QVERIFY(!model.resultForRow(row)->m_saveResult.has_value());
@@ -1135,9 +1178,11 @@ void TestFilteringResults::reinsertedArticleUsesReceiptIdentity() {
 int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   prepareProfile(directory.path());
   QStringList arguments{QString::fromLocal8Bit(argv[0]),
                         QSL("--data"),

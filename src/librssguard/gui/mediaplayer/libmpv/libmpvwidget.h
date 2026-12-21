@@ -17,9 +17,9 @@
 struct mpv_handle;
 
 class LibMpvWidget : public BASE_WIDGET {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class LibMpvBackend;
+  friend class LibMpvBackend;
 
   public:
     explicit LibMpvWidget(mpv_handle* mpv_handle, QWidget* parent = nullptr);

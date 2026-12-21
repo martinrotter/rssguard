@@ -8,7 +8,7 @@
 #include <QLabel>
 
 class RSSGUARD_DLLSPEC LabelWithStatus : public WidgetWithStatus {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit LabelWithStatus(QWidget* parent = nullptr);

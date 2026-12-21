@@ -28,7 +28,9 @@
 #include <QRadioButton>
 #include <QStyleFactory>
 
-SettingsGui::SettingsGui(Settings* settings, QWidget* parent) : SettingsPanel(settings, parent), m_ui(nullptr) {}
+SettingsGui::SettingsGui(Settings* settings, QWidget* parent)
+  : SettingsPanel(settings, parent), m_ui(nullptr) {
+}
 
 SettingsGui::~SettingsGui() {
   if (m_ui != nullptr) {
@@ -221,12 +223,13 @@ void SettingsGui::loadSettings() {
   m_ui->m_checkEnableTrayIcon->setEnabled(tray_available);
   m_ui->m_checkEnableTrayIcon->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::UseTrayIcon)).toBool());
   m_ui->m_desktopSections->setItemToolTip(m_ui->m_desktopSections->indexOf(m_ui->m_pageTrayIcon),
-                                         tray_available ? QString() : tr("Your OS does not support tray icons at the moment."));
+                                          tray_available ? QString() :
+                                          tr("Your OS does not support tray icons at the moment."));
   updateTrayIconControls();
 
   m_ui->m_checkHidden->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::MainWindowStartsHidden)).toBool());
   m_ui->m_checkHideWhenMinimized
-    ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::HideMainWindowWhenMinimized)).toBool());
+  ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::HideMainWindowWhenMinimized)).toBool());
 
   // Load settings of icon theme.
   const QString current_icon_theme = qApp->icons()->currentIconTheme();
@@ -261,40 +264,42 @@ void SettingsGui::loadSettings() {
   }
 
   m_ui->m_checkColoredIconsWhenArticles
-    ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::ColoredBusyTrayIcon)).toBool());
+  ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::ColoredBusyTrayIcon)).toBool());
   m_ui->m_checkCustomColoredIconAsAppIcon
-    ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::CustomColoredTrayIconAsAppIcon)).toBool());
+  ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::CustomColoredTrayIconAsAppIcon)).toBool());
   m_ui->m_btnCustomColoredIconBackground
-    ->setColor(QColor(settings()->value(GROUP(GUI), SETTING(GUI::CustomColoredTrayIconBackground)).toString()), false);
+  ->setColor(QColor(settings()->value(GROUP(GUI), SETTING(GUI::CustomColoredTrayIconBackground)).toString()), false);
   m_ui->m_btnCustomColoredIconText
-    ->setColor(QColor(settings()->value(GROUP(GUI), SETTING(GUI::CustomColoredTrayIconText)).toString()), false);
+  ->setColor(QColor(settings()->value(GROUP(GUI), SETTING(GUI::CustomColoredTrayIconText)).toString()), false);
   updateCustomColoredIconOptions();
   m_ui->m_checkCountUnreadMessages
-    ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersInTrayIcon)).toBool());
+  ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersInTrayIcon)).toBool());
 
 #if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)) || defined(Q_OS_WIN)
   m_ui->m_displayUnreadMessageCountOnTaskBar
-    ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersOnTaskBar)).toBool());
+  ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersOnTaskBar)).toBool());
 #endif
 
 #if defined(Q_OS_WIN)
   m_ui->m_displayTaskbarThumbnailButtons
-    ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::TaskbarThumbnailButtons)).toBool());
+  ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::TaskbarThumbnailButtons)).toBool());
   m_ui->m_displayTaskbarErrorProgress
-    ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::TaskbarErrorProgress)).toBool());
+  ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::TaskbarErrorProgress)).toBool());
 #else
   m_ui->m_displayTaskbarThumbnailButtons->setVisible(false);
   m_ui->m_displayTaskbarErrorProgress->setVisible(false);
 #endif
 
   m_ui->m_displayUnreadMessageCountOnWindow
-    ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersOnWindow)).toBool());
+  ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersOnWindow)).toBool());
   const bool dim_enabled = settings()->value(GROUP(GUI), SETTING(GUI::DimBlockedWindows)).toBool();
   m_ui->m_checkDimBlockedWindows->setChecked(dim_enabled);
   QColor dim_color(settings()->value(GROUP(GUI), SETTING(GUI::DimmingColor)).toString());
+
   if (!dim_color.isValid()) {
     dim_color = QColor(GUI::DimmingColorDef);
   }
+
   dim_color.setAlpha(255);
   m_ui->m_btnDimmingColor->setColor(dim_color, false);
   m_ui->m_spinDimmingOpacity->setValue(settings()->value(GROUP(GUI), SETTING(GUI::DimmingOpacity)).toInt());
@@ -336,7 +341,7 @@ void SettingsGui::loadSettings() {
   }
 
   m_ui->m_checkForceAlternativePalette
-    ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::ForcedSkinColors)).toBool());
+  ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::ForcedSkinColors)).toBool());
 
   // Load skin.
   const QString selected_skin = qApp->skins()->selectedSkinName();
@@ -353,9 +358,9 @@ void SettingsGui::loadSettings() {
                          tr("%1\n\n"
                             "Version: %2\n"
                             "Description: %3")
-                           .arg(skin.m_visibleName,
-                                skin.m_version,
-                                skin.m_description.isEmpty() ? QSL("-") : skin.m_description));
+                         .arg(skin.m_visibleName,
+                              skin.m_version,
+                              skin.m_description.isEmpty() ? QSL("-") : skin.m_description));
 
     for (int i = 1; i < m_ui->m_treeSkins->columnCount(); i++) {
       new_item->setToolTip(i, new_item->toolTip(0));
@@ -387,16 +392,16 @@ void SettingsGui::loadSettings() {
 
   // Load tab settings.
   m_ui->m_checkCloseTabsMiddleClick
-    ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::TabCloseMiddleClick)).toBool());
+  ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::TabCloseMiddleClick)).toBool());
   m_ui->m_checkCloseTabsDoubleClick
-    ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::TabCloseDoubleClick)).toBool());
+  ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::TabCloseDoubleClick)).toBool());
   m_ui->m_checkNewTabDoubleClick->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::TabNewDoubleClick)).toBool());
   m_ui->m_checkHideTabBarIfOneTabVisible
-    ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::HideTabBarIfOnlyOneTab)).toBool());
+  ->setChecked(settings()->value(GROUP(GUI), SETTING(GUI::HideTabBarIfOnlyOneTab)).toBool());
 
   // Load custom colors.
   m_ui->m_gbCustomSkinColors
-    ->setChecked(settings()->value(GROUP(CustomSkinColors), SETTING(CustomSkinColors::Enabled)).toBool());
+  ->setChecked(settings()->value(GROUP(CustomSkinColors), SETTING(CustomSkinColors::Enabled)).toBool());
 
   auto palette_enums = enumToStrings<SkinEnums::PaletteColors>();
   int row = 0;
@@ -435,10 +440,10 @@ void SettingsGui::loadSettings() {
     lay->addWidget(clear_btn);
 
     m_ui->m_layoutCustomColors
-      ->setWidget(row,
-                  QFormLayout::ItemRole::LabelRole,
-                  new QLabel(TextFactory::capitalizeFirstLetter(SkinEnums::palleteColorText(palette_enum.first)),
-                             this));
+    ->setWidget(row,
+                QFormLayout::ItemRole::LabelRole,
+                new QLabel(TextFactory::capitalizeFirstLetter(SkinEnums::palleteColorText(palette_enum.first)),
+                           this));
     m_ui->m_layoutCustomColors->setLayout(row, QFormLayout::ItemRole::FieldRole, lay);
 
     row++;
@@ -517,6 +522,7 @@ void SettingsGui::saveSettings() {
       qApp->deleteTrayIcon();
     }
   }
+
   settings()->setValue(GROUP(GUI), GUI::MonochromeTrayIcon, m_ui->m_radioMonochromeIcons->isChecked());
   settings()->setValue(GROUP(GUI), GUI::ColoredBusyTrayIcon, m_ui->m_checkColoredIconsWhenArticles->isChecked());
   settings()->setValue(GROUP(GUI), GUI::CustomColoredTrayIcon, m_ui->m_radioCustomColoredIcon->isChecked());
@@ -545,6 +551,7 @@ void SettingsGui::saveSettings() {
 #if defined(Q_OS_WIN)
   settings()->setValue(GROUP(GUI), GUI::TaskbarThumbnailButtons, m_ui->m_displayTaskbarThumbnailButtons->isChecked());
   settings()->setValue(GROUP(GUI), GUI::TaskbarErrorProgress, m_ui->m_displayTaskbarErrorProgress->isChecked());
+
   if (WindowsTaskbar* taskbar = qApp->windowsTaskbar(); taskbar != nullptr) {
     taskbar->setThumbnailButtonsEnabled(m_ui->m_displayTaskbarThumbnailButtons->isChecked());
 
@@ -553,13 +560,14 @@ void SettingsGui::saveSettings() {
       taskbar->clearProgress(qApp->mainForm()->winId());
     }
   }
+
 #endif
 
   settings()->setValue(GROUP(GUI), GUI::UnreadNumbersOnWindow, m_ui->m_displayUnreadMessageCountOnWindow->isChecked());
   const WindowDimming::Options dimming{m_ui->m_checkDimBlockedWindows->isChecked(),
-                                      m_ui->m_btnDimmingColor->color(),
-                                      m_ui->m_spinDimmingOpacity->value(),
-                                      m_ui->m_spinDimmingFadeDuration->value()};
+                                       m_ui->m_btnDimmingColor->color(),
+                                       m_ui->m_spinDimmingOpacity->value(),
+                                       m_ui->m_spinDimmingFadeDuration->value()};
   settings()->setValue(GROUP(GUI), GUI::DimBlockedWindows, dimming.enabled);
   settings()->setValue(GROUP(GUI), GUI::DimmingColor, dimming.color.name());
   settings()->setValue(GROUP(GUI), GUI::DimmingOpacity, dimming.opacity);

@@ -12,9 +12,9 @@ namespace Ui {
 }
 
 class StandardAccountDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormEditStandardAccount;
+  friend class FormEditStandardAccount;
 
   public:
     explicit StandardAccountDetails(QWidget* parent = nullptr);

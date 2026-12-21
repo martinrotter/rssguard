@@ -35,9 +35,11 @@ class PriorityApplication : public QApplication {
       if ((event->type() == QEvent::ShortcutOverride || event->type() == QEvent::Shortcut) &&
           QThread::currentThread() == thread() && priority != nullptr) {
         const auto decision = priority->intercept(receiver, event);
+
         if (decision == ShortcutPriority::Decision::Consume) {
           return true;
         }
+
         if (decision == ShortcutPriority::Decision::DeliverToEditor) {
           QApplication::notify(receiver, event);
           event->accept();
@@ -51,7 +53,8 @@ class PriorityApplication : public QApplication {
 
 class OverrideWidget : public QWidget {
   public:
-    explicit OverrideWidget(QWidget* parent = nullptr) : QWidget(parent) {
+    explicit OverrideWidget(QWidget* parent = nullptr)
+      : QWidget(parent) {
       setFocusPolicy(Qt::StrongFocus);
     }
 
@@ -99,7 +102,8 @@ class OverrideFilter : public QObject {
 
 class InputDelegate : public OverrideWidget {
   public:
-    explicit InputDelegate(QWidget* parent) : OverrideWidget(parent) {
+    explicit InputDelegate(QWidget* parent)
+      : OverrideWidget(parent) {
       setAttribute(Qt::WA_InputMethodEnabled);
     }
     bool editable = true;
@@ -112,11 +116,13 @@ class InputDelegate : public OverrideWidget {
         static_cast<QInputMethodQueryEvent*>(event)->setValue(Qt::ImEnabled, editable);
         return true;
       }
+
       if (event->type() == QEvent::ShortcutOverride) {
         ++overrides;
         event->ignore(); // Simulate an editor's missing native reservation.
         return false;
       }
+
       return OverrideWidget::event(event);
     }
 };
@@ -125,15 +131,17 @@ class PriorityWindow : public QWidget {
   public:
     PriorityWindow()
       : priority(this, [this]() {
-          ++action_provider_calls;
-          QList<QAction*> result;
-          for (const auto& action : registered) {
-            if (!action.isNull()) {
-              result.append(action.data());
-            }
-          }
-          return result;
-        }) {
+    ++action_provider_calls;
+    QList<QAction*> result;
+
+    for (const auto& action : registered) {
+      if (!action.isNull()) {
+        result.append(action.data());
+      }
+    }
+
+    return result;
+  }) {
       layout = new QVBoxLayout(this);
       target = new OverrideWidget(this);
       layout->addWidget(target);
@@ -162,13 +170,13 @@ class PriorityWindow : public QWidget {
 
     ShortcutPriority priority;
     int action_provider_calls = 0;
-    QList<QPointer<QAction>> registered;
+    QList<QPointer<QAction> > registered;
     QVBoxLayout* layout;
     OverrideWidget* target;
 };
 
 class TestShortcutPriority : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void candidates();
@@ -225,7 +233,7 @@ void TestShortcutPriority::candidates() {
   QVERIFY(!candidates(Qt::Key_Backtab, Qt::NoModifier).contains(sequence(QStringLiteral("Shift+Tab"))));
   QVERIFY(!candidates(Qt::Key_1, Qt::ShiftModifier, QStringLiteral("!")).contains(sequence(QStringLiteral("!"))));
   QVERIFY(!candidates(Qt::Key_Plus, Qt::ControlModifier | Qt::ShiftModifier, QStringLiteral("+"))
-             .contains(sequence(QStringLiteral("Ctrl++"))));
+          .contains(sequence(QStringLiteral("Ctrl++"))));
   const QKeyEvent
     native_symbol(QEvent::ShortcutOverride, Qt::Key_Exclam, Qt::ShiftModifier, 1, 1, 0, QStringLiteral("!"));
   QVERIFY(ShortcutPriority::keyCandidates(native_symbol).contains(sequence(QStringLiteral("!"))));
@@ -240,9 +248,9 @@ void TestShortcutPriority::candidates() {
   QVERIFY(!candidates(Qt::Key_A, Qt::ShiftModifier, QStringLiteral("A")).contains(sequence(QStringLiteral("A"))));
   QVERIFY(!candidates(Qt::Key_1, Qt::ShiftModifier, QStringLiteral("ab")).contains(sequence(QStringLiteral("!"))));
   QVERIFY(!candidates(Qt::Key_Q, Qt::ControlModifier | Qt::AltModifier, QStringLiteral("@"))
-             .contains(sequence(QStringLiteral("@"))));
+          .contains(sequence(QStringLiteral("@"))));
   QVERIFY(!candidates(Qt::Key_1, Qt::ShiftModifier | Qt::GroupSwitchModifier, QStringLiteral("!"))
-             .contains(sequence(QStringLiteral("!"))));
+          .contains(sequence(QStringLiteral("!"))));
 
   for (int key : {0,
                   int(Qt::Key_unknown),
@@ -356,16 +364,18 @@ void TestShortcutPriority::editableFallback() {
 
 namespace {
   QWidget* makeEditor(PriorityWindow& window, int kind) {
-    QWidget* editor = kind == 0   ? static_cast<QWidget*>(new QLineEdit(&window))
+    QWidget* editor = kind == 0 ? static_cast<QWidget*>(new QLineEdit(&window))
                       : kind == 1 ? static_cast<QWidget*>(new QPlainTextEdit(&window))
                                   : static_cast<QWidget*>(new QTextEdit(&window));
     window.layout->addWidget(editor);
+
     if (auto* plain = qobject_cast<QPlainTextEdit*>(editor)) {
       plain->setLineWrapMode(QPlainTextEdit::NoWrap);
     }
     else if (auto* rich = qobject_cast<QTextEdit*>(editor)) {
       rich->setLineWrapMode(QTextEdit::NoWrap);
     }
+
     window.activate(editor);
     return editor;
   }
@@ -374,9 +384,11 @@ namespace {
     if (auto* line = qobject_cast<QLineEdit*>(editor)) {
       return line->text();
     }
+
     if (auto* plain = qobject_cast<QPlainTextEdit*>(editor)) {
       return plain->toPlainText();
     }
+
     return qobject_cast<QTextEdit*>(editor)->toPlainText();
   }
 
@@ -416,9 +428,11 @@ namespace {
     if (auto* line = qobject_cast<QLineEdit*>(editor)) {
       return line->selectedText();
     }
+
     if (auto* plain = qobject_cast<QPlainTextEdit*>(editor)) {
       return plain->textCursor().selectedText();
     }
+
     return qobject_cast<QTextEdit*>(editor)->textCursor().selectedText();
   }
 
@@ -426,9 +440,11 @@ namespace {
     if (auto* line = qobject_cast<QLineEdit*>(editor)) {
       return line->cursorPosition();
     }
+
     if (auto* plain = qobject_cast<QPlainTextEdit*>(editor)) {
       return plain->textCursor().position();
     }
+
     return qobject_cast<QTextEdit*>(editor)->textCursor().position();
   }
 } // namespace
@@ -439,6 +455,7 @@ void TestShortcutPriority::editableTyping_data() {
   QTest::addColumn<Qt::KeyboardModifiers>("modifiers");
   QTest::addColumn<QString>("binding");
   QTest::addColumn<QString>("text");
+
   for (int kind = 0; kind < 3; ++kind) {
     const auto row = [kind](const char* name) -> QTestData& {
       return QTest::newRow(qPrintable(QStringLiteral("%1-%2").arg(kind).arg(QString::fromLatin1(name)))) << kind;
@@ -503,14 +520,16 @@ void TestShortcutPriority::standardEditing_data() {
     {"select-left", QKeySequence::SelectPreviousChar},
     {"page-up", QKeySequence::MoveToPreviousPage},
     {"select-word", QKeySequence::SelectPreviousWord}};
+
   for (int kind = 0; kind < 3; ++kind) {
     for (const auto& operation : operations) {
       int variant = 0;
+
       for (const auto& binding : QKeySequence::keyBindings(operation.second)) {
         QTest::newRow(qPrintable(QStringLiteral("%1-%2-%3")
-                                   .arg(kind)
-                                   .arg(QString::fromLatin1(operation.first))
-                                   .arg(variant++)))
+                                 .arg(kind)
+                                 .arg(QString::fromLatin1(operation.first))
+                                 .arg(variant++)))
           << kind << QString::fromLatin1(operation.first) << binding;
       }
     }
@@ -526,20 +545,25 @@ void TestShortcutPriority::standardEditing() {
   QAction* action = window.bind(binding.toString(QKeySequence::PortableText));
   QSignalSpy triggered(action, &QAction::triggered);
   setEditorText(editor, QStringLiteral("one two"), 7);
+
   if (operation == QStringLiteral("copy") || operation == QStringLiteral("cut") ||
       operation == QStringLiteral("paste")) {
     selectEditorText(editor);
     QApplication::clipboard()->setText(QStringLiteral("inserted"));
   }
+
   if (operation == QStringLiteral("delete") || operation == QStringLiteral("word-delete") ||
       operation == QStringLiteral("word-right")) {
     setEditorText(editor, QStringLiteral("one two"), 0);
   }
+
   if (operation == QStringLiteral("line-delete")) {
     setEditorText(editor, QStringLiteral("one two"), 4);
   }
+
   if (operation == QStringLiteral("undo") || operation == QStringLiteral("redo")) {
     QTest::keyClick(editor, Qt::Key_X);
+
     if (operation == QStringLiteral("redo")) {
       QTest::keySequence(editor, QKeySequence(QKeySequence::Undo));
     }
@@ -547,6 +571,7 @@ void TestShortcutPriority::standardEditing() {
 
   QTest::keySequence(editor, binding);
   QCOMPARE(triggered.count(), 0);
+
   if (operation == QStringLiteral("copy")) {
     QCOMPARE(QApplication::clipboard()->text(), QStringLiteral("one two"));
   }
@@ -598,10 +623,12 @@ void TestShortcutPriority::standardEditing() {
 
 void TestShortcutPriority::editorControlKeys() {
   PriorityWindow window;
+
   for (int kind = 0; kind < 3; ++kind) {
     QWidget* editor = makeEditor(window, kind);
     QAction* action = window.bind(QStringLiteral("Return"));
     QSignalSpy triggered(action, &QAction::triggered);
+
     if (kind == 0) {
       QSignalSpy submitted(editor, SIGNAL(returnPressed()));
       QTest::keyClick(editor, Qt::Key_Return);
@@ -611,22 +638,26 @@ void TestShortcutPriority::editorControlKeys() {
       QTest::keyClick(editor, Qt::Key_Return);
       QCOMPARE(editorText(editor), QStringLiteral("\n"));
     }
+
     QCOMPARE(triggered.count(), 0);
     action->setShortcut(QKeySequence(QStringLiteral("Tab")));
     QTest::keyClick(editor, Qt::Key_Tab);
     QCOMPARE(triggered.count(), 0);
+
     if (kind == 0) {
       QVERIFY(QApplication::focusWidget() != editor);
     }
     else {
       QCOMPARE(editorText(editor), QStringLiteral("\n\t"));
     }
+
     delete action;
   }
 }
 
 void TestShortcutPriority::readOnlyInputs_data() {
   QTest::addColumn<int>("kind");
+
   for (int kind = 0; kind < 4; ++kind) {
     QTest::newRow(qPrintable(QString::number(kind))) << kind;
   }
@@ -636,12 +667,14 @@ void TestShortcutPriority::readOnlyInputs() {
   QFETCH(int, kind);
   PriorityWindow window;
   QWidget* editor;
+
   if (kind == 3) {
     editor = new QTextBrowser(&window);
     window.layout->addWidget(editor);
   }
   else {
     editor = makeEditor(window, kind);
+
     if (auto* line = qobject_cast<QLineEdit*>(editor)) {
       line->setReadOnly(true);
     }
@@ -652,6 +685,7 @@ void TestShortcutPriority::readOnlyInputs() {
       qobject_cast<QTextEdit*>(editor)->setReadOnly(true);
     }
   }
+
   setEditorText(editor, QStringLiteral("original"), 0);
   window.activate(editor);
   QAction* action = window.bind(QStringLiteral("E"));
@@ -678,6 +712,7 @@ void TestShortcutPriority::editableComboAndSequences() {
   QCOMPARE(triggered.count(), 0);
 
   const auto editing_bindings = QKeySequence::keyBindings(QKeySequence::DeleteEndOfLine);
+
   if (!editing_bindings.isEmpty()) {
     const QKeySequence start = editing_bindings.constFirst();
     action->setShortcut(QKeySequence(start.toString(QKeySequence::PortableText) + QStringLiteral(", S")));
@@ -688,6 +723,7 @@ void TestShortcutPriority::editableComboAndSequences() {
     QCOMPARE(combo->currentText(), QStringLiteral("tes"));
     QCOMPARE(triggered.count(), 0);
   }
+
   window.activate(window.target);
   action->setShortcut(QKeySequence(QStringLiteral("E")));
   QTest::keyClick(window.target, Qt::Key_E);
@@ -765,25 +801,31 @@ static void itemViewTypes() {
 
 static QAbstractItemView* makeItemView(PriorityWindow& window, int type) {
   QAbstractItemView* view;
+
   switch (type) {
     case 0:
       view = new QTreeView(&window);
       break;
+
     case 1:
       view = new QListView(&window);
       break;
+
     default:
       view = new QTableView(&window);
       break;
   }
+
   auto* model = new QStandardItemModel(view);
+
   for (int row = 0; row < 80; ++row) {
-    const QString text = row == 0   ? QStringLiteral("Alpha")
+    const QString text = row == 0 ? QStringLiteral("Alpha")
                          : row == 1 ? QStringLiteral("Walnut")
                          : row == 2 ? QStringLiteral("Willow")
                                     : QStringLiteral("Zebra %1").arg(row);
     model->setItem(row, 0, new QStandardItem(text));
   }
+
   view->setModel(model);
   // Match MessagesView: editable model flags, but no inline editor is open.
   view->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -849,6 +891,7 @@ void TestShortcutPriority::itemViewSearch() {
     native_second = native_view->currentIndex().row();
   }
   QCOMPARE(native_first, 1);
+
   if (type == 0) {
     QCOMPARE(native_second, 2); // The article list's QTreeView letter cycling.
   }
@@ -1229,9 +1272,11 @@ void TestShortcutPriority::completeRecording() {
   window.layout->addWidget(recorder);
   window.activate(recorder);
   QSignalSpy finished(recorder, &QKeySequenceEdit::editingFinished);
+
   for (Qt::Key key : {Qt::Key_A, Qt::Key_B, Qt::Key_C, Qt::Key_D}) {
     QTest::keyClick(recorder, key);
   }
+
   QTRY_VERIFY(!finished.isEmpty());
   QCOMPARE(recorder->keySequence(), QKeySequence(QStringLiteral("A, B, C, D")));
 }

@@ -42,6 +42,7 @@ namespace {
     if (message.contains(QSL("QSortFilterProxyModel: inconsistent changes reported by source model"))) {
       ++inconsistentModelWarnings;
     }
+
     if (previousMessageHandler != nullptr) {
       previousMessageHandler(type, context, message);
     }
@@ -65,7 +66,7 @@ namespace {
 } // namespace
 
 class TestFeedDeletion : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void initTestCase();
@@ -93,33 +94,37 @@ void TestFeedDeletion::initTestCase() {
   // Give each deletion case and the move case its own account. Load the fixtures through the real RSS plugin.
   qApp->database()->worker()->write([](const QSqlDatabase& db) {
     SqlQuery query(db);
+
     for (int account = 1; account <= 5; ++account) {
       query.exec(QSL("INSERT INTO Accounts (id,ordr,type) VALUES (%1,%2,'std-rss');").arg(account).arg(account - 1));
       query.exec(QSL("INSERT INTO Categories (id,ordr,parent_id,title,account_id,custom_id) "
                      "VALUES (%1,0,-1,'Deletion test folder',%1,'folder');")
-                   .arg(account));
+                 .arg(account));
+
       for (int i = 0; i < 6; ++i) {
         const int feed_id = account * 10 + i;
         query.exec(QSL("INSERT INTO Feeds (id,ordr,title,category,source,update_type,account_id,custom_id) "
                        "VALUES (%1,%2,'%3 test feed',%4,'https://example.invalid/%1',0,%5,'%1');")
-                     .arg(feed_id)
-                     .arg(i < 4 ? i : i - 4)
-                     .arg(QChar('A' + i))
-                     .arg(i < 4 ? account : NO_PARENT_CATEGORY)
-                     .arg(account));
+                   .arg(feed_id)
+                   .arg(i < 4 ? i : i - 4)
+                   .arg(QChar('A' + i))
+                   .arg(i < 4 ? account : NO_PARENT_CATEGORY)
+                   .arg(account));
         query.exec(QSL("INSERT INTO Messages (feed,title,date_created,account_id,is_read,custom_id) "
                        "VALUES (%1,'Deletion test article',1700000000000,%2,%3,'article-%1');")
-                     .arg(feed_id)
-                     .arg(account)
-                     .arg(i % 2));
+                   .arg(feed_id)
+                   .arg(account)
+                   .arg(i % 2));
       }
     }
   });
   auto* source = qApp->feedReader()->feedsModel();
+
   for (auto* account : service->initializeSubtree()) {
     m_accounts.insert(account->accountId(), account);
     QVERIFY(source->addServiceAccount(account, false));
   }
+
   QCOMPARE(m_accounts.size(), 5);
   m_window = std::make_unique<FormMain>();
   m_window->resize(1000, 700);
@@ -128,7 +133,7 @@ void TestFeedDeletion::initTestCase() {
 }
 
 void TestFeedDeletion::rebuildingMenusReleasesOldAccountSubmenus() {
-  const QList<QPair<QString, QString>> menus{
+  const QList<QPair<QString, QString> > menus{
     {QSL("m_menuAccounts"), QSL("m_actionServiceAdd")},
     {QSL("m_menuAddItem"), QSL("m_actionAddFeedIntoSelectedItem")},
     {QSL("m_menuRecycleBin"), QSL("m_actionEmptyAllRecycleBins")}};
@@ -192,14 +197,17 @@ void TestFeedDeletion::deleteMultipleFeeds() {
   const int second_id = first_id + 1;
   Feed* first = nullptr;
   Feed* second = nullptr;
+
   for (auto* feed : original_feeds) {
     if (feed->id() == first_id) {
       first = feed;
     }
+
     if (feed->id() == second_id) {
       second = feed;
     }
   }
+
   QVERIFY(first != nullptr);
   QVERIFY(second != nullptr);
   QPointer<Feed> first_guard(first);
@@ -228,23 +236,25 @@ void TestFeedDeletion::deleteMultipleFeeds() {
   QVERIFY(view->selectedItem() == nullptr);
   // A stale loaded feed leaves cached articles behind and crashes on later rendering.
   QCOMPARE(component->messagesView()->model()->rowCount(), 0);
-  const int remaining_rows = qApp->database()->worker()->read<int>([=](const QSqlDatabase& db) {
+  const int remaining_rows = qApp->database()->worker()->read<int>([ = ](const QSqlDatabase& db) {
     SqlQuery query(db);
     query.exec(QSL("SELECT COUNT(*) FROM Feeds WHERE account_id = %1;").arg(account_id));
     return query.next() ? query.value(0).toInt() : -1;
   });
   QCOMPARE(remaining_rows, 4);
-  const int deleted_articles = qApp->database()->worker()->read<int>([=](const QSqlDatabase& db) {
+  const int deleted_articles = qApp->database()->worker()->read<int>([ = ](const QSqlDatabase& db) {
     SqlQuery query(db);
     query.exec(QSL("SELECT COUNT(*) FROM Messages WHERE feed IN (%1,%2);").arg(first_id).arg(second_id));
     return query.next() ? query.value(0).toInt() : -1;
   });
   QCOMPARE(deleted_articles, 0);
+
   for (auto* survivor : account->getSubTreeFeeds()) {
     const auto index = source->indexForItem(survivor);
     QVERIFY(index.isValid());
     QVERIFY(proxy->mapFromSource(index).isValid());
   }
+
   QCoreApplication::processEvents();
   QPixmap image(m_window->size());
   m_window->render(&image);
@@ -268,7 +278,7 @@ void TestFeedDeletion::changingFeedParentPreservesSiblingRows() {
   auto* moving_feed = source->itemForIndex(proxy->mapToSource(moving_index));
   QCOMPARE(moving_feed->id(), 51);
   view->selectionModel()->setCurrentIndex(moving_index,
-                                         QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+                                          QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
   QCOMPARE(view->selectedItem(), moving_feed);
 
   QTimer::singleShot(0, view, [account]() {
@@ -277,6 +287,7 @@ void TestFeedDeletion::changingFeedParentPreservesSiblingRows() {
     auto* parent = dialog->findChild<QComboBox*>(QSL("m_cmbParentCategory"));
     auto* buttons = dialog->findChild<QDialogButtonBox*>(QSL("m_buttonBox"));
     const int destination = parent == nullptr ? -1 : parent->findData(QVariant::fromValue(account));
+
     if (destination < 0 || buttons == nullptr) {
       dialog->reject();
       return;
@@ -284,6 +295,7 @@ void TestFeedDeletion::changingFeedParentPreservesSiblingRows() {
 
     parent->setCurrentIndex(destination);
     buttons->button(QDialogButtonBox::Ok)->click();
+
     if (dialog->result() != QDialog::Accepted) {
       dialog->reject();
     }
@@ -294,9 +306,11 @@ void TestFeedDeletion::changingFeedParentPreservesSiblingRows() {
   const auto sibling_ids = [&]() {
     const auto parent = proxy->mapFromSource(source->indexForItem(folder));
     QList<int> ids;
+
     for (int row = 0; row < proxy->rowCount(parent); ++row) {
       ids.append(source->itemForIndex(proxy->mapToSource(proxy->index(row, FDS_MODEL_TITLE_INDEX, parent)))->id());
     }
+
     return ids;
   };
   const QList<int> expected_ids{50, 52, 53};
@@ -330,6 +344,7 @@ void TestFeedDeletion::cleanupTestCase() {
     QCoreApplication::processEvents();
     m_window.reset();
   }
+
   qInstallMessageHandler(previousMessageHandler);
 }
 
@@ -337,11 +352,14 @@ int main(int argc, char* argv[]) {
   if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) {
     qputenv("QT_QPA_PLATFORM", "offscreen");
   }
+
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   prepareProfile(directory.path());
   QStringList arguments{QString::fromLocal8Bit(argv[0]),
                         QSL("--data"),

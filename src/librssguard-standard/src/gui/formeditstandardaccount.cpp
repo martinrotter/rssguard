@@ -8,8 +8,7 @@
 
 FormEditStandardAccount::FormEditStandardAccount(QWidget* parent)
   : FormAccountDetails(StandardServiceEntryPoint().icon(), parent),
-    m_standardDetails(new StandardAccountDetails(this)) {
-
+  m_standardDetails(new StandardAccountDetails(this)) {
   insertScrollableCustomTab(m_standardDetails, tr("Account setup"), 0);
   activateTab(0);
 }

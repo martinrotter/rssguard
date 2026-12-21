@@ -9,7 +9,8 @@
 #include <memory>
 
 SingleApplication::SingleApplication(const QString& id, int& argc, char** argv)
-  : QApplication(argc, argv), m_id(id), m_server(new QLocalServer(this)) {}
+  : QApplication(argc, argv), m_id(id), m_server(new QLocalServer(this)) {
+}
 
 SingleApplication::~SingleApplication() {
   finish();

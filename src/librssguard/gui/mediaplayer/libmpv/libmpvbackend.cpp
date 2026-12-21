@@ -117,8 +117,8 @@ void LibMpvBackend::loadSettings() {
   if (m_app->settings()->value(GROUP(VideoPlayer), SETTING(VideoPlayer::MpvUseCustomConfigFolder)).toBool()) {
     m_customConfigFolder =
       m_app->replaceUserDataFolderPlaceholder(m_app->settings()
-                                                ->value(GROUP(VideoPlayer), SETTING(VideoPlayer::MpvCustomConfigFolder))
-                                                .toString());
+                                              ->value(GROUP(VideoPlayer), SETTING(VideoPlayer::MpvCustomConfigFolder))
+                                              .toString());
 
     installCustomConfig(m_customConfigFolder);
   }
@@ -335,12 +335,12 @@ void LibMpvBackend::processPropertyChange(mpv_event_property* prop, uint64_t pro
 
     case EVENT_CODE_IDLE: {
       /*
-      bool idle = mpvDecodeBool(prop->data);
+         bool idle = mpvDecodeBool(prop->data);
 
-      if (idle) {
-        emit playbackStateChanged(PlayerBackend::PlaybackState::StoppedState);
-      }
-*/
+         if (idle) {
+         emit playbackStateChanged(PlayerBackend::PlaybackState::StoppedState);
+         }
+       */
       break;
     }
 

@@ -34,10 +34,10 @@ void FormEditTtRssAccount::apply() {
   account<TtRssServiceRoot>()->network()->setBatchSize(m_details->m_ui.m_spinLimitMessages->value());
   account<TtRssServiceRoot>()->network()->setIntelligentSynchronization(m_details->m_ui.m_cbNewAlgorithm->isChecked());
   account<TtRssServiceRoot>()->network()->setForceServerSideUpdate(m_details->m_ui.m_checkServerSideUpdate
-                                                                     ->isChecked());
+                                                                   ->isChecked());
   account<TtRssServiceRoot>()
-    ->network()
-    ->setDownloadOnlyUnreadMessages(m_details->m_ui.m_checkDownloadOnlyUnreadMessages->isChecked());
+  ->network()
+  ->setDownloadOnlyUnreadMessages(m_details->m_ui.m_checkDownloadOnlyUnreadMessages->isChecked());
 
   account<TtRssServiceRoot>()->saveAccountDataToDatabase();
 

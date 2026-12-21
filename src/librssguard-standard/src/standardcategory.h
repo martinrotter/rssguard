@@ -8,7 +8,7 @@
 class StandardServiceRoot;
 
 class StandardCategory : public Category {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit StandardCategory(RootItem* parent_item = nullptr);

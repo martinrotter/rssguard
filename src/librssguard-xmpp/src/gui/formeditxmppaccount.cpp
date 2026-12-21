@@ -43,13 +43,13 @@ void FormEditXmppAccount::rollBack() {
   FormAccountDetails::rollBack();
 
   /*
-  // No data is saved.
-  if (m_creatingNew) {
-    return;
-  }
+     // No data is saved.
+     if (m_creatingNew) {
+     return;
+     }
 
-  account<XmppServiceRoot>()->start(false);
-*/
+     account<XmppServiceRoot>()->start(false);
+   */
 }
 
 bool FormEditXmppAccount::loadAccountData() {

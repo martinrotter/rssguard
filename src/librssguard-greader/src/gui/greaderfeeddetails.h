@@ -11,9 +11,9 @@ class Category;
 class RootItem;
 
 class GreaderFeedDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormGreaderFeedDetails;
+  friend class FormGreaderFeedDetails;
 
   public:
     explicit GreaderFeedDetails(QWidget* parent = nullptr);

@@ -8,7 +8,8 @@
 #include <QNetworkProxy>
 #include <QNetworkReply>
 
-SilentNetworkAccessManager::SilentNetworkAccessManager(QObject* parent) : BaseNetworkAccessManager(parent) {
+SilentNetworkAccessManager::SilentNetworkAccessManager(QObject* parent)
+  : BaseNetworkAccessManager(parent) {
   connect(this,
           &SilentNetworkAccessManager::authenticationRequired,
           this,
@@ -44,9 +45,9 @@ void SilentNetworkAccessManager::onAuthenticationRequired(QNetworkReply* reply, 
 }
 
 /*
-void SilentNetworkAccessManager::onProxyAuthenticationRequired(const QNetworkProxy& proxy,
+   void SilentNetworkAccessManager::onProxyAuthenticationRequired(const QNetworkProxy& proxy,
                                                                QAuthenticator* authenticator) {
-  authenticator->setUser(proxy.user());
-  authenticator->setPassword(proxy.password());
-}
-*/
+   authenticator->setUser(proxy.user());
+   authenticator->setPassword(proxy.password());
+   }
+ */

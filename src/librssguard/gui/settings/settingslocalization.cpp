@@ -18,8 +18,9 @@
 
 SettingsLocalization::SettingsLocalization(Settings* settings, QWidget* parent)
   : SettingsPanel(settings, parent), m_ui(nullptr),
-    m_urlPercentages(QUrl(QSL("https://api.crowdin.com/api/v2/projects/608575/languages/progress?limit=100"))),
-    m_urlPeople(QUrl(QSL("https://api.crowdin.com/api/v2/projects/608575/members?limit=500"))) {}
+  m_urlPercentages(QUrl(QSL("https://api.crowdin.com/api/v2/projects/608575/languages/progress?limit=100"))),
+  m_urlPeople(QUrl(QSL("https://api.crowdin.com/api/v2/projects/608575/members?limit=500"))) {
+}
 
 SettingsLocalization::~SettingsLocalization() {
   if (m_ui != nullptr) {
@@ -38,7 +39,7 @@ void SettingsLocalization::loadUi() {
   m_ui->m_treeLanguages->setHeaderLabels(QStringList() << tr("Language") << tr("Code") << tr("Translation progress"));
 
   m_ui->m_lblHelp->setText(tr(R"(Help us to improve %1 <a href="%2">translations</a>.)")
-                             .arg(QSL(APP_NAME), QSL("https://crowdin.com/project/rssguard")));
+                           .arg(QSL(APP_NAME), QSL("https://crowdin.com/project/rssguard")));
 
   connect(m_ui->m_lblHelp,
           &QLabel::linkActivated,
@@ -157,7 +158,7 @@ void SettingsLocalization::loadSettings() {
   auto* downl = new Downloader(this);
 
   // Also, load statistics with restricted access token.
-  QList<QPair<QByteArray, QByteArray>> hdrs = {
+  QList<QPair<QByteArray, QByteArray> > hdrs = {
     {"Authorization",
      "Bearer "
      "0fbcad4c39d21a55f63f8a1b6d07cc56bb1e2eb2047bfaf1ee22425e3edf1c2b217f4d13b3cebba9"}};
@@ -215,7 +216,7 @@ void SettingsLocalization::saveSettings() {
              QMessageBox::Icon::Question,
              tr("Translators needed!"),
              tr("The translation '%1' is incomplete and anyone able to help with translating %2 is greatly welcomed.")
-               .arg(new_lang, QSL(APP_NAME)),
+             .arg(new_lang, QSL(APP_NAME)),
              tr("Do you want to help with the translation now?"),
              {},
              QMessageBox::StandardButton::Yes | QMessageBox::StandardButton::No,

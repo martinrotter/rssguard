@@ -16,7 +16,7 @@ class OAuth2Service;
 class FeedlyServiceRoot;
 
 class FeedlyNetwork : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FeedlyNetwork(QObject* parent = nullptr);

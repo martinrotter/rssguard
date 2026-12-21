@@ -13,7 +13,7 @@
 class GmailServiceRoot;
 
 class EmailPreviewer : public CustomMessagePreviewer {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit EmailPreviewer(GmailServiceRoot* account, QWidget* parent = nullptr);

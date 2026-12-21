@@ -10,7 +10,7 @@ class QAbstractButton;
 class QLabel;
 
 class BaseToastNotification : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit BaseToastNotification(QWidget* parent = nullptr);

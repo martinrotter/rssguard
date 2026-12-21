@@ -18,7 +18,7 @@
 #include <QtConcurrentRun>
 
 class TestFeedIcons : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void initTestCase();
@@ -70,6 +70,7 @@ void TestFeedIcons::initTestCase() {
       connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
       connect(socket, &QTcpSocket::readyRead, this, [this, socket, request = QByteArray()]() mutable {
         request += socket->readAll();
+
         if (!request.contains("\r\n\r\n")) {
           return;
         }
@@ -78,9 +79,11 @@ void TestFeedIcons::initTestCase() {
         m_lastRequest = request;
         const QString path = QString::fromUtf8(request.split(' ').value(1));
         m_requestsByPath.insert(path, request);
+
         if (path == QSL("/slow")) {
           return;
         }
+
         const QByteArray status = m_responses.contains(path) ? "200 OK" : "404 Not Found";
         const QByteArray body = m_responses.value(path);
         socket->write("HTTP/1.1 " + status + "\r\nContent-Length: " + QByteArray::number(body.size()) +
@@ -138,19 +141,21 @@ void TestFeedIcons::failedDownloadsDoNotReusePreviousIcon() {
 
 void TestFeedIcons::localFilesAndScriptsWithoutCandidatesDoNotFetch() {
   QHash<QByteArray, QImage> cache;
+
   for (const auto type : {StandardFeed::SourceType::LocalFile, StandardFeed::SourceType::Script}) {
     QVERIFY(FeedParser::fetchFeedIcon({}, type, QSL("local-source"), {}, {}, &cache).isNull());
   }
+
   QVERIFY(cache.isEmpty());
 }
 
 void TestFeedIcons::fetchesIndividualSourcesInWorkers() {
   auto request = [this](const QString& name, const QString& image, const QString& user) {
     m_responses
-      .insert(name,
-              (QSL("<rss version='2.0'><channel><title>Feed</title><image><url>%1</url></image></channel></rss>")
-                 .arg(url(image)))
-                .toUtf8());
+    .insert(name,
+            (QSL("<rss version='2.0'><channel><title>Feed</title><image><url>%1</url></image></channel></rss>")
+             .arg(url(image)))
+            .toUtf8());
     FeedIconRequest result;
     result.m_source = url(name);
     result.m_protection = NetworkFactory::NetworkAuthentication::Basic;
@@ -175,9 +180,9 @@ void TestFeedIcons::fetchesIndividualSourcesInWorkers() {
   QCOMPARE(one.result().pixelColor(0, 0), QColor(Qt::red));
   QCOMPARE(two.result().pixelColor(0, 0), QColor(Qt::blue));
   QVERIFY(m_requestsByPath.value(QSL("/feed-one"))
-            .contains(QByteArray("Authorization: Basic ").append(QByteArray("alice:password").toBase64())));
+          .contains(QByteArray("Authorization: Basic ").append(QByteArray("alice:password").toBase64())));
   QVERIFY(m_requestsByPath.value(QSL("/feed-two"))
-            .contains(QByteArray("Authorization: Basic ").append(QByteArray("bob:password").toBase64())));
+          .contains(QByteArray("Authorization: Basic ").append(QByteArray("bob:password").toBase64())));
   QVERIFY(m_requestsByPath.value(QSL("/feed-one")).toLower().contains("x-feed: alice"));
   QVERIFY(m_requestsByPath.value(QSL("/feed-two")).toLower().contains("x-feed: bob"));
 }
@@ -245,14 +250,16 @@ void TestFeedIcons::cancelPreservesPreviousSelection() {
     true,
     {1, 2, 3},
     [](int) {
-      QThread::msleep(50);
-    },
+    QThread::msleep(50);
+  },
     [](int count) {
-      return QString::number(count);
-    });
+    return QString::number(count);
+  });
+
   if (result == QDialog::Accepted) {
     selection.selectIndividual({});
   }
+
   QCOMPARE(result, int(QDialog::Rejected));
   QCOMPARE(selection.iconForFeed(0, {}, true)->pixmap(4, 4).toImage(), image.toImage());
 }
@@ -260,9 +267,11 @@ void TestFeedIcons::cancelPreservesPreviousSelection() {
 int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   const QString config = directory.path() + QDir::separator() + QSL(APP_CFG_PATH);
   QDir().mkpath(config);
   QSettings settings(config + QDir::separator() + QSL(APP_CFG_FILE), QSettings::IniFormat);

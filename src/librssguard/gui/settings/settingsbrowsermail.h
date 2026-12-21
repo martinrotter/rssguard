@@ -9,7 +9,7 @@
 #include "ui_settingsbrowsermail.h"
 
 class SettingsBrowserMail : public SettingsPanel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SettingsBrowserMail(Settings* settings, QWidget* parent = nullptr);

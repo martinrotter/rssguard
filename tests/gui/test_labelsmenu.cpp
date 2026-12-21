@@ -26,7 +26,7 @@ Q_DECLARE_METATYPE(QList<Message>)
 
 #if defined(Q_OS_WIN)
 // Qt's generated MessagePreviewer metatypes need these operators, which the DLL does not export.
-QDataStream& operator<<(QDataStream& out, const RootItem::ReadStatus& status) {
+QDataStream& operator<<(QDataStream & out, const RootItem::ReadStatus& status) {
   return out << int(status);
 }
 
@@ -88,26 +88,29 @@ namespace {
     return previewer;
   }
 
-  QList<QPointer<QAction>> guardedActions(const LabelsMenu& menu) {
-    QList<QPointer<QAction>> result;
+  QList<QPointer<QAction> > guardedActions(const LabelsMenu& menu) {
+    QList<QPointer<QAction> > result;
+
     for (auto* action : menu.labelActions()) {
       result.append(action);
     }
+
     return result;
   }
 
-  bool allDestroyed(const QList<QPointer<QAction>>& actions) {
+  bool allDestroyed(const QList<QPointer<QAction> >& actions) {
     for (const auto& action : actions) {
       if (!action.isNull()) {
         return false;
       }
     }
+
     return true;
   }
 } // namespace
 
 class TestLabelsMenu : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void initTestCase();
@@ -134,7 +137,7 @@ class TestLabelsMenu : public QObject {
 };
 
 void TestLabelsMenu::initTestCase() {
-  qRegisterMetaType<QList<Message>>();
+  qRegisterMetaType<QList<Message> >();
   m_account = std::make_unique<TestServiceRoot>();
   m_emptyAccount = std::make_unique<TestServiceRoot>();
   m_account->setTitle(QSL("Account with labels"));
@@ -157,6 +160,7 @@ void TestLabelsMenu::initTestCase() {
     DatabaseQueries::createOverwriteAccount(database, m_emptyAccount.get());
     DatabaseQueries::createOverwriteFeed(database, m_feed, m_account->accountId(), NO_PARENT_CATEGORY);
     DatabaseQueries::createOverwriteFeed(database, m_emptyFeed, m_emptyAccount->accountId(), NO_PARENT_CATEGORY);
+
     for (auto* label : m_labels) {
       DatabaseQueries::createLabel(qApp->icons(), database, label, m_account->accountId());
     }
@@ -185,6 +189,7 @@ Message TestLabelsMenu::seedArticle(Feed* feed, const QString& custom_id) {
 void TestLabelsMenu::init() {
   qApp->database()->worker()->write([](const QSqlDatabase& database) {
     QSqlQuery query(database);
+
     if (!query.exec(QSL("DELETE FROM LabelsInMessages;"))) {
       throw SqlException(query.lastError());
     }
@@ -204,12 +209,15 @@ int TestLabelsMenu::assignmentCount(const Message& message, Label* label) const 
                     ? QSL("SELECT COUNT(*) FROM LabelsInMessages WHERE message = :message;")
                     : QSL("SELECT COUNT(*) FROM LabelsInMessages WHERE message = :message AND label = :label;"));
     query.bindValue(QSL(":message"), message.m_id);
+
     if (label != nullptr) {
       query.bindValue(QSL(":label"), label->id());
     }
+
     if (!query.exec() || !query.next()) {
       throw SqlException(query.lastError());
     }
+
     return query.value(0).toInt();
   });
 }
@@ -324,9 +332,11 @@ void TestLabelsMenu::previewSwitchesToAccountWithoutLabels() {
   previewer->loadMessage(m_message, m_feed, m_feed);
   auto* menu = previewer->menuLabels();
   const auto old_actions = guardedActions(*menu);
+
   if (clear_first) {
     previewer->clear();
   }
+
   previewer->loadMessage(m_emptyMessage, m_emptyFeed, m_emptyFeed);
   QCOMPARE(menu->messages().size(), 1);
   QCOMPARE(menu->messages().first().m_id, m_emptyMessage.m_id);
@@ -342,9 +352,11 @@ void TestLabelsMenu::previewSwitchesToAccountWithoutLabels() {
 int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   prepareProfile(directory.path());
   QStringList arguments{QString::fromLocal8Bit(argv[0]),
                         QSL("--data"),

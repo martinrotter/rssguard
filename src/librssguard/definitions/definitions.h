@@ -68,10 +68,10 @@
 
 #define RELEASES_LIST "https://api.github.com/repos/martinrotter/rssguard/releases"
 #define URL_REGEXP                                     \
-  "^(http|https|feed|ftp):\\/\\/"                      \
-  "[\\w\\-_]+(\\.[\\w\\-_]+)+([\\w\\-\\.,@?^=%&amp;:/" \
-  "~\\+#]*[\\w\\-\\@?^=%&amp;/"                        \
-  "~\\+#])?$"
+        "^(http|https|feed|ftp):\\/\\/"                      \
+        "[\\w\\-_]+(\\.[\\w\\-_]+)+([\\w\\-\\.,@?^=%&amp;:/" \
+        "~\\+#]*[\\w\\-\\@?^=%&amp;/"                        \
+        "~\\+#])?$"
 #define SCRIPT_SOURCE_TYPE_REGEXP    "^.+#.*$"
 #define TEXT_TITLE_LIMIT             30
 #define TEXT_TOOLTIP_LIMIT           50
@@ -188,14 +188,14 @@
 #define ZOOM_FACTOR_STEP    0.015f
 
 #define HTTP_COMPLETE_USERAGENT                                  \
-  QByteArrayLiteral("Mozilla/5.0 (Windows NT 10.0; Win64; x64) " \
-                    "AppleWebKit/537.36 (KHTML, like Gecko) "    \
-                    "Chrome/150.0.0.0 "                          \
-                    "Safari/537.36")
+        QByteArrayLiteral("Mozilla/5.0 (Windows NT 10.0; Win64; x64) " \
+                          "AppleWebKit/537.36 (KHTML, like Gecko) "    \
+                          "Chrome/150.0.0.0 "                          \
+                          "Safari/537.36")
 
 #define FEED_REGEX_MATCHER          \
-  "<link[^>]+type=\"application\\/" \
-  "(?:atom\\+xml|rss\\+xml|feed\\+json|json)\"[^>]*>"
+        "<link[^>]+type=\"application\\/" \
+        "(?:atom\\+xml|rss\\+xml|feed\\+json|json)\"[^>]*>"
 #define FEED_HREF_REGEX_MATCHER "href=\"([^\"]+)\""
 
 #define PLACEHOLDER_UNREAD_COUNTS "%unread"

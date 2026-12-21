@@ -7,7 +7,8 @@
 #include "miscellaneous/iconfactory.h"
 
 SettingsShortcuts::SettingsShortcuts(Settings* settings, QWidget* parent)
-  : SettingsPanel(settings, parent), m_ui(nullptr) {}
+  : SettingsPanel(settings, parent), m_ui(nullptr) {
+}
 
 SettingsShortcuts::~SettingsShortcuts() {
   if (m_ui != nullptr) {

@@ -7,7 +7,7 @@
 #include <QTimer>
 
 class RSSGUARD_DLLSPEC BaseLineEdit : public QLineEdit {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit BaseLineEdit(QWidget* parent = nullptr);

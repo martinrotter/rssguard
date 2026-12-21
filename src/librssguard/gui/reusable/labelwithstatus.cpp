@@ -8,7 +8,8 @@
 
 #include <QHBoxLayout>
 
-LabelWithStatus::LabelWithStatus(QWidget* parent) : WidgetWithStatus(parent) {
+LabelWithStatus::LabelWithStatus(QWidget* parent)
+  : WidgetWithStatus(parent) {
   auto* lbl = new QLabel(this);
 
   lbl->setTextInteractionFlags(Qt::TextInteractionFlag::TextBrowserInteraction);

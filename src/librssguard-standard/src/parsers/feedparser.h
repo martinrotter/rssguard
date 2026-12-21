@@ -22,33 +22,33 @@
 #include <QUrl>
 
 struct FeedComment {
-    QString m_title;
-    QString m_contents;
+  QString m_title;
+  QString m_contents;
 };
 
 struct GuessedFeedWithIcons {
-    StandardFeed* m_feed = nullptr;
-    QList<IconLocation> m_icons;
+  StandardFeed* m_feed = nullptr;
+  QList<IconLocation> m_icons;
 };
 
 struct DocumentWithUrl {
-    QByteArray m_documentData;
-    QUrl m_documentUrl;
+  QByteArray m_documentData;
+  QUrl m_documentUrl;
 };
 
 // All values are resolved on the GUI thread before starting an icon fetch.
 struct FeedIconRequest {
-    StandardFeed::SourceType m_sourceType = StandardFeed::SourceType::Url;
-    QString m_source;
-    QString m_postProcessScript;
-    NetworkFactory::NetworkAuthentication m_protection = NetworkFactory::NetworkAuthentication::NoAuthentication;
-    QString m_username;
-    QString m_password;
-    QList<QPair<QByteArray, QByteArray>> m_headers;
-    QNetworkProxy m_proxy;
-    NetworkFactory::Http2Status m_http2Status = NetworkFactory::Http2Status::DontSet;
-    bool m_ignoreCookies = false;
-    int m_timeout = -1;
+  StandardFeed::SourceType m_sourceType = StandardFeed::SourceType::Url;
+  QString m_source;
+  QString m_postProcessScript;
+  NetworkFactory::NetworkAuthentication m_protection = NetworkFactory::NetworkAuthentication::NoAuthentication;
+  QString m_username;
+  QString m_password;
+  QList<QPair<QByteArray, QByteArray> > m_headers;
+  QNetworkProxy m_proxy;
+  NetworkFactory::Http2Status m_http2Status = NetworkFactory::Http2Status::DontSet;
+  bool m_ignoreCookies = false;
+  int m_timeout = -1;
 };
 
 #if defined(rssguard_standard_EXPORTS)
@@ -87,7 +87,7 @@ class FEED_PARSER_DLLSPEC FeedParser {
     static QImage fetchFeedIcon(const QList<IconLocation>& candidates,
                                 StandardFeed::SourceType source_type,
                                 const QString& source,
-                                const QList<QPair<QByteArray, QByteArray>>& headers,
+                                const QList<QPair<QByteArray, QByteArray> >& headers,
                                 const QNetworkProxy& proxy,
                                 QHash<QByteArray, QImage>* cache,
                                 int timeout = -1,
@@ -136,8 +136,8 @@ class FEED_PARSER_DLLSPEC FeedParser {
     virtual QString xmlMessageAuthor(const QDomElement& msg_element) const;
     virtual QDateTime xmlMessageDateCreated(const QDomElement& msg_element);
     virtual QString xmlMessageId(const QDomElement& msg_element) const;
-    virtual QList<QSharedPointer<MessageEnclosure>> xmlMessageEnclosures(const QDomElement& msg_element) const;
-    virtual QList<QSharedPointer<MessageCategory>> xmlMessageCategories(const QDomElement& msg_element) const;
+    virtual QList<QSharedPointer<MessageEnclosure> > xmlMessageEnclosures(const QDomElement& msg_element) const;
+    virtual QList<QSharedPointer<MessageCategory> > xmlMessageCategories(const QDomElement& msg_element) const;
     virtual QString xmlMessageRawContents(const QDomElement& msg_element) const;
 
     // JSON.
@@ -148,7 +148,7 @@ class FEED_PARSER_DLLSPEC FeedParser {
     virtual QString jsonMessageAuthor(const QJsonObject& msg_element) const;
     virtual QDateTime jsonMessageDateCreated(const QJsonObject& msg_element);
     virtual QString jsonMessageId(const QJsonObject& msg_element) const;
-    virtual QList<QSharedPointer<MessageEnclosure>> jsonMessageEnclosures(const QJsonObject& msg_element) const;
+    virtual QList<QSharedPointer<MessageEnclosure> > jsonMessageEnclosures(const QJsonObject& msg_element) const;
     virtual QList<MessageCategory*> jsonMessageCategories(const QJsonObject& msg_element) const;
     virtual QString jsonMessageRawContents(const QJsonObject& msg_element) const;
 
@@ -160,7 +160,7 @@ class FEED_PARSER_DLLSPEC FeedParser {
     virtual QString objMessageAuthor(const QVariant& msg_element) const;
     virtual QDateTime objMessageDateCreated(const QVariant& msg_element);
     virtual QString objMessageId(const QVariant& msg_element) const;
-    virtual QList<QSharedPointer<MessageEnclosure>> objMessageEnclosures(const QVariant& msg_element) const;
+    virtual QList<QSharedPointer<MessageEnclosure> > objMessageEnclosures(const QVariant& msg_element) const;
     virtual QList<MessageCategory*> objMessageCategories(const QVariant& msg_element) const;
     virtual QString objMessageRawContents(const QVariant& msg_element) const;
 
@@ -170,7 +170,7 @@ class FEED_PARSER_DLLSPEC FeedParser {
     static NetworkResult networkResultForDocument(const DocumentWithUrl& document, const QUrl& fallback_url);
 
     void logUnsuccessfulRequest(const NetworkResult& reply) const;
-    QList<QSharedPointer<MessageEnclosure>> xmlMrssGetEnclosures(const QDomElement& msg_element) const;
+    QList<QSharedPointer<MessageEnclosure> > xmlMrssGetEnclosures(const QDomElement& msg_element) const;
     QString xmlMrssTextFromPath(const QDomElement& msg_element, const QString& xml_path) const;
     QString xmlRawChild(const QDomElement& container) const;
     QStringList xmlTextsFromPath(const QDomElement& element,

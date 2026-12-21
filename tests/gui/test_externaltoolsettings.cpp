@@ -36,7 +36,7 @@ namespace {
 } // namespace
 
 class TestExternalToolSettings : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void loadingAndSelectionAreNotDirty();
@@ -114,6 +114,7 @@ void TestExternalToolSettings::resetHonorsCancelAndApply() {
                     QSettings::IniFormat,
                     SettingsProperties::SettingsType::Custom);
   const QByteArray custom = seedTools(settings);
+
   for (bool apply : {false, true}) {
     SettingsBrowserMail panel(&settings);
     panel.loadUi();
@@ -127,11 +128,13 @@ void TestExternalToolSettings::resetHonorsCancelAndApply() {
     QVERIFY(item->data(0, Qt::UserRole).toByteArray().isEmpty());
     QCOMPARE(rowIcon(item), expectedIcon(item));
     QCOMPARE(ExternalTool::toolsFromSettings(&settings).at(1).iconData(), custom);
+
     if (apply) {
       panel.saveSettings();
       QVERIFY(!panel.isDirty());
     }
   }
+
   SettingsBrowserMail reloaded(&settings);
   reloaded.loadUi();
   reloaded.loadSettings();
@@ -145,9 +148,11 @@ void TestExternalToolSettings::resetHonorsCancelAndApply() {
 int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   QDir().mkpath(directory.path() + QDir::separator() + QSL(APP_CFG_PATH));
   QSettings settings(directory.path() + QDir::separator() + QSL(APP_CFG_PATH) + QDir::separator() + QSL(APP_CFG_FILE),
                      QSettings::IniFormat);

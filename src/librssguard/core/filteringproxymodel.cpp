@@ -8,7 +8,7 @@
 
 FilteringProxyModel::FilteringProxyModel(QObject* parent)
   : QSortFilterProxyModel(parent), m_filterMatchMode(FilterMatchMode::Any), m_hasFilteredOutItems(false),
-    m_refreshScheduled(false) {
+  m_refreshScheduled(false) {
   connectModelSignals(this);
 }
 

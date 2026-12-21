@@ -13,7 +13,8 @@
 struct GuiAction {
   public:
     GuiAction(QString title = {}, QObject* target = nullptr, const std::function<void()>& action = nullptr)
-      : m_title(std::move(title)), m_target(target), m_action(action), m_hasTarget(target != nullptr) {}
+      : m_title(std::move(title)), m_target(target), m_action(action), m_hasTarget(target != nullptr) {
+    }
 
     bool isCallable() const {
       return m_action && (!m_hasTarget || m_target);

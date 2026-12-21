@@ -8,7 +8,7 @@
 #include "ui_settingsdatabase.h"
 
 class SettingsDatabase : public SettingsPanel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SettingsDatabase(Settings* settings, QWidget* parent = nullptr);

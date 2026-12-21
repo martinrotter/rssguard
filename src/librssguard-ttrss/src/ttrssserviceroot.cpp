@@ -103,8 +103,8 @@ bool TtRssServiceRoot::supportsCategoryAdding() const {
 }
 
 QList<QAction*> TtRssServiceRoot::feedContextActions(const QList<RootItem*>& selected_items,
-                                                  RootItem* focused_item,
-                                                  QObject& action_owner) {
+                                                     RootItem* focused_item,
+                                                     QObject& action_owner) {
   auto actions = ServiceRoot::feedContextActions(selected_items, focused_item, action_owner);
 
   if (selected_items.size() == 1) {
@@ -179,7 +179,7 @@ bool TtRssServiceRoot::saveAllCachedData() {
     }
   }
 
-  QMapIterator<RootItem::Importance, QList<Message>> j(msg_cache.m_cachedStatesImportant);
+  QMapIterator<RootItem::Importance, QList<Message> > j(msg_cache.m_cachedStatesImportant);
 
   // Save the actual data important/not important.
   while (j.hasNext()) {
@@ -297,7 +297,7 @@ void TtRssServiceRoot::setCustomDatabaseData(const QVariantHash& data) {
 
 QList<Message> TtRssServiceRoot::obtainNewMessages(Feed* feed,
                                                    const QHash<ServiceRoot::BagOfMessages, QStringList>&
-                                                     stated_messages,
+                                                   stated_messages,
                                                    const QHash<QString, QStringList>& tagged_messages) {
   Q_UNUSED(tagged_messages)
 
@@ -407,10 +407,10 @@ QList<Message> TtRssServiceRoot::obtainMessagesViaHeadlines(Feed* feed) {
 QString TtRssServiceRoot::additionalTooltip() const {
   return tr("Username: %1\nServer: %2\n"
             "Last error: %3\nLast login on: %4")
-           .arg(m_network->username(),
-                m_network->url(),
-                NetworkFactory::networkErrorText(m_network->lastError()),
-                m_network->lastLoginTime().isValid()
+         .arg(m_network->username(),
+              m_network->url(),
+              NetworkFactory::networkErrorText(m_network->lastError()),
+              m_network->lastLoginTime().isValid()
                   ? QLocale().toString(m_network->lastLoginTime(), QLocale::FormatType::ShortFormat)
                   : QSL("-")) +
          QSL("\n\n") + ServiceRoot::additionalTooltip();

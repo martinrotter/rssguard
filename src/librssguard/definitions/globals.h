@@ -41,10 +41,10 @@ EnumType stringToEnum(const QString& value) {
 }
 
 template <typename EnumType>
-QList<QPair<EnumType, QString>> enumToStrings() {
+QList<QPair<EnumType, QString> > enumToStrings() {
   const QMetaEnum enumer = QMetaEnum::fromType<EnumType>();
 
-  QList<QPair<EnumType, QString>> strings;
+  QList<QPair<EnumType, QString> > strings;
 
   for (int i = 0; i < enumer.keyCount(); i++) {
     strings.append({static_cast<EnumType>(enumer.value(i)), QString(enumer.key(i))});

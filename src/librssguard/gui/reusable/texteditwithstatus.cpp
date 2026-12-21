@@ -7,7 +7,8 @@
 #include <QHBoxLayout>
 #include <QLineEdit>
 
-TextEditWithStatus::TextEditWithStatus(QWidget* parent) : WidgetWithStatus(parent) {
+TextEditWithStatus::TextEditWithStatus(QWidget* parent)
+  : WidgetWithStatus(parent) {
   m_wdgInput = new QPlainTextEdit(this);
   setFocusProxy(m_wdgInput);
 

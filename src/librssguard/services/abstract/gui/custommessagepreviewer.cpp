@@ -2,6 +2,9 @@
 
 #include "services/abstract/gui/custommessagepreviewer.h"
 
-CustomMessagePreviewer::CustomMessagePreviewer(QWidget* parent) : TabContent(parent) {}
+CustomMessagePreviewer::CustomMessagePreviewer(QWidget* parent)
+  : TabContent(parent) {
+}
 
-CustomMessagePreviewer::~CustomMessagePreviewer() {}
+CustomMessagePreviewer::~CustomMessagePreviewer() {
+}

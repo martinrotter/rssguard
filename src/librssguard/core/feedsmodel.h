@@ -14,7 +14,7 @@ class ServiceEntryPoint;
 class StandardServiceRoot;
 
 class RSSGUARD_DLLSPEC FeedsModel : public QAbstractItemModel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class ExternalDataChange {

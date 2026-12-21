@@ -9,7 +9,8 @@
 #include <QPushButton>
 #include <QScrollBar>
 
-FormAskauth::FormAskauth(QWidget* parent) : QDialog(parent) {
+FormAskauth::FormAskauth(QWidget* parent)
+  : QDialog(parent) {
   m_ui.setupUi(this);
 
   GuiUtilities::applyDialogProperties(*this, qApp->icons()->fromTheme(QSL("dialog-password")), tr("Application log"));
@@ -26,7 +27,8 @@ FormAskauth::FormAskauth(QWidget* parent) : QDialog(parent) {
   onPasswordChanged({});
 }
 
-FormAskauth::~FormAskauth() {}
+FormAskauth::~FormAskauth() {
+}
 
 QPair<QString, QString> FormAskauth::getUsernamePassword(const QString& title) {
   FormAskauth form(qApp->mainFormWidget());

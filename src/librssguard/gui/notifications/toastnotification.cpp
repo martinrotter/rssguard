@@ -13,7 +13,6 @@
 #endif
 
 namespace {
-
   class ToastActionLayout : public QLayout {
     public:
       explicit ToastActionLayout(int spacing) {
@@ -51,11 +50,13 @@ namespace {
 
       QSize sizeHint() const override {
         QSize size(0, 0);
+
         for (auto* item : m_items) {
           const QSize hint = item->sizeHint();
           size.rwidth() += hint.width();
           size.setHeight(qMax(size.height(), hint.height()));
         }
+
         size.rwidth() += qMax(0, count() - 1) * qMax(0, spacing());
         return size;
       }
@@ -81,9 +82,11 @@ namespace {
             y += row_height + gap;
             row_height = 0;
           }
+
           if (x > 0) {
             x += gap;
           }
+
           if (set_geometry) {
             const QRect button_rect(rect.x() + x, rect.y() + y, width, hint.height());
             item->setGeometry(QStyle::visualRect(parentWidget()->layoutDirection(), rect, button_rect));
@@ -92,12 +95,12 @@ namespace {
           x += width;
           row_height = qMax(row_height, hint.height());
         }
+
         return y + row_height;
       }
 
       QList<QLayoutItem*> m_items;
   };
-
 } // namespace
 
 ToastNotification::ToastNotification(Notification::Event event,
@@ -122,6 +125,7 @@ QSize ToastNotification::sizeHint() const {
   if (minimumWidth() == maximumWidth() && layout()->hasHeightForWidth()) {
     return QSize(minimumWidth(), layout()->totalHeightForWidth(minimumWidth()));
   }
+
   return BaseToastNotification::sizeHint();
 }
 
@@ -133,16 +137,18 @@ void ToastNotification::loadNotification(Notification::Event event,
   m_ui.m_lblBody->setText(msg.m_message);
   m_ui.m_lblBody->setToolTip(msg.m_message);
   m_ui.m_lblIcon->setPixmap((msg.m_icon.isNull() ? iconForType(msg.m_type) : msg.m_icon)
-                              .pixmap({
-                                48,
-                                48,
-                              }));
+                            .pixmap({
+    48,
+    48,
+  }));
 
   auto* action_layout = new ToastActionLayout(m_ui.m_mainLayout->horizontalSpacing());
+
   for (const GuiAction& action : actions) {
     if (!action.isCallable()) {
       continue;
     }
+
     auto* button = new QPushButton(action.m_title.isEmpty() ? tr("Do it!") : action.m_title, this);
     button->setMinimumWidth(1);
     button->setToolTip(button->text());
@@ -153,6 +159,7 @@ void ToastNotification::loadNotification(Notification::Event event,
       }
     });
   }
+
   if (action_layout->count() == 0) {
     delete action_layout;
   }

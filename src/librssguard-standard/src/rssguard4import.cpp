@@ -26,7 +26,9 @@
 #include <QStack>
 #include <QtConcurrentMap>
 
-RssGuard4Import::RssGuard4Import(StandardServiceRoot* account, QObject* parent) : QObject(parent), m_account(account) {}
+RssGuard4Import::RssGuard4Import(StandardServiceRoot* account, QObject* parent)
+  : QObject(parent), m_account(account) {
+}
 
 void RssGuard4Import::import() {
   m_dbFile = FileDialog::openFileName(qApp->mainFormWidget(),
@@ -68,11 +70,11 @@ void RssGuard4Import::import() {
     true,
     imported_feeds,
     [&](StandardFeed* fd) {
-      importArticles(fd, hashed_labels);
-    },
+    importArticles(fd, hashed_labels);
+  },
     [](int progress) {
-      return tr("Imported articles from %1 feeds...").arg(progress);
-    });
+    return tr("Imported articles from %1 feeds...").arg(progress);
+  });
 
   m_account->updateCounts();
   m_account->itemChanged(m_account->getSubTree<RootItem>());

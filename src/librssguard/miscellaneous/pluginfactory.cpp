@@ -12,21 +12,27 @@
 #include <QJsonObject>
 #include <QPluginLoader>
 
-PluginFactory::PluginFactory() {}
+PluginFactory::PluginFactory() {
+}
 
 ServiceEntryPoint* PluginFactory::loadPlugin(const QString& path, QString* error) {
   QPluginLoader loader(path);
   const QJsonValue version = loader.metaData().value(QSL("MetaData")).toObject().value(QSL("rssguardPluginApiVersion"));
+
   if (!version.isDouble() || version.toDouble() != RSSGUARD_PLUGIN_API_VERSION) {
     if (error != nullptr) {
       *error = QObject::tr("Incompatible plugin API. Rebuild the plugin against this version of RSS Guard.");
     }
+
     return nullptr;
   }
+
   auto* plugin = qobject_cast<ServiceEntryPoint*>(loader.instance());
+
   if (error != nullptr) {
     *error = plugin == nullptr ? loader.errorString() : QString();
   }
+
   return plugin;
 }
 
@@ -93,7 +99,7 @@ QStringList PluginFactory::pluginPaths() const {
 
 #if defined(Q_OS_LINUX) || defined(Q_OS_FREEBSD) || defined(BUILD_MSYS2)
   paths << QCoreApplication::applicationDirPath() + QDir::separator() + QL1S("..") + QDir::separator() +
-             QL1S(RSSGUARD_LIBDIR) + QDir::separator() + QL1S(APP_LOW_NAME);
+    QL1S(RSSGUARD_LIBDIR) + QDir::separator() + QL1S(APP_LOW_NAME);
 #elif defined(Q_OS_WIN)
   paths << QCoreApplication::applicationDirPath() + QDir::separator() + QL1S("plugins");
 #else

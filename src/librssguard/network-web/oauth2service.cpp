@@ -60,10 +60,10 @@ OAuth2Service::OAuth2Service(const QString& auth_url,
                              const QString& scope,
                              QObject* parent)
   : QObject(parent), m_id(QString::number(QRandomGenerator::global()->generate())), m_timerId(-1),
-    m_redirectionHandler(new OAuthHttpHandler(tr("You can close this window now. Go back to %1.").arg(QSL(APP_NAME)),
-                                              this)),
-    m_tokenRequestRunning(false), m_loginFunctorGeneration(0),
-    m_functorOnLogin(std::function<void()>()) {
+  m_redirectionHandler(new OAuthHttpHandler(tr("You can close this window now. Go back to %1.").arg(QSL(APP_NAME)),
+                                            this)),
+  m_tokenRequestRunning(false), m_loginFunctorGeneration(0),
+  m_functorOnLogin(std::function<void()>()) {
   m_tokenGrantType = QSL("authorization_code");
   m_tokenUrl = QUrl(token_url);
   m_authUrl = auth_url;
@@ -84,15 +84,15 @@ OAuth2Service::OAuth2Service(const QString& auth_url,
   connect(m_redirectionHandler,
           &OAuthHttpHandler::authRejected,
           [this](const QString& error_description, const QString& id) {
-            Q_UNUSED(error_description)
+    Q_UNUSED(error_description)
 
-            if (id.isEmpty() || id == m_id) {
-              // We process this further only if handler (static singleton) responded to our original request.
-              m_functorOnLogin = {};
-              m_loginFunctorGeneration++;
-              emit authFailed();
-            }
-          });
+    if (id.isEmpty() || id == m_id) {
+      // We process this further only if handler (static singleton) responded to our original request.
+      m_functorOnLogin = {};
+      m_loginFunctorGeneration++;
+      emit authFailed();
+    }
+  });
 }
 
 OAuth2Service::~OAuth2Service() {
@@ -107,8 +107,9 @@ QString OAuth2Service::bearer() {
                           QSystemTrayIcon::MessageIcon::Critical},
                          {},
                          {{tr("Login"), this, [this]() {
-                            login();
-                          }}});
+          login();
+        }
+                         }});
     return {};
   }
   else {
@@ -203,6 +204,7 @@ void OAuth2Service::retrieveAccessToken(const QString& auth_code) {
   query.addQueryItem(QSL("code"), auth_code);
   query.addQueryItem(QSL("redirect_uri"), m_redirectionHandler->listenAddressPort());
   query.addQueryItem(QSL("grant_type"), m_tokenGrantType);
+
   if (m_pkceEnabled && !m_pkceVerifier.isEmpty()) {
     query.addQueryItem(QSL("code_verifier"), m_pkceVerifier);
   }
@@ -210,6 +212,7 @@ void OAuth2Service::retrieveAccessToken(const QString& auth_code) {
   const QString content = query.toString(QUrl::FullyEncoded);
 
   qDebugNN << LOGSEC_OAUTH << "Posting OAuth access token request.";
+
   if (postTokenRequest(network_request, content)) {
     m_pkceVerifier.clear();
   }
@@ -290,6 +293,7 @@ void OAuth2Service::tokenRequestFinished(QNetworkReply* network_reply) {
   else {
     const int expires = root_obj.value(QL1S("expires_in")).toInt();
     const auto access_token = root_obj.value(QL1S("access_token")).toString();
+
     if (access_token.trimmed().isEmpty() || expires <= 0) {
       qWarningNN << LOGSEC_OAUTH << "OAuth response is missing a usable access token or expiry.";
       fail({}, tr("The OAuth token response is missing a usable access token or expiry."));
@@ -354,6 +358,7 @@ bool OAuth2Service::postTokenRequest(const QNetworkRequest& request, const QStri
 
   const auto timeout = property(TOKEN_REQUEST_TIMEOUT);
   const int timeout_ms = timeout.isValid() ? timeout.toInt() : DEFAULT_TOKEN_REQUEST_TIMEOUT;
+
   if (timeout_ms > 0) {
     QTimer::singleShot(timeout_ms, Qt::PreciseTimer, reply, [this, reply]() {
       if (m_tokenReply == reply && !reply->isFinished()) {
@@ -550,17 +555,20 @@ void OAuth2Service::setPkceEnabled(bool enabled) {
 
 QString OAuth2Service::pkceChallenge(const QString& verifier) {
   return QString::fromLatin1(QCryptographicHash::hash(verifier.toLatin1(), QCryptographicHash::Sha256)
-                               .toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals));
+                             .toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals));
 }
 
 QUrl OAuth2Service::createAuthorizationUrl() {
   m_id = QString::number(QRandomGenerator::global()->generate());
+
   if (m_pkceEnabled) {
     const auto random_token = []() {
       QByteArray random(32, '\0');
+
       for (int i = 0; i < random.size(); ++i) {
         random[i] = char(QRandomGenerator::system()->generate() & 0xff);
       }
+
       return QString::fromLatin1(random.toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals));
     };
     m_id = random_token();
@@ -578,10 +586,12 @@ QUrl OAuth2Service::createAuthorizationUrl() {
   query.addQueryItem(QSL("prompt"), QSL("consent"));
   query.addQueryItem(QSL("duration"), QSL("permanent"));
   query.addQueryItem(QSL("access_type"), QSL("offline"));
+
   if (m_pkceEnabled) {
     query.addQueryItem(QSL("code_challenge_method"), QSL("S256"));
     query.addQueryItem(QSL("code_challenge"), pkceChallenge(m_pkceVerifier));
   }
+
   auth_url.setQuery(query);
   return auth_url;
 }

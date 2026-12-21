@@ -6,7 +6,7 @@
 #define NONCLOSABLEMENU_H
 
 class NonClosableMenu : public QMenu {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit NonClosableMenu(QWidget* parent = nullptr);

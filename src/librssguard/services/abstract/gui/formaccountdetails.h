@@ -18,7 +18,7 @@ namespace Ui {
 class ServiceRoot;
 
 class RSSGUARD_DLLSPEC FormAccountDetails : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormAccountDetails(const QIcon& icon, QWidget* parent = nullptr);

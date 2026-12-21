@@ -7,7 +7,8 @@
 #include <future>
 #include <memory>
 
-DatabaseWorker::DatabaseWorker(DatabaseDriver* driver) : QObject(), m_driver(driver) {
+DatabaseWorker::DatabaseWorker(DatabaseDriver* driver)
+  : QObject(), m_driver(driver) {
   moveToThread(&m_writeThread);
   m_writeThread.start();
 
@@ -33,9 +34,9 @@ void DatabaseWorker::shutdown() {
   QMetaObject::invokeMethod(
     this,
     [this, owner_thread]() {
-      m_dbWriter = QSqlDatabase();
-      moveToThread(owner_thread);
-    },
+    m_dbWriter = QSqlDatabase();
+    moveToThread(owner_thread);
+  },
     Qt::ConnectionType::BlockingQueuedConnection);
 
   m_writeThread.quit();
@@ -54,9 +55,11 @@ void DatabaseWorker::read(const DbReadFn& func) {
   }
 
   // Waiting on a QFuture can run a queued read on the caller, outside the database reader pool.
-  auto task = std::make_shared<std::packaged_task<void()>>(read_job);
+  auto task = std::make_shared<std::packaged_task<void()> >(read_job);
   auto finished = task->get_future();
-  m_readThreadPool.start([task]() { (*task)(); });
+  m_readThreadPool.start([task]() {
+    (*task)();
+  });
   finished.get();
 }
 
@@ -70,21 +73,21 @@ void DatabaseWorker::write(const DbWriteFn& func) {
   QMetaObject::invokeMethod(
     this,
     [&]() {
-      if (!m_dbWriter.isValid()) {
-        qDebugNN << LOGSEC_DB << "DB write setup job in thread" << NONQUOTE_W_SPACE_DOT(getThreadID());
-      }
+    if (!m_dbWriter.isValid()) {
+      qDebugNN << LOGSEC_DB << "DB write setup job in thread" << NONQUOTE_W_SPACE_DOT(getThreadID());
+    }
 
-      try {
-        m_dbWriter = connectionForWriting();
+    try {
+      m_dbWriter = connectionForWriting();
 
-        qDebugNN << LOGSEC_DB << "DB write job in thread" << NONQUOTE_W_SPACE_DOT(getThreadID());
+      qDebugNN << LOGSEC_DB << "DB write job in thread" << NONQUOTE_W_SPACE_DOT(getThreadID());
 
-        func(m_dbWriter);
-      }
-      catch (...) {
-        eptr = std::current_exception();
-      }
-    },
+      func(m_dbWriter);
+    }
+    catch (...) {
+      eptr = std::current_exception();
+    }
+  },
     Qt::ConnectionType::BlockingQueuedConnection);
 
   if (eptr) {

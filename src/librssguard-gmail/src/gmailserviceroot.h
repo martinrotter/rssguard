@@ -11,12 +11,12 @@
 class GmailNetworkFactory;
 
 struct GmailRecipient {
-    QString m_author;
-    QString m_messageCustomId;
+  QString m_author;
+  QString m_messageCustomId;
 };
 
 class GmailServiceRoot : public ServiceRoot, public CacheForServiceRoot {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit GmailServiceRoot(RootItem* parent = nullptr);

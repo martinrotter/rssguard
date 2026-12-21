@@ -25,7 +25,7 @@ class TabWidget;
 class SearchTextWidget;
 
 class RSSGUARD_DLLSPEC WebBrowser : public TabContent {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit WebBrowser(WebViewer* viewer = nullptr, QWidget* parent = nullptr);
@@ -48,7 +48,7 @@ class RSSGUARD_DLLSPEC WebBrowser : public TabContent {
     void scrollUp();
     void scrollDown();
 
-    void setMediaEnclosures(const QList<QSharedPointer<MessageEnclosure>>& enclosures);
+    void setMediaEnclosures(const QList<QSharedPointer<MessageEnclosure> >& enclosures);
     void loadArticleUrl(const QUrl& url);
 
   public slots:

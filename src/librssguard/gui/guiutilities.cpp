@@ -15,14 +15,16 @@
 
 GuiAction GuiUtilities::openArticleInBrowserAction(const QString& article_url) {
   const QUrl url(article_url.trimmed());
+
   if (!url.isValid() || url.host().isEmpty() || (url.scheme() != QSL("http") && url.scheme() != QSL("https"))) {
     return {};
   }
 
   auto* web = qApp->web();
   return {QCoreApplication::translate("GuiUtilities", "Open article in browser"), web, [web, url]() {
-            web->openUrlInExternalBrowser(url);
-          }};
+      web->openUrlInExternalBrowser(url);
+    }
+  };
 }
 
 void GuiUtilities::setLabelAsNotice(QLabel& label, bool is_warning, bool set_margins) {
@@ -134,7 +136,7 @@ void GuiUtilities::saveSizeOnWidgetClosed(QWidget& wdg) {
   QDialog* wdg_dialog = qobject_cast<QDialog*>(&wdg);
 
   if (wdg_dialog != nullptr) {
-    QObject::connect(wdg_dialog, &QDialog::finished, [=]() {
+    QObject::connect(wdg_dialog, &QDialog::finished, [ = ]() {
       const QString key = QSL("%1_size").arg(on);
 
       qDebugNN << LOGSEC_GUI << "Saving size for dialog" << QUOTE_W_SPACE_DOT(on);
@@ -144,7 +146,7 @@ void GuiUtilities::saveSizeOnWidgetClosed(QWidget& wdg) {
 }
 
 void GuiUtilities::restoreState(QWidget* wdg, QByteArray state) {
-  QHash<QString, QHash<QString, QVariant>> props;
+  QHash<QString, QHash<QString, QVariant> > props;
   QDataStream str(&state, QIODevice::OpenModeFlag::ReadOnly);
 
   str >> props;
@@ -169,8 +171,8 @@ void GuiUtilities::restoreState(QWidget* wdg, QByteArray state) {
 
 QByteArray GuiUtilities::saveState(QWidget* wdg) {
   QHash<QString, QStringList> props_to_serialize{{QSL("QCheckBox"), {QSL("checked")}},
-                                                 {QSL("QSpinBox"), {QSL("value")}}};
-  QHash<QString, QHash<QString, QVariant>> props;
+    {QSL("QSpinBox"), {QSL("value")}}};
+  QHash<QString, QHash<QString, QVariant> > props;
   QList<QObject*> to_process = {wdg};
 
   while (!to_process.isEmpty()) {

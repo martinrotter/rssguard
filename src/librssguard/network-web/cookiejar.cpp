@@ -23,20 +23,21 @@
 CookieJar::CookieJar(WebFactory* parent)
   : QNetworkCookieJar()
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
-    ,
-    m_webEngineCookies(nullptr)
+  ,
+  m_webEngineCookies(nullptr)
 #endif
-    ,
-    m_ignoreAllCookies(false), m_saver(AutoSaver(this, QSL("saveCookies"), 30, 45)) {
-
+  ,
+  m_ignoreAllCookies(false), m_saver(AutoSaver(this, QSL("saveCookies"), 30, 45)) {
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
+
   if (parent != nullptr) {
     // WebEngine does not store cookies, CookieJar does.
     parent->webEngineProfile()
-      ->setPersistentCookiesPolicy(QWebEngineProfile::PersistentCookiesPolicy::NoPersistentCookies);
+    ->setPersistentCookiesPolicy(QWebEngineProfile::PersistentCookiesPolicy::NoPersistentCookies);
 
     m_webEngineCookies = parent->webEngineProfile()->cookieStore();
   }
+
 #endif
 
   // Load all cookies and also set them into WebEngine store.
@@ -44,6 +45,7 @@ CookieJar::CookieJar(WebFactory* parent)
   loadCookies();
 
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
+
   // When cookies change in WebEngine, they change in main cookie jar too.
   //
   // Also, the synchronization between WebEngine cookie jar and main cookie jar is this:
@@ -51,13 +53,14 @@ CookieJar::CookieJar(WebFactory* parent)
   // - If cookies change in WebEngine jar, the change is propagated to main jar.
   // - If cookies change in main jar, cookies are NOT propagated to WebEngine jar.
   if (m_webEngineCookies != nullptr) {
-    connect(m_webEngineCookies, &QWebEngineCookieStore::cookieAdded, this, [=](const QNetworkCookie& cookie) {
+    connect(m_webEngineCookies, &QWebEngineCookieStore::cookieAdded, this, [ = ](const QNetworkCookie& cookie) {
       insertCookie(cookie);
     });
-    connect(m_webEngineCookies, &QWebEngineCookieStore::cookieRemoved, this, [=](const QNetworkCookie& cookie) {
+    connect(m_webEngineCookies, &QWebEngineCookieStore::cookieRemoved, this, [ = ](const QNetworkCookie& cookie) {
       deleteCookieInternal(cookie, false);
     });
   }
+
 #endif
 }
 
@@ -136,8 +139,8 @@ void CookieJar::saveCookies() {
 
   for (const QNetworkCookie& cookie : std::as_const(cookies)) {
     /*if (cookie.isSessionCookie()) {
-      continue;
-    }*/
+       continue;
+       }*/
     sett->setPassword(GROUP(Cookies),
                       QSL("%1-%2").arg(QString::number(i++), QString::fromUtf8(cookie.name())),
                       cookie.toRawForm(QNetworkCookie::RawForm::Full));
@@ -151,9 +154,11 @@ void CookieJar::clearCookies() {
   qApp->settings()->remove(GROUP(Cookies));
 
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
+
   if (m_webEngineCookies != nullptr) {
     m_webEngineCookies->deleteAllCookies();
   }
+
 #endif
 }
 
@@ -186,9 +191,11 @@ bool CookieJar::insertCookieInternal(const QNetworkCookie& cookie, bool notify_o
 
     if (notify_others) {
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
+
       if (m_webEngineCookies != nullptr) {
         m_webEngineCookies->setCookie(cookie);
       }
+
 #endif
     }
   }
@@ -205,9 +212,11 @@ bool CookieJar::updateCookieInternal(const QNetworkCookie& cookie, bool notify_o
 
     if (notify_others) {
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
+
       if (m_webEngineCookies != nullptr) {
         m_webEngineCookies->setCookie(cookie);
       }
+
 #endif
     }
   }
@@ -224,9 +233,11 @@ bool CookieJar::deleteCookieInternal(const QNetworkCookie& cookie, bool notify_o
 
     if (notify_others) {
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
+
       if (m_webEngineCookies != nullptr) {
         m_webEngineCookies->deleteCookie(cookie);
       }
+
 #endif
     }
   }
@@ -267,7 +278,9 @@ bool CookieJar::updateCookie(const QNetworkCookie& cookie) {
   return updateCookieInternal(cookie, false);
 }
 
-DiscardingCookieJar::DiscardingCookieJar(QObject* parent) : QNetworkCookieJar(parent) {}
+DiscardingCookieJar::DiscardingCookieJar(QObject* parent)
+  : QNetworkCookieJar(parent) {
+}
 
 QList<QNetworkCookie> DiscardingCookieJar::cookiesForUrl(const QUrl& url) const {
   Q_UNUSED(url)
@@ -291,7 +304,7 @@ bool DiscardingCookieJar::updateCookie(const QNetworkCookie& cookie) {
 }
 
 /*
-bool CookieJar::validateCookie(const QNetworkCookie &cookie, const QUrl &url) const {
-  return QNetworkCookieJar::validateCookie(cookie, url);
-}
-*/
+   bool CookieJar::validateCookie(const QNetworkCookie &cookie, const QUrl &url) const {
+   return QNetworkCookieJar::validateCookie(cookie, url);
+   }
+ */

@@ -10,7 +10,7 @@
 #include <QMessageBox>
 
 class RSSGUARD_DLLSPEC MsgBox : public QMessageBox {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     // Displays custom message box.

@@ -7,7 +7,7 @@
 #include "services/abstract/search.h"
 
 class RSSGUARD_DLLSPEC SearchsNode : public RootItem {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SearchsNode(RootItem* parent_item = nullptr);

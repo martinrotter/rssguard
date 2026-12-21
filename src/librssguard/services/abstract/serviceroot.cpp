@@ -38,16 +38,18 @@
 #include <QThreadPool>
 #include <QtConcurrent>
 
-ServiceRoot::ServiceRoot(RootItem* parent) : ServiceRoot(true, parent) {}
+ServiceRoot::ServiceRoot(RootItem* parent)
+  : ServiceRoot(true, parent) {
+}
 
 ServiceRoot::ServiceRoot(bool create_common_nodes, RootItem* parent)
   : RootItem(parent), m_recycleBin(create_common_nodes ? new RecycleBin(this) : nullptr),
-    m_importantNode(create_common_nodes ? new ImportantNode(this) : nullptr),
-    m_labelsNode(create_common_nodes ? new LabelsNode(this) : nullptr),
-    m_probesNode(create_common_nodes ? new SearchsNode(this) : nullptr),
-    m_unreadNode(create_common_nodes ? new UnreadNode(this) : nullptr), m_accountId(NO_PARENT_CATEGORY),
-    m_networkProxy(QNetworkProxy()), m_nodeShowUnread(true), m_nodeShowImportant(true), m_nodeShowLabels(true),
-    m_nodeShowProbes(true), m_syncInRunning(false) {
+  m_importantNode(create_common_nodes ? new ImportantNode(this) : nullptr),
+  m_labelsNode(create_common_nodes ? new LabelsNode(this) : nullptr),
+  m_probesNode(create_common_nodes ? new SearchsNode(this) : nullptr),
+  m_unreadNode(create_common_nodes ? new UnreadNode(this) : nullptr), m_accountId(NO_PARENT_CATEGORY),
+  m_networkProxy(QNetworkProxy()), m_nodeShowUnread(true), m_nodeShowImportant(true), m_nodeShowLabels(true),
+  m_nodeShowProbes(true), m_syncInRunning(false) {
   setKind(RootItem::Kind::ServiceRoot);
 
   if (create_common_nodes) {
@@ -76,6 +78,7 @@ void ServiceRoot::deleteItem() {
   const auto removed = std::remove_if(pins.begin(), pins.end(), [&prefix](const QString& pin) {
     return pin.startsWith(prefix);
   });
+
   if (removed != pins.end()) {
     pins.erase(removed, pins.end());
     settings->setValue(GROUP(GUI), GUI::CommandPalettePins, pins);
@@ -193,17 +196,17 @@ RecycleBin* ServiceRoot::recycleBin() const {
 }
 
 QList<QAction*> ServiceRoot::feedContextActions(const QList<RootItem*>& selected_items,
-                                              RootItem* focused_item,
-                                              QObject& action_owner) {
+                                                RootItem* focused_item,
+                                                QObject& action_owner) {
   Q_UNUSED(focused_item)
   Q_UNUSED(action_owner)
 
   auto items_linq = qlinq::from(selected_items);
   auto kinds = items_linq
-                 .select([](RootItem* it) {
-                   return it->kind();
-                 })
-                 .distinct();
+    .select([](RootItem* it) {
+    return it->kind();
+  })
+    .distinct();
 
   if (kinds.count() == 1) {
     switch (selected_items.first()->kind()) {
@@ -346,7 +349,7 @@ void ServiceRoot::updateCounts() {
     return;
   }
 
-  auto counts = qApp->database()->worker()->read<QMap<int, ArticleCounts>>([&](const QSqlDatabase& db) {
+  auto counts = qApp->database()->worker()->read<QMap<int, ArticleCounts> >([&](const QSqlDatabase& db) {
     return DatabaseQueries::getMessageCountsForFeeds(db, textualFeedIds(feeds));
   });
 
@@ -450,11 +453,11 @@ QString ServiceRoot::additionalTooltip() const {
   return tr("Number of feeds: %1\n"
             "Number of folders: %2\n"
             "Number of disabled feeds: %3")
-    .arg(QString::number(getSubTreeFeeds().size()),
-         QString::number(getSubTreeCategories().size()),
-         QString::number(getSubTree<RootItem>([](const RootItem* ri) {
-                           return ri->kind() == RootItem::Kind::Feed && ri->toFeed()->isSwitchedOff();
-                         }).size()));
+         .arg(QString::number(getSubTreeFeeds().size()),
+              QString::number(getSubTreeCategories().size()),
+              QString::number(getSubTree<RootItem>([](const RootItem* ri) {
+    return ri->kind() == RootItem::Kind::Feed && ri->toFeed()->isSwitchedOff();
+  }).size()));
 }
 
 void ServiceRoot::saveAccountDataToDatabase() {
@@ -465,9 +468,9 @@ void ServiceRoot::saveAccountDataToDatabase() {
 
 QVariantHash ServiceRoot::customDatabaseData() const {
   return {{QSL("show_node_unread"), m_nodeShowUnread},
-          {QSL("show_node_important"), m_nodeShowImportant},
-          {QSL("show_node_labels"), m_nodeShowLabels},
-          {QSL("show_node_probes"), m_nodeShowProbes}};
+    {QSL("show_node_important"), m_nodeShowImportant},
+    {QSL("show_node_labels"), m_nodeShowLabels},
+    {QSL("show_node_probes"), m_nodeShowProbes}};
 }
 
 void ServiceRoot::setCustomDatabaseData(const QVariantHash& data) {
@@ -490,7 +493,7 @@ bool ServiceRoot::alwaysDetectsArticleContentChanges() const {
 }
 
 void ServiceRoot::aboutToBeginFeedFetching(const QList<Feed*>& feeds,
-                                           const QHash<QString, QHash<BagOfMessages, QStringList>>& stated_messages,
+                                           const QHash<QString, QHash<BagOfMessages, QStringList> >& stated_messages,
                                            const QHash<QString, QStringList>& tagged_messages) {
   Q_UNUSED(feeds)
   Q_UNUSED(stated_messages)
@@ -615,8 +618,8 @@ void ServiceRoot::restoreCustomFeedsData(const QMap<QString, QVariantMap>& data,
       feed->setId(feed_custom_data.value(QSL("id")).toInt());
       feed->setAutoUpdateInterval(feed_custom_data.value(QSL("auto_update_interval")).toInt());
       feed
-        ->setAutoUpdateType(static_cast<Feed::AutoUpdateType>(feed_custom_data.value(QSL("auto_update_type")).toInt()));
-      feed->setMessageFilters(feed_custom_data.value(QSL("msg_filters")).value<QList<QPointer<MessageFilter>>>());
+      ->setAutoUpdateType(static_cast<Feed::AutoUpdateType>(feed_custom_data.value(QSL("auto_update_type")).toInt()));
+      feed->setMessageFilters(feed_custom_data.value(QSL("msg_filters")).value<QList<QPointer<MessageFilter> > >());
 
       feed->setIsSwitchedOff(feed_custom_data.value(QSL("is_off")).toBool());
       feed->setIsQuiet(feed_custom_data.value(QSL("is_quiet")).toBool());
@@ -625,20 +628,20 @@ void ServiceRoot::restoreCustomFeedsData(const QMap<QString, QVariantMap>& data,
       feed->setRtlBehavior(feed_custom_data.value(QSL("is_rtl")).value<RtlBehavior>());
 
       feed
-        ->setArticleIgnoreLimit(feed_custom_data.value(QSL("article_limit_ignore")).value<Feed::ArticleIgnoreLimit>());
+      ->setArticleIgnoreLimit(feed_custom_data.value(QSL("article_limit_ignore")).value<Feed::ArticleIgnoreLimit>());
 
       /*
-      feed->setAddAnyDatetimeArticles(feed_custom_data.value(QSL("add_any_datetime_articles")).toBool());
+         feed->setAddAnyDatetimeArticles(feed_custom_data.value(QSL("add_any_datetime_articles")).toBool());
 
-      qint64 time_to_avoid = feed_custom_data.value(QSL("datetime_to_avoid")).value<qint64>();
+         qint64 time_to_avoid = feed_custom_data.value(QSL("datetime_to_avoid")).value<qint64>();
 
-      if (time_to_avoid > 10000) {
-        feed->setDatetimeToAvoid(TextFactory::parseDateTime(time_to_avoid));
-      }
-      else {
-        feed->setHoursToAvoid(time_to_avoid);
-      }
-      */
+         if (time_to_avoid > 10000) {
+         feed->setDatetimeToAvoid(TextFactory::parseDateTime(time_to_avoid));
+         }
+         else {
+         feed->setHoursToAvoid(time_to_avoid);
+         }
+       */
     }
   }
 }
@@ -743,7 +746,7 @@ void ServiceRoot::requestSyncIn() {
   itemChanged({this});
 }
 
-void ServiceRoot::startSyncInTask(std::function<RootItem*()> task) {
+void ServiceRoot::startSyncInTask(std::function<RootItem* ()> task) {
   if (m_syncInRunning || (qApp->feedReader() != nullptr && qApp->feedReader()->isQuitting())) {
     return;
   }
@@ -818,8 +821,8 @@ void ServiceRoot::onSyncInFinished(const SyncInResult& result) {
         restoreCustomFeedsData(feed_custom_data, new_tree->getHashedSubTreeFeeds());
         restoreCustomLabelsData(label_custom_data,
                                 dynamic_cast<LabelsNode*>(new_tree->getItemFromSubTree([](const RootItem* it) {
-                                  return it->kind() == RootItem::Kind::Labels;
-                                })));
+          return it->kind() == RootItem::Kind::Labels;
+        })));
 
         // Model is clean, now store new tree into DB and
         // set primary IDs of the items.
@@ -873,7 +876,7 @@ void ServiceRoot::onSyncInFinished(const SyncInResult& result) {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,
                          GuiMessage(tr("Error when fetching list of feeds"),
                                     tr("Feeds & folders for account '%1' were not fetched, error: %2")
-                                      .arg(title(), ex.message()),
+                                    .arg(title(), ex.message()),
                                     QSystemTrayIcon::MessageIcon::Critical),
                          GuiMessageDestination(true, true));
   }
@@ -1165,7 +1168,9 @@ void ServiceRoot::onAfterLabelMessageAssignmentChanged(const QList<Label*>& labe
 
   for (Label* lbl : labels) {
     lbl->updateCounts();
-  };
+  }
+
+  ;
 
   auto list = qlinq::from(labels).ofType<RootItem*>();
   account()->itemChanged(list.toList());
@@ -1190,10 +1195,10 @@ void ServiceRoot::refreshAfterArticlesChange(const QList<Feed*>& feeds,
     auto feeds_hashed = getPrimaryIdHashedSubTreeFeeds();
     auto msgs_linq = qlinq::from(messages);
     auto feed_ids = msgs_linq
-                      .select([](const Message& msg) {
-                        return msg.m_feedId;
-                      })
-                      .distinct();
+      .select([](const Message& msg) {
+      return msg.m_feedId;
+    })
+      .distinct();
 
     if (feed_ids.isEmpty() || feed_ids.size() > 20) {
       updateCounts();
@@ -1210,8 +1215,8 @@ void ServiceRoot::refreshAfterArticlesChange(const QList<Feed*>& feeds,
       }
 
       if (m_importantNode != nullptr && msgs_linq.any([](const Message& msg) {
-            return msg.m_isImportant;
-          })) {
+        return msg.m_isImportant;
+      })) {
         m_importantNode->updateCounts();
         to_update << m_importantNode;
       }
@@ -1223,10 +1228,10 @@ void ServiceRoot::refreshAfterArticlesChange(const QList<Feed*>& feeds,
 
       if (m_labelsNode != nullptr) {
         auto msg_lbls = msgs_linq
-                          .selectMany([](const Message& msg) {
-                            return qlinq::from(msg.m_assignedLabels);
-                          })
-                          .distinct();
+          .selectMany([](const Message& msg) {
+          return qlinq::from(msg.m_assignedLabels);
+        })
+          .distinct();
 
         for (Label* lbl : msg_lbls) {
           if (lbl != nullptr) {
@@ -1332,7 +1337,7 @@ ServiceRoot::LabelOperation operator&(ServiceRoot::LabelOperation lhs, ServiceRo
 
 FeedFetchResult ServiceRoot::obtainNewMessagesForUpdate(Feed* feed,
                                                         const QHash<ServiceRoot::BagOfMessages, QStringList>&
-                                                          stated_messages,
+                                                        stated_messages,
                                                         const QHash<QString, QStringList>& tagged_messages) {
   return {obtainNewMessages(feed, stated_messages, tagged_messages), {}};
 }
@@ -1347,6 +1352,7 @@ MessageUpdateReport ServiceRoot::updateMessages(QList<Message>& messages,
       qDebugNN << LOGSEC_CORE << "Updating messages in DB.";
       report =
         DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), messages, feed, false, false, detail);
+
       if (!report.succeeded()) {
         return report;
       }
@@ -1357,39 +1363,45 @@ MessageUpdateReport ServiceRoot::updateMessages(QList<Message>& messages,
 
     const auto removed_ids = feed->removeUnwantedArticles();
     const QSet<int> removed_id_set(removed_ids.cbegin(), removed_ids.cend());
+
     for (auto& article : report.m_results) {
       article.m_removedByCleanup = removed_id_set.contains(article.m_id);
     }
 
     if (recalculate_counts && (!removed_ids.isEmpty() || !report.m_all.isEmpty() || report.labelChanges() > 0)) {
       feed->updateCounts();
+
       if (recycleBin() != nullptr) {
         recycleBin()->updateCounts();
       }
+
       if (importantNode() != nullptr) {
         importantNode()->updateCounts();
       }
+
       if (unreadNode() != nullptr) {
         unreadNode()->updateCounts();
       }
+
       if (labelsNode() != nullptr) {
         labelsNode()->updateCounts();
       }
+
       if (probesNode() != nullptr) {
         probesNode()->updateCounts();
       }
     }
 
     report.m_all = qlinq::from(report.m_all)
-                     .where([&](const Message& msg) {
-                       return !removed_id_set.contains(msg.m_id);
-                     })
-                     .toList();
+      .where([&](const Message& msg) {
+      return !removed_id_set.contains(msg.m_id);
+    })
+      .toList();
     report.m_unread = qlinq::from(report.m_unread)
-                        .where([&](const Message& msg) {
-                          return !removed_id_set.contains(msg.m_id);
-                        })
-                        .toList();
+      .where([&](const Message& msg) {
+      return !removed_id_set.contains(msg.m_id);
+    })
+      .toList();
   }
   catch (...) {
     report.captureFailure();

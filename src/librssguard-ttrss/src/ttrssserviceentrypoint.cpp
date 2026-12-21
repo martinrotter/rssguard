@@ -10,7 +10,9 @@
 #include <librssguard/definitions/definitions.h>
 #include <librssguard/miscellaneous/iconfactory.h>
 
-TtRssServiceEntryPoint::TtRssServiceEntryPoint(QObject* parent) : QObject(parent) {}
+TtRssServiceEntryPoint::TtRssServiceEntryPoint(QObject* parent)
+  : QObject(parent) {
+}
 
 TtRssServiceEntryPoint::~TtRssServiceEntryPoint() {
   qDebugNN << LOGSEC_TTRSS << "Destructing" << QUOTE_W_SPACE(QSL(SERVICE_CODE_TT_RSS)) << "plugin.";
@@ -25,7 +27,7 @@ QString TtRssServiceEntryPoint::description() const {
                      "Tiny Tiny RSS is an open source web-based news feed (RSS/Atom) reader and aggregator, "
                      "designed to allow you to read news from any location, while feeling as close to a real "
                      "desktop application as possible.\n\nAt least API level %1 is required.")
-    .arg(TTRSS_MINIMAL_API_LEVEL);
+         .arg(TTRSS_MINIMAL_API_LEVEL);
 }
 
 QString TtRssServiceEntryPoint::author() const {

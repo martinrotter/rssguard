@@ -15,7 +15,7 @@
 class QProcess;
 
 class RSSGUARD_DLLSPEC IOFactory {
-    Q_DECLARE_TR_FUNCTIONS(IOFactory)
+  Q_DECLARE_TR_FUNCTIONS(IOFactory)
 
   private:
     IOFactory();

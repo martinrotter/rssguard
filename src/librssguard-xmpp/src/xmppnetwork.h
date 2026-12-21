@@ -20,13 +20,13 @@ class QXmppMucManager;
 class QXmppDiscoveryManager;
 
 struct XmppSimpleError {
-    QString m_description;
+  QString m_description;
 
-    static XmppSimpleError fromQXmppError(const QXmppError& error);
+  static XmppSimpleError fromQXmppError(const QXmppError& error);
 };
 
 class XmppNetwork : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit XmppNetwork(XmppServiceRoot* parent = nullptr);

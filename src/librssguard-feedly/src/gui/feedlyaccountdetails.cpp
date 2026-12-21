@@ -16,7 +16,8 @@
 
 #include <QVariantHash>
 
-FeedlyAccountDetails::FeedlyAccountDetails(QWidget* parent) : QWidget(parent), m_lastProxy({}) {
+FeedlyAccountDetails::FeedlyAccountDetails(QWidget* parent)
+  : QWidget(parent), m_lastProxy({}) {
 #if defined(FEEDLY_OFFICIAL_SUPPORT)
   m_oauth = nullptr;
 #endif
@@ -33,14 +34,14 @@ FeedlyAccountDetails::FeedlyAccountDetails(QWidget* parent) : QWidget(parent), m
 #if defined(FEEDLY_OFFICIAL_SUPPORT)
   m_ui.m_lblInfo->setHelpText(tr("Your %1 build has official Feedly support. You do not have to use \"developer access "
                                  "token\". You can therefore leave corresponding field empty.")
-                                .arg(QSL(APP_NAME)),
+                              .arg(QSL(APP_NAME)),
                               false);
 #else
   m_ui.m_lblInfo->setHelpText(tr("Your %1 does not offer official Feedly support, thus you must "
                                  "authorize via special authorization code called \"developer access token\". "
                                  "These tokens are usually valid only for 1 month and allow only 250 API calls "
                                  "each day.")
-                                .arg(QSL(APP_NAME)),
+                              .arg(QSL(APP_NAME)),
                               true);
 #endif
 
@@ -136,6 +137,7 @@ void FeedlyAccountDetails::performTest(const QNetworkProxy& custom_proxy) {
     m_oauth->login();
     return;
   }
+
 #endif
 
   FeedlyNetwork factory;

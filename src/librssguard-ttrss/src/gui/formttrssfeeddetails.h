@@ -12,7 +12,7 @@ class TtRssFeedDetails;
 class AuthenticationDetails;
 
 class FormTtRssFeedDetails : public FormFeedDetails {
-    Q_DECLARE_TR_FUNCTIONS(FormTtRssFeedDetails)
+  Q_DECLARE_TR_FUNCTIONS(FormTtRssFeedDetails)
 
   public:
     explicit FormTtRssFeedDetails(ServiceRoot* service_root,

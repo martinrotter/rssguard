@@ -416,8 +416,8 @@ void FormStandardImportExport::refreshImportAvailability() {
 }
 
 bool FormStandardImportExport::markUnavailableItems(RootItem* item,
-                                                   const QSet<QString>& existing_sources,
-                                                   QHash<RootItem*, QString>& unavailable) const {
+                                                    const QSet<QString>& existing_sources,
+                                                    QHash<RootItem*, QString>& unavailable) const {
   if (item->kind() == RootItem::Kind::Feed) {
     const bool duplicate = existing_sources.contains(StandardServiceRoot::importSourceKey(*item->toFeed()));
 
@@ -443,8 +443,8 @@ bool FormStandardImportExport::markUnavailableItems(RootItem* item,
 
 void FormStandardImportExport::updateImportButton() {
   m_ui->m_buttonBox->button(QDialogButtonBox::StandardButton::Ok)
-    ->setEnabled(m_ui->m_groupFeeds->isEnabled() && m_ui->m_cmbRootNode->currentIndex() >= 0 &&
-                 (m_conversionType != ConversionType::OPML20 || !m_model->sourceModel()->checkedItems().isEmpty()));
+  ->setEnabled(m_ui->m_groupFeeds->isEnabled() && m_ui->m_cmbRootNode->currentIndex() >= 0 &&
+               (m_conversionType != ConversionType::OPML20 || !m_model->sourceModel()->checkedItems().isEmpty()));
 }
 
 void FormStandardImportExport::reloadDestinations() {

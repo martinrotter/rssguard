@@ -20,7 +20,7 @@ struct ITaskbarList4;
 class QAction;
 
 class WindowsTaskbar : public QObject {
-    Q_DECLARE_TR_FUNCTIONS(WindowsTaskbar)
+  Q_DECLARE_TR_FUNCTIONS(WindowsTaskbar)
 
   public:
     enum class ProgressState {
@@ -35,7 +35,7 @@ class WindowsTaskbar : public QObject {
     ~WindowsTaskbar();
 
     bool isAvailable() const;
-    
+
     void extracted();
     void setThumbnailActions(const QList<QAction*>& actions, const QIcon& pause_icon, const QIcon& resume_icon);
     void setThumbnailButtonsEnabled(bool enabled);
@@ -50,11 +50,11 @@ class WindowsTaskbar : public QObject {
 
   private:
     struct ThumbnailButton {
-        int m_id;
-        QIcon m_icon;
-        QString m_tooltip;
-        bool m_enabled;
-        bool m_visible;
+      int m_id;
+      QIcon m_icon;
+      QString m_tooltip;
+      bool m_enabled;
+      bool m_visible;
     };
 
     void updateThumbnailButtons();
@@ -68,7 +68,7 @@ class WindowsTaskbar : public QObject {
 
   private:
     ITaskbarList4* m_taskbar;
-    QList<QPointer<QAction>> m_thumbnailActions;
+    QList<QPointer<QAction> > m_thumbnailActions;
     QIcon m_pauseIcon;
     QIcon m_resumeIcon;
     WId m_thumbnailWindowId;

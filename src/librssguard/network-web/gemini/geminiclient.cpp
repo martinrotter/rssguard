@@ -45,7 +45,8 @@ bool CryptoIdentity::isAutomaticallyEnabledOn(const QUrl& url) const {
   return pattern.match(url_text).hasMatch();
 }
 
-GeminiClient::GeminiClient(QObject* parent) : QObject(parent) {
+GeminiClient::GeminiClient(QObject* parent)
+  : QObject(parent) {
   connect(&m_socket, &QSslSocket::encrypted, this, &GeminiClient::socketEncrypted);
   connect(&m_socket, &QSslSocket::readyRead, this, &GeminiClient::socketReadyRead);
   connect(&m_socket, &QSslSocket::disconnected, this, &GeminiClient::socketDisconnected);
@@ -114,10 +115,10 @@ bool GeminiClient::startRequest(const QUrl& url, RequestOptions options) {
   ssl_config.setProtocol(QSsl::TlsV1_2OrLater);
 
   /*
-  if (not kristall::globals().trust.gemini.enable_ca)
-    ssl_config.setCaCertificates(QList<QSslCertificate>{});
-  else
-  */
+     if (not kristall::globals().trust.gemini.enable_ca)
+     ssl_config.setCaCertificates(QList<QSslCertificate>{});
+     else
+   */
 
   ssl_config.setCaCertificates(QSslConfiguration::systemCaCertificates());
 
@@ -269,11 +270,13 @@ void GeminiClient::socketReadyRead() {
 
           return;
         }
+
         if (m_buffer.size() >= 1200) {
           emit networkError(ProtocolViolation, tr("response too large!"));
 
           m_socket.close();
         }
+
         if (m_buffer[m_buffer.size() - 1] != '\r') {
           m_socket.close();
 
@@ -283,6 +286,7 @@ void GeminiClient::socketReadyRead() {
 
           return;
         }
+
         if (!std::isdigit(m_buffer[0])) {
           m_socket.close();
 
@@ -292,6 +296,7 @@ void GeminiClient::socketReadyRead() {
 
           return;
         }
+
         if (!std::isdigit(m_buffer[1])) {
           m_socket.close();
 
@@ -348,6 +353,7 @@ void GeminiClient::socketReadyRead() {
 
           case 3: { // redirect
             QUrl new_url(meta);
+
             if (new_url.isValid()) {
               if (new_url.isRelative()) {
                 new_url = m_targetUrl.resolved(new_url);
@@ -441,6 +447,7 @@ void GeminiClient::socketReadyRead() {
         assert(false && "unreachable");
       }
     }
+
     if ((m_buffer.size() + response.size()) >= 1200) {
       emit networkError(ProtocolViolation, tr("META too large!"));
 
@@ -470,6 +477,7 @@ void GeminiClient::sslErrors(const QList<QSslError>& errors) {
   QList<QSslError> ignored_errors;
 
   int i = 0;
+
   while (i < remaining_errors.size()) {
     const auto& err = remaining_errors.at(i);
 
@@ -478,9 +486,10 @@ void GeminiClient::sslErrors(const QList<QSslError>& errors) {
     /*
      */
     ignore = true;
+
     /*
-    if (SslTrust::isTrustRelated(err.error())) {
-      switch (kristall::globals().trust.gemini.getTrust(target_url, socket.peerCertificate())) {
+       if (SslTrust::isTrustRelated(err.error())) {
+       switch (kristall::globals().trust.gemini.getTrust(target_url, socket.peerCertificate())) {
         case SslTrust::Trusted:
           ignore = true;
           break;
@@ -494,10 +503,10 @@ void GeminiClient::sslErrors(const QList<QSslError>& errors) {
           this->suppress_socket_tls_error = true;
           emit this->networkError(MistrustedHost, toFingerprintString(socket.peerCertificate()));
           return;
-      }
-    }
+       }
+       }
 
-    else */
+       else */
     if (err.error() == QSslError::UnableToVerifyFirstCertificate) {
       ignore = true;
     }

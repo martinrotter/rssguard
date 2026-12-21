@@ -30,7 +30,6 @@
 #include <QUrlQuery>
 
 namespace {
-
   // Both streams request at most this many entries per page. A refresh returns
   // one newest batch plus one backfill page, with duplicate page IDs removed.
   constexpr int CATALOG_BATCH_SIZE = 5;
@@ -52,15 +51,15 @@ namespace {
   };
 
   struct Source {
-      QUrl m_apiUrl;
-      QString m_value;
-      SourceType m_type;
+    QUrl m_apiUrl;
+    QString m_value;
+    SourceType m_type;
   };
 
   struct FeedCandidate {
-      Source m_source;
-      QString m_siteName;
-      bool m_requiresProbe = false;
+    Source m_source;
+    QString m_siteName;
+    bool m_requiresProbe = false;
   };
 
   QString catalogList(SourceType type) {
@@ -111,7 +110,7 @@ namespace {
            a.host().compare(b.host(), Qt::CaseInsensitive) == 0 && a.port(default_port) == b.port(default_port);
   }
 
-  std::optional<QMap<QString, QString>> queryItems(const QUrl& url) {
+  std::optional<QMap<QString, QString> > queryItems(const QUrl& url) {
     QMap<QString, QString> items;
 
     for (const QString& part : url.query(QUrl::FullyEncoded).split(QL1C('&'), SPLIT_BEHAVIOR::SkipEmptyParts)) {
@@ -526,6 +525,7 @@ namespace {
     // Backfill can be much older than the application's default acceptance cutoff.
     feed->articleIgnoreLimit().m_addAnyArticlesToDb = true;
     const QString site = site_name.isEmpty() ? source.m_apiUrl.host() : site_name;
+
     switch (source.m_type) {
       case SourceType::Category:
         feed->setTitle(QObject::tr("Category: %1 — %2").arg(source.m_value, site));
@@ -537,6 +537,7 @@ namespace {
         feed->setDescription(QObject::tr("Pages matching '%1', ordered by last edit.").arg(source.m_value));
         break;
     }
+
     return feed;
   }
 
@@ -547,7 +548,7 @@ namespace {
 
     const QUrl url = catalogUrl(source);
     const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
-    const QList<QPair<QByteArray, QByteArray>> headers = {
+    const QList<QPair<QByteArray, QByteArray> > headers = {
       {HTTP_HEADERS_ACCEPT, StandardFeed::idealHttpAcceptForFeedType(StandardFeed::Type::MediaWiki).toLocal8Bit()}};
     QByteArray data;
     const NetworkResult result = NetworkFactory::performNetworkOperation(url.toString(QUrl::FullyEncoded),
@@ -661,31 +662,31 @@ namespace {
   }
 
   struct CatalogSelection {
-      QJsonArray m_items;
-      QSet<qint64> m_seenIds;
+    QJsonArray m_items;
+    QSet<qint64> m_seenIds;
 
-      void append(const QJsonValue& value) {
-        const QJsonObject item = value.toObject();
-        const qint64 id = pageId(item);
-        const QDateTime date = QDateTime::fromString(item.value(QSL("timestamp")).toString(), Qt::ISODate);
+    void append(const QJsonValue& value) {
+      const QJsonObject item = value.toObject();
+      const qint64 id = pageId(item);
+      const QDateTime date = QDateTime::fromString(item.value(QSL("timestamp")).toString(), Qt::ISODate);
 
-        if (id <= 0 || m_seenIds.contains(id) || item.value(QSL("title")).toString().trimmed().isEmpty() ||
-            !date.isValid()) {
-          return;
-        }
-
-        m_seenIds.insert(id);
-        m_items.append(item);
+      if (id <= 0 || m_seenIds.contains(id) || item.value(QSL("title")).toString().trimmed().isEmpty() ||
+          !date.isValid()) {
+        return;
       }
+
+      m_seenIds.insert(id);
+      m_items.append(item);
+    }
   };
 
   struct NewestCatalog {
-      QJsonObject m_response;
-      QJsonObject m_continuation;
-      // Retain the last page's start token and response so search backfill can
-      // consume its remainder without skipping entries or downloading it again.
-      QJsonObject m_pageStart;
-      bool m_hasUnconsumedItems = false;
+    QJsonObject m_response;
+    QJsonObject m_continuation;
+    // Retain the last page's start token and response so search backfill can
+    // consume its remainder without skipping entries or downloading it again.
+    QJsonObject m_pageStart;
+    bool m_hasUnconsumedItems = false;
   };
 
   NewestCatalog collectNewestItems(const Source& source,
@@ -798,9 +799,9 @@ namespace {
                                           QRegularExpression::CaseInsensitiveOption);
     auto matches = links.globalMatch(html);
     struct Replacement {
-        qsizetype m_start;
-        qsizetype m_length;
-        QString m_value;
+      qsizetype m_start;
+      qsizetype m_length;
+      QString m_value;
     };
     QList<Replacement> replacements;
 
@@ -812,7 +813,7 @@ namespace {
         replacements.prepend({match.capturedStart(),
                               match.capturedLength(),
                               match.captured(1) + QL1C('=') + match.captured(2) +
-                                target.toString(QUrl::FullyEncoded).toHtmlEscaped() + match.captured(2)});
+                              target.toString(QUrl::FullyEncoded).toHtmlEscaped() + match.captured(2)});
       }
     }
 
@@ -822,7 +823,6 @@ namespace {
 
     return html;
   }
-
 } // namespace
 
 MediaWikiParser::MediaWikiParser(const QString& data,
@@ -932,10 +932,10 @@ QJsonArray MediaWikiParser::jsonMessageElements() {
       const QJsonObject next_continuation =
         collectBackfillItems(*source, backfill_continuation, newest, selection, fetch_json);
       m_pendingState = QJsonObject{{QSL("version"), STATE_VERSION},
-                                   {QSL("feed_id"), m_feedId},
-                                   {QSL("source_key"), m_sourceKey},
-                                   {QSL("backfill"), QJsonObject{{QSL("continuation"), next_continuation}}}}
-                         .toVariantHash();
+        {QSL("feed_id"), m_feedId},
+        {QSL("source_key"), m_sourceKey},
+        {QSL("backfill"), QJsonObject{{QSL("continuation"), next_continuation}}}}
+      .toVariantHash();
     }
   }
   catch (const SqlException&) {

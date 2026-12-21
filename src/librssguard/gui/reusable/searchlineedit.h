@@ -10,12 +10,14 @@ class QAction;
 class PlainToolButton;
 
 class SearchLineEdit : public BaseLineEdit {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     struct CustomSearchChoice {
       public:
-        CustomSearchChoice(const QString& title, int data) : m_title(title), m_data(data) {}
+        CustomSearchChoice(const QString& title, int data)
+          : m_title(title), m_data(data) {
+        }
 
         QString m_title;
         int m_data;

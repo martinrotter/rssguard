@@ -7,7 +7,8 @@
 
 #include <QHBoxLayout>
 
-LineEditWithStatus::LineEditWithStatus(QWidget* parent) : WidgetWithStatus(parent) {
+LineEditWithStatus::LineEditWithStatus(QWidget* parent)
+  : WidgetWithStatus(parent) {
   m_wdgInput = new BaseLineEdit(this);
   setFocusProxy(m_wdgInput);
 
@@ -20,5 +21,3 @@ LineEditWithStatus::LineEditWithStatus(QWidget* parent) : WidgetWithStatus(paren
   m_layout->addWidget(m_wdgInput);
   m_layout->addWidget(m_btnStatus);
 }
-
-

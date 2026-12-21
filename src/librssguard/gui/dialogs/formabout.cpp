@@ -19,7 +19,8 @@
 #include <QPlainTextEdit>
 #include <QTextStream>
 
-FormAbout::FormAbout(bool go_to_changelog, QWidget* parent) : QDialog(parent) {
+FormAbout::FormAbout(bool go_to_changelog, QWidget* parent)
+  : QDialog(parent) {
   m_ui.setupUi(this);
   m_ui.m_lblIcon->setPixmap(qApp->desktopAwareIcon().pixmap({128, 128}));
   m_ui.m_btnCopyInfo->setIcon(qApp->icons()->fromTheme(QSL("edit-copy")));
@@ -37,7 +38,8 @@ FormAbout::FormAbout(bool go_to_changelog, QWidget* parent) : QDialog(parent) {
   }
 }
 
-FormAbout::~FormAbout() {}
+FormAbout::~FormAbout() {
+}
 
 void FormAbout::copyInfoToClipboard() {
   auto* clip = QGuiApplication::clipboard();
@@ -77,15 +79,15 @@ void FormAbout::loadSettingsAndPaths() {
                                       "Settings file (%4) -> \"%3\"\n"
                                       "Skins base folder -> \"%5\"\n"
                                       "Icon themes base folder -> \"%6\"")
-                                     .arg(user_data_path,
-                                          QSL(USER_DATA_PLACEHOLDER),
-                                          QDir::toNativeSeparators(qApp->settings()->fileName())
-                                            .replace(user_data_path, QSL(USER_DATA_PLACEHOLDER)),
-                                          settings_type,
-                                          QDir::toNativeSeparators(qApp->skins()->customSkinBaseFolder())
-                                            .replace(user_data_path, QSL(USER_DATA_PLACEHOLDER)),
-                                          QSL(USER_DATA_PLACEHOLDER) + QDir::separator() +
-                                            QSL(APP_LOCAL_ICON_THEME_FOLDER)));
+                                   .arg(user_data_path,
+                                        QSL(USER_DATA_PLACEHOLDER),
+                                        QDir::toNativeSeparators(qApp->settings()->fileName())
+                                        .replace(user_data_path, QSL(USER_DATA_PLACEHOLDER)),
+                                        settings_type,
+                                        QDir::toNativeSeparators(qApp->skins()->customSkinBaseFolder())
+                                        .replace(user_data_path, QSL(USER_DATA_PLACEHOLDER)),
+                                        QSL(USER_DATA_PLACEHOLDER) + QDir::separator() +
+                                        QSL(APP_LOCAL_ICON_THEME_FOLDER)));
 }
 
 void FormAbout::loadLicenseAndInformation() {
@@ -129,18 +131,18 @@ void FormAbout::loadLicenseAndInformation() {
                              "<b>Variant:</b> %9<br/>"
                              "<b>OS:</b> %8<br/>"
                              "<b>Qt:</b> %5 (compiled against %6)")
-                            .arg(qApp->applicationVersion(),
-                                 QSL(APP_SYSTEM_NAME),
-                                 QSL(APP_SYSTEM_VERSION),
-                                 QSL(APP_REVISION),
-                                 qVersion(),
-                                 QSL(QT_VERSION_STR),
-                                 QSL(APP_NAME),
-                                 QSysInfo::prettyProductName(),
+                          .arg(qApp->applicationVersion(),
+                               QSL(APP_SYSTEM_NAME),
+                               QSL(APP_SYSTEM_VERSION),
+                               QSL(APP_REVISION),
+                               qVersion(),
+                               QSL(QT_VERSION_STR),
+                               QSL(APP_NAME),
+                               QSysInfo::prettyProductName(),
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
-                                 QSL("web")));
+                               QSL("web")));
 #else
-                                 QSL("text")));
+                               QSL("text")));
 #endif
   m_ui.m_txtInfo->setText(tr("<body>%5 is a (very) tiny feed reader."
                              "<br><br>This software is distributed under the terms of GNU General "
@@ -150,9 +152,9 @@ void FormAbout::loadLicenseAndInformation() {
                              "<li><a href=\"%2\">%2</a> ~website</li></ul>"
                              "You can obtain source code for %5 from its website."
                              "<br><br><br>Copyright (C) 2011-%3 %4</body>")
-                            .arg(QSL(APP_EMAIL),
-                                 QSL(APP_URL),
-                                 QString::number(QDateTime::currentDateTime().date().year()),
-                                 QSL(APP_AUTHOR),
-                                 QSL(APP_NAME)));
+                          .arg(QSL(APP_EMAIL),
+                               QSL(APP_URL),
+                               QString::number(QDateTime::currentDateTime().date().year()),
+                               QSL(APP_AUTHOR),
+                               QSL(APP_NAME)));
 }

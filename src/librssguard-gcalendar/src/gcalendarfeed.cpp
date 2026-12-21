@@ -4,7 +4,9 @@
 
 #include <librssguard/exceptions/applicationexception.h>
 
-GCalendarFeed::GCalendarFeed(RootItem* parent) : Feed(parent) {}
+GCalendarFeed::GCalendarFeed(RootItem* parent)
+  : Feed(parent) {
+}
 
 QVariantHash GCalendarFeed::customDatabaseData() const {
   return m_data;
@@ -26,10 +28,12 @@ QJsonObject GCalendarFeed::calendarResource() const {
 
 void GCalendarFeed::setCalendarResource(const QJsonObject& resource) {
   const auto value = QJsonObject::fromVariantHash(m_data).value(QStringLiteral("gcalendar"));
+
   if ((!value.isUndefined() && (!value.isObject() || value.toObject().value(QStringLiteral("version")).toInt() != 1)) ||
       resource.value(QStringLiteral("id")).toString().isEmpty()) {
     throw ApplicationException(QObject::tr("Invalid or unsupported calendar metadata."));
   }
+
   auto metadata = value.toObject();
   metadata[QStringLiteral("version")] = 1;
   metadata[QStringLiteral("resource")] = resource;

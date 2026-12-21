@@ -78,12 +78,14 @@ namespace {
   }
 } // namespace
 
-StandardServiceRoot::StandardServiceRoot(RootItem* parent) : ServiceRoot(parent), m_spacingSameHostsRequests(0) {
+StandardServiceRoot::StandardServiceRoot(RootItem* parent)
+  : ServiceRoot(parent), m_spacingSameHostsRequests(0) {
   setIcon(StandardServiceEntryPoint().icon());
   setDescription(tr("This is the obligatory service account for standard RSS/RDF/ATOM feeds."));
 }
 
-StandardServiceRoot::~StandardServiceRoot() {}
+StandardServiceRoot::~StandardServiceRoot() {
+}
 
 QNetworkProxy StandardServiceRoot::networkProxyForItem(RootItem* item) const {
   if (item != nullptr && item->kind() == RootItem::Kind::Feed) {
@@ -117,42 +119,42 @@ void StandardServiceRoot::start(bool freshly_activated) {
   if (getSubTreeFeeds().isEmpty()) {
     // In other words, if there are no feeds or categories added.
     MsgBox::
-      show({},
-           QMessageBox::Icon::Warning,
-           tr("First steps"),
-           tr("This new profile does not include any feeds. What do you want to do?"),
+    show({},
+         QMessageBox::Icon::Warning,
+         tr("First steps"),
+         tr("This new profile does not include any feeds. What do you want to do?"),
 
-           tr("Import from RSS Guard 4.x: Only standard RSS/ATOM feeds, folders, articles, labels and queries are "
-              "imported. Article filters are imported too but with old syntax. You have to double check and fix them "
-              "after the migration. Article filters assignments are NOT migrated. Make sure to "
-              "assign them again after the migration. Only latest database file "
-              "version from newest RSS Guard 4.x is supported.\n\n"
-              "Import from QuiteRSS: All feeds, folders, articles and labels are imported. Only latest database file "
-              "version from newest available QuiteRSS is supported.\n\n"
-              "Load from OPML file: Standard OPML 2.0 file import.\n\n"
-              "Load default feeds: Will load small set of various interesting feeds."),
-           {},
-           QMessageBox::StandardButton::Ignore,
-           QMessageBox::StandardButton::Ignore,
-           {},
-           {GuiAction(tr("Import from &RSS Guard 4.x"),
-                      this,
-                      [this]() {
-                        importFromRssGuard4();
-                      }),
-            GuiAction(tr("Import from &QuiteRSS"),
-                      this,
-                      [this]() {
-                        importFromQuiteRss();
-                      }),
-            GuiAction(tr("Load from &OPML file"),
-                      this,
-                      [this]() {
-                        importFeeds();
-                      }),
-            GuiAction(tr("Load &default feeds"), this, [this]() {
-              loadDefaultFeeds();
-            })});
+         tr("Import from RSS Guard 4.x: Only standard RSS/ATOM feeds, folders, articles, labels and queries are "
+            "imported. Article filters are imported too but with old syntax. You have to double check and fix them "
+            "after the migration. Article filters assignments are NOT migrated. Make sure to "
+            "assign them again after the migration. Only latest database file "
+            "version from newest RSS Guard 4.x is supported.\n\n"
+            "Import from QuiteRSS: All feeds, folders, articles and labels are imported. Only latest database file "
+            "version from newest available QuiteRSS is supported.\n\n"
+            "Load from OPML file: Standard OPML 2.0 file import.\n\n"
+            "Load default feeds: Will load small set of various interesting feeds."),
+         {},
+         QMessageBox::StandardButton::Ignore,
+         QMessageBox::StandardButton::Ignore,
+         {},
+         {GuiAction(tr("Import from &RSS Guard 4.x"),
+                    this,
+                    [this]() {
+        importFromRssGuard4();
+      }),
+          GuiAction(tr("Import from &QuiteRSS"),
+                    this,
+                    [this]() {
+        importFromQuiteRss();
+      }),
+          GuiAction(tr("Load from &OPML file"),
+                    this,
+                    [this]() {
+        importFeeds();
+      }),
+          GuiAction(tr("Load &default feeds"), this, [this]() {
+        loadDefaultFeeds();
+      })});
 
     requestItemExpand({this}, true);
   }
@@ -302,7 +304,7 @@ void StandardServiceRoot::resetHostSpacing(const QString& host, const QDateTime&
 
 QList<Message> StandardServiceRoot::obtainNewMessages(Feed* feed,
                                                       const QHash<ServiceRoot::BagOfMessages, QStringList>&
-                                                        stated_messages,
+                                                      stated_messages,
                                                       const QHash<QString, QStringList>& tagged_messages) {
   Q_UNUSED(stated_messages)
   Q_UNUSED(tagged_messages)
@@ -312,7 +314,7 @@ QList<Message> StandardServiceRoot::obtainNewMessages(Feed* feed,
 
 FeedFetchResult StandardServiceRoot::obtainNewMessagesForUpdate(Feed* feed,
                                                                 const QHash<ServiceRoot::BagOfMessages, QStringList>&
-                                                                  stated_messages,
+                                                                stated_messages,
                                                                 const QHash<QString, QStringList>& tagged_messages) {
   Q_UNUSED(stated_messages)
   Q_UNUSED(tagged_messages)
@@ -333,7 +335,7 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
     download_timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   }
 
-  QList<QPair<QByteArray, QByteArray>> headers = {
+  QList<QPair<QByteArray, QByteArray> > headers = {
     {HTTP_HEADERS_ACCEPT, StandardFeed::idealHttpAcceptForFeedType(f->type()).toLocal8Bit()}};
 
   if (f->sourceType() == StandardFeed::SourceType::Url) {
@@ -347,6 +349,7 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
     const QString requested_source = f->source();
     const auto requested_type = f->type();
     const auto validator = f->httpValidator();
+
     if (requested_type != StandardFeed::Type::MediaWiki && !validator.value.isEmpty()) {
       headers.append({QSL("If-None-Match").toLocal8Bit(), validator.value.toLocal8Bit()});
 
@@ -386,16 +389,17 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
       }
 
       const QString etag = network_result.m_headers.value(QSL("etag"));
+
       if (after_messages_stored && requested_type != StandardFeed::Type::MediaWiki && etag != validator.value &&
           (network_result.m_httpCode != HTTP_CODE_NOT_MODIFIED || !etag.isEmpty())) {
         // A failed parse or write must retry the last successfully stored version.
         *after_messages_stored =
           [feed = QPointer<StandardFeed>(f), requested_source, requested_type, revision = validator.revision, etag]() {
-            if (feed && feed->source() == requested_source && feed->type() == requested_type &&
-                feed->sourceType() == StandardFeed::SourceType::Url) {
-              feed->setLastEtag(etag, revision);
-            }
-          };
+          if (feed && feed->source() == requested_source && feed->type() == requested_type &&
+              feed->sourceType() == StandardFeed::SourceType::Url) {
+            feed->setLastEtag(etag, revision);
+          }
+        };
       }
 
       if (network_result.m_httpCode == HTTP_CODE_NOT_MODIFIED && feed_contents.trimmed().isEmpty()) {
@@ -591,6 +595,7 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
 
 std::optional<Message> StandardServiceRoot::modifyArticleOnOpen(Feed& feed, const Message& message) {
   auto* standard_feed = qobject_cast<StandardFeed*>(&feed);
+
   if (standard_feed == nullptr ||
       standard_feed->articleDownloadTiming() != StandardFeed::ArticleDownloadTiming::OnOpen ||
       message.m_contentsKind != Message::ContentsKind::Original ||
@@ -600,6 +605,7 @@ std::optional<Message> StandardServiceRoot::modifyArticleOnOpen(Feed& feed, cons
 
   const auto format = standard_feed->articleFetchFormat();
   const QUrl url(message.m_url);
+
   if (!format || !url.isValid() || url.host().isEmpty() ||
       (url.scheme() != QL1S("http") && url.scheme() != QL1S("https")) ||
       !FeedReader::fullArticleExtractionUnavailableReason().isEmpty()) {
@@ -612,12 +618,13 @@ std::optional<Message> StandardServiceRoot::modifyArticleOnOpen(Feed& feed, cons
 }
 
 QList<QAction*> StandardServiceRoot::feedContextActions(const QList<RootItem*>& selected_items,
-                                                       RootItem* focused_item,
-                                                       QObject& action_owner) {
+                                                        RootItem* focused_item,
+                                                        QObject& action_owner) {
   auto actions = ServiceRoot::feedContextActions(selected_items, focused_item, action_owner);
   QList<QAction*> selection_actions;
 
   const QPointer<StandardFeed> feed(qobject_cast<StandardFeed*>(focused_item));
+
   if (selected_items.size() == 1 && feed.data() == selected_items.constFirst() && belongsToAccount(feed, this)) {
     auto* clone = new QAction(qApp->icons()->fromTheme(QSL("edit-copy")), tr("Clone this"), &action_owner);
     clone->setObjectName(QSL("m_actionCloneFeed"));
@@ -636,11 +643,12 @@ QList<QAction*> StandardServiceRoot::feedContextActions(const QList<RootItem*>& 
   }
 
   if (!selected_items.isEmpty() && qlinq::from(selected_items).all([](RootItem* it) {
-        return it->kind() == RootItem::Kind::ServiceRoot || it->kind() == RootItem::Kind::Feed ||
-               it->kind() == RootItem::Kind::Category;
-      })) {
-    QList<QPointer<RootItem>> selection;
+    return it->kind() == RootItem::Kind::ServiceRoot || it->kind() == RootItem::Kind::Feed ||
+           it->kind() == RootItem::Kind::Category;
+  })) {
+    QList<QPointer<RootItem> > selection;
     selection.reserve(selected_items.size());
+
     for (auto* item : selected_items) {
       selection.append(QPointer<RootItem>(item));
     }
@@ -679,7 +687,9 @@ void StandardServiceRoot::cloneFeed(const StandardFeed& source) {
     return;
   }
 
-  const auto unlock = qScopeGuard([]() { qApp->feedUpdateLock()->unlock(); });
+  const auto unlock = qScopeGuard([]() {
+    qApp->feedUpdateLock()->unlock();
+  });
   auto* parent = source.parent();
   auto clone = source.cloneConfiguration();
   constexpr int max_feed_title_length = 400;
@@ -687,7 +697,8 @@ void StandardServiceRoot::cloneFeed(const StandardFeed& source) {
   const int decoration_length = int(copy_title.arg(QString()).size());
   clone->setTitle(copy_title.arg(TextFactory::shorten(clone->title(), max_feed_title_length - decoration_length)));
 
-  QList<QPointer<MessageFilter>> filters;
+  QList<QPointer<MessageFilter> > filters;
+
   for (const auto& filter : source.messageFilters()) {
     if (filter != nullptr) {
       filters.append(filter);
@@ -697,12 +708,16 @@ void StandardServiceRoot::cloneFeed(const StandardFeed& source) {
   try {
     qApp->database()->worker()->write([&](const QSqlDatabase& db) {
       auto connection = db;
+
       if (!connection.transaction()) {
         THROW_EX(SqlException, connection.lastError());
       }
 
-      auto rollback = qScopeGuard([&]() { connection.rollback(); });
+      auto rollback = qScopeGuard([&]() {
+        connection.rollback();
+      });
       DatabaseQueries::createOverwriteFeed(connection, clone.get(), accountId(), parent->id());
+
       for (const auto& filter : std::as_const(filters)) {
         DatabaseQueries::assignMessageFilterToFeed(connection, clone->id(), filter->id());
       }
@@ -710,6 +725,7 @@ void StandardServiceRoot::cloneFeed(const StandardFeed& source) {
       if (!connection.commit()) {
         THROW_EX(SqlException, connection.lastError());
       }
+
       rollback.dismiss();
     });
   }
@@ -798,10 +814,10 @@ bool StandardServiceRoot::mergeImportExportModel(FeedsImportExportModel* model,
       if (source_item->kind() == RootItem::Kind::Category) {
         auto* source_category = qobject_cast<StandardCategory*>(source_item);
         auto* target_category = qlinq::from(target_parent->childItems(RootItem::Kind::Category))
-                                  .firstOrDefault([source_category](const RootItem* child) {
-                                    return child->title() == source_category->title();
-                                  })
-                                  .value_or(nullptr);
+          .firstOrDefault([source_category](const RootItem* child) {
+          return child->title() == source_category->title();
+        })
+          .value_or(nullptr);
 
         if (target_category == nullptr) {
           auto new_category = std::make_unique<StandardCategory>(*source_category);
@@ -957,7 +973,7 @@ void StandardServiceRoot::exportFeeds() {
   form.data()->exec();
 }
 
-void StandardServiceRoot::fetchMetadataForSelection(QList<QPointer<RootItem>> selected_items) {
+void StandardServiceRoot::fetchMetadataForSelection(QList<QPointer<RootItem> > selected_items) {
   if (!qApp->feedUpdateLock()->tryLock()) {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,
                          {tr("Cannot fetch feed metadata"),
@@ -967,23 +983,28 @@ void StandardServiceRoot::fetchMetadataForSelection(QList<QPointer<RootItem>> se
   }
 
   // Keep the account alive for per-host request spacing until all worker jobs have finished.
-  const auto unlock = qScopeGuard([]() { qApp->feedUpdateLock()->unlock(); });
+  const auto unlock = qScopeGuard([]() {
+    qApp->feedUpdateLock()->unlock();
+  });
   struct MetadataJob {
-      FeedIconRequest m_request;
-      std::variant<std::monostate, StandardFeed::Metadata, QString> m_result{};
+    FeedIconRequest m_request;
+    std::variant<std::monostate, StandardFeed::Metadata, QString> m_result{};
   };
 
-  QList<QPointer<StandardFeed>> targets;
+  QList<QPointer<StandardFeed> > targets;
   std::vector<MetadataJob> jobs;
   QSet<StandardFeed*> seen;
+
   for (const auto& item : std::as_const(selected_items)) {
     if (!belongsToAccount(item, this)) {
       continue;
     }
 
     const auto feeds = item->getSubTreeFeeds();
+
     for (auto* feed : feeds) {
       auto* standard_feed = qobject_cast<StandardFeed*>(feed);
+
       if (belongsToAccount(standard_feed, this) && !seen.contains(standard_feed)) {
         seen.insert(standard_feed);
         targets.append(QPointer<StandardFeed>(standard_feed));
@@ -998,6 +1019,7 @@ void StandardServiceRoot::fetchMetadataForSelection(QList<QPointer<RootItem>> se
 
   QList<MetadataJob*> work;
   work.reserve(targets.size());
+
   for (auto& job : jobs) {
     work.append(&job);
   }
@@ -1010,21 +1032,23 @@ void StandardServiceRoot::fetchMetadataForSelection(QList<QPointer<RootItem>> se
     true,
     work,
     [this](MetadataJob* job) {
-      try {
-        job->m_result = StandardFeed::fetchMetadata(job->m_request, *this);
-      }
-      catch (const ApplicationException& ex) {
-        job->m_result = ex.message();
-      }
-    },
+    try {
+      job->m_result = StandardFeed::fetchMetadata(job->m_request, *this);
+    }
+    catch (const ApplicationException& ex) {
+      job->m_result = ex.message();
+    }
+  },
     [](int progress) {
-      return tr("Fetched %n feeds...", nullptr, progress);
-    });
+    return tr("Fetched %n feeds...", nullptr, progress);
+  });
 
   QList<RootItem*> changed;
+
   for (qsizetype index = 0; index < work.size(); ++index) {
     auto* feed = targets.at(index).data();
     const auto& job = *work.at(index);
+
     if (std::holds_alternative<std::monostate>(job.m_result) || !belongsToAccount(feed, this) ||
         feed->source() != job.m_request.m_source || feed->sourceType() != job.m_request.m_sourceType) {
       continue;
@@ -1050,6 +1074,7 @@ void StandardServiceRoot::fetchMetadataForSelection(QList<QPointer<RootItem>> se
         changed.append(item.data());
       }
     }
+
     itemChanged(changed);
   }
 }

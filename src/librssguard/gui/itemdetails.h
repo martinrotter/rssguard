@@ -10,7 +10,7 @@
 class RootItem;
 
 class ItemDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit ItemDetails(QWidget* parent = nullptr);

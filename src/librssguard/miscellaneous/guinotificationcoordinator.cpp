@@ -45,7 +45,8 @@
 #endif
 
 GuiNotificationCoordinator::GuiNotificationCoordinator(Application* application)
-  : QObject(), m_application(application), m_trayIcon(nullptr) {}
+  : QObject(), m_application(application), m_trayIcon(nullptr) {
+}
 
 GuiNotificationCoordinator::~GuiNotificationCoordinator() {
   delete m_trayIcon;
@@ -69,8 +70,8 @@ TrayIcon* GuiNotificationCoordinator::trayIcon() {
 
     if (custom_colored_icon) {
       QColor background_color(m_application->settings()
-                                ->value(GROUP(GUI), SETTING(GUI::CustomColoredTrayIconBackground))
-                                .toString());
+                              ->value(GROUP(GUI), SETTING(GUI::CustomColoredTrayIconBackground))
+                              .toString());
       unread_text_color =
         QColor(m_application->settings()->value(GROUP(GUI), SETTING(GUI::CustomColoredTrayIconText)).toString());
 
@@ -145,25 +146,27 @@ void GuiNotificationCoordinator::showTrayIcon() {
 #endif
       this,
       [this]() {
-        if (trayIcon()->isAvailable()) {
-          qWarningNN << LOGSEC_GUI << "Tray icon is available, showing now.";
-          trayIcon()->show();
-          QGuiApplication::setQuitOnLastWindowClosed(false);
-        }
-        else {
-          m_application->feedReader()->feedsModel()->notifyWithCounts();
-        }
+      if (trayIcon()->isAvailable()) {
+        qWarningNN << LOGSEC_GUI << "Tray icon is available, showing now.";
+        trayIcon()->show();
+        QGuiApplication::setQuitOnLastWindowClosed(false);
+      }
+      else {
+        m_application->feedReader()->feedsModel()->notifyWithCounts();
+      }
 
-        offerChanges();
-        offerPolls();
+      offerChanges();
+      offerPolls();
 
 #if defined(Q_OS_WIN) && QT_VERSION_MAJOR == 6
-        using QWindowsWindow = QNativeInterface::Private::QWindowsWindow;
-        if (auto window = m_application->mainForm()->windowHandle()->nativeInterface<QWindowsWindow>()) {
-          window->setHasBorderInFullScreen(true);
-        }
+      using QWindowsWindow = QNativeInterface::Private::QWindowsWindow;
+
+      if (auto window = m_application->mainForm()->windowHandle()->nativeInterface<QWindowsWindow>()) {
+        window->setHasBorderInFullScreen(true);
+      }
+
 #endif
-      });
+    });
   }
   else {
     m_application->feedReader()->feedsModel()->notifyWithCounts();
@@ -186,14 +189,14 @@ void GuiNotificationCoordinator::offerChanges() {
                    {Application::tr("Welcome"),
                     Application::tr("Welcome to %1.\n\nPlease, check NEW stuff included in this\n"
                                     "version by clicking this popup notification.")
-                      .arg(QSL(APP_LONG_NAME)),
+                    .arg(QSL(APP_LONG_NAME)),
                     QSystemTrayIcon::MessageIcon::Information},
                    {},
                    {GuiAction(Application::tr("Go to changelog"),
                               m_application->mainForm(),
                               [this]() {
-                                FormAbout(true, m_application->mainForm()).exec();
-                              })},
+        FormAbout(true, m_application->mainForm()).exec();
+      })},
                    nullptr);
   }
 }
@@ -210,8 +213,8 @@ void GuiNotificationCoordinator::showGuiMessage(Notification::Event event,
   QMetaObject::invokeMethod(
     this,
     [this, event, message, destination, actions, parent]() {
-      showGuiMessageCore(event, message, destination, actions, parent);
-    },
+    showGuiMessageCore(event, message, destination, actions, parent);
+  },
     Qt::ConnectionType::QueuedConnection);
 }
 
@@ -247,6 +250,7 @@ void GuiNotificationCoordinator::showGuiMessageCore(Notification::Event event,
         const auto first_action = std::find_if(actions.cbegin(), actions.cend(), [](const GuiAction& action) {
           return action.isCallable();
         });
+
         if (first_action != actions.cend()) {
           on_click = [action = *first_action]() {
             action.invoke();
@@ -309,8 +313,10 @@ void GuiNotificationCoordinator::showMessagesNumber(int unread_messages, bool an
   const bool task_bar_count_enabled =
     m_application->settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersOnTaskBar)).toBool();
   auto* taskbar = m_application->windowsTaskbar();
+
   if (m_application->mainForm() != nullptr && taskbar != nullptr && taskbar->isAvailable()) {
     const bool paused = m_application->settings()->value(GROUP(Feeds), SETTING(Feeds::PauseFeedFetching)).toBool();
+
     if ((task_bar_count_enabled && unread_messages > 0) || paused) {
       taskbar->setUnreadOverlayIcon(m_application->mainForm()->winId(),
                                     unread_messages,
@@ -333,12 +339,13 @@ void GuiNotificationCoordinator::showMessagesNumber(int unread_messages, bool an
       }
     }
   }
+
 #endif
 
   if (m_application->mainForm() != nullptr) {
     m_application->mainForm()
-      ->setWindowTitle((m_application->settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersOnWindow)).toBool() &&
-                        unread_messages > 0)
+    ->setWindowTitle((m_application->settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersOnWindow)).toBool() &&
+                      unread_messages > 0)
                          ? QSL("[%2] %1").arg(QSL(APP_LONG_NAME), QString::number(unread_messages))
                          : QSL(APP_LONG_NAME));
   }
@@ -347,6 +354,7 @@ void GuiNotificationCoordinator::showMessagesNumber(int unread_messages, bool an
 void GuiNotificationCoordinator::onFeedUpdatesStarted() {
 #if defined(Q_OS_WIN)
   auto* taskbar = m_application->windowsTaskbar();
+
   if (m_application->mainForm() != nullptr && taskbar != nullptr && taskbar->isAvailable()) {
     if (m_application->settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersOnTaskBar)).toBool()) {
       taskbar->setProgressState(m_application->mainForm()->winId(), WindowsTaskbar::ProgressState::Indeterminate);
@@ -355,6 +363,7 @@ void GuiNotificationCoordinator::onFeedUpdatesStarted() {
       taskbar->clearProgress(m_application->mainForm()->winId());
     }
   }
+
 #endif
 }
 
@@ -362,6 +371,7 @@ void GuiNotificationCoordinator::onFeedUpdatesProgress(const Feed* feed, int cur
   Q_UNUSED(feed)
 #if defined(Q_OS_WIN)
   auto* taskbar = m_application->windowsTaskbar();
+
   if (m_application->settings()->value(GROUP(GUI), SETTING(GUI::UnreadNumbersOnTaskBar)).toBool() &&
       m_application->mainForm() != nullptr && taskbar != nullptr && taskbar->isAvailable()) {
     if (total > 0) {
@@ -371,6 +381,7 @@ void GuiNotificationCoordinator::onFeedUpdatesProgress(const Feed* feed, int cur
       taskbar->setProgressState(m_application->mainForm()->winId(), WindowsTaskbar::ProgressState::Indeterminate);
     }
   }
+
 #endif
 }
 
@@ -381,12 +392,14 @@ void GuiNotificationCoordinator::onFeedUpdatesFinished(const FeedDownloadResults
 
   if (some_unquiet_feed) {
     GuiMessage message = {Application::tr("Unread articles fetched"), QString(), QSystemTrayIcon::MessageIcon::NoIcon};
+
     if (m_application->toastNotifications() != nullptr) {
       message.m_feedFetchResults = results;
     }
     else {
       message.m_message = results.overview(10);
     }
+
     showGuiMessage(Notification::Event::NewUnreadArticlesFetched, message, {}, {}, nullptr);
   }
 
@@ -403,5 +416,6 @@ void GuiNotificationCoordinator::onFeedUpdatesFinished(const FeedDownloadResults
       taskbar->setProgressState(m_application->mainForm()->winId(), WindowsTaskbar::ProgressState::Error);
     }
   }
+
 #endif
 }

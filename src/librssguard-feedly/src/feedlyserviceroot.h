@@ -9,7 +9,7 @@
 class FeedlyNetwork;
 
 class FeedlyServiceRoot : public ServiceRoot, public CacheForServiceRoot {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FeedlyServiceRoot(RootItem* parent = nullptr);

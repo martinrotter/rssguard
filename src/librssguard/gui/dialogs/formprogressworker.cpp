@@ -11,7 +11,8 @@
 #include <QPushButton>
 #include <QSharedPointer>
 
-FormProgressWorker::FormProgressWorker(QWidget* parent) : QDialog(parent), m_ui(new Ui::FormProgressWorker()) {
+FormProgressWorker::FormProgressWorker(QWidget* parent)
+  : QDialog(parent), m_ui(new Ui::FormProgressWorker()) {
   m_ui->setupUi(this);
 
   setWindowFlags(Qt::WindowType::Dialog | Qt::WindowType::WindowTitleHint | Qt::WindowType::CustomizeWindowHint);
@@ -84,7 +85,7 @@ int FormProgressWorker::doSingleWork(const QString& title,
   setCancelEnabled(can_cancel);
   setWindowTitle(title);
 
-  auto wat_fut = QSharedPointer<QFutureWatcher<void>>::create();
+  auto wat_fut = QSharedPointer<QFutureWatcher<void> >::create();
   m_future = QtConcurrent::run([work_functor, wat_fut]() {
     work_functor(*wat_fut);
   });

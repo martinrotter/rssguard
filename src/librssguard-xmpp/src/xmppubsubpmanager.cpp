@@ -38,7 +38,8 @@ void AtomPubSubBaseItem::parsePayload(const QDomElement& element) {
 
 void AtomPubSubBaseItem::serializePayload(QXmlStreamWriter* writer) const {}
 
-PubSubManager::PubSubManager(QObject* parent) : QXmppPubSubManager(), QXmppPubSubEventHandler() {
+PubSubManager::PubSubManager(QObject* parent)
+  : QXmppPubSubManager(), QXmppPubSubEventHandler() {
   setParent(parent);
 }
 
@@ -49,7 +50,7 @@ bool PubSubManager::handlePubSubEvent(const QDomElement& element, const QString&
 
     for (const QXmppPubSubBaseItem& item : event.items()) {
       QString eid = item.id();
-      QXmppTask<QXmppPubSubManager::ItemResult<AtomPubSubBaseItem>> task =
+      QXmppTask<QXmppPubSubManager::ItemResult<AtomPubSubBaseItem> > task =
         requestItem<AtomPubSubBaseItem>(service, node, eid);
 
       task.then(this, [service, node, this](auto result) {
@@ -69,12 +70,12 @@ bool PubSubManager::handlePubSubEvent(const QDomElement& element, const QString&
   }
 
   /*
-  QString xml;
-  QTextStream stream(&xml);
-  element.save(stream, 2); // indent = 2 spaces
+     QString xml;
+     QTextStream stream(&xml);
+     element.save(stream, 2); // indent = 2 spaces
 
-  qDebug().noquote() << xml;
-  */
+     qDebug().noquote() << xml;
+   */
 
   return true;
 }

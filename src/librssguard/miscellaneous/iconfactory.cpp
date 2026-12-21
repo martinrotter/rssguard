@@ -21,9 +21,11 @@
 #include <QWidgetAction>
 
 IconFactory::IconFactory(ApplicationPaths* paths, Settings* settings, QObject* parent)
-  : QObject(parent), m_applicationPaths(paths), m_settings(settings) {}
+  : QObject(parent), m_applicationPaths(paths), m_settings(settings) {
+}
 
-IconFactory::~IconFactory() {}
+IconFactory::~IconFactory() {
+}
 
 QColor IconFactory::readableTextColor(const QColor& bg) {
   // Convert to linear RGB luminance (approximation is fine here).
@@ -133,7 +135,7 @@ QAction* IconFactory::iconSelectionMenu(QMenu* menu,
     btn->setAutoRaise(true);
     btn->setFixedSize(32, 32);
 
-    connect(btn, &QToolButton::clicked, w_a, [=]() {
+    connect(btn, &QToolButton::clicked, w_a, [ = ]() {
       menu->close();
       handler(btn->icon());
     });
@@ -328,13 +330,14 @@ void IconFactory::loadCurrentIconTheme() {
   // Display list of installed themes.
   qDebugNN << LOGSEC_GUI << "Installed icon themes are: "
            << QStringList(installed_themes)
-                .replaceInStrings(QRegularExpression(QSL("^|$")), QSL("\'"))
-                .replaceInStrings(QRegularExpression(QSL("^\\'$")), QSL("\'\'"))
-                .join(QSL(", "));
+    .replaceInStrings(QRegularExpression(QSL("^|$")), QSL("\'"))
+    .replaceInStrings(QRegularExpression(QSL("^\\'$")), QSL("\'\'"))
+    .join(QSL(", "));
 
   if (installed_themes.contains(theme_name_from_settings)) {
     // Desired icon theme is installed and can be loaded.
 #if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
+
     if (theme_name_from_settings.isEmpty()) {
       qDebugNN << LOGSEC_GUI << "Loading default system icon theme.";
     }
@@ -342,6 +345,7 @@ void IconFactory::loadCurrentIconTheme() {
       qDebugNN << LOGSEC_GUI << "Loading icon theme" << QUOTE_W_SPACE_DOT(theme_name_from_settings);
       QIcon::setThemeName(theme_name_from_settings);
     }
+
 #else
     qDebugNN << LOGSEC_GUI << "Loading icon theme" << QUOTE_W_SPACE_DOT(theme_name_from_settings);
     QIcon::setThemeName(theme_name_from_settings);
@@ -375,7 +379,7 @@ QStringList IconFactory::installedIconThemes() const {
     const QDir icon_dir(icon_path);
     auto icon_paths =
       icon_dir.entryInfoList(QDir::Filter::Dirs | QDir::Filter::NoDotAndDotDot | QDir::Filter::Readable |
-                               QDir::Filter::CaseSensitive | QDir::Filter::NoSymLinks,
+                             QDir::Filter::CaseSensitive | QDir::Filter::NoSymLinks,
                              QDir::SortFlag::Time);
 
     // Iterate all icon themes in this directory.

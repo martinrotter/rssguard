@@ -44,7 +44,7 @@ void IOFactory::ensureCacheDirectoryTag(const QString& folder) {
   }
 
   const QByteArray contents = signature + QByteArrayLiteral("\n# This file marks an RSS Guard cache directory.\n"
-                                                          "# https://bford.info/cachedir/\n");
+                                                            "# https://bford.info/cachedir/\n");
 
   if (!QDir().mkpath(folder) || !tag.open(QIODevice::WriteOnly) || tag.write(contents) != contents.size()) {
     qWarningNN << LOGSEC_CORE << "Failed to write cache directory tag" << QUOTE_W_SPACE_DOT(tag.fileName());

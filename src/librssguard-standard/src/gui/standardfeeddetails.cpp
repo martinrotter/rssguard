@@ -27,7 +27,8 @@
 #include <QMimeData>
 #include <QtGlobal>
 
-StandardFeedDetails::StandardFeedDetails(QWidget* parent) : QWidget(parent) {
+StandardFeedDetails::StandardFeedDetails(QWidget* parent)
+  : QWidget(parent) {
   m_ui.setupUi(this);
 
   m_ui.m_txtPostProcessScript->textEdit()->setTabChangesFocus(true);
@@ -45,6 +46,7 @@ StandardFeedDetails::StandardFeedDetails(QWidget* parent) : QWidget(parent) {
 
   using ContentFormat = StandardFeed::ContentFormat;
   m_ui.m_cmbContentFormat->addItem(tr("From feed (original)"), int(ContentFormat::Original));
+
   for (auto format : {ContentFormat::ReadableHtml, ContentFormat::FullPageHtml, ContentFormat::PlainText}) {
     m_ui.m_cmbContentFormat->addItem(StandardFeed::contentFormatLabel(format), int(format));
   }
@@ -54,10 +56,10 @@ StandardFeedDetails::StandardFeedDetails(QWidget* parent) : QWidget(parent) {
   m_ui.m_cmbArticleDownloadTiming->addItem(tr("When opened"), int(DownloadTiming::OnOpen));
 
   m_ui.m_helpContentFormat
-    ->setHelpText(tr("Fetching and storage"),
-                  tr("Choose When opened to use the feed body until you open the article and RSS Guard downloads the "
-                     "linked page. Full page HTML can use more database space."),
-                  false);
+  ->setHelpText(tr("Fetching and storage"),
+                tr("Choose When opened to use the feed body until you open the article and RSS Guard downloads the "
+                   "linked page. Full page HTML can use more database space."),
+                false);
 
   // Add source types.
   m_ui.m_cmbSourceType->addItem(StandardFeed::sourceTypeToString(StandardFeed::SourceType::Url),
@@ -160,7 +162,7 @@ void StandardFeedDetails::guessFeed(StandardFeed::SourceType source_type,
                                     NetworkFactory::NetworkAuthentication protection,
                                     const QString& username,
                                     const QString& password,
-                                    const QList<QPair<QByteArray, QByteArray>>& headers,
+                                    const QList<QPair<QByteArray, QByteArray> >& headers,
                                     const QNetworkProxy& custom_proxy,
                                     NetworkFactory::Http2Status http2_status,
                                     bool ignore_cookies) {
@@ -264,6 +266,7 @@ void StandardFeedDetails::onUrlChanged(const QString& new_url) {
 
       break;
     }
+
     case StandardFeed::SourceType::LocalFile: {
       if (QFile::exists(new_url)) {
         m_ui.m_txtSource->setStatus(LineEditWithStatus::StatusType::Ok, tr("File exists."));
@@ -316,7 +319,7 @@ void StandardFeedDetails::prepareForNewFeed(ServiceRoot* account, RootItem* pare
   if (parent_to_select != nullptr) {
     if (parent_to_select->kind() == RootItem::Kind::Category) {
       m_ui.m_cmbParentCategory
-        ->setCurrentIndex(m_ui.m_cmbParentCategory->findData(QVariant::fromValue(parent_to_select)));
+      ->setCurrentIndex(m_ui.m_cmbParentCategory->findData(QVariant::fromValue(parent_to_select)));
     }
     else if (parent_to_select->kind() == RootItem::Kind::Feed) {
       int target_item = m_ui.m_cmbParentCategory->findData(QVariant::fromValue(parent_to_select->parent()));
@@ -348,7 +351,7 @@ void StandardFeedDetails::setExistingFeed(ServiceRoot* account, StandardFeed* fe
 
   m_ui.m_cmbContentFormat->setCurrentIndex(m_ui.m_cmbContentFormat->findData(int(feed->contentFormat())));
   m_ui.m_cmbArticleDownloadTiming
-    ->setCurrentIndex(m_ui.m_cmbArticleDownloadTiming->findData(int(feed->articleDownloadTiming())));
+  ->setCurrentIndex(m_ui.m_cmbArticleDownloadTiming->findData(int(feed->articleDownloadTiming())));
   m_ui.m_cmbSourceType->setCurrentIndex(m_ui.m_cmbSourceType->findData(QVariant::fromValue(feed->sourceType())));
   m_ui.m_cmbParentCategory->setCurrentIndex(m_ui.m_cmbParentCategory->findData(QVariant::fromValue(feed->parent())));
   m_ui.m_txtTitle->lineEdit()->setText(feed->title());
@@ -364,10 +367,10 @@ void StandardFeedDetails::setExistingFeed(ServiceRoot* account, StandardFeed* fe
 
 void StandardFeedDetails::loadCategories(const QList<Category*>& categories, RootItem* root_item) {
   QList<Category*> cats = qlinq::from(categories)
-                            .orderBy([](Category* cat) {
-                              return cat->title().toLower();
-                            })
-                            .toList();
+    .orderBy([](Category* cat) {
+    return cat->title().toLower();
+  })
+    .toList();
 
   m_ui.m_cmbParentCategory->addItem(root_item->fullIcon(),
                                     TextFactory::shorten(root_item->title()),

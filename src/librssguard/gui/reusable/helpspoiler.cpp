@@ -17,7 +17,7 @@
 
 HelpSpoiler::HelpSpoiler(QWidget* parent)
   : QWidget(parent), m_btnToggle(new QToolButton(this)), m_animation(new QVariantAnimation(this)),
-    m_text(new QTextBrowser(this)), m_btnHelp(new PlainToolButton(this)) {
+  m_text(new QTextBrowser(this)), m_btnHelp(new PlainToolButton(this)) {
   setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
 
   m_btnToggle->setStyleSheet(QSL("QToolButton { border: none; }"));

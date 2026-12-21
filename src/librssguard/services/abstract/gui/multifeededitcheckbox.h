@@ -6,7 +6,7 @@
 #include <QCheckBox>
 
 class RSSGUARD_DLLSPEC MultiFeedEditCheckBox : public QCheckBox {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit MultiFeedEditCheckBox(QWidget* parent = nullptr);

@@ -10,9 +10,9 @@
 #include <QWidget>
 
 class ArticleAmountControl : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormFeedDetails;
+  friend class FormFeedDetails;
 
   public:
     explicit ArticleAmountControl(QWidget* parent = nullptr);

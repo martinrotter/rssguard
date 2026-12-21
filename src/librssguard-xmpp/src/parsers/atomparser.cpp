@@ -21,7 +21,8 @@ AtomParser::AtomParser(const QString& data)
   }
 }
 
-AtomParser::~AtomParser() {}
+AtomParser::~AtomParser() {
+}
 
 QString AtomParser::feedAuthor() const {
   auto authors = m_xml.documentElement().elementsByTagNameNS(m_atomNamespace, QSL("author"));
@@ -183,8 +184,8 @@ QString AtomParser::xmlMessageUrl(const QDomElement& msg_element) const {
   }
 }
 
-QList<QSharedPointer<MessageEnclosure>> AtomParser::xmlMessageEnclosures(const QDomElement& msg_element) const {
-  QList<QSharedPointer<MessageEnclosure>> enclosures;
+QList<QSharedPointer<MessageEnclosure> > AtomParser::xmlMessageEnclosures(const QDomElement& msg_element) const {
+  QList<QSharedPointer<MessageEnclosure> > enclosures;
   QDomNodeList elem_links = msg_element.elementsByTagNameNS(m_atomNamespace, QSL("link"));
 
   for (int i = 0; i < elem_links.size(); i++) {
@@ -200,8 +201,8 @@ QList<QSharedPointer<MessageEnclosure>> AtomParser::xmlMessageEnclosures(const Q
   return enclosures;
 }
 
-QList<QSharedPointer<MessageCategory>> AtomParser::xmlMessageCategories(const QDomElement& msg_element) const {
-  QList<QSharedPointer<MessageCategory>> cats;
+QList<QSharedPointer<MessageCategory> > AtomParser::xmlMessageCategories(const QDomElement& msg_element) const {
+  QList<QSharedPointer<MessageCategory> > cats;
   QDomNodeList elem_cats = msg_element.toElement().elementsByTagNameNS(m_atomNamespace, QSL("category"));
 
   for (int i = 0; i < elem_cats.size(); i++) {

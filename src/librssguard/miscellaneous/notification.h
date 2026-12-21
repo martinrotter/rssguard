@@ -16,28 +16,21 @@ class Notification {
     enum class Event {
       // Used for many events which happen throught application lifecycle.
       GeneralEvent = 1,
-
       // New (unread) messages were downloaded for some feed.
       NewUnreadArticlesFetched = 2,
-
       // RSS Guard started downloading messages for some feed.
       ArticlesFetchingStarted = 3,
-
       // Login tokens were successfuly refreshed or login was successful.
       //
       // NOTE: This is primarily used in accounts which use
       // OAuth or similar mechanism.
       LoginProgressOrSuccessful = 4,
-
       // New RSS Guard version available.
       NewAppVersionAvailable = 5,
-
       // Some service failed to login.
       LoginFailure = 6,
-
       // There was at least one error during fetching articles.
       ArticlesFetchingError = 7,
-
       // Service was disconnected.
       Logout
     };

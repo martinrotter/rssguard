@@ -18,7 +18,7 @@ class IconFactory;
 class Localization;
 
 class FilteringSystem : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class FiteringUseCase {
@@ -27,12 +27,12 @@ class FilteringSystem : public QObject {
     };
 
     struct DuplicateCandidate {
-        int m_id;
-        QString m_title;
-        QString m_url;
-        QString m_author;
-        QDateTime m_created;
-        QString m_customId;
+      int m_id;
+      QString m_title;
+      QString m_url;
+      QString m_author;
+      QDateTime m_created;
+      QString m_customId;
     };
 
     explicit FilteringSystem(FiteringUseCase mode,

@@ -8,7 +8,7 @@
 #include "ui_settingsgui.h"
 
 class SettingsGui : public SettingsPanel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SettingsGui(Settings* settings, QWidget* parent = nullptr);

@@ -20,7 +20,7 @@ class GCalendarFeed;
 class CalendarEventPreviewer;
 
 class GCalendarServiceRoot : public ServiceRoot {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit GCalendarServiceRoot(RootItem* parent = nullptr, GCalendarNetworkFactory::Transport transport = {});
@@ -39,8 +39,8 @@ class GCalendarServiceRoot : public ServiceRoot {
     virtual void setCustomDatabaseData(const QVariantHash& data) override;
     virtual void saveAccountDataToDatabase() override;
     QList<QAction*> feedContextActions(const QList<RootItem*>& selected_items,
-                                      RootItem* focused_item,
-                                      QObject& action_owner) override;
+                                       RootItem* focused_item,
+                                       QObject& action_owner) override;
     virtual QList<QAction*> serviceMenu() override;
     virtual QList<QAction*> addItemMenu() override;
     QList<QAction*> messageContextActions(const QList<Message>& selected_messages, QObject& action_owner) override;
@@ -66,7 +66,7 @@ class GCalendarServiceRoot : public ServiceRoot {
                        const QString& refresh_token = QString(),
                        bool refresh_calendar_list_on_startup = false);
     QList<QVariantHash> calendarReminderData(const QList<Feed*>& feeds,
-                                               const QJsonObject& reminder_override) const;
+                                             const QJsonObject& reminder_override) const;
     Message cachedMessage(int message_id) const;
     quint64 loadRemoteEvent(const QString& calendar_id, const QString& event_id);
     quint64 saveRemoteEvent(const QString& calendar_id,
@@ -106,18 +106,18 @@ class GCalendarServiceRoot : public ServiceRoot {
 
   private:
     struct ReminderScan {
-        QList<CalendarReminder> m_due;
-        QString m_error;
+      QList<CalendarReminder> m_due;
+      QString m_error;
     };
 
     struct EventOperation {
-        QJsonObject m_resource;
-        QString m_error;
-        QSet<int> m_changedEventIds;
-        int m_status = 0;
-        int m_messageId = 0;
-        bool m_confirmed = false;
-        bool m_recoveredCreation = false;
+      QJsonObject m_resource;
+      QString m_error;
+      QSet<int> m_changedEventIds;
+      int m_status = 0;
+      int m_messageId = 0;
+      bool m_confirmed = false;
+      bool m_recoveredCreation = false;
     };
 
     bool stopBackgroundWork();
@@ -144,13 +144,13 @@ class GCalendarServiceRoot : public ServiceRoot {
                                 bool notify_attendees,
                                 int preferred_message_id);
     QSet<int> reconcileSnapshot(int feed_id,
-                                          const QString& calendar_id,
-                                          const QByteArray& zone,
-                                          const QDateTime& from,
-                                          const QDateTime& until,
-                                          const QHash<QString, QJsonObject>& resources,
-                                          const GCalendarNetworkFactory::Context& context,
-                                          bool retire_missing = true);
+                                const QString& calendar_id,
+                                const QByteArray& zone,
+                                const QDateTime& from,
+                                const QDateTime& until,
+                                const QHash<QString, QJsonObject>& resources,
+                                const GCalendarNetworkFactory::Context& context,
+                                bool retire_missing = true);
     void setStatus(const QString& status);
     void reportOperationFailure(const QString& title, const QString& error, bool interactive);
     QList<QAction*> calendarAccountActions();

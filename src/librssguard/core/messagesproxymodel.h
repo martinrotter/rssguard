@@ -11,7 +11,7 @@ class MessagesModel;
 class Message;
 
 class MessagesProxyModel : public FilteringProxyModel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     // Enum which describes basic filtering schemes
@@ -73,7 +73,7 @@ class MessagesProxyModel : public FilteringProxyModel {
     // Source model pointer.
     MessagesModel* m_sourceModel;
     MessageListFilter m_filter;
-    QMap<MessageListFilter, std::function<bool(int)>> m_filters;
+    QMap<MessageListFilter, std::function<bool(int)> > m_filters;
 };
 
 Q_DECLARE_METATYPE(MessagesProxyModel::MessageListFilter)

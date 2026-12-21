@@ -13,7 +13,7 @@
 #include <QTest>
 
 class TestSqliteVacuum : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void init();
@@ -122,9 +122,13 @@ void TestSqliteVacuum::backupIncludesCommittedWalWhileReaderRemainsOpen() {
 
   // A failed attempt to replace this backup must leave the latest successful copy intact.
   {
-    QVERIFY(worker->write<bool>([](QSqlDatabase db) { return db.transaction(); }));
+    QVERIFY(worker->write<bool>([](QSqlDatabase db) {
+      return db.transaction();
+    }));
     const auto rollback = qScopeGuard([worker]() {
-      worker->write([](QSqlDatabase db) { db.rollback(); });
+      worker->write([](QSqlDatabase db) {
+        db.rollback();
+      });
     });
     QVERIFY_EXCEPTION_THROWN(qApp->backupDatabaseSettings(true, false, backup_folder.path(), backup_name),
                              ApplicationException);
@@ -150,9 +154,11 @@ int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
   const QString config = directory.filePath(QSL(APP_CFG_PATH));
+
   if (!directory.isValid() || !QDir().mkpath(config)) {
     return 1;
   }
+
   QSettings settings(QDir(config).filePath(QSL(APP_CFG_FILE)), QSettings::IniFormat);
   settings.setValue(GROUP(General) + QSL("/") + General::ShowSplashScreen, false);
   settings.setValue(GROUP(General) + QSL("/") + General::UpdateOnStartup, false);

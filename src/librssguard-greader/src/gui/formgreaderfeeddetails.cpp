@@ -21,7 +21,8 @@ FormGreaderFeedDetails::FormGreaderFeedDetails(ServiceRoot* service_root,
                                                const QString& url,
                                                QWidget* parent)
   : FormFeedDetails(service_root, parent), m_feedDetails(nullptr), m_parentToSelect(parent_to_select),
-    m_urlToProcess(url) {}
+  m_urlToProcess(url) {
+}
 
 void FormGreaderFeedDetails::apply() {
   GreaderFeed* fd = feed<GreaderFeed>();

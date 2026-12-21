@@ -7,7 +7,8 @@
 #include "miscellaneous/application.h"
 #include "miscellaneous/iconfactory.h"
 
-UnreadNode::UnreadNode(RootItem* parent_item) : RootItem(parent_item) {
+UnreadNode::UnreadNode(RootItem* parent_item)
+  : RootItem(parent_item) {
   setKind(RootItem::Kind::Unread);
   setId(ID_UNREAD);
   setIcon(qApp->icons()->fromTheme(QSL("mail-mark-unread")));
@@ -19,7 +20,8 @@ UnreadNode::UnreadNode(RootItem* parent_item) : RootItem(parent_item) {
 void UnreadNode::updateCounts() {
   int account_id = account()->accountId();
 
-  m_totalCount = m_unreadCount = qApp->database()->worker()->readForArticleUpdate<int>([account_id](const QSqlDatabase& db) {
+  m_totalCount = m_unreadCount =
+    qApp->database()->worker()->readForArticleUpdate<int>([account_id](const QSqlDatabase& db) {
     return DatabaseQueries::getUnreadMessageCounts(db, account_id).m_total;
   });
 }

@@ -10,7 +10,9 @@
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/iconfactory.h>
 
-XmppEntryPoint::XmppEntryPoint(QObject* parent) : QObject(parent) {}
+XmppEntryPoint::XmppEntryPoint(QObject* parent)
+  : QObject(parent) {
+}
 
 XmppEntryPoint::~XmppEntryPoint() {
   qDebugNN << LOGSEC_XMPP << "Destructing" << QUOTE_W_SPACE(QSL(SERVICE_CODE_XMPP)) << "plugin.";
@@ -22,7 +24,7 @@ ServiceRoot* XmppEntryPoint::createNewRoot() const {
 }
 
 QList<ServiceRoot*> XmppEntryPoint::initializeSubtree() const {
-  return qApp->database()->worker()->read<QList<ServiceRoot*>>([&](const QSqlDatabase& db) {
+  return qApp->database()->worker()->read<QList<ServiceRoot*> >([&](const QSqlDatabase& db) {
     return DatabaseQueries::getAccounts<XmppServiceRoot>(db, code());
   });
 }

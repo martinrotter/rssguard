@@ -23,7 +23,7 @@ class QTimer;
 class QThread;
 
 class RSSGUARD_DLLSPEC FeedReader : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FeedReader(Application* application);
@@ -118,7 +118,7 @@ class RSSGUARD_DLLSPEC FeedReader : public QObject {
     FeedDownloader* m_feedDownloader;
     bool m_feedFetchingPaused;
     bool m_quitting = false;
-    QList<QPointer<Feed>> m_feedsRequestedToFetchByAccounts;
+    QList<QPointer<Feed> > m_feedsRequestedToFetchByAccounts;
 };
 
 #endif // FEEDREADER_H

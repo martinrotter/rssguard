@@ -8,7 +8,8 @@
 #include "miscellaneous/iconfactory.h"
 #include "services/abstract/serviceroot.h"
 
-ImportantNode::ImportantNode(RootItem* parent_item) : RootItem(parent_item) {
+ImportantNode::ImportantNode(RootItem* parent_item)
+  : RootItem(parent_item) {
   setKind(RootItem::Kind::Important);
   setId(ID_IMPORTANT);
   setIcon(qApp->icons()->fromTheme(QSL("mail-mark-important")));

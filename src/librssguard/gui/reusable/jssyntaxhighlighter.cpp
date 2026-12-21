@@ -153,7 +153,8 @@ namespace {
   }
 } // namespace
 
-JsSyntaxHighlighter::JsSyntaxHighlighter(QTextDocument* parent) : QSyntaxHighlighter(parent) {
+JsSyntaxHighlighter::JsSyntaxHighlighter(QTextDocument* parent)
+  : QSyntaxHighlighter(parent) {
   for (const QString& keyword : jsKeywords()) {
     m_keywords.insert(keyword);
   }
@@ -179,14 +180,14 @@ JsSyntaxHighlighter::JsSyntaxHighlighter(QTextDocument* parent) : QSyntaxHighlig
 }
 
 QStringList JsSyntaxHighlighter::jsKeywords() const {
-  return {QSL("as"),     QSL("async"),   QSL("await"),      QSL("break"),     QSL("case"),    QSL("catch"),
-          QSL("class"),  QSL("const"),   QSL("continue"),   QSL("debugger"),  QSL("default"), QSL("delete"),
-          QSL("do"),     QSL("else"),    QSL("enum"),       QSL("export"),    QSL("extends"), QSL("finally"),
-          QSL("for"),    QSL("from"),    QSL("function"),   QSL("get"),       QSL("if"),      QSL("implements"),
-          QSL("import"), QSL("in"),      QSL("instanceof"), QSL("interface"), QSL("let"),     QSL("new"),
-          QSL("of"),     QSL("package"), QSL("private"),    QSL("protected"), QSL("public"),  QSL("return"),
-          QSL("set"),    QSL("static"),  QSL("super"),      QSL("switch"),    QSL("this"),    QSL("throw"),
-          QSL("try"),    QSL("typeof"),  QSL("var"),        QSL("void"),      QSL("while"),   QSL("with"),
+  return {QSL("as"), QSL("async"), QSL("await"), QSL("break"), QSL("case"), QSL("catch"),
+          QSL("class"), QSL("const"), QSL("continue"), QSL("debugger"), QSL("default"), QSL("delete"),
+          QSL("do"), QSL("else"), QSL("enum"), QSL("export"), QSL("extends"), QSL("finally"),
+          QSL("for"), QSL("from"), QSL("function"), QSL("get"), QSL("if"), QSL("implements"),
+          QSL("import"), QSL("in"), QSL("instanceof"), QSL("interface"), QSL("let"), QSL("new"),
+          QSL("of"), QSL("package"), QSL("private"), QSL("protected"), QSL("public"), QSL("return"),
+          QSL("set"), QSL("static"), QSL("super"), QSL("switch"), QSL("this"), QSL("throw"),
+          QSL("try"), QSL("typeof"), QSL("var"), QSL("void"), QSL("while"), QSL("with"),
           QSL("yield")};
 }
 
@@ -536,7 +537,7 @@ void JsSyntaxHighlighter::highlightBlock(const QString& text) {
     }
 
     regular_expression_allowed = character != QLatin1Char(')') && character != QLatin1Char(']') &&
-                                 character != QLatin1Char('}') && character != QLatin1Char('.');
+      character != QLatin1Char('}') && character != QLatin1Char('.');
     ++index;
   }
 

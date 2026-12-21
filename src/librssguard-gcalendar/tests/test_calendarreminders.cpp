@@ -36,7 +36,7 @@ namespace {
 } // namespace
 
 class TestCalendarReminders : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void googleMaximumOffsetAndCacheWindow() {
@@ -195,16 +195,16 @@ class TestCalendarReminders : public QObject {
       const auto disabled =
         CalendarReminderSettings::forCalendar(account,
                                               QJsonObject{
-                                                {QStringLiteral("reminder_override"),
-                                                 QJsonObject{{QStringLiteral("version"), 1},
-                                                             {QStringLiteral("mode"), QStringLiteral("disabled")}}}});
+      {QStringLiteral("reminder_override"),
+       QJsonObject{{QStringLiteral("version"), 1},
+         {QStringLiteral("mode"), QStringLiteral("disabled")}}}});
       QVERIFY(!disabled.m_enabled);
-      QJsonObject override{{QStringLiteral("version"), 1},
-                           {QStringLiteral("mode"), QStringLiteral("local")},
-                           {QStringLiteral("enabled_at"), account.m_enabledAt.toString(Qt::ISODateWithMs)},
-                           {QStringLiteral("rules"),
-                            QJsonArray{QJsonObject{{QStringLiteral("id"), QStringLiteral("custom")},
-                                                   {QStringLiteral("minutes_before"), 20}}}}};
+      QJsonObject override {{QStringLiteral("version"), 1},
+        {QStringLiteral("mode"), QStringLiteral("local")},
+        {QStringLiteral("enabled_at"), account.m_enabledAt.toString(Qt::ISODateWithMs)},
+        {QStringLiteral("rules"),
+         QJsonArray{QJsonObject{{QStringLiteral("id"), QStringLiteral("custom")},
+                      {QStringLiteral("minutes_before"), 20}}}}};
       const auto effective =
         CalendarReminderSettings::forCalendar(account, QJsonObject{{QStringLiteral("reminder_override"), override}});
       QCOMPARE(effective.m_checkIntervalMinutes, 30);
@@ -214,7 +214,7 @@ class TestCalendarReminders : public QObject {
       override[QStringLiteral("mode")] = QStringLiteral("invalid");
       QVERIFY_EXCEPTION_THROWN(CalendarReminderSettings::forCalendar(account,
                                                                      QJsonObject{{QStringLiteral("reminder_override"),
-                                                                                  override}}),
+                                                                       override}}),
                                ApplicationException);
       const auto candidates = due(eventMessage(), account);
       auto ledger = CalendarReminders::markTriggered({}, candidates, start);
@@ -249,14 +249,14 @@ class TestCalendarReminders : public QObject {
       raw[QStringLiteral("reminders")] =
         QJsonObject{{QStringLiteral("useDefault"), false}, {QStringLiteral("overrides"), QJsonArray()}};
       QVERIFY(CalendarReminders::due(CalendarEvent::fromJson(QStringLiteral("calendar"), raw, "Europe/Prague")
-                                       .toMessage(),
+                                     .toMessage(),
                                      settings,
                                      {},
                                      midnight,
                                      QStringLiteral("Work"),
                                      "UTC",
                                      defaults)
-                .isEmpty());
+              .isEmpty());
     }
 };
 

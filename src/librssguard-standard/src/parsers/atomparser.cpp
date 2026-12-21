@@ -13,7 +13,8 @@
 #include <librssguard/miscellaneous/textfactory.h>
 #include <librssguard/miscellaneous/xmlencodingdetector.h>
 
-AtomParser::AtomParser(const QString& data) : FeedParser(data) {
+AtomParser::AtomParser(const QString& data)
+  : FeedParser(data) {
   QString version = m_xml.documentElement().attribute(QSL("version"));
 
   if (version == QSL("0.3")) {
@@ -24,7 +25,8 @@ AtomParser::AtomParser(const QString& data) : FeedParser(data) {
   }
 }
 
-AtomParser::~AtomParser() {}
+AtomParser::~AtomParser() {
+}
 
 QList<GuessedFeedWithIcons> AtomParser::discoverFeeds(ServiceRoot* root,
                                                       const QUrl& url,
@@ -51,7 +53,7 @@ QList<GuessedFeedWithIcons> AtomParser::discoverFeeds(ServiceRoot* root,
   // 6. If URL is Youtube, find channel ID.
   // 7. If URL is reddit, append ".rss".
 
-  QList<QPair<QByteArray, QByteArray>> headers = {
+  QList<QPair<QByteArray, QByteArray> > headers = {
     {HTTP_HEADERS_ACCEPT, StandardFeed::idealHttpAcceptForFeedType(StandardFeed::Type::Atom10).toLocal8Bit()}};
 
   int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
@@ -309,9 +311,9 @@ GuessedFeedWithIcons AtomParser::guessFeed(const QByteArray& content, const Netw
 
   if (!xml_document.setContent(xml_contents_encoded, true, &error_msg, &error_line, &error_column)) {
     throw ApplicationException(QObject::tr("XML is not well-formed, %1, line %2, column %3")
-                                 .arg(error_msg)
-                                 .arg(QString::number(error_line))
-                                 .arg(QString::number(error_column)));
+                               .arg(error_msg)
+                               .arg(QString::number(error_line))
+                               .arg(QString::number(error_column)));
   }
 
   QDomElement root_element = xml_document.documentElement();
@@ -480,6 +482,7 @@ QString AtomParser::xmlMessageUrl(const QDomElement& msg_element) const {
     }
 
     const QString attribute = link.attribute(QSL("rel"));
+
     if (attribute.isEmpty() || attribute == QSL("alternate")) {
       return link.attribute(QSL("href"));
     }
@@ -496,8 +499,8 @@ QString AtomParser::xmlMessageUrl(const QDomElement& msg_element) const {
   }
 }
 
-QList<QSharedPointer<MessageEnclosure>> AtomParser::xmlMessageEnclosures(const QDomElement& msg_element) const {
-  QList<QSharedPointer<MessageEnclosure>> enclosures;
+QList<QSharedPointer<MessageEnclosure> > AtomParser::xmlMessageEnclosures(const QDomElement& msg_element) const {
+  QList<QSharedPointer<MessageEnclosure> > enclosures;
   QDomNodeList elem_links = msg_element.elementsByTagNameNS(m_atomNamespace, QSL("link"));
 
   for (int i = 0; i < elem_links.size(); i++) {
@@ -513,8 +516,8 @@ QList<QSharedPointer<MessageEnclosure>> AtomParser::xmlMessageEnclosures(const Q
   return enclosures;
 }
 
-QList<QSharedPointer<MessageCategory>> AtomParser::xmlMessageCategories(const QDomElement& msg_element) const {
-  QList<QSharedPointer<MessageCategory>> cats;
+QList<QSharedPointer<MessageCategory> > AtomParser::xmlMessageCategories(const QDomElement& msg_element) const {
+  QList<QSharedPointer<MessageCategory> > cats;
   QDomNodeList elem_cats = msg_element.toElement().elementsByTagNameNS(m_atomNamespace, QSL("category"));
 
   for (int i = 0; i < elem_cats.size(); i++) {

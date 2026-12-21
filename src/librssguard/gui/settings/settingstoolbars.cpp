@@ -18,7 +18,8 @@
 #include <QStyleFactory>
 
 SettingsToolbars::SettingsToolbars(Settings* settings, QWidget* parent)
-  : SettingsPanel(settings, parent), m_ui(nullptr) {}
+  : SettingsPanel(settings, parent), m_ui(nullptr) {
+}
 
 SettingsToolbars::~SettingsToolbars() {
   if (m_ui != nullptr) {
@@ -52,7 +53,7 @@ void SettingsToolbars::loadUi() {
           this,
           &SettingsToolbars::dirtifySettings);
 
-  connect(m_ui->m_spinToolbarIconSize, QOverload<int>::of(&QSpinBox::valueChanged), this, [=](int value) {
+  connect(m_ui->m_spinToolbarIconSize, QOverload<int>::of(&QSpinBox::valueChanged), this, [ = ](int value) {
     if (value <= 0) {
       m_ui->m_spinToolbarIconSize->setSuffix(tr(" = default icon size"));
     }
@@ -75,8 +76,10 @@ bool SettingsToolbars::eventFilter(QObject* obj, QEvent* e) {
     auto* drop_event = static_cast<QDropEvent*>(e);
 
 #if QT_VERSION_MAJOR == 6
+
     if (drop_event->modifiers() !=
 #else
+
     if (drop_event->keyboardModifiers() !=
 #endif
         Qt::KeyboardModifier::NoModifier) {
@@ -98,8 +101,8 @@ void SettingsToolbars::loadSettings() {
   m_ui->m_cmbToolbarButtonStyle->addItem(tr("Text under icon"), Qt::ToolButtonStyle::ToolButtonTextUnderIcon);
   m_ui->m_cmbToolbarButtonStyle->addItem(tr("Follow OS style"), Qt::ToolButtonStyle::ToolButtonFollowStyle);
   m_ui->m_cmbToolbarButtonStyle
-    ->setCurrentIndex(m_ui->m_cmbToolbarButtonStyle
-                        ->findData(settings()->value(GROUP(GUI), SETTING(GUI::ToolbarStyle)).toInt()));
+  ->setCurrentIndex(m_ui->m_cmbToolbarButtonStyle
+                    ->findData(settings()->value(GROUP(GUI), SETTING(GUI::ToolbarStyle)).toInt()));
 
   // Load toolbars.
   m_ui->m_editorFeedsToolbar->loadFromToolBar(qApp->mainForm()->tabWidget()->feedMessageViewer()->feedsToolBar());

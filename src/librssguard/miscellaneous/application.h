@@ -54,12 +54,14 @@ class WindowDimming;
 
 struct GuiMessage {
   public:
-    GuiMessage() {}
+    GuiMessage() {
+    }
     GuiMessage(QString title,
                QString message,
                QSystemTrayIcon::MessageIcon type = QSystemTrayIcon::MessageIcon::Information,
                QIcon icon = {})
-      : m_title(std::move(title)), m_message(std::move(message)), m_type(type), m_icon(std::move(icon)) {}
+      : m_title(std::move(title)), m_message(std::move(message)), m_type(type), m_icon(std::move(icon)) {
+    }
 
     QString m_title;
     QString m_message;
@@ -73,7 +75,8 @@ Q_DECLARE_METATYPE(GuiMessage)
 struct GuiMessageDestination {
   public:
     GuiMessageDestination(bool tray = true, bool message_box = false, bool status_bar = false)
-      : m_tray(tray), m_messageBox(message_box), m_statusBar(status_bar) {}
+      : m_tray(tray), m_messageBox(message_box), m_statusBar(status_bar) {
+    }
 
     static GuiMessageDestination configuredNotification() {
       GuiMessageDestination destination(true, true);
@@ -90,7 +93,7 @@ struct GuiMessageDestination {
 Q_DECLARE_METATYPE(GuiMessageDestination)
 
 class RSSGUARD_DLLSPEC Application : public SingleApplication {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit Application(const QString& id, int& argc, char** argv, const QStringList& raw_cli_args);

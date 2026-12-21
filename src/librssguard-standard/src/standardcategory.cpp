@@ -13,7 +13,9 @@
 
 #include <QPointer>
 
-StandardCategory::StandardCategory(RootItem* parent_item) : Category(parent_item) {}
+StandardCategory::StandardCategory(RootItem* parent_item)
+  : Category(parent_item) {
+}
 
 StandardServiceRoot* StandardCategory::serviceRoot() const {
   return qobject_cast<StandardServiceRoot*>(account());
@@ -46,8 +48,9 @@ bool StandardCategory::performDragDropChange(RootItem* target_item) {
                           QSystemTrayIcon::MessageIcon::Critical},
                          {},
                          {{tr("Open application log"), qApp, [error = ex.message()]() {
-                             qApp->displayLogMessage(tr("Cannot save folder data: %1").arg(error));
-                           }}});
+          qApp->displayLogMessage(tr("Cannot save folder data: %1").arg(error));
+        }
+                         }});
     return false;
   }
 }

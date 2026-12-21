@@ -23,11 +23,13 @@
 
 RootItem::RootItem(RootItem* parent_item)
   : QObject(nullptr), m_kind(RootItem::Kind::Root), m_id(NO_PARENT_CATEGORY), m_customId(QString()), m_title(QString()),
-    m_description(QString()), m_creationDate(QDateTime::currentDateTimeUtc()), m_keepOnTop(false),
-    m_sortOrder(NO_PARENT_CATEGORY), m_childItems(QList<RootItem*>()), m_parentItem(parent_item), m_deleting(false),
-    m_visualStatus(VisualStatus::Normal) {}
+  m_description(QString()), m_creationDate(QDateTime::currentDateTimeUtc()), m_keepOnTop(false),
+  m_sortOrder(NO_PARENT_CATEGORY), m_childItems(QList<RootItem*>()), m_parentItem(parent_item), m_deleting(false),
+  m_visualStatus(VisualStatus::Normal) {
+}
 
-RootItem::RootItem(const RootItem& other) : RootItem(nullptr) {
+RootItem::RootItem(const RootItem& other)
+  : RootItem(nullptr) {
   setTitle(other.title());
   setId(other.id());
   setCustomId(other.customId());
@@ -193,10 +195,10 @@ QVariant RootItem::data(int column, int role) const {
           int count_all = countOfAllMessages();
 
           return qApp->settings()
-            ->value(GROUP(Feeds), SETTING(Feeds::CountFormat))
-            .toString()
-            .replace(QSL(PLACEHOLDER_UNREAD_COUNTS), count_unread < 0 ? QSL("-") : QString::number(count_unread))
-            .replace(QSL(PLACEHOLDER_ALL_COUNTS), count_all < 0 ? QSL("-") : QString::number(count_all));
+                 ->value(GROUP(Feeds), SETTING(Feeds::CountFormat))
+                 .toString()
+                 .replace(QSL(PLACEHOLDER_UNREAD_COUNTS), count_unread < 0 ? QSL("-") : QString::number(count_unread))
+                 .replace(QSL(PLACEHOLDER_ALL_COUNTS), count_all < 0 ? QSL("-") : QString::number(count_all));
         }
       }
       else {
@@ -304,13 +306,13 @@ QList<Category*> RootItem::getSubTreeCategories() const {
 
 QList<QIcon> RootItem::getSubTreeIcons() const {
   return qlinq::from(getSubTree<RootItem>())
-    .select([](const auto* c) {
-      return c->fullIcon();
-    })
-    .distinctBy([](const auto& i) {
-      return IconFactory::iconGuid(i);
-    })
-    .toList();
+         .select([](const auto* c) {
+    return c->fullIcon();
+  })
+         .distinctBy([](const auto& i) {
+    return IconFactory::iconGuid(i);
+  })
+         .toList();
 }
 
 RootItem* RootItem::getItemFromSubTree(std::function<bool(const RootItem*)> tester) const {
@@ -722,10 +724,12 @@ QVariant RootItem::visualForegroundColor(int role) const {
       return qApp->skins()->colorForModel(role == HIGHLIGHTED_FOREGROUND_ROLE
                                             ? SkinEnums::PaletteColors::FgSelectedError
                                             : SkinEnums::PaletteColors::FgError);
+
     case VisualStatus::NewMessages:
       return qApp->skins()->colorForModel(role == HIGHLIGHTED_FOREGROUND_ROLE
                                             ? SkinEnums::PaletteColors::FgSelectedNewMessages
                                             : SkinEnums::PaletteColors::FgNewMessages);
+
     case VisualStatus::Normal:
     default:
       return QVariant();
@@ -748,14 +752,14 @@ RootItem::VisualStatus RootItem::visualStatus() const {
 }
 
 /*
-void RootItem::recalculateVisualStateRecursively() {
-  for (RootItem* child : childItems()) {
+   void RootItem::recalculateVisualStateRecursively() {
+   for (RootItem* child : childItems()) {
     child->recalculateVisualStateRecursively();
-  }
+   }
 
-  recalculateVisualStatusFromChildren();
-}
-*/
+   recalculateVisualStatusFromChildren();
+   }
+ */
 
 void RootItem::recalculateVisualStateUpwards() {
   RootItem* item = this;
@@ -844,7 +848,7 @@ RootItem::Kind operator&(RootItem::Kind a, RootItem::Kind b) {
 }
 
 QList<RootItem*> RootItem::childItems(Kind kind) const {
-  auto linq = qlinq::from(m_childItems).where([=](RootItem* it) {
+  auto linq = qlinq::from(m_childItems).where([ = ](RootItem* it) {
     return it->kind() == kind;
   });
 

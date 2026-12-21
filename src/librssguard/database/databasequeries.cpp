@@ -112,7 +112,7 @@ QString DatabaseQueries::whereClauseImportantArticles(int account_id) {
              "Messages.is_deleted = 0 AND "
              "Messages.is_pdeleted = 0 AND "
              "Messages.is_important = 1")
-    .arg(account_id);
+         .arg(account_id);
 }
 
 QString DatabaseQueries::whereClauseUnreadArticles(int account_id) {
@@ -120,7 +120,7 @@ QString DatabaseQueries::whereClauseUnreadArticles(int account_id) {
              "Messages.is_deleted = 0 AND "
              "Messages.is_pdeleted = 0 AND "
              "Messages.is_read = 0")
-    .arg(account_id);
+         .arg(account_id);
 }
 
 QString DatabaseQueries::whereClauseProbe(Search* probe, int account_id) {
@@ -129,14 +129,14 @@ QString DatabaseQueries::whereClauseProbe(Search* probe, int account_id) {
                "Messages.is_deleted = 0 AND "
                "Messages.is_pdeleted = 0 AND "
                "(Messages.title REGEXP '%2' OR Messages.contents REGEXP '%2')")
-      .arg(QString::number(account_id), DatabaseFactory::escapeQuery(probe->filter()));
+           .arg(QString::number(account_id), DatabaseFactory::escapeQuery(probe->filter()));
   }
   else {
     return QSL("Messages.account_id = %1 AND "
                "Messages.is_deleted = 0 AND "
                "Messages.is_pdeleted = 0 AND "
                "(%2)")
-      .arg(QString::number(account_id), probe->filter());
+           .arg(QString::number(account_id), probe->filter());
   }
 }
 
@@ -149,7 +149,8 @@ QString DatabaseQueries::whereClauseLabel(int label_id, int account_id) {
              "WHERE "
              "  %2 "
              "  LabelsInMessages.message = Messages.id)")
-    .arg(QString::number(account_id), label_id > 0 ? QSL("LabelsInMessages.label = %1 AND").arg(label_id) : QString());
+         .arg(QString::number(account_id),
+              label_id > 0 ? QSL("LabelsInMessages.label = %1 AND").arg(label_id) : QString());
 }
 
 QString DatabaseQueries::whereClauseLabels(int account_id) {
@@ -160,7 +161,7 @@ QString DatabaseQueries::whereClauseAccount(bool including_deleted, int account_
   return QSL("Messages.account_id = %1 AND "
              "%2 "
              "Messages.is_pdeleted = 0")
-    .arg(QString::number(account_id), including_deleted ? QString() : QSL("Messages.is_deleted = 0 AND"));
+         .arg(QString::number(account_id), including_deleted ? QString() : QSL("Messages.is_deleted = 0 AND"));
 }
 
 QString DatabaseQueries::whereClauseFeeds(const QStringList& feed_ids) {
@@ -183,7 +184,7 @@ QString DatabaseQueries::whereClauseFeeds(const QStringList& feed_ids) {
   return QSL("%1 AND "
              "Messages.is_deleted = 0 AND "
              "Messages.is_pdeleted = 0")
-    .arg(filter_clause);
+         .arg(filter_clause);
 }
 
 void DatabaseQueries::deassignLabelFromMessages(const QSqlDatabase& db,
@@ -210,7 +211,7 @@ void DatabaseQueries::deassignLabelFromMessages(const QSqlDatabase& db,
         : message_ids.join(QSL(", "));
     q.prepare(QSL("DELETE FROM LabelsInMessages "
                   "WHERE label = :label AND message IN (%1);")
-                .arg(eligible_ids));
+              .arg(eligible_ids));
     q.bindValue(QSL(":label"), label->id());
     q.exec();
   }
@@ -232,6 +233,7 @@ void DatabaseQueries::assignLabelToMessages(const DatabaseDriver* driver,
 
     for (int i = offset; i < offset + count; ++i) {
       values.append(QSL("(%1, %2)").arg(messages.at(i).m_id).arg(label->id()));
+
       if (skip_permanently_deleted) {
         message_ids.append(QString::number(messages.at(i).m_id));
       }
@@ -242,13 +244,13 @@ void DatabaseQueries::assignLabelToMessages(const DatabaseDriver* driver,
     if (skip_permanently_deleted) {
       q.prepare(QSL("%1 INTO LabelsInMessages (message, label) "
                     "SELECT id, :label FROM Messages WHERE id IN (%2) AND is_pdeleted = 0;")
-                  .arg(driver->insertIgnore(), message_ids.join(QSL(", "))));
+                .arg(driver->insertIgnore(), message_ids.join(QSL(", "))));
       q.bindValue(QSL(":label"), label->id());
       q.exec();
     }
     else {
       q.exec(QSL("%1 INTO LabelsInMessages (message, label) VALUES %2;")
-               .arg(driver->insertIgnore(), values.join(QSL(", "))));
+             .arg(driver->insertIgnore(), values.join(QSL(", "))));
     }
   }
 }
@@ -530,7 +532,7 @@ void DatabaseQueries::deleteOrRestoreMessagesToFromBin(const QSqlDatabase& db, c
   SqlQuery q(db);
 
   q.prepare(QSL("UPDATE Messages SET is_deleted = %2, is_pdeleted = %3 WHERE id IN (%1);")
-              .arg(ids.join(QSL(", ")), QString::number(deleted ? 1 : 0), QString::number(0)));
+            .arg(ids.join(QSL(", ")), QString::number(deleted ? 1 : 0), QString::number(0)));
 
   q.exec();
 }
@@ -614,13 +616,13 @@ QList<int> DatabaseQueries::removeUnwantedArticlesFromFeed(const QSqlDatabase& d
     q.prepare(QSL("UPDATE Messages "
                   "SET is_deleted = 1 "
                   "WHERE Messages.id IN (%1);")
-                .arg(removed_ids_set.join(QSL(", "))));
+              .arg(removed_ids_set.join(QSL(", "))));
   }
   else {
     // We purge all older articles.
     q.prepare(QSL("DELETE FROM Messages "
                   "WHERE Messages.id IN (%1);")
-                .arg(removed_ids_set.join(QSL(", "))));
+              .arg(removed_ids_set.join(QSL(", "))));
   }
 
   q.exec();
@@ -682,7 +684,7 @@ void DatabaseQueries::purgeLeftoverMessages(const QSqlDatabase& db, int account_
   purgeMessagesByCondition(db,
                            QSL("feed NOT IN (SELECT id FROM Feeds WHERE account_id = %1) AND "
                                "account_id = %1")
-                             .arg(account_id));
+                           .arg(account_id));
 }
 
 QMap<int, ArticleCounts> DatabaseQueries::getMessageCountsForFeeds(const QSqlDatabase& db, const QStringList& ids) {
@@ -699,9 +701,9 @@ QMap<int, ArticleCounts> DatabaseQueries::messageCountsByCondition(const QSqlDat
   q.prepare(QSL("SELECT %1, COUNT(*), SUM(NOT is_read) "
                 "FROM Messages "
                 "WHERE %2 %3;")
-              .arg(group_by_feed ? QSL("feed") : QSL("0"),
-                   where_clause,
-                   group_by_feed ? QSL("GROUP BY feed") : QString()));
+            .arg(group_by_feed ? QSL("feed") : QSL("0"),
+                 where_clause,
+                 group_by_feed ? QSL("GROUP BY feed") : QString()));
 
   for (auto it = bindings.cbegin(); it != bindings.cend(); ++it) {
     q.bindValue(it.key(), it.value());
@@ -791,7 +793,7 @@ QList<Message> DatabaseQueries::getUndeletedMessagesForFeed(const QSqlDatabase& 
   q.prepare(QSL("SELECT %1 "
                 "FROM Messages "
                 "WHERE %2;")
-              .arg(messageTableAttributes().join(QSL(", ")), whereClauseFeeds({QString::number(feed_id)})));
+            .arg(messageTableAttributes().join(QSL(", ")), whereClauseFeeds({QString::number(feed_id)})));
   q.exec();
 
   while (q.next()) {
@@ -811,7 +813,7 @@ QList<Message> DatabaseQueries::getUndeletedMessagesForAccount(const QSqlDatabas
   q.prepare(QSL("SELECT %1 "
                 "FROM Messages "
                 "WHERE %2;")
-              .arg(messageTableAttributes().join(QSL(", ")), whereClauseAccount(false, account_id)));
+            .arg(messageTableAttributes().join(QSL(", ")), whereClauseAccount(false, account_id)));
   q.exec();
 
   while (q.next()) {
@@ -863,7 +865,7 @@ QStringList DatabaseQueries::bagOfMessages(const QSqlDatabase& db, ServiceRoot::
   q.prepare(QSL("SELECT custom_id "
                 "FROM Messages "
                 "WHERE feed = :feed AND %1;")
-              .arg(query));
+            .arg(query));
 
   q.bindValue(QSL(":feed"), feed->id());
 
@@ -877,7 +879,7 @@ QStringList DatabaseQueries::bagOfMessages(const QSqlDatabase& db, ServiceRoot::
 }
 
 QHash<ServiceRoot::BagOfMessages, QStringList> DatabaseQueries::messageStateBags(const QSqlDatabase& db,
-                                                                               const Feed* feed) {
+                                                                                 const Feed* feed) {
   using Bag = ServiceRoot::BagOfMessages;
   QStringList read_ids, unread_ids, starred_ids;
   SqlQuery query(db);
@@ -889,12 +891,14 @@ QHash<ServiceRoot::BagOfMessages, QStringList> DatabaseQueries::messageStateBags
   while (query.next()) {
     const QString custom_id = query.value(0).toString();
     const int read_state = query.value(1).toInt();
+
     if (read_state == 1) {
       read_ids.append(custom_id);
     }
     else if (read_state == 0) {
       unread_ids.append(custom_id);
     }
+
     if (query.value(2).toBool()) {
       starred_ids.append(custom_id);
     }
@@ -921,17 +925,17 @@ namespace {
     return date_time.isValid() ? date_time.toMSecsSinceEpoch() : 0;
   }
 
-
   QString unnulifyString(const QString& str) {
     return str.isNull() ? QSL("") : str;
   }
 
   // A failed commit is never retried. Its caller only publishes rows after commit succeeds.
   class ArticleWriteTransaction {
-      Q_DISABLE_COPY(ArticleWriteTransaction)
+    Q_DISABLE_COPY(ArticleWriteTransaction)
 
     public:
-      explicit ArticleWriteTransaction(const QSqlDatabase& db) : m_db(db) {
+      explicit ArticleWriteTransaction(const QSqlDatabase& db)
+        : m_db(db) {
         if (!m_db.transaction()) {
           THROW_EX(SqlException, m_db.lastError());
         }
@@ -945,11 +949,13 @@ namespace {
 
       bool rollback() {
         m_active = !m_db.rollback();
+
         if (m_active && m_db.driverName() == QL1S(APP_DB_SQLITE_DRIVER) && m_db.transaction()) {
           // SQLite can roll back the entire transaction on a statement error.
           // Starting a new one confirms the old one is gone before replaying its prefix.
           m_active = !m_db.rollback();
         }
+
         return !m_active;
       }
 
@@ -957,6 +963,7 @@ namespace {
         if (!m_db.commit()) {
           THROW_EX(SqlException, m_db.lastError());
         }
+
         m_active = false;
       }
 
@@ -974,9 +981,11 @@ namespace {
     query.bindValue(pos++, unnulifyString(message.m_title));
     query.bindValue(pos++, int(message.m_isRead));
     query.bindValue(pos++, int(message.m_isImportant));
+
     if (write_deleted_state) {
       query.bindValue(pos++, int(message.m_isDeleted));
     }
+
     query.bindValue(pos++, unnulifyString(message.m_url));
     query.bindValue(pos++, unnulifyString(message.m_author));
     query.bindValue(pos++, message.m_score);
@@ -1002,6 +1011,7 @@ namespace {
     if (!data.isNull()) {
       return QVariant(data);
     }
+
 #if QT_VERSION_MAJOR < 6
     return QVariant(QVariant::String);
 #else
@@ -1014,33 +1024,41 @@ namespace {
         !db.driver()->hasFeature(QSqlDriver::PreparedQueries)) {
       return 0;
     }
+
     SqlQuery query(db);
+
     if (!query.exec(QSL("SELECT VERSION(), @@SESSION.max_allowed_packet"), false) || !query.next()) {
       return 0;
     }
+
     QString version = query.value(0).toString();
+
     if (version.startsWith(QL1S("5.5.5-"))) {
       version.remove(0, 6); // MariaDB's legacy compatibility prefix.
     }
+
     if (!version.contains(QL1S("MariaDB"), Qt::CaseInsensitive) ||
         QVersionNumber::fromString(version) < QVersionNumber(10, 6, 1)) {
       return 0;
     }
+
     return query.value(1).toLongLong();
   }
 
   // QMYSQL does not expose the result columns of a prepared INSERT ... RETURNING.
   // Bind the data on the writer connection, then fetch the IDs with a direct statement.
   class MariaInsertGroups {
-      Q_DISABLE_COPY(MariaInsertGroups)
+    Q_DISABLE_COPY(MariaInsertGroups)
 
     public:
       MariaInsertGroups(const QSqlDatabase& db, const QString& insert, qint64 packet_limit)
-        : m_db(db), m_insert(insert), m_packetLimit(packet_limit), m_set(db) {}
+        : m_db(db), m_insert(insert), m_packetLimit(packet_limit), m_set(db) {
+      }
 
       ~MariaInsertGroups() {
         if (!m_clear.isEmpty()) {
           SqlQuery cleanup(m_db);
+
           if (!cleanup.exec(m_clear, false)) {
             qWarningNN << LOGSEC_DB << "Could not clear staged article data:" << cleanup.lastError().text();
             cleanup.clear();
@@ -1057,72 +1075,99 @@ namespace {
         // the type, length, null-bit and numeric value in the binary SET packet.
         qint64 remaining = m_packetLimit - 256;
         const int end = std::min(start + maria_insert_group, int(indices.size()));
+
         for (int i = start; i < end; ++i) {
           const Message& msg = messages.at(indices.at(i));
           const QString enclosures = Enclosures::encodeEnclosuresToString(msg.m_enclosures);
           const QString json_data = serializedJsonData(msg);
           qint64 bytes = insert_field_count * 32;
+
           for (const QString* field : {&msg.m_title, &msg.m_url, &msg.m_author, &msg.m_contents, &enclosures,
                                        &msg.m_customData, &msg.m_customId, &json_data}) {
             bytes += field->toUtf8().size();
           }
+
           if (bytes > remaining) {
             break;
           }
+
           remaining -= bytes;
           m_serializedFields.append({enclosures, json_data});
         }
+
         const int rows = int(m_serializedFields.size());
+
         if (rows < 2) {
           return 1; // Large individual rows and single tails use the portable statement.
         }
+
         if (rows != m_preparedRows) {
           QStringList assignments, tuples, clear;
+
           for (int row = 0; row < rows; ++row) {
             QStringList vars;
+
             for (int field = 0; field < insert_field_count; ++field) {
               const QString var = QSL("@rssguard_value_%1").arg(row * insert_field_count + field);
               vars.append(var);
               assignments.append(var + QL1S("=?"));
               clear.append(var + QL1S("=NULL"));
             }
+
             tuples.append(QSL("(%1)").arg(vars.join(QChar(','))));
           }
+
           if (!m_set.prepare(QSL("SET ") + assignments.join(QChar(',')))) {
             THROW_EX(SqlException, m_set.lastError());
           }
+
           m_returning = m_insert + tuples.join(QChar(',')) + QL1S(" RETURNING id, ROWNUM()");
+
           if (rows > m_maxRows) {
             m_clear = QSL("SET ") + clear.join(QChar(','));
             m_maxRows = rows;
           }
+
           m_preparedRows = rows;
         }
+
         return rows;
       }
 
-      SqlQuery& stagingQuery() { return m_set; }
-      const QString& enclosures(int row) const { return m_serializedFields.at(row).m_enclosures; }
-      const QString& jsonData(int row) const { return m_serializedFields.at(row).m_jsonData; }
+      SqlQuery& stagingQuery() {
+        return m_set;
+      }
+      const QString& enclosures(int row) const {
+        return m_serializedFields.at(row).m_enclosures;
+      }
+      const QString& jsonData(int row) const {
+        return m_serializedFields.at(row).m_jsonData;
+      }
 
       void collectIds(QList<int>& ids) {
         SqlQuery returned(m_db);
         returned.exec(m_returning);
         QVector<int> group_ids(m_preparedRows);
+
         while (returned.next()) {
           const int id = returned.value(0).toInt();
           const int row = returned.value(1).toInt();
+
           if (id <= 0 || row < 1 || row > m_preparedRows || group_ids.at(row - 1) != 0) {
             throw ApplicationException(QObject::tr("Could not obtain the inserted article ID."));
           }
+
           group_ids[row - 1] = id;
         }
+
         if (returned.lastError().isValid()) {
           THROW_EX(SqlException, returned.lastError());
         }
+
         if (group_ids.contains(0)) {
           throw ApplicationException(QObject::tr("Could not obtain the inserted article ID."));
         }
+
         for (int id : std::as_const(group_ids)) {
           ids.append(id);
         }
@@ -1134,8 +1179,8 @@ namespace {
       qint64 m_packetLimit;
       SqlQuery m_set;
       struct SerializedFields {
-          QString m_enclosures;
-          QString m_jsonData;
+        QString m_enclosures;
+        QString m_jsonData;
       };
       QList<SerializedFields> m_serializedFields;
       QString m_returning;
@@ -1145,25 +1190,25 @@ namespace {
   };
 
   struct ExistingMessageInfo {
-      int m_id;
-      qint64 m_created;
-      bool m_isRead;
-      bool m_isImportant;
-      QString m_contents;
-      int m_feedId;
-      QString m_title;
-      QString m_author;
-      bool m_isPdeleted;
-      int m_contentsKind;
+    int m_id;
+    qint64 m_created;
+    bool m_isRead;
+    bool m_isImportant;
+    QString m_contents;
+    int m_feedId;
+    QString m_title;
+    QString m_author;
+    bool m_isPdeleted;
+    int m_contentsKind;
   };
 
   struct MessageSavePolicy {
-      bool m_syncable;
-      bool m_ignoreContentsChanges;
-      bool m_markUnreadOnUpdated;
-      bool m_forceUpdate;
-      int m_feedId;
-      bool m_standardRss;
+    bool m_syncable;
+    bool m_ignoreContentsChanges;
+    bool m_markUnreadOnUpdated;
+    bool m_forceUpdate;
+    int m_feedId;
+    bool m_standardRss;
   };
 
   MessageSavePolicy messageSavePolicy(Settings* settings, Feed* feed, bool force_update) {
@@ -1218,7 +1263,7 @@ namespace {
     const QString lookup_columns =
       QSL("Messages.id, Messages.date_created, Messages.is_read, Messages.is_important, %1, "
           "Messages.feed, Messages.title, Messages.author, Messages.is_pdeleted, Messages.contents_kind")
-        .arg(contents_column);
+      .arg(contents_column);
     const auto lookup_query = [&lookup_columns](const QStringList& requested_rows,
                                                 const QString& join_condition,
                                                 const QString& match_order = {}) {
@@ -1228,12 +1273,12 @@ namespace {
                  "  SELECT candidate.id FROM Messages AS candidate WHERE %3 %4 LIMIT 1"
                  ") "
                  "ORDER BY requested.message_index;")
-        .arg(lookup_columns, requested_rows.join(QSL(" UNION ALL ")), join_condition, match_order);
+             .arg(lookup_columns, requested_rows.join(QSL(" UNION ALL ")), join_condition, match_order);
     };
 
     const auto execute_lookup = [&existing_messages](SqlQuery& query,
-                                                      const QString& lookup_description,
-                                                      const QHash<int, QList<int>>* inputs_by_id = nullptr) {
+                                                     const QString& lookup_description,
+                                                     const QHash<int, QList<int> >* inputs_by_id = nullptr) {
       if (!query.exec(false)) {
         const QSqlError lookup_error = query.lastError();
 
@@ -1299,7 +1344,7 @@ namespace {
 
     for (int batch_start = 0; batch_start < direct_id_indices.size(); batch_start += lookup_batch_size) {
       const int batch_end = std::min(batch_start + lookup_batch_size, int(direct_id_indices.size()));
-      QHash<int, QList<int>> inputs_by_id;
+      QHash<int, QList<int> > inputs_by_id;
       QStringList ids;
       inputs_by_id.reserve(batch_end - batch_start);
       ids.reserve(batch_end - batch_start);
@@ -1307,16 +1352,18 @@ namespace {
       for (int i = batch_start; i < batch_end; ++i) {
         const int message_index = direct_id_indices.at(i);
         const int id = messages.at(message_index).m_id;
+
         if (!inputs_by_id.contains(id)) {
           ids.append(QString::number(id));
         }
+
         inputs_by_id[id].append(message_index);
       }
 
       SqlQuery query(db);
       // IDs are positive integers, and the first column keeps the shared decoder's layout.
       query.prepare(QSL("SELECT Messages.id, %1 FROM Messages WHERE Messages.id IN (%2);")
-                      .arg(lookup_columns, ids.join(QL1C(','))));
+                    .arg(lookup_columns, ids.join(QL1C(','))));
       execute_lookup(query, QSL("primary ID"), &inputs_by_id);
     }
 
@@ -1331,7 +1378,7 @@ namespace {
 
         requested_rows.append(QSL("SELECT CAST(:message_index_%1 AS SIGNED INTEGER) AS message_index, "
                                   ":custom_id_%1 AS custom_id")
-                                .arg(placeholder));
+                              .arg(placeholder));
       }
 
       const QString scope_condition =
@@ -1364,7 +1411,7 @@ namespace {
 
         requested_rows.append(QSL("SELECT CAST(:message_index_%1 AS SIGNED INTEGER) AS message_index, "
                                   ":title_%1 AS title, :url_%1 AS url, :author_%1 AS author")
-                                .arg(placeholder));
+                              .arg(placeholder));
       }
 
       SqlQuery query(db);
@@ -1402,14 +1449,15 @@ namespace {
                ? MessageSaveDecision{MessageSaveAction::Skip, MessageSaveReason::InvalidArticle}
                : MessageSaveDecision{MessageSaveAction::Insert, MessageSaveReason::NewArticle};
     }
+
     if (stored->m_isPdeleted) {
       return {MessageSaveAction::Skip, MessageSaveReason::PermanentlyDeleted};
     }
 
     // These are the existing update conditions, shared by preview and persistence.
     const bool body_changed = !policy.m_ignoreContentsChanges &&
-                              (incoming.m_contents != stored->m_contents ||
-                               int(incoming.m_contentsKind) != stored->m_contentsKind);
+      (incoming.m_contents != stored->m_contents ||
+       int(incoming.m_contentsKind) != stored->m_contentsKind);
     const bool synchronized_update =
       !incoming.m_customId.isEmpty() && policy.m_syncable &&
       (articleTimestamp(incoming.m_created) != stored->m_created || incoming.m_isRead != stored->m_isRead ||
@@ -1429,11 +1477,12 @@ namespace {
       if (incoming.m_customDataChanged || incoming.jsonDataReplacement()) {
         return {MessageSaveAction::Update, MessageSaveReason::MetadataOnly, true, true};
       }
+
       return {MessageSaveAction::Skip, MessageSaveReason::NoUpdateTrigger};
     }
 
     MessageSaveDecision result{MessageSaveAction::Update,
-                               incoming.m_overwrite   ? MessageSaveReason::ExplicitOverwrite
+                               incoming.m_overwrite ? MessageSaveReason::ExplicitOverwrite
                                : policy.m_forceUpdate ? MessageSaveReason::ForcedUpdate
                                                       : MessageSaveReason::OrdinaryUpdate};
     result.m_preserveReadState = !incoming.m_overwrite && !policy.m_syncable && !policy.m_markUnreadOnUpdated;
@@ -1447,80 +1496,97 @@ namespace {
                                   const MessageSaveDecision& decision) {
     Message result(incoming);
     result.m_id = stored.m_id;
+
     if (decision.m_preserveReadState) {
       result.m_isRead = stored.m_isRead;
     }
+
     if (decision.m_preserveImportantState) {
       result.m_isImportant = stored.m_isImportant;
     }
+
     return result;
   }
 
   QStringList messageIds(const QList<Message>& messages) {
     QSet<int> unique;
     QStringList ids;
+
     for (const auto& message : messages) {
       if (message.m_id > 0 && !unique.contains(message.m_id)) {
         unique.insert(message.m_id);
         ids.append(QString::number(message.m_id));
       }
     }
+
     return ids;
   }
 
-  QHash<int, QSet<int>> readMessageLabels(const QSqlDatabase& db, const QStringList& ids) {
-    QHash<int, QSet<int>> result;
+  QHash<int, QSet<int> > readMessageLabels(const QSqlDatabase& db, const QStringList& ids) {
+    QHash<int, QSet<int> > result;
     constexpr int batch_size = 500;
+
     for (int offset = 0; offset < ids.size(); offset += batch_size) {
       SqlQuery query(db);
       query.exec(QSL("SELECT message, label FROM LabelsInMessages WHERE message IN (%1);")
-                   .arg(ids.mid(offset, batch_size).join(QSL(","))));
+                 .arg(ids.mid(offset, batch_size).join(QSL(","))));
+
       while (query.next()) {
         result[query.value(0).toInt()].insert(query.value(1).toInt());
       }
     }
+
     return result;
   }
 
   QSet<int> projectedMessageLabels(QSet<int> stored, const Message& incoming, bool online_labels) {
     if (online_labels) {
       stored.clear();
+
       for (Label* label : incoming.m_assignedLabels) {
         stored.insert(label->id());
       }
     }
+
     for (Label* label : incoming.m_assignedLabelsByFilter) {
       stored.insert(label->id());
     }
+
     for (Label* label : incoming.m_deassignedLabelsByFilter) {
       stored.remove(label->id());
     }
+
     return stored;
   }
 
   QHash<int, Message> readMessageSnapshots(const QSqlDatabase& db,
                                            const QStringList& ids,
                                            const QHash<int, Label*>& labels,
-                                           const QHash<int, QSet<int>>& stored_labels) {
+                                           const QHash<int, QSet<int> >& stored_labels) {
     QHash<int, Message> result;
     auto columns = DatabaseQueries::messageTableAttributes();
     // Labels were already read in bulk; fromSqlQuery receives no label map here.
     columns[MSG_DB_LABELS_IDS] = QSL("NULL AS msg_labels");
     constexpr int batch_size = 200;
+
     for (int offset = 0; offset < ids.size(); offset += batch_size) {
       SqlQuery query(db);
       query.exec(QSL("SELECT %1 FROM Messages WHERE Messages.id IN (%2);")
-                   .arg(columns.join(QSL(", ")), ids.mid(offset, batch_size).join(QSL(","))));
+                 .arg(columns.join(QSL(", ")), ids.mid(offset, batch_size).join(QSL(","))));
+
       while (query.next()) {
         Message message = Message::fromSqlQuery(query, {});
+
         for (int id : stored_labels.value(message.m_id)) {
           if (labels.contains(id)) {
             message.m_assignedLabels.append(labels.value(id));
           }
         }
+
         result.insert(message.m_id, message);
       }
     }
+
     return result;
   }
 
@@ -1528,6 +1594,7 @@ namespace {
     if (incoming.m_customDataChanged) {
       result.m_customData = incoming.m_customData;
     }
+
     if (const auto& data = incoming.jsonDataReplacement()) {
       result.setJsonData(*data);
     }
@@ -1540,9 +1607,11 @@ namespace {
     result.m_title = incoming.m_title;
     result.m_isRead = incoming.m_isRead;
     result.m_isImportant = incoming.m_isImportant;
+
     if (!decision.m_preserveDeletedState) {
       result.m_isDeleted = incoming.m_isDeleted;
     }
+
     result.m_url = incoming.m_url;
     result.m_author = incoming.m_author;
     result.m_score = incoming.m_score;
@@ -1554,12 +1623,13 @@ namespace {
     result.m_enclosures = incoming.m_enclosures;
     result.m_feedId = incoming.m_feedId;
     overlayArticleMetadata(result, incoming);
+
     if (result.m_customId.isEmpty()) {
       result.m_customId = QString::number(result.m_id);
     }
+
     return result;
   }
-
 } // namespace
 
 QList<MessageSavePreview> DatabaseQueries::previewMessageUpdates(DatabaseFactory* db_factory,
@@ -1569,15 +1639,18 @@ QList<MessageSavePreview> DatabaseQueries::previewMessageUpdates(DatabaseFactory
   if (messages.isEmpty()) {
     return {};
   }
+
   const auto policy = messageSavePolicy(settings, feed, false);
   const bool online_labels =
     Globals::hasFlag(feed->account()->supportedLabelOperations(), ServiceRoot::LabelOperation::Synchronised);
   QHash<int, Label*> labels;
+
   if (feed->account()->labelsNode() != nullptr) {
     for (Label* label : feed->account()->labelsNode()->labels()) {
       labels.insert(label->id(), label);
     }
   }
+
   for (const Message& message : messages) {
     for (const auto& list :
          {message.m_assignedLabels, message.m_assignedLabelsByFilter, message.m_deassignedLabelsByFilter}) {
@@ -1587,23 +1660,28 @@ QList<MessageSavePreview> DatabaseQueries::previewMessageUpdates(DatabaseFactory
     }
   }
 
-  return db_factory->worker()->read<QList<MessageSavePreview>>([&](const QSqlDatabase& db) {
+  return db_factory->worker()->read<QList<MessageSavePreview> >([&](const QSqlDatabase& db) {
     auto existing = findExistingMessages(db, messages, feed, policy);
     QVector<MessageSaveDecision> decisions(messages.size());
+
     for (int index = 0; index < messages.size(); ++index) {
       const auto stored = existing.constFind(index);
       decisions[index] =
         decideMessageSave(messages.at(index), stored == existing.constEnd() ? nullptr : &stored.value(), policy);
     }
+
     // Decisions no longer need comparison bodies. Retain only the metadata needed
     // for preservation while the full expected-value snapshots are loaded.
     for (auto stored = existing.begin(); stored != existing.end(); ++stored) {
       stored->m_contents.clear();
     }
+
     QStringList ids;
+
     for (const auto& stored : existing) {
       ids.append(QString::number(stored.m_id));
     }
+
     ids.removeDuplicates();
     const auto stored_labels = readMessageLabels(db, ids);
     const auto snapshots = readMessageSnapshots(db, ids, labels, stored_labels);
@@ -1618,10 +1696,12 @@ QList<MessageSavePreview> DatabaseQueries::previewMessageUpdates(DatabaseFactory
       result.m_id = stored == existing.constEnd() ? 0 : stored->m_id;
       result.m_decision = decisions.at(index);
       result.m_hasStoredMessage = snapshots.contains(result.m_id);
+
       if (stored != existing.constEnd() && !result.m_hasStoredMessage) {
         // A record may disappear between the matching and snapshot queries.
         result.m_decision = {MessageSaveAction::Skip, MessageSaveReason::MissingArticle};
       }
+
       if (result.m_hasStoredMessage && snapshots.value(result.m_id).m_isPdeleted) {
         result.m_decision = {MessageSaveAction::Skip, MessageSaveReason::PermanentlyDeleted};
       }
@@ -1638,17 +1718,21 @@ QList<MessageSavePreview> DatabaseQueries::previewMessageUpdates(DatabaseFactory
       }
       else if (result.m_decision.m_action == MessageSaveAction::Insert) {
         result.m_expectedStored = incoming;
+
         if (!incoming.jsonDataReplacement()) {
           result.m_expectedStored.setJsonData({});
         }
+
         // The generated database ID is unknown until insertion succeeds.
         result.m_expectedStored.m_id = 0;
         result.m_expectedStored.m_isPdeleted = false;
         result.m_expectedStored.m_feedId = feed->id();
         result.m_expectedStored.m_accountId = feed->account()->accountId();
+
         if (!result.m_expectedStored.m_retrieved.isValid()) {
           result.m_expectedStored.m_retrieved = QDateTime::currentDateTimeUtc();
         }
+
         result.m_expectedStored.m_created =
           TextFactory::parseDateTime(articleTimestamp(result.m_expectedStored.m_created));
         result.m_expectedStored.m_retrieved =
@@ -1657,6 +1741,7 @@ QList<MessageSavePreview> DatabaseQueries::previewMessageUpdates(DatabaseFactory
       else if (result.m_hasStoredMessage) {
         result.m_expectedStored = snapshots.value(result.m_id);
       }
+
       // The existing final fixup also repairs active rows skipped by update detection.
       if (result.m_hasStoredMessage && !result.m_expectedStored.m_isPdeleted &&
           result.m_expectedStored.m_customId.isEmpty()) {
@@ -1670,14 +1755,17 @@ QList<MessageSavePreview> DatabaseQueries::previewMessageUpdates(DatabaseFactory
         const QSet<int> after = projectedMessageLabels(before, incoming, online_labels);
         result.m_labelsChanged = before != after;
         result.m_expectedStored.m_assignedLabels.clear();
+
         for (int id : after) {
           if (labels.contains(id)) {
             result.m_expectedStored.m_assignedLabels.append(labels.value(id));
           }
         }
       }
+
       results.append(result);
     }
+
     return results;
   });
 }
@@ -1690,11 +1778,13 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
                                                     bool force_insert,
                                                     MessageUpdateDetail detail) {
   MessageUpdateReport report;
+
   if (messages.isEmpty()) {
     return report;
   }
 
   report.m_results.reserve(messages.size());
+
   for (int i = 0; i < messages.size(); ++i) {
     MessageWriteResult result;
     result.m_inputIndex = i;
@@ -1704,22 +1794,25 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
   const int account_id = feed->account()->accountId();
   const int feed_id = feed->id();
   QList<int> inserts;
-  QList<QPair<int, Message>> updates;
+  QList<QPair<int, Message> > updates;
   QSet<int> skipped_message_ids;
-  QHash<int, QSet<int>> labels_before;
+  QHash<int, QSet<int> > labels_before;
   QSet<int> labels_processed;
   bool labels_before_loaded = false;
   const auto verify_label_changes = [&]() {
-    const auto labels_after = db_factory->worker()->read<QHash<int, QSet<int>>>([&](const QSqlDatabase& db) {
+    const auto labels_after = db_factory->worker()->read<QHash<int, QSet<int> > >([&](const QSqlDatabase& db) {
       return readMessageLabels(db, messageIds(messages));
     });
     QSet<int> reported_changes;
+
     for (auto& receipt : report.m_results) {
       if (!labels_processed.contains(receipt.m_inputIndex)) {
         continue;
       }
+
       receipt.m_labelsChecked = true;
       receipt.m_labelsChanged = false;
+
       if (receipt.m_id > 0 && !skipped_message_ids.contains(receipt.m_id) &&
           labels_before.value(receipt.m_id) != labels_after.value(receipt.m_id) &&
           !reported_changes.contains(receipt.m_id)) {
@@ -1737,6 +1830,7 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
     saved.m_insertedUpdated = true;
     auto& incoming = messages[index];
     incoming.m_insertedUpdated = true;
+
     if (saved.m_jsonDataReplacement) {
       const QString text = serializedJsonData(saved);
       saved.m_jsonDataText = text;
@@ -1744,12 +1838,16 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
       saved.m_jsonDataReplacement.reset();
       incoming.m_jsonDataReplacement.reset();
     }
+
     saved.m_customDataChanged = incoming.m_customDataChanged = false;
     saved.m_filterSetDeleted = incoming.m_filterSetDeleted = false;
+
     if (receipt.m_decision.m_reason == MessageSaveReason::MetadataOnly) {
       return;
     }
+
     report.m_all.append(saved);
+
     if (!saved.m_isRead && !saved.m_isDeleted) {
       report.m_unread.append(saved);
     }
@@ -1761,28 +1859,37 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
       const auto policy = messageSavePolicy(settings, feed, force_update);
       const auto existing = force_insert
                               ? QHash<int, ExistingMessageInfo>()
-                              : db_factory->worker()->readForArticleUpdate<QHash<int, ExistingMessageInfo>>(
-                                  [&](const QSqlDatabase& db) { return findExistingMessages(db, messages, feed, policy); });
+                              : db_factory->worker()->readForArticleUpdate<QHash<int, ExistingMessageInfo> >(
+        [&](const QSqlDatabase& db) {
+        return findExistingMessages(db, messages, feed, policy);
+      });
+
       for (int index = 0; index < messages.size(); ++index) {
         Message& message = messages[index];
         auto& receipt = report.m_results[index];
         const auto stored = existing.constFind(index);
         receipt.m_decision =
           decideMessageSave(message, stored == existing.constEnd() ? nullptr : &stored.value(), policy);
+
         if (stored != existing.constEnd()) {
           message.m_id = stored->m_id;
           receipt.m_id = stored->m_id;
         }
+
         switch (receipt.m_decision.m_action) {
           case MessageSaveAction::Skip:
             receipt.m_outcome = MessageWriteOutcome::Skipped;
+
             if (receipt.m_decision.m_reason == MessageSaveReason::PermanentlyDeleted) {
               skipped_message_ids.insert(receipt.m_id);
             }
+
             break;
+
           case MessageSaveAction::Insert:
             inserts.append(index);
             break;
+
           case MessageSaveAction::Update: {
             Message prepared = prepareMessageForUpdate(message, stored.value(), receipt.m_decision);
             // Preserve the existing caller-visible adjustment of read state.
@@ -1795,7 +1902,7 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
     }
 
     if (detail == MessageUpdateDetail::Detailed) {
-      labels_before = db_factory->worker()->read<QHash<int, QSet<int>>>([&](const QSqlDatabase& db) {
+      labels_before = db_factory->worker()->read<QHash<int, QSet<int> > >([&](const QSqlDatabase& db) {
         return readMessageLabels(db, messageIds(messages));
       });
       labels_before_loaded = true;
@@ -1809,7 +1916,7 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
         const QString update_prefix = QSL("UPDATE Messages SET title = ?, is_read = ?, is_important = ?, ");
         const QString update_fields = QSL("url = ?, author = ?, score = ?, date_created = ?, date_retrieved = ?, "
                                           "contents = ?, contents_kind = ?, enclosures = ?, feed = ?, ") +
-                                      metadata_fields;
+          metadata_fields;
         SqlQuery query_update(db);
         query_update.prepare(update_prefix + QSL("is_deleted = ?, ") + update_fields);
         std::optional<SqlQuery> query_preserve_deleted;
@@ -1820,20 +1927,26 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
           const auto& decision = report.m_results.at(update.first).m_decision;
           const bool metadata_only = decision.m_reason == MessageSaveReason::MetadataOnly;
           const bool preserve_deleted = decision.m_preserveDeletedState;
+
           if (metadata_only && !query_metadata) {
             query_metadata.emplace(db);
+
             if (!query_metadata->prepare(QSL("UPDATE Messages SET ") + metadata_fields)) {
               THROW_EX(SqlException, query_metadata->lastError());
             }
           }
+
           if (preserve_deleted && !query_preserve_deleted) {
             query_preserve_deleted.emplace(db);
+
             if (!query_preserve_deleted->prepare(update_prefix + update_fields)) {
               THROW_EX(SqlException, query_preserve_deleted->lastError());
             }
           }
+
           SqlQuery& query = metadata_only ? *query_metadata : preserve_deleted ? *query_preserve_deleted : query_update;
           int pos = 0;
+
           if (!metadata_only) {
             pos = bindArticleFields(query,
                                     pos,
@@ -1842,6 +1955,7 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
                                     Enclosures::encodeEnclosuresToString(message.m_enclosures),
                                     !preserve_deleted);
           }
+
           const QString custom_data = message.m_customDataChanged ? unnulifyString(message.m_customData) : QString();
           query.bindValue(pos++, nullableTextSqlValue(custom_data));
           query.bindValue(pos++, int(message.jsonDataReplacement().has_value()));
@@ -1850,35 +1964,44 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
           query.exec();
           const bool check_match = query.numRowsAffected() == 0;
           query.finish();
+
           if (check_match || preserve_deleted) {
             // Some drivers also report zero affected rows for a successful no-op update.
             if (!query_current) {
               query_current.emplace(db);
+
               if (!query_current->prepare(QSL("SELECT is_pdeleted, is_deleted FROM Messages WHERE id = :id;"))) {
                 THROW_EX(SqlException, query_current->lastError());
               }
             }
+
             auto& current = *query_current;
             current.bindValue(QSL(":id"), message.m_id);
             current.exec();
             const bool found = current.next();
             const bool permanently_deleted = found && current.value(0).toBool();
+
             if (found && preserve_deleted) {
               // Report the database state after any Delete or Restore that preceded this update.
               message.m_isDeleted = current.value(1).toBool();
             }
+
             current.finish();
+
             if (!found) {
               return MessageSaveReason::MissingArticle;
             }
+
             if (permanently_deleted) {
               return MessageSaveReason::PermanentlyDeleted;
             }
           }
+
           return std::nullopt;
         };
         const auto confirm_update = [&](int i, std::optional<MessageSaveReason> skipped) {
           auto& update = updates[i];
+
           if (skipped) {
             auto& receipt = report.m_results[update.first];
             receipt.m_outcome = MessageWriteOutcome::Skipped;
@@ -1891,15 +2014,18 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
         };
 
         constexpr int batch_size = 128;
+
         for (int start = 0; start < updates.size(); start += batch_size) {
           const int end = std::min(start + batch_size, int(updates.size()));
+
           if (end == start + 1) {
             active_input = updates.at(start).first;
             confirm_update(start, write_update(updates[start]));
             active_input = -1;
             continue;
           }
-          QList<std::optional<MessageSaveReason>> outcomes;
+
+          QList<std::optional<MessageSaveReason> > outcomes;
           outcomes.reserve(end - start);
           ArticleWriteTransaction transaction(db);
           try {
@@ -1914,30 +2040,39 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
             // rollback. Never replay the failed statement or an uncertain commit.
             const int failed_input = active_input;
             query_update.finish();
+
             if (query_preserve_deleted) {
               query_preserve_deleted->finish();
             }
+
             if (query_metadata) {
               query_metadata->finish();
             }
+
             if (query_current) {
               query_current->finish();
             }
+
             if (transaction.rollback()) {
               unconfirmed_batch.clear();
+
               for (int i = 0; i < outcomes.size(); ++i) {
                 auto& update = updates[start + i];
                 active_input = update.first;
                 confirm_update(start + i, write_update(update));
               }
+
               active_input = failed_input;
             }
+
             throw;
           }
           transaction.commit();
+
           for (int i = 0; i < outcomes.size(); ++i) {
             confirm_update(start + i, outcomes.at(i));
           }
+
           unconfirmed_batch.clear();
           active_input = -1;
         }
@@ -1951,12 +2086,15 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
                                    "date_retrieved, contents, contents_kind, enclosures, feed, custom_data, "
                                    "custom_id, account_id, json_data) VALUES ");
         std::optional<MariaInsertGroups> groups;
+
         if (const qint64 limit = mariaInsertPacketLimit(db, int(inserts.size())); limit > 0) {
           groups.emplace(db, insert, limit);
         }
+
         // Destroy the prepared statement before the group cleanup can close the session.
         SqlQuery single(db);
         const QString values = QSL("(%1?)").arg(QSL("?,").repeated(insert_field_count - 1));
+
         if (!single.prepare(insert + values)) {
           THROW_EX(SqlException, single.lastError());
         }
@@ -1964,21 +2102,26 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
         // Preserve the former multi-row INSERT's atomic boundary. Collect actual
         // generated IDs so triggers and non-unit auto-increment steps are safe.
         constexpr int batch_size = 1000;
+
         for (int start = 0; start < inserts.size(); start += batch_size) {
           unconfirmed_batch = inserts.mid(start, batch_size);
           QList<int> ids;
           ids.reserve(unconfirmed_batch.size());
           const auto retrieval_time = QDateTime::currentDateTimeUtc();
           ArticleWriteTransaction transaction(db);
+
           for (int offset = 0; offset < unconfirmed_batch.size();) {
             const int rows = groups ? groups->prepare(messages, unconfirmed_batch, offset) : 1;
             SqlQuery& query = rows > 1 ? groups->stagingQuery() : single;
             int pos = 0;
+
             for (int row = 0; row < rows; ++row) {
               auto& message = messages[unconfirmed_batch.at(offset + row)];
+
               if (!message.m_retrieved.isValid()) {
                 message.m_retrieved = retrieval_time;
               }
+
               pos = bindArticleFields(query, pos, message, feed_id,
                                       rows > 1 ? groups->enclosures(row)
                                                : Enclosures::encodeEnclosuresToString(message.m_enclosures));
@@ -1988,27 +2131,37 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
               const QString json_data = rows > 1 ? groups->jsonData(row) : serializedJsonData(message);
               query.bindValue(pos++, nullableTextSqlValue(json_data));
             }
+
             query.exec();
+
             if (rows == 1) {
               bool valid_id;
               const int id = query.lastInsertId().toInt(&valid_id);
+
               if (query.numRowsAffected() != 1 || !valid_id || id <= 0) {
                 throw ApplicationException(QObject::tr("Could not obtain the inserted article ID."));
               }
+
               ids.append(id);
             }
+
             query.finish();
+
             if (rows > 1) {
               groups->collectIds(ids);
             }
+
             offset += rows;
           }
+
           transaction.commit();
+
           for (int i = 0; i < ids.size(); ++i) {
             const int index = unconfirmed_batch.at(i);
             messages[index].m_id = ids.at(i);
             confirm_write(index, messages[index], MessageWriteOutcome::Inserted);
           }
+
           unconfirmed_batch.clear();
         }
       });
@@ -2016,35 +2169,44 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
 
     const bool uses_online_labels =
       Globals::hasFlag(feed->account()->supportedLabelOperations(), ServiceRoot::LabelOperation::Synchronised);
+
     for (int index = 0; index < messages.size(); ++index) {
       Message& message = messages[index];
       auto& receipt = report.m_results[index];
+
       if (skipped_message_ids.contains(message.m_id) ||
           receipt.m_decision.m_reason == MessageSaveReason::InvalidArticle) {
         labels_processed.insert(index);
         continue;
       }
+
       if (!message.m_customId.isEmpty() || message.m_id > 0) {
         active_input = index;
+
         if (uses_online_labels) {
           db_factory->worker()->write([&](const QSqlDatabase& db) {
             SqlQuery updatable(db);
             updatable.prepare(QSL("SELECT id FROM Messages WHERE id = :id AND is_pdeleted = 0;"));
             updatable.bindValue(QSL(":id"), message.m_id);
             updatable.exec();
+
             if (updatable.next()) {
               setLabelsForMessage(db, message.m_assignedLabels, message);
             }
           });
         }
+
         for (Label* label : std::as_const(message.m_assignedLabelsByFilter)) {
           label->assignToMessage(message, false, true);
         }
+
         for (Label* label : std::as_const(message.m_deassignedLabelsByFilter)) {
           label->deassignFromMessage(message, false, true);
         }
+
         active_input = -1;
       }
+
       labels_processed.insert(index);
     }
 
@@ -2060,6 +2222,7 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
   }
   catch (...) {
     report.captureFailure();
+
     // Earlier label operations may have committed before a later operation failed.
     // Verify completed articles without masking the original failure. The current
     // article remains unconfirmed if only part of its label operations succeeded.
@@ -2071,15 +2234,19 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
         // No confirmed label result is available if verification itself fails.
       }
     }
+
     if (active_input >= 0) {
       auto& receipt = report.m_results[active_input];
       receipt.m_error = report.m_error;
+
       if (receipt.m_outcome == MessageWriteOutcome::NotAttempted) {
         receipt.m_outcome = MessageWriteOutcome::Failed;
       }
     }
+
     for (int index : unconfirmed_batch) {
       auto& receipt = report.m_results[index];
+
       if (receipt.m_outcome == MessageWriteOutcome::NotAttempted) {
         receipt.m_outcome = MessageWriteOutcome::Failed;
         receipt.m_error = report.m_error;
@@ -2368,7 +2535,7 @@ void DatabaseQueries::createOverwriteCategory(const QSqlDatabase& db,
     q.prepare(QSL("INSERT INTO "
                   "Categories (parent_id, ordr, title, date_created, account_id) "
                   "VALUES (0, 0, 'new', 0, %1);")
-                .arg(QString::number(account_id)));
+              .arg(QString::number(account_id)));
 
     q.exec();
     category->setId(q.lastInsertId().toInt());
@@ -2451,13 +2618,13 @@ void DatabaseQueries::createOverwriteFeed(const QSqlDatabase& db,
                     "Feeds (id, title, ordr, date_created, category, update_type, update_interval, account_id, "
                     "custom_id) "
                     "VALUES (%2, 'new', 0, 0, 0, 0, 1, %1, 'new');")
-                  .arg(QString::number(account_id), QString::number(new_feed_id)));
+                .arg(QString::number(account_id), QString::number(new_feed_id)));
     }
     else {
       q.prepare(QSL("INSERT INTO "
                     "Feeds (title, ordr, date_created, category, update_type, update_interval, account_id, custom_id) "
                     "VALUES ('new', 0, 0, 0, 0, 1, %1, 'new');")
-                  .arg(QString::number(account_id)));
+                .arg(QString::number(account_id)));
     }
 
     q.exec();
@@ -2557,7 +2724,7 @@ void DatabaseQueries::storeCustomData(const QSqlDatabase& db,
   q.prepare(QSL("UPDATE %1 "
                 "SET custom_data = :custom_data "
                 "WHERE id = :id;")
-              .arg(table));
+            .arg(table));
   q.bindValue(QSL(":id"), item_id);
   q.bindValue(QSL(":custom_data"), serialized_custom_data);
   q.exec();
@@ -2570,9 +2737,11 @@ QList<QSqlRecord> DatabaseQueries::getAccountRows(const QSqlDatabase& db, const 
   query.exec();
 
   QList<QSqlRecord> rows;
+
   while (query.next()) {
     rows.append(query.record());
   }
+
   return rows;
 }
 
@@ -2657,10 +2826,10 @@ void DatabaseQueries::moveItem(RootItem* item,
 
   auto neighbors = item->parent()->childItems();
   int max_sort_order = qlinq::from(neighbors)
-                         .max([=](RootItem* it) {
-                           return it->kind() == item->kind() ? it->sortOrder() : 0;
-                         })
-                         .value_or(0);
+    .max([ = ](RootItem* it) {
+    return it->kind() == item->kind() ? it->sortOrder() : 0;
+  })
+    .value_or(0);
 
   if ((!move_top && !move_bottom && item->sortOrder() == move_index) || /* Item is already sorted OK. */
       (!move_top && !move_bottom &&
@@ -2718,12 +2887,12 @@ void DatabaseQueries::moveItem(RootItem* item,
     if (item->sortOrder() > move_index) {
       q.prepare(QSL("UPDATE %1 SET ordr = ordr + 1 "
                     "WHERE account_id = :account_id AND %2 = :category AND ordr < :move_high AND ordr >= :move_low;")
-                  .arg(table_name, parent_field));
+                .arg(table_name, parent_field));
     }
     else {
       q.prepare(QSL("UPDATE %1 SET ordr = ordr - 1 "
                     "WHERE account_id = :account_id AND %2 = :category AND ordr > :move_low AND ordr <= :move_high;")
-                  .arg(table_name, parent_field));
+                .arg(table_name, parent_field));
     }
 
     q.bindValue(QSL(":account_id"), item->account()->accountId());
@@ -2743,21 +2912,21 @@ void DatabaseQueries::moveItem(RootItem* item,
   // Fix live sort orders.
   if (item->sortOrder() > move_index) {
     qlinq::from(neighbors)
-      .where([=](RootItem* it) {
-        return it->kind() == item->kind() && it->sortOrder() < move_high && it->sortOrder() >= move_low;
-      })
-      .for_each([](RootItem* it) {
-        it->setSortOrder(it->sortOrder() + 1);
-      });
+    .where([ = ](RootItem* it) {
+      return it->kind() == item->kind() && it->sortOrder() < move_high && it->sortOrder() >= move_low;
+    })
+    .for_each([](RootItem* it) {
+      it->setSortOrder(it->sortOrder() + 1);
+    });
   }
   else {
     qlinq::from(neighbors)
-      .where([=](RootItem* it) {
-        return it->kind() == item->kind() && it->sortOrder() > move_low && it->sortOrder() <= move_high;
-      })
-      .for_each([](RootItem* it) {
-        it->setSortOrder(it->sortOrder() - 1);
-      });
+    .where([ = ](RootItem* it) {
+      return it->kind() == item->kind() && it->sortOrder() > move_low && it->sortOrder() <= move_high;
+    })
+    .for_each([](RootItem* it) {
+      it->setSortOrder(it->sortOrder() - 1);
+    });
   }
 
   item->setSortOrder(move_index);
@@ -2770,10 +2939,10 @@ void DatabaseQueries::moveMessageFilter(const QList<MessageFilter*>& all_filters
                                         int move_index,
                                         const QSqlDatabase& db) {
   int max_sort_order = qlinq::from(all_filters)
-                         .max([=](MessageFilter* it) {
-                           return it->sortOrder();
-                         })
-                         .value_or(0);
+    .max([ = ](MessageFilter* it) {
+    return it->sortOrder();
+  })
+    .value_or(0);
 
   if ((!move_top && !move_bottom && filter->sortOrder() == move_index) || /* Item is already sorted OK. */
       (!move_top && !move_bottom &&
@@ -2820,21 +2989,21 @@ void DatabaseQueries::moveMessageFilter(const QList<MessageFilter*>& all_filters
   // Fix live sort orders.
   if (filter->sortOrder() > move_index) {
     qlinq::from(all_filters)
-      .where([=](MessageFilter* it) {
-        return it->sortOrder() < move_high && it->sortOrder() >= move_low;
-      })
-      .for_each([](MessageFilter* it) {
-        it->setSortOrder(it->sortOrder() + 1);
-      });
+    .where([ = ](MessageFilter* it) {
+      return it->sortOrder() < move_high && it->sortOrder() >= move_low;
+    })
+    .for_each([](MessageFilter* it) {
+      it->setSortOrder(it->sortOrder() + 1);
+    });
   }
   else {
     qlinq::from(all_filters)
-      .where([=](MessageFilter* it) {
-        return it->sortOrder() > move_low && it->sortOrder() <= move_high;
-      })
-      .for_each([](MessageFilter* it) {
-        it->setSortOrder(it->sortOrder() - 1);
-      });
+    .where([ = ](MessageFilter* it) {
+      return it->sortOrder() > move_low && it->sortOrder() <= move_high;
+    })
+    .for_each([](MessageFilter* it) {
+      it->setSortOrder(it->sortOrder() - 1);
+    });
   }
 
   filter->setSortOrder(move_index);

@@ -15,9 +15,9 @@ class RootItem;
 class StandardFeedNetworkDetails;
 
 class StandardFeedDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormStandardFeedDetails;
+  friend class FormStandardFeedDetails;
 
   public:
     explicit StandardFeedDetails(QWidget* parent = nullptr);
@@ -34,7 +34,7 @@ class StandardFeedDetails : public QWidget {
                    NetworkFactory::NetworkAuthentication protection,
                    const QString& username,
                    const QString& password,
-                   const QList<QPair<QByteArray, QByteArray>>& headers = {},
+                   const QList<QPair<QByteArray, QByteArray> >& headers = {},
                    const QNetworkProxy& custom_proxy = QNetworkProxy::ProxyType::DefaultProxy,
                    NetworkFactory::Http2Status http2_status = NetworkFactory::Http2Status::DontSet,
                    bool ignore_cookies = false);

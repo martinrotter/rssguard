@@ -4,7 +4,8 @@
 
 FeedRecognizedButFailedException::FeedRecognizedButFailedException(const QString& message,
                                                                    const QVariant& arbitrary_data)
-  : ApplicationException(message), m_arbitraryData(arbitrary_data) {}
+  : ApplicationException(message), m_arbitraryData(arbitrary_data) {
+}
 
 QVariant FeedRecognizedButFailedException::arbitraryData() const {
   return m_arbitraryData;

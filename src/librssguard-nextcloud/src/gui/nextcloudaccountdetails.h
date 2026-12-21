@@ -9,9 +9,9 @@
 #include <QWidget>
 
 class NextcloudAccountDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormEditNextcloudAccount;
+  friend class FormEditNextcloudAccount;
 
   public:
     explicit NextcloudAccountDetails(QWidget* parent = nullptr);

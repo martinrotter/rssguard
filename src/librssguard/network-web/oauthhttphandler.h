@@ -6,7 +6,7 @@
 #include "network-web/httpserver.h"
 
 class OAuthHttpHandler : public HttpServer {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit OAuthHttpHandler(const QString& success_text, QObject* parent = nullptr);

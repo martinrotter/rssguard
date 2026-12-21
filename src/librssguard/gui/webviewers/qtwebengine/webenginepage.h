@@ -8,7 +8,7 @@
 class WebEngineViewer;
 
 class WebEnginePage : public QWebEnginePage {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit WebEnginePage(bool is_dummy_page, QObject* parent = nullptr);
@@ -25,6 +25,7 @@ class WebEnginePage : public QWebEnginePage {
     void onProxyAuthenticationRequired(const QUrl& request_url,
                                        QAuthenticator* authenticator,
                                        const QString& proxy_host);
+
   protected:
     virtual QWebEnginePage* createWindow(WebWindowType type);
     virtual void javaScriptAlert(const QUrl& security_origin, const QString& msg);

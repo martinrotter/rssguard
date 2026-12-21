@@ -12,7 +12,7 @@ class FormLog;
 class QMessageLogContext;
 
 class ApplicationLogManager : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit ApplicationLogManager(Application* application);

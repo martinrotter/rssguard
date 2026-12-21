@@ -35,7 +35,6 @@
 #include <QTextDocument>
 
 namespace {
-
   const QStringList& dateTimePatternsCached(bool with_tzs) {
     static const QStringList patterns_without_tzs = []() {
       QStringList pat;
@@ -92,11 +91,12 @@ namespace {
       pat << QSL("h.m");
 
       return pat;
-    }();
+    }
+        ();
 
     static const QStringList patterns_with_tzs = []() {
       static const QStringList timezone_suffixes =
-        {QSL("t"), QSL(" t"), QSL("tt"), QSL(" tt"), QSL("ttt"), QSL(" ttt"), QSL("tttt"), QSL(" tttt")};
+      {QSL("t"), QSL(" t"), QSL("tt"), QSL(" tt"), QSL("ttt"), QSL(" ttt"), QSL("tttt"), QSL(" tttt")};
 
       QStringList pat;
       pat.reserve(patterns_without_tzs.size() * (timezone_suffixes.size() + 1));
@@ -110,11 +110,11 @@ namespace {
       }
 
       return pat;
-    }();
+    }
+        ();
 
     return with_tzs ? patterns_with_tzs : patterns_without_tzs;
   }
-
 } // namespace
 
 quint64 TextFactory::s_encryptionKey = 0x0;
@@ -240,11 +240,11 @@ QDateTime TextFactory::parseDateTime(const QString& date_time, QString* used_dt_
     return QDateTime();
   }
 
-  static const QList<QPair<QString, QString>> tz_offsets = {
-    {"UTC", "+0000"},  {"GMT", "+0000"},  {"UT", "+0000"},  {"BST", "+0100"}, {"CEST", "+0200"}, {"CET", "+0100"},
-    {"EEST", "+0300"}, {"EET", "+0200"},  {"EDT", "-0400"}, {"EST", "-0500"}, {"CDT", "-0500"},  {"CST", "-0600"},
-    {"MDT", "-0600"},  {"MST", "-0700"},  {"PDT", "-0700"}, {"PST", "-0800"}, {"AKDT", "-0800"}, {"AKST", "-0900"},
-    {"HST", "-1000"},  {"IST", "+0530"},  {"JST", "+0900"}, {"KST", "+0900"}, {"AEST", "+1000"}, {"AEDT", "+1100"},
+  static const QList<QPair<QString, QString> > tz_offsets = {
+    {"UTC", "+0000"}, {"GMT", "+0000"}, {"UT", "+0000"}, {"BST", "+0100"}, {"CEST", "+0200"}, {"CET", "+0100"},
+    {"EEST", "+0300"}, {"EET", "+0200"}, {"EDT", "-0400"}, {"EST", "-0500"}, {"CDT", "-0500"}, {"CST", "-0600"},
+    {"MDT", "-0600"}, {"MST", "-0700"}, {"PDT", "-0700"}, {"PST", "-0800"}, {"AKDT", "-0800"}, {"AKST", "-0900"},
+    {"HST", "-1000"}, {"IST", "+0530"}, {"JST", "+0900"}, {"KST", "+0900"}, {"AEST", "+1000"}, {"AEDT", "+1100"},
     {"ACST", "+0930"}, {"ACDT", "+1030"}, {"AWST", "+0800"}};
 
   for (const auto& tz : tz_offsets) {
@@ -367,19 +367,14 @@ QString TextFactory::capitalizeFirstLetter(const QString& sts) {
 enum class TokenState {
   // We are not inside argument, we are between arguments.
   Normal,
-
   // We have detected escape "\" character coming from double-quoted argument.
   EscapedFromDoubleQuotes,
-
   // We have detected escape "\" character coming from spaced argument.
   EscapedFromSpaced,
-
   // We are inside argument which was separated by spaces.
   InsideArgSpaced,
-
   // We are inside argument.
   InsideArgDoubleQuotes,
-
   // We are inside argument, do not evaluate anything, just take it all
   // as arw text.
   InsideArgSingleQuotes
@@ -447,13 +442,13 @@ QStringList TextFactory::tokenizeProcessArguments(const QString& command) {
 
       case TokenState::InsideArgSpaced: {
         switch (chr.unicode()) {
-            // NOTE: Probably disable escaping in spaced arguments to provide simpler UX?
-            /*
-            case u'\\':
-              // We found escaped!
-              state = TokenState::EscapedFromSpaced;
-              continue;
-            */
+          // NOTE: Probably disable escaping in spaced arguments to provide simpler UX?
+          /*
+             case u'\\':
+             // We found escaped!
+             state = TokenState::EscapedFromSpaced;
+             continue;
+           */
 
           case u' ':
             // We need to end this argument.
@@ -557,6 +552,7 @@ QString TextFactory::fromEncoding(const QByteArray& data, const QString& encodin
 
   // First pass: size
   int32_t needed = ucnv_toUChars(conv, nullptr, 0, data.constData(), data.size(), &status);
+
   if (status != U_BUFFER_OVERFLOW_ERROR) {
     ucnv_close(conv);
     return {};
@@ -650,6 +646,7 @@ QStringList TextFactory::availableEncodingsInit() {
     const char* canonical = ucnv_getAvailableName(i);
 
     QString canonStr = QString::fromUtf8(canonical);
+
     if (!seen.contains(canonStr)) {
       out.append(canonStr);
       seen.insert(canonStr);
@@ -677,10 +674,10 @@ QStringList TextFactory::availableEncodingsInit() {
   auto codecs = QTextCodec::availableCodecs();
 
   return qlinq::from(codecs)
-    .select([](const QByteArray& codec) {
-      return QString::fromLocal8Bit(codec);
-    })
-    .toList();
+         .select([](const QByteArray& codec) {
+    return QString::fromLocal8Bit(codec);
+  })
+         .toList();
 #elif QT_VERSION < 0x060700 // Qt < 6.7.0
   QStringList supported_encodings = {QSL("UTF-8"),
                                      QSL("UTF-16"),
@@ -725,7 +722,7 @@ void TextFactory::initializeSecretEncryptionKey(const QString& settings_director
   try {
     if (!QDir().mkpath(settings_directory)) {
       throw ApplicationException(QSL("Cannot create settings directory '%1'.")
-                                   .arg(QDir::toNativeSeparators(settings_directory)));
+                                 .arg(QDir::toNativeSeparators(settings_directory)));
     }
 
     QSaveFile key_file(encryption_file_path);
@@ -733,7 +730,7 @@ void TextFactory::initializeSecretEncryptionKey(const QString& settings_director
 
     if (!key_file.open(QIODevice::WriteOnly) || key_file.write(key_data) != key_data.size() || !key_file.commit()) {
       throw ApplicationException(QSL("Cannot save encryption key file '%1' (%2).")
-                                   .arg(QDir::toNativeSeparators(encryption_file_path), key_file.errorString()));
+                                 .arg(QDir::toNativeSeparators(encryption_file_path), key_file.errorString()));
     }
   }
   catch (const ApplicationException& ex) {

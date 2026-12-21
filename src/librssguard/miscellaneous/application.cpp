@@ -125,6 +125,7 @@ Application::Application(const QString& id, int& argc, char** argv, const QStrin
   }
 
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
+
   if (!cmdParser()->isSet(QSL(CLI_FORCETEXT_LONG))) {
     QString existing_flags = qEnvironmentVariable("QTWEBENGINE_CHROMIUM_FLAGS");
     QString flags = settings()->value(GROUP(Web), SETTING(Web::WebEngineChromiumFlags)).toString().trimmed();
@@ -135,6 +136,7 @@ Application::Application(const QString& id, int& argc, char** argv, const QStrin
       qputenv("QTWEBENGINE_CHROMIUM_FLAGS", final_flags.toLocal8Bit());
     }
   }
+
 #endif
 
   m_localization = new Localization(m_settings, this);
@@ -198,15 +200,17 @@ Application::Application(const QString& id, int& argc, char** argv, const QStrin
   if (!app_dir.isEmpty()) {
     bool success = qputenv("GST_PLUGIN_SYSTEM_PATH_1_0",
                            QSL("%1/usr/lib/gstreamer-1.0:%2")
-                             .arg(app_dir, QString::fromLocal8Bit(qgetenv("GST_PLUGIN_SYSTEM_PATH_1_0")))
-                             .toLocal8Bit());
+                           .arg(app_dir, QString::fromLocal8Bit(qgetenv("GST_PLUGIN_SYSTEM_PATH_1_0")))
+                           .toLocal8Bit());
     success = qputenv("GST_PLUGIN_SCANNER_1_0",
                       QSL("%1/usr/lib/gstreamer1.0/gstreamer-1.0/gst-plugin-scanner").arg(app_dir).toLocal8Bit()) &&
-              success;
+      success;
+
     if (!success) {
       qWarningNN << LOGSEC_CORE << "Unable to set up GStreamer environment.";
     }
   }
+
 #endif
 
   if (!custom_ua.isEmpty()) {
@@ -375,6 +379,7 @@ bool Application::notify(QObject* receiver, QEvent* event) {
     if (decision == ShortcutPriority::Decision::Consume) {
       return true;
     }
+
     if (decision == ShortcutPriority::Decision::DeliverToEditor) {
       SingleApplication::notify(receiver, event);
       // Deliver the override first so editors can prepare native edit commands.
@@ -561,13 +566,15 @@ void Application::setMainForm(FormMain* main_form) {
   m_mainForm = main_form;
 
 #if defined(Q_OS_WIN)
+
   if (m_windowsTaskbar != nullptr) {
     m_windowsTaskbar->setThumbnailActions(m_mainForm->taskbarThumbnailActions(),
                                           icons()->fromTheme(QSL("media-playback-pause"), QSL("player_pause")),
                                           icons()->fromTheme(QSL("media-playback-start"), QSL("player_play")));
     m_windowsTaskbar
-      ->setThumbnailButtonsEnabled(settings()->value(GROUP(GUI), SETTING(GUI::TaskbarThumbnailButtons)).toBool());
+    ->setThumbnailButtonsEnabled(settings()->value(GROUP(GUI), SETTING(GUI::TaskbarThumbnailButtons)).toBool());
   }
+
 #endif
 
   m_guiNotifications->setMainForm();
@@ -698,6 +705,7 @@ void Application::showGuiMessage(Notification::Event event,
 
 WebViewer* Application::createWebView() {
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
+
   if (cmdParser()->isSet(QSL(CLI_FORCETEXT_LONG))) {
     qDebugNN << LOGSEC_GUI << "Forcing QTextBrowser-based article viewer.";
     return new TextBrowserViewer();
@@ -705,6 +713,7 @@ WebViewer* Application::createWebView() {
   else {
     return new WebEngineViewer();
   }
+
 #else
   return new TextBrowserViewer();
 #endif
@@ -809,20 +818,22 @@ QString Application::customDataFolder() const {
 
 bool Application::event(QEvent* event) {
 #if QT_VERSION_MAJOR >= 6 && defined(Q_OS_WIN)
+
   if (event->type() == QEvent::Type::Quit) {
     closeAllWindows();
 
     /*
-    for (auto* w : topLevelWidgets()) {
-      w->close();
-    }
-    */
+       for (auto* w : topLevelWidgets()) {
+       w->close();
+       }
+     */
 
     /*
-    event->accept();
-    return QCoreApplication::event(event);
-    */
+       event->accept();
+       return QCoreApplication::event(event);
+     */
   }
+
 #endif
 
   return QApplication::event(event);

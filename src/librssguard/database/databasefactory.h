@@ -11,7 +11,7 @@
 #include <QSqlDatabase>
 
 class RSSGUARD_DLLSPEC DatabaseFactory : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit DatabaseFactory(const QString& driver_id, const QString& user_data_folder, QObject* parent = nullptr);

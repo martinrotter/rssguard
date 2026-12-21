@@ -44,7 +44,7 @@ class EventComponent : public IcalendarComponent {
 Q_DECLARE_METATYPE(EventComponent)
 
 class Icalendar : public FeedParser {
-    friend class IcalParser;
+  friend class IcalParser;
 
   public:
     explicit Icalendar(const QByteArray& data = {});

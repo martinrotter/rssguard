@@ -12,7 +12,9 @@
 #include <QDir>
 #include <QSqlError>
 
-MariaDbDriver::MariaDbDriver(QObject* parent) : DatabaseDriver(parent) {}
+MariaDbDriver::MariaDbDriver(QObject* parent)
+  : DatabaseDriver(parent) {
+}
 
 QString MariaDbDriver::insertIgnore() const {
   return QSL("INSERT IGNORE");
@@ -199,7 +201,7 @@ void MariaDbDriver::afterAddDatabase(QSqlDatabase& database, bool was_initialize
       const QString create_db = QSL("CREATE DATABASE IF NOT EXISTS %1 "
                                     "CHARACTER SET utf8mb4 "
                                     "COLLATE utf8mb4_unicode_ci;")
-                                  .arg(escaped_database_name);
+        .arg(escaped_database_name);
 
       // Only create DB, exec "CREATE DATABASE" command.
       query_db.exec(create_db);

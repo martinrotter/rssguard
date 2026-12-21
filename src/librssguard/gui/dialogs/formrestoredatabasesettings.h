@@ -8,7 +8,7 @@
 #include <QDialog>
 
 class FormRestoreDatabaseSettings : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     // Constructors and destructors.

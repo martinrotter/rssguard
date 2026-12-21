@@ -24,7 +24,8 @@
 #include <QStack>
 #include <QTimer>
 
-FeedsModel::FeedsModel(QObject* parent) : QAbstractItemModel(parent), m_rootItem(new RootItem()) {
+FeedsModel::FeedsModel(QObject* parent)
+  : QAbstractItemModel(parent), m_rootItem(new RootItem()) {
   setObjectName(QSL("FeedsModel"));
 
   // Create root item.
@@ -367,10 +368,10 @@ void FeedsModel::notifyWithCounts() {
 
 void FeedsModel::onItemDataChanged(const QList<RootItem*>& items) {
   /*
-  for (RootItem* item : items) {
-    item->recalculateVisualStateUpwards();
-  }
-  */
+     for (RootItem* item : items) {
+     item->recalculateVisualStateUpwards();
+     }
+   */
 
   if (items.size() > RELOAD_MODEL_BORDER_NUM) {
     qDebugNN << LOGSEC_FEEDMODEL << "There is request to reload feed model for more than " << RELOAD_MODEL_BORDER_NUM
@@ -395,8 +396,8 @@ void FeedsModel::setupFonts() {
 
   if (customize_font) {
     fon.fromString(qApp->settings()
-                     ->value(GROUP(Feeds), Feeds::ListFont, Application::font("FeedsView").toString())
-                     .toString());
+                   ->value(GROUP(Feeds), Feeds::ListFont, Application::font("FeedsView").toString())
+                   .toString());
   }
   else {
     fon = Application::font("FeedsView");
@@ -577,7 +578,7 @@ QVariant FeedsModel::data(const QModelIndex& index, int role) const {
       RootItem* it = itemForIndex(index);
       bool is_unread = it->countOfUnreadMessages() > 0;
       bool is_striked = it->kind() == RootItem::Kind::Feed && it->toFeed()->isSwitchedOff() &&
-                        qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::StrikethroughDisabledFeeds)).toBool();
+        qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::StrikethroughDisabledFeeds)).toBool();
 
       return is_unread ? (is_striked ? m_unreadStrikedFont : m_unreadFont)
                        : (is_striked ? m_normalStrikedFont : m_normalFont);

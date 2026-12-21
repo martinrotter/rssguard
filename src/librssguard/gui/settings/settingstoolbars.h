@@ -8,7 +8,7 @@
 #include "ui_settingstoolbars.h"
 
 class SettingsToolbars : public SettingsPanel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SettingsToolbars(Settings* settings, QWidget* parent = nullptr);

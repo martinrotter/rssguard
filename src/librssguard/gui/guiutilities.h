@@ -25,6 +25,7 @@ class RSSGUARD_DLLSPEC GuiUtilities {
     explicit GuiUtilities();
 };
 
-inline GuiUtilities::GuiUtilities() {}
+inline GuiUtilities::GuiUtilities() {
+}
 
 #endif // GUIUTILITIES_H

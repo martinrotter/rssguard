@@ -5,13 +5,14 @@
 #include <QFile>
 
 class FixturePlugin : public QObject, public ServiceEntryPoint {
-    Q_OBJECT
-    Q_PLUGIN_METADATA(IID "io.github.martinrotter.rssguard.fixture" FILE TEST_PLUGIN_METADATA)
-    Q_INTERFACES(ServiceEntryPoint)
+  Q_OBJECT
+  Q_PLUGIN_METADATA(IID "io.github.martinrotter.rssguard.fixture" FILE TEST_PLUGIN_METADATA)
+  Q_INTERFACES(ServiceEntryPoint)
 
   public:
     FixturePlugin() {
       QFile marker(QString::fromUtf8(qgetenv("RSSGUARD_PLUGIN_CONSTRUCTOR_MARKER")));
+
       if (marker.open(QIODevice::WriteOnly)) {
         marker.write("constructed");
       }

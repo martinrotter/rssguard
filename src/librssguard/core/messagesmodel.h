@@ -17,7 +17,7 @@
 class MessagesView;
 
 class MessagesModel : public QAbstractTableModel, public MessagesModelSqlLayer {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class MessageHighlighter {

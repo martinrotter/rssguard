@@ -21,6 +21,7 @@ QString XmlEncodingDetector::extractXmlDeclEncoding(const QString& text) {
 
   while (pos < end) {
     const QChar c = text.at(pos);
+
     if (c == QL1C('"') || c == QL1C('\'')) {
       break;
     }
@@ -36,6 +37,7 @@ QString XmlEncodingDetector::extractXmlDeclEncoding(const QString& text) {
   ++pos;
 
   QString enc;
+
   while (pos < end) {
     QChar c = text.at(pos);
 
@@ -114,6 +116,7 @@ QString XmlEncodingDetector::extractAsciiProbe(const QByteArray& data, const QSt
   else if (provisional_enc == QL1S("UTF-16LE")) {
     for (int i = 0; i + 1 < n && out.size() < 256; i += 2) {
       out.append(QChar(d[i])); // low byte
+
       if (d[i] >= 0x80) {
         break;
       }
@@ -122,6 +125,7 @@ QString XmlEncodingDetector::extractAsciiProbe(const QByteArray& data, const QSt
   else if (provisional_enc == QL1S("UTF-16BE")) {
     for (int i = 0; i + 1 < n && out.size() < 256; i += 2) {
       out.append(QChar(d[i + 1])); // low byte
+
       if (d[i + 1] >= 0x80) {
         break;
       }
@@ -130,6 +134,7 @@ QString XmlEncodingDetector::extractAsciiProbe(const QByteArray& data, const QSt
   else if (provisional_enc == QL1S("UTF-32LE")) {
     for (int i = 0; i + 3 < n && out.size() < 256; i += 4) {
       out.append(QChar(d[i])); // lowest byte holds ASCII
+
       if (d[i] >= 0x80) {
         break;
       }
@@ -138,6 +143,7 @@ QString XmlEncodingDetector::extractAsciiProbe(const QByteArray& data, const QSt
   else if (provisional_enc == QL1S("UTF-32BE")) {
     for (int i = 0; i + 3 < n && out.size() < 256; i += 4) {
       out.append(QChar(d[i + 3]));
+
       if (d[i + 3] >= 0x80) {
         break;
       }

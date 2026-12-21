@@ -15,7 +15,8 @@
 
 #include <QVariantHash>
 
-GreaderAccountDetails::GreaderAccountDetails(QWidget* parent) : QWidget(parent), m_oauth(nullptr), m_lastProxy({}) {
+GreaderAccountDetails::GreaderAccountDetails(QWidget* parent)
+  : QWidget(parent), m_oauth(nullptr), m_lastProxy({}) {
   m_ui.setupUi(this);
 
   auto services = enumToStrings<GreaderServiceRoot::Service>();
@@ -56,12 +57,12 @@ GreaderAccountDetails::GreaderAccountDetails(QWidget* parent) : QWidget(parent),
 
 #if defined(INOREADER_OFFICIAL_SUPPORT)
   m_ui.m_lblInfo
-    ->setHelpText(tr("There are some preconfigured OAuth tokens so you do not have to fill in your "
-                     "client ID/secret, but it is strongly recommended to obtain your "
-                     "own as preconfigured tokens have limited global usage quota. If you wish "
-                     "to use preconfigured tokens, simply leave all above fields to their default values even "
-                     "if they are empty."),
-                  true);
+  ->setHelpText(tr("There are some preconfigured OAuth tokens so you do not have to fill in your "
+                   "client ID/secret, but it is strongly recommended to obtain your "
+                   "own as preconfigured tokens have limited global usage quota. If you wish "
+                   "to use preconfigured tokens, simply leave all above fields to their default values even "
+                   "if they are empty."),
+                true);
 #else
   m_ui.m_lblInfo->setHelpText(tr("You have to fill in your client ID/secret and also fill in correct redirect URL."),
                               true);

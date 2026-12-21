@@ -11,7 +11,7 @@ class QVariantAnimation;
 class PlainToolButton;
 
 class RSSGUARD_DLLSPEC HelpSpoiler : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit HelpSpoiler(QWidget* parent = nullptr);

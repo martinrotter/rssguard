@@ -44,7 +44,7 @@ FormDiscoverFeeds::FormDiscoverFeeds(ServiceRoot* service_root,
                                      const QString& url,
                                      QWidget* parent)
   : QDialog(parent), m_serviceRoot(service_root), m_discoveredModel(new DiscoveredFeedsModel(this)),
-    m_sortModel(new QSortFilterProxyModel(this)), m_deepDiscovery(false), m_cancelDiscoveryRequested(false) {
+  m_sortModel(new QSortFilterProxyModel(this)), m_deepDiscovery(false), m_cancelDiscoveryRequested(false) {
   m_ui.setupUi(this);
 
   GuiUtilities::applyDialogProperties(*this, qApp->icons()->fromTheme(QSL("application-rss+xml")));
@@ -61,7 +61,7 @@ FormDiscoverFeeds::FormDiscoverFeeds(ServiceRoot* service_root,
 
   m_btnGoAdvanced = m_ui.m_buttonBox->addButton(tr("Switch to advanced &mode"), QDialogButtonBox::ButtonRole::NoRole);
   m_btnGoAdvanced
-    ->setToolTip(tr("Close this dialog and display dialog for adding individual feeds with advanced options."));
+  ->setToolTip(tr("Close this dialog and display dialog for adding individual feeds with advanced options."));
 
   setTabOrder(m_ui.m_txtUrl->textEdit(), m_ui.m_btnDiscover);
   setTabOrder(m_ui.m_btnDiscover, m_ui.m_btnCancelDiscovery);
@@ -81,7 +81,7 @@ FormDiscoverFeeds::FormDiscoverFeeds(ServiceRoot* service_root,
   m_btnGoAdvanced->setIcon(qApp->icons()->fromTheme(QSL("system-upgrade")));
   m_ui.m_btnImportSelected->setIcon(qApp->icons()->fromTheme(QSL("document-import")));
   m_ui.m_buttonBox->button(QDialogButtonBox::StandardButton::Close)
-    ->setIcon(qApp->icons()->fromTheme(QSL("window-close")));
+  ->setIcon(qApp->icons()->fromTheme(QSL("window-close")));
   m_ui.m_btnDiscover->setIcon(qApp->icons()->fromTheme(QSL("system-search")));
   m_ui.m_btnCancelDiscovery->setIcon(qApp->icons()->fromTheme(QSL("process-stop")));
 
@@ -110,11 +110,11 @@ FormDiscoverFeeds::FormDiscoverFeeds(ServiceRoot* service_root,
           this,
           &FormDiscoverFeeds::onDiscoveryProgress);
   connect(&m_watcherLookup,
-          &QFutureWatcher<QList<StandardFeed*>>::progressValueChanged,
+          &QFutureWatcher<QList<StandardFeed*> >::progressValueChanged,
           this,
           &FormDiscoverFeeds::onDiscoveryProgress);
   connect(&m_watcherLookup,
-          &QFutureWatcher<QList<StandardFeed*>>::finished,
+          &QFutureWatcher<QList<StandardFeed*> >::finished,
           this,
           &FormDiscoverFeeds::onDiscoveryFinished);
 
@@ -151,7 +151,7 @@ FormDiscoverFeeds::FormDiscoverFeeds(ServiceRoot* service_root,
   if (parent_to_select != nullptr) {
     if (parent_to_select->kind() == RootItem::Kind::Category) {
       m_ui.m_cmbParentCategory
-        ->setCurrentIndex(m_ui.m_cmbParentCategory->findData(QVariant::fromValue(parent_to_select)));
+      ->setCurrentIndex(m_ui.m_cmbParentCategory->findData(QVariant::fromValue(parent_to_select)));
     }
     else if (parent_to_select->kind() == RootItem::Kind::Feed) {
       int target_item = m_ui.m_cmbParentCategory->findData(QVariant::fromValue(parent_to_select->parent()));
@@ -299,7 +299,7 @@ void FormDiscoverFeeds::discoverFeeds() {
   m_deepDiscovery = m_ui.m_cbDiscoverRecursive->isChecked();
 
   std::function<DiscoverDocumentsResult(const DiscoverDocumentsTask&)> func =
-    [=](const DiscoverDocumentsTask& task) -> DiscoverDocumentsResult {
+    [ = ](const DiscoverDocumentsTask& task) -> DiscoverDocumentsResult {
     return fetchDocumentsForUrl(task);
   };
 
@@ -322,7 +322,7 @@ FormDiscoverFeeds::DiscoverDocumentsResult FormDiscoverFeeds::fetchDocumentsForU
   QList<DocumentWithUrl> documents;
   QList<QUrl> linked_urls;
   const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
-  const QList<QPair<QByteArray, QByteArray>> headers = {{HTTP_HEADERS_ACCEPT, QByteArray("*/*")}};
+  const QList<QPair<QByteArray, QByteArray> > headers = {{HTTP_HEADERS_ACCEPT, QByteArray("*/*")}};
 
   auto extractLinkedUrls = [&](const QList<DocumentWithUrl>& prepared_documents) {
     QSet<QString> queued_document_urls;
@@ -333,7 +333,6 @@ FormDiscoverFeeds::DiscoverDocumentsResult FormDiscoverFeeds::fetchDocumentsForU
       document_url.setFragment({});
       queued_document_urls.insert(document_url.toString());
     }
-
 
     for (const DocumentWithUrl& document : prepared_documents) {
       const auto hyperlinks = qApp->web()->extractAllHyperlinks(document.m_documentUrl, document.m_documentData);
@@ -410,7 +409,7 @@ FormDiscoverFeeds::DiscoverDocumentsResult FormDiscoverFeeds::fetchDocumentsForU
 }
 
 FormDiscoverFeeds::DiscoverLinkedDocumentResult FormDiscoverFeeds::fetchLinkedDocument(const DiscoverLinkedDocumentTask&
-                                                                                         task) {
+                                                                                       task) {
   const QUrl input_url = task.m_url;
 
   if (!input_url.isValid()) {
@@ -442,7 +441,7 @@ FormDiscoverFeeds::DiscoverLinkedDocumentResult FormDiscoverFeeds::fetchLinkedDo
 
   QByteArray data;
   const int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
-  const QList<QPair<QByteArray, QByteArray>> headers = {{HTTP_HEADERS_ACCEPT, QByteArray("*/*")}};
+  const QList<QPair<QByteArray, QByteArray> > headers = {{HTTP_HEADERS_ACCEPT, QByteArray("*/*")}};
   const QString input_url_string = input_url.toString();
   NetworkResult res = NetworkFactory::performNetworkOperation(input_url_string,
                                                               timeout,
@@ -514,7 +513,7 @@ void FormDiscoverFeeds::onDocumentsFinished() {
 
 void FormDiscoverFeeds::startDiscoveringLinkedDocuments(const QList<DiscoverLinkedDocumentTask>& tasks) {
   std::function<DiscoverLinkedDocumentResult(const DiscoverLinkedDocumentTask&)> func =
-    [=](const DiscoverLinkedDocumentTask& task) -> DiscoverLinkedDocumentResult {
+    [ = ](const DiscoverLinkedDocumentTask& task) -> DiscoverLinkedDocumentResult {
     return fetchLinkedDocument(task);
   };
 
@@ -589,7 +588,7 @@ void FormDiscoverFeeds::onLinkedDocumentsFinished() {
   startDiscoveringFeeds(m_documentsByUrl);
 }
 
-void FormDiscoverFeeds::startDiscoveringFeeds(const QHash<QUrl, QList<DocumentWithUrl>>& documents_by_url) {
+void FormDiscoverFeeds::startDiscoveringFeeds(const QHash<QUrl, QList<DocumentWithUrl> >& documents_by_url) {
   QList<DiscoverTask> tasks;
 
   for (const FeedParser* parser : std::as_const(m_parsers)) {
@@ -609,13 +608,14 @@ void FormDiscoverFeeds::startDiscoveringFeeds(const QHash<QUrl, QList<DocumentWi
   }
 
   std::function<QList<StandardFeed*>(const DiscoverTask&)> func =
-    [=](const DiscoverTask& task) -> QList<StandardFeed*> {
+    [ = ](const DiscoverTask& task) -> QList<StandardFeed*> {
     return discoverFeedsWithParser(task.m_parser, task.m_url, m_deepDiscovery, task.m_documents);
   };
 
   std::function<QList<StandardFeed*>(QList<StandardFeed*>&, const QList<StandardFeed*>&)> reducer =
-    [seen_source_keys = std::make_shared<QSet<QString>>()](QList<StandardFeed*>& res,
-                                                          const QList<StandardFeed*>& interm) -> QList<StandardFeed*> {
+    [seen_source_keys = std::make_shared<QSet<QString> >()](QList<StandardFeed*>& res,
+                                                            const QList<StandardFeed*>& interm) -> QList<StandardFeed*>
+  {
     for (StandardFeed* new_fd : interm) {
       const QString key = FeedParser::discoverySourceKey(new_fd->source(), new_fd->sourceType());
       const auto previous_count = seen_source_keys->size();
@@ -635,10 +635,11 @@ void FormDiscoverFeeds::startDiscoveringFeeds(const QHash<QUrl, QList<DocumentWi
   const auto reduce_options = QtConcurrent::UnorderedReduce | QtConcurrent::SequentialReduce;
 
 #if QT_VERSION_MAJOR == 5
-  QFuture<QList<StandardFeed*>> fut = QtConcurrent::mappedReduced<QList<StandardFeed*>>(tasks, func, reducer, reduce_options);
+  QFuture<QList<StandardFeed*> > fut = QtConcurrent::mappedReduced<QList<StandardFeed*> >(tasks, func, reducer,
+                                                                                          reduce_options);
 #else
-  QFuture<QList<StandardFeed*>> fut =
-    QtConcurrent::mappedReduced<QList<StandardFeed*>>(qApp->workHorsePool(), tasks, func, reducer, reduce_options);
+  QFuture<QList<StandardFeed*> > fut =
+    QtConcurrent::mappedReduced<QList<StandardFeed*> >(qApp->workHorsePool(), tasks, func, reducer, reduce_options);
 #endif
 
   m_ui.m_pbDiscovery->setMaximum(tasks.size());
@@ -751,7 +752,9 @@ void FormDiscoverFeeds::loadDiscoveredFeeds(const QList<StandardFeed*>& feeds) {
   m_discoveredModel->setRootItem(root);
 }
 
-DiscoveredFeedsModel::DiscoveredFeedsModel(QObject* parent) : AccountCheckModel(parent) {}
+DiscoveredFeedsModel::DiscoveredFeedsModel(QObject* parent)
+  : AccountCheckModel(parent) {
+}
 
 int DiscoveredFeedsModel::columnCount(const QModelIndex& parent) const {
   return 2;

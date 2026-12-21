@@ -68,6 +68,7 @@ namespace {
         if (m_serviceMenu.isEmpty()) {
           m_serviceMenu.append(new QAction(QSL("Import feeds"), this));
         }
+
         return m_serviceMenu;
       }
 
@@ -96,7 +97,7 @@ namespace {
 } // namespace
 
 class TestFeedCloning : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void initTestCase();
@@ -148,10 +149,12 @@ void TestFeedCloning::initTestCase() {
   m_editedRssPath = QDir(qApp->userDataFolder()).filePath(QSL("edited-source.xml"));
   QFile rss(m_rssPath);
   QVERIFY(rss.open(QIODevice::WriteOnly));
-  QVERIFY(rss.write(R"(<rss version="2.0"><channel><title>Clone test</title>
+  QVERIFY(rss.write(
+            R"(<rss version="2.0"><channel><title>Clone test</title>
     <link>https://example.invalid/</link><description>Clone test</description>
     <item><title>Same article</title><guid isPermaLink="false">stable-guid</guid>
-    <description>A local fixture</description></item></channel></rss>)") > 0);
+    <description>A local fixture</description></item></channel></rss>)")
+          > 0);
   rss.close();
   QVERIFY(QFile::copy(m_rssPath, m_editedRssPath));
 
@@ -160,6 +163,7 @@ void TestFeedCloning::initTestCase() {
     query.exec(QSL("INSERT INTO Accounts (id, ordr, type) VALUES (1, 0, 'std-rss');"));
     query.exec(QSL("INSERT INTO Categories (id, ordr, parent_id, title, account_id, custom_id) "
                    "VALUES (1, 0, -1, 'Clone folder', 1, 'folder');"));
+
     for (int id : {11, 12}) {
       query.prepare(QSL("INSERT INTO Feeds (id, ordr, title, description, category, source, update_type, "
                         "update_interval, is_quiet, keep_article_customize, keep_article_count, "
@@ -175,18 +179,18 @@ void TestFeedCloning::initTestCase() {
                                        QSL("Feeds"),
                                        id,
                                        {{QSL("source_type"), 2},
-                                        {QSL("type"), 1},
-                                        {QSL("encoding"), QSL("UTF-8")},
-                                        {QSL("ignore_cookies"), true},
-                                        {QSL("use_account_proxy"), true},
-                                        {QSL("update_timeout"), 4500},
-                                        {QSL("content_format"), id == 12 ? 3 : 0},
-                                        {QSL("article_download_timing"), id == 12 ? 1 : 0},
-                                        {QSL("http_headers"), QVariantHash{{QSL("X-Clone-Test"), QSL("copied")}}},
-                                        {QSL("mediawiki"), QVariantHash{{QSL("backfill"), QSL("old cursor")}}}});
+                                         {QSL("type"), 1},
+                                         {QSL("encoding"), QSL("UTF-8")},
+                                         {QSL("ignore_cookies"), true},
+                                         {QSL("use_account_proxy"), true},
+                                         {QSL("update_timeout"), 4500},
+                                         {QSL("content_format"), id == 12 ? 3 : 0},
+                                         {QSL("article_download_timing"), id == 12 ? 1 : 0},
+                                         {QSL("http_headers"), QVariantHash{{QSL("X-Clone-Test"), QSL("copied")}}},
+                                         {QSL("mediawiki"), QVariantHash{{QSL("backfill"), QSL("old cursor")}}}});
       query.exec(QSL("INSERT INTO Messages (feed, title, date_created, account_id, custom_id) "
                      "VALUES (%1, 'Old article', 1700000000000, 1, 'old');")
-                   .arg(id));
+                 .arg(id));
     }
   });
 
@@ -243,9 +247,9 @@ void TestFeedCloning::select(RootItem* item) {
 }
 
 bool TestFeedCloning::openMenu(RootItem* item,
-                              QContextMenuEvent::Reason reason,
-                              bool trigger_clone,
-                              const std::function<void(QDialog*)>& edit) {
+                               QContextMenuEvent::Reason reason,
+                               bool trigger_clone,
+                               const std::function<void(QDialog*)>& edit) {
   const auto index = proxyIndex(item);
   view()->scrollTo(index);
   const QPoint position = view()->visualRect(index).center();
@@ -255,9 +259,11 @@ bool TestFeedCloning::openMenu(RootItem* item,
   popup_timer.setSingleShot(true);
   connect(&popup_timer, &QTimer::timeout, this, [&]() {
     auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+
     if (menu == nullptr) {
       return;
     }
+
     const auto close_menu = qScopeGuard([menu]() {
       if (menu->isVisible()) {
         menu->close();
@@ -267,12 +273,14 @@ bool TestFeedCloning::openMenu(RootItem* item,
     menu_opened = true;
     auto* action = menu->findChild<QAction*>(QSL("m_actionCloneFeed"));
     found = action != nullptr && menu->actions().contains(action);
+
     if (found && trigger_clone) {
       QSignalSpy triggered(action, &QAction::triggered);
       QTimer dialog_timer;
       dialog_timer.setSingleShot(true);
       connect(&dialog_timer, &QTimer::timeout, this, [&]() {
         auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+
         if (dialog != nullptr) {
           if (dialog->findChild<LineEditWithStatus*>(QSL("m_txtTitle")) != nullptr) {
             if (edit) {
@@ -282,6 +290,7 @@ bool TestFeedCloning::openMenu(RootItem* item,
               QTest::qFail("The clone editor opened after a failed clone", __FILE__, __LINE__);
             }
           }
+
           if (dialog->isVisible()) {
             dialog->reject();
           }
@@ -296,9 +305,11 @@ bool TestFeedCloning::openMenu(RootItem* item,
   popup_timer.start(0);
   QContextMenuEvent event(reason, position, view()->viewport()->mapToGlobal(position));
   QApplication::sendEvent(view()->viewport(), &event);
+
   if (!menu_opened) {
     QTest::qFail("The feed context menu did not open", __FILE__, __LINE__);
   }
+
   return found;
 }
 
@@ -312,6 +323,7 @@ int TestFeedCloning::savedFeedCount() const {
 
 void TestFeedCloning::loadedAccountCreatesCallerOwnedGuiActions() {
   QCOMPARE(m_account->thread(), qApp->thread());
+
   for (auto* item : m_account->childItems()) {
     if (item->kind() != RootItem::Kind::Feed && item->kind() != RootItem::Kind::Category) {
       QCOMPARE(item->thread(), qApp->thread());
@@ -341,7 +353,7 @@ void TestFeedCloning::actionTargetsSingleStandardFeed() {
 
   select(m_rootFeed);
   view()->selectionModel()->setCurrentIndex(proxyIndex(m_nestedFeed), QItemSelectionModel::Select |
-                                                                       QItemSelectionModel::Rows);
+                                            QItemSelectionModel::Rows);
   QCOMPARE(view()->selectionModel()->selectedRows().size(), 2);
   QVERIFY(!openMenu(m_nestedFeed));
   QCOMPARE(savedFeedCount(), 2);
@@ -368,12 +380,14 @@ void TestFeedCloning::cloneAndEdit() {
   QVERIFY(openMenu(m_rootFeed, reason, true, [&](QDialog* dialog) {
     const auto siblings = original->parent()->childItems();
     QCOMPARE(siblings.size(), siblings_before.size() + 1);
+
     for (auto* item : siblings) {
       if (!siblings_before.contains(item) && item->kind() == RootItem::Kind::Feed) {
         clone = item->toFeed();
         break;
       }
     }
+
     QVERIFY(clone != nullptr);
     QCOMPARE(savedFeedCount(), feed_count + 1);
     QCOMPARE(clone->parent(), original->parent());
@@ -424,12 +438,15 @@ void TestFeedCloning::cloneAndEdit() {
   QCOMPARE(original->title(), original_title);
   QCOMPARE(original->source(), m_rssPath);
   QCOMPARE(clone->source(), save_edits ? m_editedRssPath : m_rssPath);
+
   if (save_edits) {
     QCOMPARE(clone->title(), QSL("Edited copy"));
   }
 
   const auto reloaded = m_service->initializeSubtree();
-  const auto cleanup = qScopeGuard([&]() { qDeleteAll(reloaded); });
+  const auto cleanup = qScopeGuard([&]() {
+    qDeleteAll(reloaded);
+  });
   QCOMPARE(reloaded.size(), 1);
   auto* account = reloaded.constFirst();
   account->start(false);
@@ -451,10 +468,12 @@ void TestFeedCloning::cloneAndEdit() {
 
   const auto settings = stored->customDatabaseData();
   const auto original_settings = original->customDatabaseData();
+
   for (const auto& key : {QSL("source_type"), QSL("type"), QSL("encoding"), QSL("http_headers"),
-                         QSL("ignore_cookies"), QSL("use_account_proxy"), QSL("update_timeout")}) {
+                          QSL("ignore_cookies"), QSL("use_account_proxy"), QSL("update_timeout")}) {
     QCOMPARE(settings.value(key), original_settings.value(key));
   }
+
   QCOMPARE(settings.value(QSL("content_format")).toInt(), save_edits ? 2 : 0);
   QCOMPARE(settings.value(QSL("article_download_timing"), -1).toInt(), 0);
   QVERIFY(original_settings.contains(QSL("mediawiki")));
@@ -467,9 +486,9 @@ void TestFeedCloning::cloneAndEdit() {
     QCOMPARE(second.size(), 1);
     QCOMPARE(first.constFirst().m_customId, second.constFirst().m_customId);
     const auto original_result = DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), first,
-                                                                  original, false, false);
+                                                                 original, false, false);
     const auto clone_result = DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), second,
-                                                               clone, false, false);
+                                                              clone, false, false);
     original_result.throwIfFailed();
     clone_result.throwIfFailed();
     QCOMPARE(original_result.m_all.size(), 1);
@@ -512,7 +531,9 @@ void TestFeedCloning::failedAssignmentRollsBack() {
 
 void TestFeedCloning::busyUpdateRefusesClone() {
   QVERIFY(qApp->feedUpdateLock()->tryLock());
-  const auto unlock = qScopeGuard([]() { qApp->feedUpdateLock()->unlock(); });
+  const auto unlock = qScopeGuard([]() {
+    qApp->feedUpdateLock()->unlock();
+  });
   const int original_count = savedFeedCount();
   QVERIFY(openMenu(m_nestedFeed, QContextMenuEvent::Mouse, true));
   QCOMPARE(savedFeedCount(), original_count);
@@ -600,12 +621,15 @@ void TestFeedCloning::commandPaletteUsesActiveAccountActions() {
   const auto find_rows = [results](const QString& title) {
     QList<QModelIndex> matches;
     const auto* model = results->model();
+
     for (int row = 0; row < model->rowCount(); ++row) {
       const auto index = model->index(row, 0);
+
       if (index.data(Qt::DisplayRole).toString() == title) {
         matches.append(index);
       }
     }
+
     return matches;
   };
 
@@ -658,7 +682,9 @@ void TestFeedCloning::commandPaletteUsesActiveAccountActions() {
   QVERIFY(account_import().flags().testFlag(Qt::ItemIsEnabled));
 
   QVERIFY(qApp->feedUpdateLock()->tryLock());
-  const auto unlock = qScopeGuard([]() { qApp->feedUpdateLock()->unlock(); });
+  const auto unlock = qScopeGuard([]() {
+    qApp->feedUpdateLock()->unlock();
+  });
   QTRY_VERIFY(account_import().isValid() && !account_import().flags().testFlag(Qt::ItemIsEnabled));
   const auto disabled_import = account_import();
   results->scrollTo(disabled_import);
@@ -769,7 +795,9 @@ void TestFeedCloning::commandPaletteKeepsPinsInOrder() {
 
   {
     QVERIFY(qApp->feedUpdateLock()->tryLock());
-    const auto unlock = qScopeGuard([]() { qApp->feedUpdateLock()->unlock(); });
+    const auto unlock = qScopeGuard([]() {
+      qApp->feedUpdateLock()->unlock();
+    });
     QTRY_VERIFY(model->match(model->index(0, 0), Qt::DisplayRole, QSL("Import feeds"), -1, Qt::MatchExactly).isEmpty());
     QCOMPARE(qApp->settings()->value(GROUP(GUI), GUI::CommandPalettePins).toStringList(), expected);
   }
@@ -839,6 +867,7 @@ void TestFeedCloning::metadataFetchSurvivesTargetRemoval() {
       }
 
       socket->readAll();
+
       if (target != nullptr) {
         qApp->feedReader()->feedsModel()->removeItem(target, false);
         m_rootFeed = nullptr;
@@ -890,11 +919,14 @@ int main(int argc, char* argv[]) {
   if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) {
     qputenv("QT_QPA_PLATFORM", "offscreen");
   }
+
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   QDir().mkpath(directory.filePath(QSL(APP_CFG_PATH)));
   QSettings settings(directory.filePath(QSL(APP_CFG_PATH) + QL1C('/') + QSL(APP_CFG_FILE)), QSettings::IniFormat);
   settings.setValue(GROUP(General) + QL1C('/') + General::Language, QSL("en_US"));

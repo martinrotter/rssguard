@@ -43,6 +43,7 @@ namespace {
       loop.quit();
     });
     start();
+
     if (!completed) {
       loop.exec();
     }
@@ -64,11 +65,13 @@ QDateTime NetworkFactory::extractRetryAfter(const QString& retry_after_value) {
   }
 
   auto value = retry_after_value.simplified();
+
   if (value.endsWith(QL1S(" GMT"))) {
     // Some Qt versions require a numeric offset when parsing RFC 2822 dates.
     value.chop(3);
     value += QL1S("+0000");
   }
+
   return QDateTime::fromString(value, Qt::RFC2822Date).toUTC();
 }
 
@@ -92,7 +95,7 @@ QStringList NetworkFactory::extractFeedLinksFromHtmlPage(const QUrl& url, const 
     else if (feed_link.startsWith(QL1C('/'))) {
       feed_link = url.toString(QUrl::UrlFormattingOption::RemovePath | QUrl::UrlFormattingOption::RemoveQuery |
                                QUrl::UrlFormattingOption::StripTrailingSlash) +
-                  feed_link;
+        feed_link;
     }
 
     feeds.append(feed_link);
@@ -214,6 +217,7 @@ QString NetworkFactory::networkErrorText(QNetworkReply::NetworkError error_code)
 
 bool NetworkFactory::isNetworkConnectionActive() {
 #if QT_VERSION_MAJOR >= 6
+
   if (QNetworkInformation::loadDefaultBackend()) {
     switch (QNetworkInformation::instance()->reachability()) {
       case QNetworkInformation::Reachability::Disconnected:
@@ -228,12 +232,14 @@ bool NetworkFactory::isNetworkConnectionActive() {
         break;
     }
   }
+
 #else
   QNetworkConfigurationManager manager;
 
   if (manager.isOnline()) {
     return true;
   }
+
 #endif
 
   const auto interfaces = QNetworkInterface::allInterfaces();
@@ -241,7 +247,7 @@ bool NetworkFactory::isNetworkConnectionActive() {
   for (const auto& interface : interfaces) {
     const auto flags = interface.flags();
     const bool is_active = flags.testFlag(QNetworkInterface::InterfaceFlag::IsUp) &&
-                           flags.testFlag(QNetworkInterface::InterfaceFlag::IsRunning);
+      flags.testFlag(QNetworkInterface::InterfaceFlag::IsRunning);
     const bool is_loopback = flags.testFlag(QNetworkInterface::InterfaceFlag::IsLoopBack);
 
     if (is_active && !is_loopback && !interface.addressEntries().isEmpty()) {
@@ -262,7 +268,8 @@ QString NetworkFactory::sanitizeUrl(const QString& url) {
 QNetworkReply::NetworkError NetworkFactory::downloadIcon(const QList<IconLocation>& urls,
                                                          int timeout,
                                                          QPixmap& output,
-                                                         const QList<QPair<QByteArray, QByteArray>>& additional_headers,
+                                                         const QList<QPair<QByteArray,
+                                                                           QByteArray> >& additional_headers,
                                                          const QNetworkProxy& custom_proxy,
                                                          Http2Status http2_status) {
   QImage image;
@@ -274,7 +281,8 @@ QNetworkReply::NetworkError NetworkFactory::downloadIcon(const QList<IconLocatio
 QNetworkReply::NetworkError NetworkFactory::downloadIcon(const QList<IconLocation>& urls,
                                                          int timeout,
                                                          QImage& output,
-                                                         const QList<QPair<QByteArray, QByteArray>>& additional_headers,
+                                                         const QList<QPair<QByteArray,
+                                                                           QByteArray> >& additional_headers,
                                                          const QNetworkProxy& custom_proxy,
                                                          Http2Status http2_status,
                                                          CookiePolicy cookie_policy) {
@@ -308,7 +316,7 @@ QNetworkReply::NetworkError NetworkFactory::downloadIcon(const QList<IconLocatio
                                                custom_proxy,
                                                http2_status,
                                                cookie_policy)
-                         .m_networkError;
+        .m_networkError;
 
       if (network_result == QNetworkReply::NetworkError::NoError) {
         QImage icon_image;
@@ -344,7 +352,7 @@ QNetworkReply::NetworkError NetworkFactory::downloadIcon(const QList<IconLocatio
       const QString gs2_icon_service = QSL("https://t2.gstatic.com/faviconV2?"
                                            "client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&"
                                            "url=%1")
-                                         .arg(host);
+        .arg(host);
 
       for (const QString& service : {ddg_icon_service, gs2_icon_service}) {
         network_result = performNetworkOperation(service,
@@ -359,7 +367,7 @@ QNetworkReply::NetworkError NetworkFactory::downloadIcon(const QList<IconLocatio
                                                  custom_proxy,
                                                  http2_status,
                                                  cookie_policy)
-                           .m_networkError;
+          .m_networkError;
 
         if (network_result == QNetworkReply::NetworkError::NoError) {
           QImage icon_image;
@@ -389,7 +397,7 @@ NetworkResult NetworkFactory::performNetworkOperation(const QString& url,
                                                       const QByteArray& input_data,
                                                       QByteArray& output,
                                                       QNetworkAccessManager::Operation operation,
-                                                      const QList<QPair<QByteArray, QByteArray>>& additional_headers,
+                                                      const QList<QPair<QByteArray, QByteArray> >& additional_headers,
                                                       bool protected_contents,
                                                       const QString& username,
                                                       const QString& password,
@@ -416,7 +424,7 @@ NetworkResult NetworkFactory::performNetworkOperation(const QString& url,
                                                       const QByteArray& input_data,
                                                       QByteArray& output,
                                                       QNetworkAccessManager::Operation operation,
-                                                      const QList<QPair<QByteArray, QByteArray>>& additional_headers,
+                                                      const QList<QPair<QByteArray, QByteArray> >& additional_headers,
                                                       bool protected_contents,
                                                       const QString& username,
                                                       const QString& password,
@@ -462,7 +470,7 @@ NetworkResult NetworkFactory::performNetworkOperation(const QString& url,
                                                       QHttpMultiPart* input_data,
                                                       QList<HttpResponse>& output,
                                                       QNetworkAccessManager::Operation operation,
-                                                      const QList<QPair<QByteArray, QByteArray>>& additional_headers,
+                                                      const QList<QPair<QByteArray, QByteArray> >& additional_headers,
                                                       bool protected_contents,
                                                       const QString& username,
                                                       const QString& password,
@@ -503,10 +511,12 @@ NetworkResult NetworkFactory::performNetworkOperation(const QString& url,
 
 NetworkResult::NetworkResult()
   : m_networkError(QNetworkReply::NetworkError::NoError), m_httpCode(0), m_contentType(QString()), m_cookies({}),
-    m_headers({}), m_url(QUrl()) {}
+  m_headers({}), m_url(QUrl()) {
+}
 
 NetworkResult::NetworkResult(QNetworkReply::NetworkError err,
                              int http_code,
                              const QString& ct,
                              const QList<QNetworkCookie>& cook)
-  : m_networkError(err), m_httpCode(http_code), m_contentType(ct), m_cookies(cook), m_url(QUrl()) {}
+  : m_networkError(err), m_httpCode(http_code), m_contentType(ct), m_cookies(cook), m_url(QUrl()) {
+}

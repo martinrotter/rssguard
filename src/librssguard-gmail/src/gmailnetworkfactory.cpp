@@ -27,12 +27,12 @@
 
 GmailNetworkFactory::GmailNetworkFactory(QObject* parent)
   : QObject(parent), m_service(nullptr), m_username(QString()), m_batchSize(GMAIL_DEFAULT_BATCH_SIZE),
-    m_downloadOnlyUnreadMessages(false), m_oauth2(new OAuth2Service(QSL(GMAIL_OAUTH_AUTH_URL),
-                                                                    QSL(GMAIL_OAUTH_TOKEN_URL),
-                                                                    {},
-                                                                    {},
-                                                                    QSL(GMAIL_OAUTH_SCOPE),
-                                                                    this)) {
+  m_downloadOnlyUnreadMessages(false), m_oauth2(new OAuth2Service(QSL(GMAIL_OAUTH_AUTH_URL),
+                                                                  QSL(GMAIL_OAUTH_TOKEN_URL),
+                                                                  {},
+                                                                  {},
+                                                                  QSL(GMAIL_OAUTH_SCOPE),
+                                                                  this)) {
   initializeOauth();
 }
 
@@ -78,7 +78,7 @@ QString GmailNetworkFactory::sendEmail(Mimesis::Message msg,
 
   QString rfc_email = QString::fromStdString(msg.to_string());
   QByteArray input_data = rfc_email.toUtf8();
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers.append(QPair<QByteArray, QByteArray>(QSL(HTTP_HEADERS_AUTHORIZATION).toLocal8Bit(),
                                                m_oauth2->bearer().toLocal8Bit()));
@@ -130,15 +130,15 @@ void GmailNetworkFactory::initializeOauth() {
           &OAuth2Service::tokensRetrieved,
           this,
           [this](QString access_token, QString refresh_token, int expires_in) {
-            Q_UNUSED(expires_in)
-            Q_UNUSED(access_token)
+    Q_UNUSED(expires_in)
+    Q_UNUSED(access_token)
 
-            if (m_service != nullptr && m_service->accountId() > 0 && !refresh_token.isEmpty()) {
-              qApp->database()->worker()->write([&](const QSqlDatabase& db) {
-                DatabaseQueries::storeNewOauthTokens(db, refresh_token, m_service->accountId());
-              });
-            }
-          });
+    if (m_service != nullptr && m_service->accountId() > 0 && !refresh_token.isEmpty()) {
+      qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+        DatabaseQueries::storeNewOauthTokens(db, refresh_token, m_service->accountId());
+      });
+    }
+  });
 }
 
 bool GmailNetworkFactory::downloadOnlyUnreadMessages() const {
@@ -157,7 +157,7 @@ QList<RootItem*> GmailNetworkFactory::labels(bool only_user_labels, const QNetwo
   }
 
   QList<RootItem*> lbls;
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers.append(QPair<QByteArray, QByteArray>(QSL(HTTP_HEADERS_AUTHORIZATION).toLocal8Bit(),
                                                m_oauth2->bearer().toLocal8Bit()));
@@ -303,7 +303,7 @@ QNetworkReply::NetworkError GmailNetworkFactory::batchModify(const QString& labe
     return QNetworkReply::NetworkError::AuthenticationRequiredError;
   }
 
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers.append(QPair<QByteArray, QByteArray>(QSL(HTTP_HEADERS_AUTHORIZATION).toLocal8Bit(),
                                                m_oauth2->bearer().toLocal8Bit()));
@@ -342,7 +342,7 @@ QNetworkReply::NetworkError GmailNetworkFactory::batchModify(const QString& labe
                                                           {},
                                                           {},
                                                           custom_proxy)
-                    .m_networkError;
+      .m_networkError;
 
     if (result != QNetworkReply::NetworkError::NoError) {
       return result;
@@ -445,7 +445,7 @@ QVariantHash GmailNetworkFactory::getProfile(const QNetworkProxy& custom_proxy) 
     throw ApplicationException(tr("you are not logged in"));
   }
 
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
 
   headers.append(QPair<QByteArray, QByteArray>(QSL(HTTP_HEADERS_AUTHORIZATION).toLocal8Bit(),
                                                m_oauth2->bearer().toLocal8Bit()));
@@ -462,7 +462,7 @@ QVariantHash GmailNetworkFactory::getProfile(const QNetworkProxy& custom_proxy) 
                                                         {},
                                                         {},
                                                         custom_proxy)
-                  .m_networkError;
+    .m_networkError;
 
   if (result != QNetworkReply::NetworkError::NoError) {
     throw NetworkException(result, output);
@@ -483,10 +483,11 @@ void GmailNetworkFactory::onTokensError(const QString& error, const QString& err
                         QSystemTrayIcon::MessageIcon::Critical},
                        {},
                        {{tr("Login"), this, [this]() {
-                          m_oauth2->setAccessToken(QString());
-                          m_oauth2->setRefreshToken(QString());
-                          m_oauth2->login();
-                        }}});
+        m_oauth2->setAccessToken(QString());
+        m_oauth2->setRefreshToken(QString());
+        m_oauth2->login();
+      }
+                       }});
 }
 
 void GmailNetworkFactory::onAuthFailed() {
@@ -496,8 +497,9 @@ void GmailNetworkFactory::onAuthFailed() {
                         QSystemTrayIcon::MessageIcon::Critical},
                        {},
                        {{tr("Login"), this, [this]() {
-                          m_oauth2->login();
-                        }}});
+        m_oauth2->login();
+      }
+                       }});
 }
 
 bool GmailNetworkFactory::fillFullMessage(Message& msg, const QJsonObject& json, const QString& feed_id) {
@@ -612,20 +614,20 @@ bool GmailNetworkFactory::fillFullMessage(Message& msg, const QJsonObject& json,
             QByteArray::fromBase64(body[QSL("data")].toString().toUtf8(), QByteArray::Base64Option::Base64UrlEncoding);
 
           backup_contents = backup_contents.replace(QSL("\r\n"), QSL("\n"))
-                              .replace(QSL("\n"), QSL("\n"))
-                              .replace(QSL("\n"), QSL("<br/>"));
+            .replace(QSL("\n"), QSL("\n"))
+            .replace(QSL("\n"), QSL("<br/>"));
         }
       }
     }
     else if (!filename.isEmpty()) {
       // We have attachment.
       msg.m_enclosures
-        .append(QSharedPointer<MessageEnclosure>(new MessageEnclosure(filename + QSL(GMAIL_ATTACHMENT_SEP) +
-                                                                        body[QSL("attachmentId")].toString(),
-                                                                      filename +
-                                                                        QSL(" (%1 KB)")
-                                                                          .arg(QString::number(body["size"].toInt() /
-                                                                                               1000.0)))));
+      .append(QSharedPointer<MessageEnclosure>(new MessageEnclosure(filename + QSL(GMAIL_ATTACHMENT_SEP) +
+                                                                    body[QSL("attachmentId")].toString(),
+                                                                    filename +
+                                                                    QSL(" (%1 KB)")
+                                                                    .arg(QString::number(body["size"].toInt() /
+                                                                                         1000.0)))));
     }
   }
 
@@ -645,14 +647,14 @@ QMap<QString, QString> GmailNetworkFactory::getMessageMetadata(const QString& ms
     throw ApplicationException(tr("you are not logged in"));
   }
 
-  QList<QPair<QByteArray, QByteArray>> headers;
+  QList<QPair<QByteArray, QByteArray> > headers;
   QByteArray output;
   int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
 
   headers.append(QPair<QByteArray, QByteArray>(QSL(HTTP_HEADERS_AUTHORIZATION).toLocal8Bit(), bearer.toLocal8Bit()));
 
   QString query = QString("%1/%2?format=metadata&metadataHeaders=%3")
-                    .arg(QSL(GMAIL_API_MSGS_LIST), msg_id, metadata.join(QSL("&metadataHeaders=")));
+    .arg(QSL(GMAIL_API_MSGS_LIST), msg_id, metadata.join(QSL("&metadataHeaders=")));
   NetworkResult res = NetworkFactory::performNetworkOperation(query,
                                                               timeout,
                                                               QByteArray(),
@@ -709,7 +711,7 @@ QList<Message> GmailNetworkFactory::obtainAndDecodeFullMessages(const QStringLis
       multi.append(part);
     }
 
-    QList<QPair<QByteArray, QByteArray>> headers;
+    QList<QPair<QByteArray, QByteArray> > headers;
     QList<HttpResponse> output;
     int timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
 

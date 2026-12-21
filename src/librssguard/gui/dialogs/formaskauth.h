@@ -8,7 +8,7 @@
 #include <QDialog>
 
 class FormAskauth : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FormAskauth(QWidget* parent = nullptr);

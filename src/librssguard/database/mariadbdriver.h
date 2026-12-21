@@ -6,7 +6,7 @@
 #include "database/databasedriver.h"
 
 class MariaDbDriver : public DatabaseDriver {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class MariaDbError {

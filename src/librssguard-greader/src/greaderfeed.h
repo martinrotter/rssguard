@@ -8,9 +8,9 @@
 class GreaderServiceRoot;
 
 class GreaderFeed : public Feed {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormGreaderFeedDetails;
+  friend class FormGreaderFeedDetails;
 
   public:
     explicit GreaderFeed(RootItem* parent = nullptr);

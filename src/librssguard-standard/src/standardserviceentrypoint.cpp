@@ -10,7 +10,9 @@
 #include <librssguard/definitions/definitions.h>
 #include <librssguard/miscellaneous/application.h>
 
-StandardServiceEntryPoint::StandardServiceEntryPoint(QObject* parent) : QObject(parent) {}
+StandardServiceEntryPoint::StandardServiceEntryPoint(QObject* parent)
+  : QObject(parent) {
+}
 
 StandardServiceEntryPoint::~StandardServiceEntryPoint() {
   qDebugNN << LOGSEC_STANDARD << "Destructing" << QUOTE_W_SPACE(QSL(SERVICE_CODE_STD_RSS)) << "plugin.";
@@ -22,7 +24,8 @@ QString StandardServiceEntryPoint::name() const {
 
 QString StandardServiceEntryPoint::description() const {
   return QObject::
-    tr("This service offers integration with standard online RSS/RDF/ATOM/JSON/Sitemap/iCalendar feeds and podcasts.");
+         tr(
+    "This service offers integration with standard online RSS/RDF/ATOM/JSON/Sitemap/iCalendar feeds and podcasts.");
 }
 
 QString StandardServiceEntryPoint::author() const {
@@ -45,7 +48,7 @@ ServiceRoot* StandardServiceEntryPoint::createNewRoot() const {
 
 QList<ServiceRoot*> StandardServiceEntryPoint::initializeSubtree() const {
   auto* gui_thread = qApp->thread();
-  return qApp->database()->worker()->read<QList<ServiceRoot*>>([this, gui_thread](const QSqlDatabase& db) {
+  return qApp->database()->worker()->read<QList<ServiceRoot*> >([this, gui_thread](const QSqlDatabase& db) {
     const auto accounts = DatabaseQueries::getAccounts<StandardServiceRoot>(db, code());
 
     // The built-in nodes are logical children, so moving the account does not move them automatically.

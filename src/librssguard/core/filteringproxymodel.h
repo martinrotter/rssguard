@@ -11,7 +11,7 @@
 #include <QSortFilterProxyModel>
 
 class FilteringProxyModel : public QSortFilterProxyModel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class FilterMatchMode {
@@ -37,7 +37,7 @@ class FilteringProxyModel : public QSortFilterProxyModel {
 
     template <typename Filter, typename Argument>
     bool matchesSelectedFilters(Filter selected,
-                                const QMap<Filter, std::function<bool(Argument)>>& predicates,
+                                const QMap<Filter, std::function<bool(Argument)> >& predicates,
                                 Argument argument) const {
       bool has_selected = false;
 
@@ -52,6 +52,7 @@ class FilteringProxyModel : public QSortFilterProxyModel {
         if (m_filterMatchMode == FilterMatchMode::Any && matches) {
           return true;
         }
+
         if (m_filterMatchMode == FilterMatchMode::All && !matches) {
           return false;
         }

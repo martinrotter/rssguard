@@ -13,7 +13,9 @@
 #include <QStyle>
 #include <QtGlobal>
 
-MsgBox::MsgBox(QWidget* parent) : QMessageBox(parent) {}
+MsgBox::MsgBox(QWidget* parent)
+  : QMessageBox(parent) {
+}
 
 bool MsgBox::isDontShowAgain(const QString& dont_show_again_id) {
   if (dont_show_again_id.isEmpty()) {
@@ -44,7 +46,7 @@ void MsgBox::setCheckBox(const QString& text, bool* data) {
   check_box->setChecked(*data);
   check_box->setText(text);
 
-  connect(check_box, &QCheckBox::toggled, [=](bool checked) {
+  connect(check_box, &QCheckBox::toggled, [ = ](bool checked) {
     *data = checked;
   });
 
@@ -112,8 +114,8 @@ QMessageBox::StandardButton MsgBox::show(QWidget* parent,
               &QPushButton::clicked,
               &msg_box,
               [action]() {
-                action.invoke();
-              },
+        action.invoke();
+      },
               Qt::ConnectionType::DirectConnection);
     }
   }

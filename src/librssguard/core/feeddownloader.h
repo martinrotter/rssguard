@@ -20,10 +20,10 @@
 class MessageFilter;
 
 struct FeedUpdateRequest {
-    Feed* feed = nullptr;
-    ServiceRoot* account = nullptr;
-    QHash<ServiceRoot::BagOfMessages, QStringList> stated_messages;
-    QHash<QString, QStringList> tagged_messages;
+  Feed* feed = nullptr;
+  ServiceRoot* account = nullptr;
+  QHash<ServiceRoot::BagOfMessages, QStringList> stated_messages;
+  QHash<QString, QStringList> tagged_messages;
 };
 
 // Represents results of batch feed updates.
@@ -31,7 +31,7 @@ class FeedDownloadResults {
   public:
     const QSet<ServiceRoot*>& updatedAccounts() const;
     const QHash<Feed*, QString>& erroredFeeds() const;
-    const QHash<Feed*, QList<Message>>& updatedFeeds() const;
+    const QHash<Feed*, QList<Message> >& updatedFeeds() const;
     QString overview(int how_many_feeds) const;
 
     void appendUpdatedFeed(Feed* feed, const QList<Message>& updated_unread_msgs);
@@ -40,20 +40,20 @@ class FeedDownloadResults {
     bool updatesFeedListDuringFetching() const;
 
   private:
-    QHash<Feed*, QList<Message>> m_updatedFeeds;
+    QHash<Feed*, QList<Message> > m_updatedFeeds;
     QHash<Feed*, QString> m_erroredFeeds;
     QSet<ServiceRoot*> m_updatedAccounts;
     bool m_updateFeedListDuringFetching = false;
 };
 
 struct FeedUpdateResult {
-    Feed* feed = nullptr;
+  Feed* feed = nullptr;
 };
 
 // This class offers means to "update" feeds and "special" categories.
 // NOTE: This class is used within separate thread.
 class FeedDownloader : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FeedDownloader();

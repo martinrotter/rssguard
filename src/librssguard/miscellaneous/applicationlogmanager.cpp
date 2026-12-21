@@ -33,8 +33,8 @@ ApplicationLogManager::~ApplicationLogManager() {
 
 void ApplicationLogManager::updateCliDebugStatus() {
   m_disableDebug = !m_application->cmdParser()->isSet(QSL(CLI_DEBUG_SHORT)) &&
-                   !m_application->cmdParser()->isSet(QSL(CLI_MEMORY_DIAGNOSTICS)) &&
-                   m_application->settings()->value(GROUP(General), SETTING(General::DisableDebugOutput)).toBool();
+    !m_application->cmdParser()->isSet(QSL(CLI_MEMORY_DIAGNOSTICS)) &&
+    m_application->settings()->value(GROUP(General), SETTING(General::DisableDebugOutput)).toBool();
 }
 
 void ApplicationLogManager::initializeFileBasedLogging() {
@@ -49,9 +49,9 @@ void ApplicationLogManager::initializeFileBasedLogging() {
   if (log_file.isEmpty()) {
     const QString automatic_log_folder = m_application->userDataFolder() + QDir::separator() + QSL("logs");
     const QString automatic_log_file = automatic_log_folder + QDir::separator() +
-                                       QSL("%1_%2.log")
-                                         .arg(QSL(APP_LOW_NAME))
-                                         .arg(QDateTime::currentDateTimeUtc().date().weekNumber(), 2, 10, QChar('0'));
+      QSL("%1_%2.log")
+      .arg(QSL(APP_LOW_NAME))
+      .arg(QDateTime::currentDateTimeUtc().date().weekNumber(), 2, 10, QChar('0'));
 
     QDir().mkpath(automatic_log_folder);
     m_fileLog = new QFile(automatic_log_file, this);
@@ -82,6 +82,7 @@ void ApplicationLogManager::displayLog(const QString& message) {
   }
 
   m_logForm->show();
+
   if (!message.isEmpty()) {
     m_logForm->appendLogMessage(message);
   }

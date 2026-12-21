@@ -40,7 +40,7 @@
 
 MessagesView::MessagesView(QWidget* parent)
   : BaseTreeView(parent), m_contextMenu(nullptr), m_columnsAdjusted(false), m_processingAnyMouseButton(false),
-    m_processingRightMouseButton(false), m_currentColumnProfile(ColumnProfile::Default) {
+  m_processingRightMouseButton(false), m_currentColumnProfile(ColumnProfile::Default) {
   m_sourceModel = qApp->feedReader()->messagesModel();
   m_proxyModel = qApp->feedReader()->messagesProxyModel();
   m_sourceModel->setView(this);
@@ -105,7 +105,7 @@ BaseTreeView::ColumnSortStates MessagesView::columnSortStates() const {
 void MessagesView::restoreColumnSortStates(const ColumnSortStates& states) {
   const ColumnSortStates restored_states =
     states.isEmpty() ? ColumnSortStates{{MSG_MDL_DCREATED_INDEX, Qt::SortOrder::DescendingOrder},
-                                        {MSG_MDL_TITLE_INDEX, Qt::SortOrder::AscendingOrder}}
+    {MSG_MDL_TITLE_INDEX, Qt::SortOrder::AscendingOrder}}
                      : states;
 
   m_sourceModel->clearSortStates();
@@ -248,7 +248,7 @@ void MessagesView::reselectArticle(bool ensure_article_reviewed, bool do_not_mod
     if (ensure_article_reviewed) {
       scrollTo(idx_to_select,
                !m_processingAnyMouseButton &&
-                   qApp->settings()->value(GROUP(Messages), SETTING(Messages::KeepCursorInCenter)).toBool()
+               qApp->settings()->value(GROUP(Messages), SETTING(Messages::KeepCursorInCenter)).toBool()
                  ? QAbstractItemView::ScrollHint::PositionAtCenter
                  : QAbstractItemView::ScrollHint::EnsureVisible);
 
@@ -315,8 +315,8 @@ void MessagesView::reactOnExternalDataChange(RootItem* item, FeedsModel::Externa
     case FeedsModel::ExternalDataChange::MarkedAllReadFromNotification:
     default: {
       bool articles_could_be_removed = cause == FeedsModel::ExternalDataChange::AccountSyncedIn ||
-                                       cause == FeedsModel::ExternalDataChange::DatabaseCleaned ||
-                                       cause == FeedsModel::ExternalDataChange::RecycleBinRestored;
+        cause == FeedsModel::ExternalDataChange::DatabaseCleaned ||
+        cause == FeedsModel::ExternalDataChange::RecycleBinRestored;
 
       // With these external changes, some articles might actually be
       // removed. We do data re-fetch here, selection will be lost
@@ -378,8 +378,8 @@ void MessagesView::setupAppearance() {
   setSelectionMode(QAbstractItemView::SelectionMode::ExtendedSelection);
   setItemDelegate(new StyledItemDelegate(qApp->settings()->value(GROUP(GUI), SETTING(GUI::HeightRowMessages)).toInt(),
                                          qApp->settings()
-                                           ->value(GROUP(Messages), SETTING(Messages::ArticleListPadding))
-                                           .toInt(),
+                                         ->value(GROUP(Messages), SETTING(Messages::ArticleListPadding))
+                                         .toInt(),
                                          this,
                                          MSG_MDL_TITLE_INDEX));
 
@@ -442,6 +442,7 @@ void MessagesView::restoreColumnProfile(ColumnProfile profile) {
   else {
     auto data = QByteArray::fromBase64(state.toLocal8Bit());
     auto saved_header = QJsonDocument::fromJson(data).object();
+
     if (saved_header.value(QSL("header_count")).toInt() == MSG_MDL_CONTENTS_KIND &&
         header()->count() == MSG_MDL_CONTENTS_KIND + 1) {
       const auto prefix = QSL("header_%1_").arg(MSG_MDL_CONTENTS_KIND);
@@ -451,6 +452,7 @@ void MessagesView::restoreColumnProfile(ColumnProfile profile) {
       saved_header[prefix + QSL("hidden")] = true;
       data = QJsonDocument(saved_header).toJson(QJsonDocument::Compact);
     }
+
     restoreHeaderState(data);
   }
 }
@@ -564,24 +566,34 @@ MessagesView::ColumnProfile MessagesView::columnProfileForItem(const RootItem* i
   switch (item->kind()) {
     case RootItem::Kind::Feed:
       return ColumnProfile::Feed;
+
     case RootItem::Kind::Category:
       return ColumnProfile::Category;
+
     case RootItem::Kind::ServiceRoot:
       return ColumnProfile::Account;
+
     case RootItem::Kind::Labels:
       return ColumnProfile::Labels;
+
     case RootItem::Kind::Label:
       return ColumnProfile::Label;
+
     case RootItem::Kind::Probes:
       return ColumnProfile::Probes;
+
     case RootItem::Kind::Probe:
       return ColumnProfile::Probe;
+
     case RootItem::Kind::Important:
       return ColumnProfile::Important;
+
     case RootItem::Kind::Unread:
       return ColumnProfile::Unread;
+
     case RootItem::Kind::Bin:
       return ColumnProfile::Bin;
+
     case RootItem::Kind::Root:
       return ColumnProfile::Default;
   }
@@ -593,24 +605,34 @@ const QString& MessagesView::columnProfileSettingsKey(ColumnProfile profile) con
   switch (profile) {
     case ColumnProfile::Feed:
       return GUI::MessageViewStateFeed;
+
     case ColumnProfile::Category:
       return GUI::MessageViewStateCategory;
+
     case ColumnProfile::Account:
       return GUI::MessageViewStateAccount;
+
     case ColumnProfile::Labels:
       return GUI::MessageViewStateLabels;
+
     case ColumnProfile::Label:
       return GUI::MessageViewStateLabel;
+
     case ColumnProfile::Probes:
       return GUI::MessageViewStateProbes;
+
     case ColumnProfile::Probe:
       return GUI::MessageViewStateProbe;
+
     case ColumnProfile::Important:
       return GUI::MessageViewStateImportant;
+
     case ColumnProfile::Unread:
       return GUI::MessageViewStateUnread;
+
     case ColumnProfile::Bin:
       return GUI::MessageViewStateBin;
+
     case ColumnProfile::Default:
       return GUI::MessageViewState;
   }
@@ -663,9 +685,11 @@ QList<Message> MessagesView::selectedMessages() const {
   const auto mapped_indexes = m_proxyModel->mapListToSource(selectionModel()->selectedRows());
   QList<int> rows;
   rows.reserve(mapped_indexes.size());
+
   for (const auto& index : mapped_indexes) {
     rows.append(index.row());
   }
+
   return m_sourceModel->messagesAt(rows);
 }
 
@@ -692,7 +716,7 @@ void MessagesView::initializeContextMenu() {
   for (const ExternalTool& tool : std::as_const(tools)) {
     QAction* act_tool =
       new QAction(QFileInfo(tool.name().simplified().isEmpty() ? tool.executable() : tool.name().simplified())
-                    .fileName(),
+                  .fileName(),
                   menu_ext_tools);
 
     act_tool->setIcon(tool.icon());
@@ -733,6 +757,7 @@ void MessagesView::initializeContextMenu() {
                              qApp->mainForm()->m_ui->m_actionPlaySelectedArticlesInMediaPlayer});
 
 #if defined(ENABLE_MEDIAPLAYER)
+
   if (selected_messages.size() == 1 && !selected_messages.constFirst().m_enclosures.isEmpty()) {
     QMenu* menu_attachments = new QMenu(tr("Play attachment"), m_contextMenu);
 
@@ -759,6 +784,7 @@ void MessagesView::initializeContextMenu() {
       m_contextMenu->addMenu(menu_attachments);
     }
   }
+
 #endif
 
   m_contextMenu->addActions({qApp->mainForm()->m_ui->m_actionCopyDataOfSelectedArticles,
@@ -1007,11 +1033,11 @@ void MessagesView::changeFilter(MessagesProxyModel::MessageListFilter filter,
 void MessagesView::openSelectedSourceMessagesExternally() {
   auto rws = selectionModel()->selectedRows();
   QList<QUrl> links = qlinq::from(rws)
-                        .select([=](const QModelIndex& index) {
-                          return QUrl(m_sourceModel->messageForRow(m_proxyModel->mapToSource(index).row())
-                                        .m_url.replace(QRegularExpression(QSL("[\\t\\n]")), QString()));
-                        })
-                        .toList();
+    .select([ = ](const QModelIndex& index) {
+    return QUrl(m_sourceModel->messageForRow(m_proxyModel->mapToSource(index).row())
+                .m_url.replace(QRegularExpression(QSL("[\\t\\n]")), QString()));
+  })
+    .toList();
 
   qApp->web()->openUrlInExternalBrowser(links, true, true);
 
@@ -1297,6 +1323,7 @@ void MessagesView::restoreArticleSelection(const QList<int>& selected_ids, int c
   m_proxyModel->invalidate();
 
   QItemSelection selection;
+
   for (int id : selected_ids) {
     const auto index = m_proxyModel->mapFromSource(m_sourceModel->indexForMessage(id));
 
@@ -1355,7 +1382,7 @@ void MessagesView::searchMessages(SearchLineEdit::SearchMode mode,
     // Scroll to selected message, it could become scrolled out due to filter change.
     scrollTo(msg_idx,
              !m_processingAnyMouseButton &&
-                 qApp->settings()->value(GROUP(Messages), SETTING(Messages::KeepCursorInCenter)).toBool()
+             qApp->settings()->value(GROUP(Messages), SETTING(Messages::KeepCursorInCenter)).toBool()
                ? QAbstractItemView::ScrollHint::PositionAtCenter
                : QAbstractItemView::ScrollHint::EnsureVisible);
   }
@@ -1372,6 +1399,7 @@ void MessagesView::highlightMessages(MessagesModel::MessageHighlighter highlight
 
 void MessagesView::openSelectedMessagesWithExternalTool() {
   auto* action = qobject_cast<QAction*>(sender());
+
   if (action == nullptr) {
     return;
   }
@@ -1383,8 +1411,8 @@ void MessagesView::openSelectedMessagesWithExternalTool() {
   for (const QModelIndex& index : rows) {
     const QString link =
       m_sourceModel->data(m_proxyModel->mapToSource(index).row(), MSG_MDL_URL_INDEX, Qt::ItemDataRole::EditRole)
-        .toString()
-        .replace(QRegularExpression(QSL("[\\t\\n]")), QString());
+      .toString()
+      .replace(QRegularExpression(QSL("[\\t\\n]")), QString());
 
     if (!link.isEmpty() && !tool.run(link)) {
       tool_runs = false;
@@ -1393,10 +1421,11 @@ void MessagesView::openSelectedMessagesWithExternalTool() {
 
   if (!tool_runs) {
     QList<GuiAction> actions;
+
     if (auto* form = qApp->mainForm(); form != nullptr) {
       actions.append(GuiAction(tr("Open external tools settings…"), form, [form]() {
         form->display();
-        form->showSettings(/*external_tools=*/true);
+        form->showSettings(/*external_tools=*/ true);
       }));
     }
 

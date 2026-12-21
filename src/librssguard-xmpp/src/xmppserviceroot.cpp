@@ -25,7 +25,8 @@
 #include <QXmppGlobal.h>
 #include <QXmppUtils.h>
 
-XmppServiceRoot::XmppServiceRoot(RootItem* parent) : ServiceRoot(parent), m_network(new XmppNetwork(this)) {
+XmppServiceRoot::XmppServiceRoot(RootItem* parent)
+  : ServiceRoot(parent), m_network(new XmppNetwork(this)) {
   setIcon(XmppEntryPoint().icon());
 
   qDebugNN << LOGSEC_XMPP << "Qxmpp version is:" << NONQUOTE_W_SPACE_DOT(QXmppVersion());
@@ -74,7 +75,8 @@ void XmppServiceRoot::setCustomDatabaseData(const QVariantHash& data) {
 }
 
 void XmppServiceRoot::aboutToBeginFeedFetching(const QList<Feed*>& feeds,
-                                               const QHash<QString, QHash<BagOfMessages, QStringList>>& stated_messages,
+                                               const QHash<QString,
+                                                           QHash<BagOfMessages, QStringList> >& stated_messages,
                                                const QHash<QString, QStringList>& tagged_messages) {}
 
 QList<Message> XmppServiceRoot::obtainNewMessages(Feed* feed,
@@ -88,12 +90,12 @@ QList<Message> XmppServiceRoot::obtainNewMessages(Feed* feed,
 
   auto new_async_articles =
     qlinq::from(async_articles)
-      .where([&](const Message& msg) {
-        return !stated_messages.value(ServiceRoot::BagOfMessages::Read).contains(msg.m_customId) &&
-               !stated_messages.value(ServiceRoot::BagOfMessages::Unread).contains(msg.m_customId) &&
-               !stated_messages.value(ServiceRoot::BagOfMessages::Starred).contains(msg.m_customId);
-      })
-      .toList();
+    .where([&](const Message& msg) {
+    return !stated_messages.value(ServiceRoot::BagOfMessages::Read).contains(msg.m_customId) &&
+           !stated_messages.value(ServiceRoot::BagOfMessages::Unread).contains(msg.m_customId) &&
+           !stated_messages.value(ServiceRoot::BagOfMessages::Starred).contains(msg.m_customId);
+  })
+    .toList();
 
   msgs.append(new_async_articles);
 
@@ -130,8 +132,8 @@ void XmppServiceRoot::onRealTimeArticleObtained(const QString& service,
                                     QSystemTrayIcon::MessageIcon::Critical),
                          {},
                          {GuiAction(tr("Refresh feed list"), this, [this]() {
-                           requestSyncIn();
-                         })});
+        requestSyncIn();
+      })});
   }
   else {
     feed->storeRealTimeArticle(message);
@@ -169,14 +171,14 @@ XmppCategory* XmppServiceRoot::findCategory(RootItem* xmpp_root, XmppCategory::T
   auto child_linq = qlinq::from(xmpp_root->childItems());
 
   return qobject_cast<XmppCategory*>(child_linq
-                                       .firstOrDefault([=](RootItem* ch) {
-                                         if (ch->kind() == RootItem::Kind::Category) {
-                                           return qobject_cast<XmppCategory*>(ch)->type() == type;
-                                         }
+                                     .firstOrDefault([ = ](RootItem* ch) {
+    if (ch->kind() == RootItem::Kind::Category) {
+      return qobject_cast<XmppCategory*>(ch)->type() == type;
+    }
 
-                                         return false;
-                                       })
-                                       .value_or(nullptr));
+    return false;
+  })
+                                     .value_or(nullptr));
 }
 
 void XmppServiceRoot::start(bool freshly_activated) {
@@ -210,8 +212,8 @@ QList<QAction*> XmppServiceRoot::serviceMenu() {
 }
 
 QList<QAction*> XmppServiceRoot::feedContextActions(const QList<RootItem*>& selected_items,
-                                                 RootItem* focused_item,
-                                                 QObject& action_owner) {
+                                                    RootItem* focused_item,
+                                                    QObject& action_owner) {
   auto actions = ServiceRoot::feedContextActions(selected_items, focused_item, action_owner);
 
   if (selected_items.size() == 1) {
@@ -234,13 +236,13 @@ QList<QAction*> XmppServiceRoot::feedContextActions(const QList<RootItem*>& sele
 QString XmppServiceRoot::additionalTooltip() const {
   auto xeps_linq = qlinq::from(m_network->xeps());
   auto xeps_links = xeps_linq
-                      .select([](const QString& xep) {
-                        return QSL("<a href=\"https://xmpp.org/extensions/%2.html\">%1</a>").arg(xep, xep.toLower());
-                      })
-                      .toList();
+    .select([](const QString& xep) {
+    return QSL("<a href=\"https://xmpp.org/extensions/%2.html\">%1</a>").arg(xep, xep.toLower());
+  })
+    .toList();
 
   QString source_str = tr("User: %1\nStatus: %2\nSupported XEPs: %3")
-                         .arg(m_network->username(), m_network->clientState(), xeps_links.join(QSL(", ")));
+    .arg(m_network->username(), m_network->clientState(), xeps_links.join(QSL(", ")));
   return source_str + QSL("\n\n") + ServiceRoot::additionalTooltip();
 }
 

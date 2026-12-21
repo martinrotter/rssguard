@@ -41,22 +41,20 @@
 #include <QTextDocument>
 
 namespace {
-
   QString jsStringLiteral(const QString& value) {
     const QByteArray json_array = QJsonDocument(QJsonArray({value})).toJson(QJsonDocument::JsonFormat::Compact);
     const QString literal = QString::fromUtf8(json_array);
 
     return literal.mid(1, literal.size() - 2);
   }
-
 } // namespace
 
 FormMessageFiltersManager::FormMessageFiltersManager(FeedReader* reader,
                                                      const QList<ServiceRoot*>& accounts,
                                                      QWidget* parent)
   : QDialog(parent), m_feedsModel(new AccountCheckSortedModel(this)), m_rootItem(new RootItem()), m_accounts(accounts),
-    m_reader(reader), m_loadingFilter(false), m_suppressFeedAssignmentConfirmation(false),
-    m_msgProxyModel(new QSortFilterProxyModel(this)), m_msgModel(new MessagesForFiltersModel(qApp, this)) {
+  m_reader(reader), m_loadingFilter(false), m_suppressFeedAssignmentConfirmation(false),
+  m_msgProxyModel(new QSortFilterProxyModel(this)), m_msgModel(new MessagesForFiltersModel(qApp, this)) {
   m_ui.setupUi(this);
 
   m_defaultTextColor = m_ui.m_txtErrors->textColor();
@@ -166,18 +164,20 @@ FormMessageFiltersManager::FormMessageFiltersManager(FeedReader* reader,
     m_ui.m_cmbResultValues->setItemText(1, preview ? tr("Expected stored values") : tr("Stored values"));
     m_ui.m_cmbResultValues->setEnabled(preview);
     m_ui.m_cmbResultValues->setCurrentIndex(preview || m_msgModel->summaryText().isEmpty() ? 0 : 1);
+
     if (m_msgProxyModel->rowCount() > 0) {
       m_ui.m_treeExistingMessages->setCurrentIndex(m_msgProxyModel->index(0, 0));
     }
+
     displaySelectedMessageDetails(m_ui.m_treeExistingMessages->currentIndex(), {});
   });
   connect(m_ui.m_cmbResultValues,
           static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged),
           this,
           [this](int index) {
-            m_msgModel->setShowStoredValues(index == 1);
-            displaySelectedMessageDetails(m_ui.m_treeExistingMessages->currentIndex(), {});
-          });
+    m_msgModel->setShowStoredValues(index == 1);
+    displaySelectedMessageDetails(m_ui.m_treeExistingMessages->currentIndex(), {});
+  });
 
   connect(m_ui.m_searchWidget, &SearchTextWidget::searchCancelled, this, [this]() {
     m_ui.m_txtScript->find(QString());
@@ -341,16 +341,19 @@ void FormMessageFiltersManager::displaySelectedMessageDetails(const QModelIndex&
   const bool show_stored = m_ui.m_cmbResultValues->currentIndex() == 1;
   const bool show_details = index.isValid() && (!show_stored || m_msgModel->hasStoredValuesForRow(index.row()));
   m_ui.m_twDetails->setVisible(show_details);
+
   if (!show_details) {
     return;
   }
 
   try {
     const Message message = m_msgModel->messageDetailsForRow(index.row());
+
     if (show_stored && !m_msgModel->isPreview() && message.m_id <= 0) {
       m_ui.m_twDetails->hide();
       return;
     }
+
     m_ui.m_tbMessageUrl->setText(message.m_url);
     m_ui.m_tbMessageContents->setPlainText(message.m_contents);
     m_ui.m_tbMessageDbId->setText(QString::number(message.m_id));
@@ -384,10 +387,10 @@ void FormMessageFiltersManager::filterMessagesLikeThis(const Message& msg) {
                               "    return Msg.Ignore;\n"
                               "  }\n"
                               "}")
-                            .arg(QString::number(int(msg.m_isRead)),
-                                 QString::number(int(msg.m_isImportant)),
-                                 jsStringLiteral(msg.m_title),
-                                 jsStringLiteral(msg.m_url));
+    .arg(QString::number(int(msg.m_isRead)),
+         QString::number(int(msg.m_isImportant)),
+         jsStringLiteral(msg.m_title),
+         jsStringLiteral(msg.m_url));
 
   addNewFilter(filter_script);
 }
@@ -435,7 +438,7 @@ void FormMessageFiltersManager::showMessageContextMenu(QPoint pos) {
     QAction* action_filter_like_this =
       menu.addAction(qApp->icons()->fromTheme(QSL("system-search")), tr("Filter articles like this"));
 
-    connect(action_filter_like_this, &QAction::triggered, this, [=]() {
+    connect(action_filter_like_this, &QAction::triggered, this, [ = ]() {
       filterMessagesLikeThis(*msg);
     });
     menu.exec(m_ui.m_treeExistingMessages->mapToGlobal(pos));
@@ -548,8 +551,8 @@ void FormMessageFiltersManager::updateItemFromFilter(QListWidgetItem* item,
     item->setToolTip(tr("This filter was saved!"));
     item->setForeground(filter->enabled() ? QBrush()
                                           : QBrush(qApp->skins()
-                                                     ->colorForModel(SkinEnums::PaletteColors::FgInteresting)
-                                                     .value<QColor>()));
+                                                   ->colorForModel(SkinEnums::PaletteColors::FgInteresting)
+                                                   .value<QColor>()));
   }
   else {
     item->setIcon(qApp->icons()->fromTheme(QSL("dialog-error")));
@@ -560,7 +563,7 @@ void FormMessageFiltersManager::updateItemFromFilter(QListWidgetItem* item,
                          GuiMessage(tr("Filter was not saved"),
                                     tr("There was an error when saving the filter: %1.\n\n"
                                        "Maybe the filter title is not unique. If that's the case, then change it.")
-                                      .arg(error),
+                                    .arg(error),
                                     QSystemTrayIcon::MessageIcon::Critical),
                          GuiMessageDestination(true, true));
   }
@@ -594,11 +597,14 @@ void FormMessageFiltersManager::showFilteringResults() {
   }
 
   const QString summary = m_msgModel->summaryText();
+
   if (!summary.isEmpty()) {
     m_ui.m_txtErrors->setTextColor(m_defaultTextColor);
+
     if (!m_ui.m_txtErrors->document()->isEmpty()) {
       m_ui.m_txtErrors->append(QString());
     }
+
     m_ui.m_txtErrors->append(Qt::convertFromPlainText(summary));
   }
 }
@@ -783,11 +789,11 @@ bool FormMessageFiltersManager::confirmFeedAssignmentChange(RootItem* item, Qt::
                    ? tr("The article filter '%1' will be assigned to %n feed(s) in folder '%2' and its subfolders.",
                         nullptr,
                         feed_count)
-                       .arg(filter->name(), item->title())
+                 .arg(filter->name(), item->title())
                    : tr("The article filter '%1' will be removed from %n feed(s) in folder '%2' and its subfolders.",
                         nullptr,
                         feed_count)
-                       .arg(filter->name(), item->title()),
+                 .arg(filter->name(), item->title()),
                  tr("Do you want to continue?"),
                  {},
                  QMessageBox::StandardButton::Yes | QMessageBox::StandardButton::No,
@@ -819,11 +825,11 @@ bool FormMessageFiltersManager::confirmBulkFeedAssignmentChange(Qt::CheckState s
                  assigning ? tr("The article filter '%1' will be assigned to all %n feed(s) in account '%2'.",
                                 nullptr,
                                 feed_count)
-                               .arg(filter->name(), account->title())
+                 .arg(filter->name(), account->title())
                            : tr("The article filter '%1' will be removed from all %n feed(s) in account '%2'.",
                                 nullptr,
                                 feed_count)
-                               .arg(filter->name(), account->title()),
+                 .arg(filter->name(), account->title()),
                  tr("Do you want to continue?"),
                  {},
                  QMessageBox::StandardButton::Yes | QMessageBox::StandardButton::No,

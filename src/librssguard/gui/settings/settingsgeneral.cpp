@@ -11,7 +11,8 @@
 #include "ui_settingsgeneral.h"
 
 SettingsGeneral::SettingsGeneral(Settings* settings, QWidget* parent)
-  : SettingsPanel(settings, parent), m_ui(nullptr) {}
+  : SettingsPanel(settings, parent), m_ui(nullptr) {
+}
 
 void SettingsGeneral::loadUi() {
   m_ui = new Ui::SettingsGeneral();
@@ -45,12 +46,12 @@ void SettingsGeneral::loadSettings() {
   onBeginLoadSettings();
 
   m_ui->m_checkDisableDebugOutput
-    ->setChecked(settings()->value(GROUP(General), SETTING(General::DisableDebugOutput)).toBool());
+  ->setChecked(settings()->value(GROUP(General), SETTING(General::DisableDebugOutput)).toBool());
 
   m_ui->m_checkForUpdatesOnStart
-    ->setChecked(settings()->value(GROUP(General), SETTING(General::UpdateOnStartup)).toBool());
+  ->setChecked(settings()->value(GROUP(General), SETTING(General::UpdateOnStartup)).toBool());
   m_ui->m_checkShowSplashScreen
-    ->setChecked(settings()->value(GROUP(General), SETTING(General::ShowSplashScreen)).toBool());
+  ->setChecked(settings()->value(GROUP(General), SETTING(General::ShowSplashScreen)).toBool());
 
   // Load auto-start status.
   const SystemFactory::AutoStartStatus autostart_status = SystemFactory::autoStartStatus();

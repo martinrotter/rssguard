@@ -6,7 +6,7 @@
 #include <QDoubleSpinBox>
 
 class TimeSpinBox : public QDoubleSpinBox {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum class Mode {

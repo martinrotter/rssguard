@@ -11,7 +11,8 @@
 #include "miscellaneous/settingskeys.h"
 
 SettingsDatabase::SettingsDatabase(Settings* settings, QWidget* parent)
-  : SettingsPanel(settings, parent), m_ui(nullptr) {}
+  : SettingsPanel(settings, parent), m_ui(nullptr) {
+}
 
 SettingsDatabase::~SettingsDatabase() {
   if (m_ui != nullptr) {
@@ -177,13 +178,13 @@ void SettingsDatabase::loadSettings() {
     m_ui->m_txtMysqlPassword->lineEdit()->setPlaceholderText(tr("Password for your username"));
     m_ui->m_txtMysqlDatabase->lineEdit()->setPlaceholderText(tr("Working database which you have full access to."));
     m_ui->m_txtMysqlHostname->lineEdit()
-      ->setText(settings()->value(GROUP(Database), SETTING(Database::MySQLHostname)).toString());
+    ->setText(settings()->value(GROUP(Database), SETTING(Database::MySQLHostname)).toString());
     m_ui->m_txtMysqlUsername->lineEdit()
-      ->setText(settings()->value(GROUP(Database), SETTING(Database::MySQLUsername)).toString());
+    ->setText(settings()->value(GROUP(Database), SETTING(Database::MySQLUsername)).toString());
     m_ui->m_txtMysqlPassword->lineEdit()
-      ->setText(settings()->password(GROUP(Database), SETTING(Database::MySQLPassword)).toString());
+    ->setText(settings()->password(GROUP(Database), SETTING(Database::MySQLPassword)).toString());
     m_ui->m_txtMysqlDatabase->lineEdit()
-      ->setText(settings()->value(GROUP(Database), SETTING(Database::MySQLDatabase)).toString());
+    ->setText(settings()->value(GROUP(Database), SETTING(Database::MySQLDatabase)).toString());
     m_ui->m_spinMysqlPort->setValue(settings()->value(GROUP(Database), SETTING(Database::MySQLPort)).toInt());
   }
 

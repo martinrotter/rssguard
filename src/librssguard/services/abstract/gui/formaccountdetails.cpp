@@ -20,7 +20,7 @@
 
 FormAccountDetails::FormAccountDetails(const QIcon& icon, QWidget* parent)
   : QDialog(parent), m_ui(new Ui::FormAccountDetails()), m_proxyDetails(new NetworkProxyDetails(this)),
-    m_accountDetails(new AccountDetails(this)), m_account(nullptr), m_creatingNew(false) {
+  m_accountDetails(new AccountDetails(this)), m_account(nullptr), m_creatingNew(false) {
   m_ui->setupUi(this);
 
   m_proxyDetails->setup(false, true);
@@ -109,7 +109,8 @@ bool FormAccountDetails::loadAccountData() {
                        QMessageBox::Icon::Warning,
                        tr("Unsynchronized article changes"),
                        tr("This account has local article changes which could not be synchronized."),
-                       tr("If you continue editing the account, these pending local article changes will be discarded."),
+                       tr(
+                         "If you continue editing the account, these pending local article changes will be discarded."),
                        {},
                        QMessageBox::StandardButton::Yes | QMessageBox::StandardButton::Cancel,
                        QMessageBox::StandardButton::Cancel);

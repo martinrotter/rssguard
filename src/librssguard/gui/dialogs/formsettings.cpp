@@ -36,8 +36,8 @@
 #include <QScrollBar>
 #include <QSet>
 #include <QTabWidget>
-#include <QToolBox>
 #include <QTimer>
+#include <QToolBox>
 #include <QVariant>
 
 namespace {
@@ -45,7 +45,7 @@ namespace {
     public:
       explicit SettingsSearchHighlight(QWidget* target)
         : QWidget(target != nullptr && target->parentWidget() != nullptr ? target->parentWidget() : target),
-          m_target(target) {
+        m_target(target) {
         setAttribute(Qt::WidgetAttribute::WA_TransparentForMouseEvents);
         setAttribute(Qt::WidgetAttribute::WA_NoSystemBackground);
         setAttribute(Qt::WidgetAttribute::WA_TranslucentBackground);
@@ -276,10 +276,12 @@ void FormSettings::searchSettings(const QString& phrase) {
       if (first_exact_match < 0 && entry.m_text == normalized_phrase) {
         first_exact_match = m_searchResults.size();
       }
+
       m_searchResults.append(i);
       matched_panels.insert(entry.m_panel.data());
     }
   }
+
   if (first_exact_match > 0) {
     m_searchResults.move(first_exact_match, 0);
   }
@@ -433,9 +435,11 @@ void FormSettings::indexWidget(QWidget* widget, SettingsPanel* panel, const QLis
       auto path = page_path;
       path.append({container, page});
       const auto text = normalizedSearchText(label(i));
+
       if (!text.isEmpty()) {
         m_searchIndex.append({text, panel, page, path});
       }
+
       indexWidget(page, panel, path);
     }
   };
@@ -447,6 +451,7 @@ void FormSettings::indexWidget(QWidget* widget, SettingsPanel* panel, const QLis
     });
     return;
   }
+
   if (auto* toolbox = qobject_cast<QToolBox*>(widget); toolbox != nullptr) {
     connect(toolbox, &QToolBox::currentChanged, this, &FormSettings::updateSearchHighlights);
     index_pages(toolbox, [toolbox](int index) {
@@ -519,6 +524,7 @@ void FormSettings::applyFirstSearchResult() {
     if (step.m_page.isNull()) {
       continue;
     }
+
     if (auto* tabs = qobject_cast<QTabWidget*>(step.m_container.data()); tabs != nullptr) {
       tabs->setCurrentWidget(step.m_page.data());
     }
@@ -531,6 +537,7 @@ void FormSettings::applyFirstSearchResult() {
     if (widget.isNull()) {
       return;
     }
+
     for (auto* parent = widget->parentWidget(); parent != nullptr; parent = parent->parentWidget()) {
       if (auto* scroll_area = qobject_cast<QScrollArea*>(parent); scroll_area != nullptr) {
         scroll_area->ensureWidgetVisible(widget.data(), 20, 20);

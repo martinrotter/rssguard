@@ -22,7 +22,7 @@ class QSplitter;
 class QProgressBar;
 
 class RSSGUARD_DLLSPEC FeedMessageViewer : public TabContent {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit FeedMessageViewer(QWidget* parent = nullptr);

@@ -26,10 +26,10 @@
 
 GreaderNetwork::GreaderNetwork(QObject* parent)
   : QObject(parent), m_root(nullptr), m_service(GreaderServiceRoot::Service::FreshRss), m_username(QString()),
-    m_password(QString()), m_baseUrl(QString()), m_batchSize(GREADER_DEFAULT_BATCH_SIZE),
-    m_downloadOnlyUnreadMessages(false), m_prefetchedMessages({}), m_performGlobalFetching(false),
-    m_intelligentSynchronization(true), m_newerThanFilter(QDate::currentDate().addYears(-1)),
-    m_oauth(new OAuth2Service(QSL(INO_OAUTH_AUTH_URL), QSL(INO_OAUTH_TOKEN_URL), {}, {}, QSL(INO_OAUTH_SCOPE), this)) {
+  m_password(QString()), m_baseUrl(QString()), m_batchSize(GREADER_DEFAULT_BATCH_SIZE),
+  m_downloadOnlyUnreadMessages(false), m_prefetchedMessages({}), m_performGlobalFetching(false),
+  m_intelligentSynchronization(true), m_newerThanFilter(QDate::currentDate().addYears(-1)),
+  m_oauth(new OAuth2Service(QSL(INO_OAUTH_AUTH_URL), QSL(INO_OAUTH_TOKEN_URL), {}, {}, QSL(INO_OAUTH_SCOPE), this)) {
   initializeOauth();
   clearCredentials();
 }
@@ -139,8 +139,8 @@ QVariantHash GreaderNetwork::userInfo(const QNetworkProxy& proxy) {
 
 void GreaderNetwork::prepareFeedFetching(GreaderServiceRoot* root,
                                          const QList<Feed*>& feeds,
-                                         const QHash<QString, QHash<ServiceRoot::BagOfMessages, QStringList>>&
-                                           stated_messages,
+                                         const QHash<QString, QHash<ServiceRoot::BagOfMessages, QStringList> >&
+                                         stated_messages,
                                          const QHash<QString, QStringList>& tagged_messages,
                                          const QNetworkProxy& proxy) {
   Q_UNUSED(tagged_messages)
@@ -161,7 +161,7 @@ void GreaderNetwork::prepareFeedFetching(GreaderServiceRoot* root,
 
   QSet<QString> remote_starred_ids = FROM_LIST_TO_SET(QSet<QString>, remote_starred_ids_list);
   QSet<QString> local_starred_ids;
-  QList<QHash<ServiceRoot::BagOfMessages, QStringList>> all_states = stated_messages.values();
+  QList<QHash<ServiceRoot::BagOfMessages, QStringList> > all_states = stated_messages.values();
 
   for (auto& lst : all_states) {
     auto s = lst.value(ServiceRoot::BagOfMessages::Starred);
@@ -238,8 +238,8 @@ void GreaderNetwork::prepareFeedFetching(GreaderServiceRoot* root,
 
 void GreaderNetwork::prepareReadStatusSynchronization(GreaderServiceRoot* root,
                                                       const QHash<QString,
-                                                                  QHash<ServiceRoot::BagOfMessages, QStringList>>&
-                                                        stated_messages,
+                                                                  QHash<ServiceRoot::BagOfMessages, QStringList> >&
+                                                      stated_messages,
                                                       const QNetworkProxy& proxy) {
   m_prefetchedMessages.clear();
 
@@ -282,8 +282,8 @@ void GreaderNetwork::appendPrefetchedMessages(QList<Message>& messages, const QS
 
     if (prefetched_message.m_feedCustomId == stream_id &&
         !existing_messages.any([&prefetched_message](const Message& message) {
-          return message.m_customId == prefetched_message.m_customId;
-        })) {
+      return message.m_customId == prefetched_message.m_customId;
+    })) {
       messages.append(prefetched_message);
       m_prefetchedMessages.removeAt(i--);
     }
@@ -293,7 +293,7 @@ void GreaderNetwork::appendPrefetchedMessages(QList<Message>& messages, const QS
 QList<Message> GreaderNetwork::getMessagesIntelligently(ServiceRoot* root,
                                                         const QString& stream_id,
                                                         const QHash<ServiceRoot::BagOfMessages, QStringList>&
-                                                          stated_messages,
+                                                        stated_messages,
                                                         const QHash<QString, QStringList>& tagged_messages,
                                                         const QNetworkProxy& proxy) {
   Q_UNUSED(tagged_messages)
@@ -504,8 +504,8 @@ QStringList GreaderNetwork::itemIds(const QString& stream_id,
   do {
     QString full_url =
       generateFullUrl(Operations::ItemIds)
-        .arg(m_service == GreaderServiceRoot::Service::TheOldReader ? stream_id : QUrl::toPercentEncoding(stream_id),
-             QString::number(max_count <= 0 ? GREADER_API_ITEM_IDS_MAX : max_count));
+      .arg(m_service == GreaderServiceRoot::Service::TheOldReader ? stream_id : QUrl::toPercentEncoding(stream_id),
+           QString::number(max_count <= 0 ? GREADER_API_ITEM_IDS_MAX : max_count));
     auto timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
 
     if (unread_only) {
@@ -522,9 +522,9 @@ QStringList GreaderNetwork::itemIds(const QString& stream_id,
         QDateTime(newer_than)
 #else
         newer_than
-          .startOfDay()
+        .startOfDay()
 #endif
-          .toSecsSinceEpoch());
+        .toSecsSinceEpoch());
     }
 
     QByteArray output_stream;
@@ -581,12 +581,12 @@ QList<Message> GreaderNetwork::itemContents(ServiceRoot* root,
       }
 
       auto inp = qlinq::from(batch_ids)
-                   .select([this](const QString& id) {
-                     return QSL("i=%1").arg(m_service == GreaderServiceRoot::Service::TheOldReader
+        .select([this](const QString& id) {
+        return QSL("i=%1").arg(m_service == GreaderServiceRoot::Service::TheOldReader
                                               ? id
                                               : QUrl::toPercentEncoding(id));
-                   })
-                   .toList();
+      })
+        .toList();
 
       if (m_service == GreaderServiceRoot::Service::Reedah || m_service == GreaderServiceRoot::Service::Miniflux) {
         inp.append(tokenParameter());
@@ -635,11 +635,11 @@ QList<Message> GreaderNetwork::streamContents(ServiceRoot* root, const QString& 
 
   do {
     QString full_url = generateFullUrl(Operations::StreamContents)
-                         .arg((m_service == GreaderServiceRoot::Service::TheOldReader ||
-                               m_service == GreaderServiceRoot::Service::FreshRss)
+      .arg((m_service == GreaderServiceRoot::Service::TheOldReader ||
+            m_service == GreaderServiceRoot::Service::FreshRss)
                                 ? stream_id
                                 : QUrl::toPercentEncoding(stream_id),
-                              QString::number(target_msgs_size));
+           QString::number(target_msgs_size));
     auto timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
 
     if (downloadOnlyUnreadMessages()) {
@@ -656,9 +656,9 @@ QList<Message> GreaderNetwork::streamContents(ServiceRoot* root, const QString& 
         QDateTime(m_newerThanFilter)
 #else
         m_newerThanFilter
-          .startOfDay()
+        .startOfDay()
 #endif
-          .toSecsSinceEpoch());
+        .toSecsSinceEpoch());
     }
 
     QByteArray output_stream;
@@ -748,7 +748,7 @@ RootItem* GreaderNetwork::decodeTagsSubscriptions(const QString& categories,
   if (categories_parse_error.error != QJsonParseError::NoError) {
     throw NetworkException(QNetworkReply::NetworkError::UnknownContentError,
                            tr("Cannot parse GReader labels JSON response: %1")
-                             .arg(categories_parse_error.errorString()));
+                           .arg(categories_parse_error.errorString()));
   }
 
   if (!categories_doc.isObject() || !categories_doc.object().value(QSL("tags")).isArray()) {
@@ -762,7 +762,7 @@ RootItem* GreaderNetwork::decodeTagsSubscriptions(const QString& categories,
   if (feeds_parse_error.error != QJsonParseError::NoError) {
     throw NetworkException(QNetworkReply::NetworkError::UnknownContentError,
                            tr("Cannot parse GReader subscriptions JSON response: %1")
-                             .arg(feeds_parse_error.errorString()));
+                           .arg(feeds_parse_error.errorString()));
   }
 
   if (!feeds_doc.isObject() || !feeds_doc.object().value(QSL("subscriptions")).isArray()) {
@@ -927,9 +927,9 @@ QNetworkReply::NetworkError GreaderNetwork::clientLogin(const QNetworkProxy& pro
   auto timeout = qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout)).toInt();
   QByteArray output;
   QByteArray args = QSL("Email=%1&Passwd=%2")
-                      .arg(QString::fromLocal8Bit(QUrl::toPercentEncoding(username())),
-                           QString::fromLocal8Bit(QUrl::toPercentEncoding(password())))
-                      .toLocal8Bit();
+    .arg(QString::fromLocal8Bit(QUrl::toPercentEncoding(username())),
+         QString::fromLocal8Bit(QUrl::toPercentEncoding(password())))
+    .toLocal8Bit();
 
   qDebugNN << LOGSEC_GREADER << "Full loging URL:" << QUOTE_W_SPACE_DOT(full_url);
 
@@ -1081,8 +1081,8 @@ bool GreaderNetwork::ensureLogin(const QNetworkProxy& proxy, QNetworkReply::Netw
 
 QString GreaderNetwork::convertLongStreamIdToShortStreamId(const QString& stream_id) const {
   return QString::number(QString(stream_id)
-                           .replace(QSL("tag:google.com,2005:reader/item/"), QString())
-                           .toULongLong(nullptr, 16));
+                         .replace(QSL("tag:google.com,2005:reader/item/"), QString())
+                         .toULongLong(nullptr, 16));
 }
 
 QString GreaderNetwork::convertShortStreamIdToLongStreamId(const QString& stream_id) const {
@@ -1297,10 +1297,11 @@ void GreaderNetwork::onTokensError(const QString& error, const QString& error_de
                         QSystemTrayIcon::MessageIcon::Critical},
                        {},
                        {{tr("Login"), this, [this]() {
-                          m_oauth->setAccessToken(QString());
-                          m_oauth->setRefreshToken(QString());
-                          m_oauth->login();
-                        }}});
+        m_oauth->setAccessToken(QString());
+        m_oauth->setRefreshToken(QString());
+        m_oauth->login();
+      }
+                       }});
 }
 
 void GreaderNetwork::onAuthFailed() {
@@ -1310,8 +1311,9 @@ void GreaderNetwork::onAuthFailed() {
                         QSystemTrayIcon::MessageIcon::Critical},
                        {},
                        {{tr("Login"), this, [this]() {
-                          m_oauth->login();
-                        }}});
+        m_oauth->login();
+      }
+                       }});
 }
 
 void GreaderNetwork::initializeOauth() {
@@ -1328,15 +1330,15 @@ void GreaderNetwork::initializeOauth() {
           &OAuth2Service::tokensRetrieved,
           this,
           [this](QString access_token, QString refresh_token, int expires_in) {
-            Q_UNUSED(expires_in)
-            Q_UNUSED(access_token)
+    Q_UNUSED(expires_in)
+    Q_UNUSED(access_token)
 
-            if (m_root != nullptr && m_root->accountId() > 0 && !refresh_token.isEmpty()) {
-              qApp->database()->worker()->write([&](const QSqlDatabase& db) {
-                DatabaseQueries::storeNewOauthTokens(db, refresh_token, m_root->accountId());
-              });
-            }
-          });
+    if (m_root != nullptr && m_root->accountId() > 0 && !refresh_token.isEmpty()) {
+      qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+        DatabaseQueries::storeNewOauthTokens(db, refresh_token, m_root->accountId());
+      });
+    }
+  });
 }
 
 QDate GreaderNetwork::newerThanFilter() const {

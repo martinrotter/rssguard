@@ -15,7 +15,8 @@
 #include <QNetworkProxy>
 
 SettingsNetwork::SettingsNetwork(Settings* settings, QWidget* parent)
-  : SettingsPanel(settings, parent), m_ui(nullptr) {}
+  : SettingsPanel(settings, parent), m_ui(nullptr) {
+}
 
 void SettingsNetwork::loadUi() {
   m_ui = new Ui::SettingsNetwork();
@@ -60,7 +61,8 @@ void SettingsNetwork::loadSettings() {
 
   m_ui->m_cbFollowHyperlinks->setChecked(settings()->value(GROUP(Web), SETTING(Web::FollowLinks)).toBool());
   m_ui->m_cbEnableHttp2->setChecked(settings()->value(GROUP(Network), SETTING(Network::EnableHttp2)).toBool());
-  m_ui->m_cbIgnoreAllCookies->setChecked(settings()->value(GROUP(Network), SETTING(Network::IgnoreAllCookies)).toBool());
+  m_ui->m_cbIgnoreAllCookies->setChecked(settings()->value(GROUP(Network),
+                                                           SETTING(Network::IgnoreAllCookies)).toBool());
   m_ui->m_txtUserAgent->setText(settings()->value(GROUP(Network), SETTING(Network::CustomUserAgent)).toString());
 
   // Load the settings.
@@ -75,7 +77,7 @@ void SettingsNetwork::loadSettings() {
 
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
   m_ui->m_txtWebEngineFlags
-    ->setPlainText(settings()->value(GROUP(Web), SETTING(Web::WebEngineChromiumFlags)).toString());
+  ->setPlainText(settings()->value(GROUP(Web), SETTING(Web::WebEngineChromiumFlags)).toString());
 #endif
 
   onEndLoadSettings();

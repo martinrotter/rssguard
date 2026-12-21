@@ -8,7 +8,7 @@
 #include "ui_settingsshortcuts.h"
 
 class SettingsShortcuts : public SettingsPanel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SettingsShortcuts(Settings* settings, QWidget* parent = nullptr);

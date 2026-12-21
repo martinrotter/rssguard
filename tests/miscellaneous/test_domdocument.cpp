@@ -5,7 +5,7 @@
 #include <QTest>
 
 class TestDomDocument : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void parsesXml();

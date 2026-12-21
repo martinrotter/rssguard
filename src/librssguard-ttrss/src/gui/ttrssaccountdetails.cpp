@@ -8,24 +8,25 @@
 #include <librssguard/definitions/definitions.h>
 #include <librssguard/network-web/networkfactory.h>
 
-TtRssAccountDetails::TtRssAccountDetails(QWidget* parent) : QWidget(parent) {
+TtRssAccountDetails::TtRssAccountDetails(QWidget* parent)
+  : QWidget(parent) {
   m_ui.setupUi(this);
 
   m_ui.m_lblTestResult->label()->setWordWrap(true);
   m_ui.m_lblNewAlgorithm
-    ->setHelpText(tr("If you select intelligent synchronization, then only not-yet-fetched "
-                     "or updated articles are downloaded. Network usage is greatly reduced and "
-                     "overall synchronization speed is greatly improved, but "
-                     "first feed fetching could be slow anyway if your feed contains "
-                     "huge number of articles.<br/><br/>"
-                     "Also, make sure to install <a href=\"https://www.google.com\">api_newsplus</a> TT-RSS "
-                     "plugin to your server instance."),
-                  true,
-                  true);
+  ->setHelpText(tr("If you select intelligent synchronization, then only not-yet-fetched "
+                   "or updated articles are downloaded. Network usage is greatly reduced and "
+                   "overall synchronization speed is greatly improved, but "
+                   "first feed fetching could be slow anyway if your feed contains "
+                   "huge number of articles.<br/><br/>"
+                   "Also, make sure to install <a href=\"https://www.google.com\">api_newsplus</a> TT-RSS "
+                   "plugin to your server instance."),
+                true,
+                true);
   m_ui.m_lblServerSideUpdateInformation
-    ->setHelpText(tr("Leaving this option on causes that updates "
-                     "of feeds will be probably much slower and may time-out often."),
-                  true);
+  ->setHelpText(tr("Leaving this option on causes that updates "
+                   "of feeds will be probably much slower and may time-out often."),
+                true);
   m_ui.m_txtHttpUsername->lineEdit()->setPlaceholderText(tr("HTTP authentication username"));
   m_ui.m_txtHttpPassword->lineEdit()->setPlaceholderText(tr("HTTP authentication password"));
   m_ui.m_txtPassword->lineEdit()->setPlaceholderText(tr("Password for your TT-RSS account"));
@@ -107,23 +108,23 @@ void TtRssAccountDetails::performTest(const QNetworkProxy& proxy) {
     else if (result.apiLevel() < TTRSS_MINIMAL_API_LEVEL) {
       m_ui.m_lblTestResult->setStatus(WidgetWithStatus::StatusType::Error,
                                       tr("Installed version: %1, required at least: %2.")
-                                        .arg(QString::number(result.apiLevel()),
-                                             QString::number(TTRSS_MINIMAL_API_LEVEL)),
+                                      .arg(QString::number(result.apiLevel()),
+                                           QString::number(TTRSS_MINIMAL_API_LEVEL)),
                                       tr("Selected Tiny Tiny RSS server is running unsupported version of API."));
     }
     else {
       m_ui.m_lblTestResult->setStatus(WidgetWithStatus::StatusType::Ok,
                                       tr("Installed version: %1, required at least: %2.")
-                                        .arg(QString::number(result.apiLevel()),
-                                             QString::number(TTRSS_MINIMAL_API_LEVEL)),
+                                      .arg(QString::number(result.apiLevel()),
+                                           QString::number(TTRSS_MINIMAL_API_LEVEL)),
                                       tr("Tiny Tiny RSS server is okay."));
     }
   }
   else if (factory.lastError() != QNetworkReply::NoError) {
     m_ui.m_lblTestResult
-      ->setStatus(WidgetWithStatus::StatusType::Error,
-                  tr("Network error: '%1'.").arg(NetworkFactory::networkErrorText(factory.lastError())),
-                  tr("Network error, have you entered correct Tiny Tiny RSS API endpoint and password?"));
+    ->setStatus(WidgetWithStatus::StatusType::Error,
+                tr("Network error: '%1'.").arg(NetworkFactory::networkErrorText(factory.lastError())),
+                tr("Network error, have you entered correct Tiny Tiny RSS API endpoint and password?"));
   }
   else {
     m_ui.m_lblTestResult->setStatus(WidgetWithStatus::StatusType::Error,

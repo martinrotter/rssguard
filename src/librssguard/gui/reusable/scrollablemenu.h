@@ -8,7 +8,7 @@
 #include <QPointer>
 
 class ScrollableMenu : public NonClosableMenu {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit ScrollableMenu(QWidget* parent = nullptr);

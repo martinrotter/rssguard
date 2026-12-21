@@ -8,7 +8,8 @@
 
 #include <QVBoxLayout>
 
-NotificationsEditor::NotificationsEditor(QWidget* parent) : QWidget(parent), m_layout(new QVBoxLayout(this)) {
+NotificationsEditor::NotificationsEditor(QWidget* parent)
+  : QWidget(parent), m_layout(new QVBoxLayout(this)) {
   m_ui.setupUi(this);
   setLayout(m_layout);
 }
@@ -19,8 +20,8 @@ void NotificationsEditor::loadNotifications(const QList<Notification>& notificat
 
   for (auto ev : all_events) {
     if (notif.any([ev](auto n) {
-          return n.event() == ev;
-        })) {
+      return n.event() == ev;
+    })) {
       auto* notif_editor = new SingleNotificationEditor(notif.first([ev](auto n) {
         return n.event() == ev;
       }),
@@ -50,10 +51,10 @@ void NotificationsEditor::loadNotifications(const QList<Notification>& notificat
 
 QList<Notification> NotificationsEditor::allNotifications() const {
   auto lst = qlinq::from(findChildren<SingleNotificationEditor*>())
-               .select([](const SingleNotificationEditor* ed) {
-                 return ed->notification();
-               })
-               .toList();
+    .select([](const SingleNotificationEditor* ed) {
+    return ed->notification();
+  })
+    .toList();
 
   return lst;
 }

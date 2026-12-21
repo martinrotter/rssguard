@@ -11,7 +11,7 @@
 class XmppNetwork;
 
 class XmppServiceRoot : public ServiceRoot {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit XmppServiceRoot(RootItem* parent = nullptr);
@@ -25,15 +25,15 @@ class XmppServiceRoot : public ServiceRoot {
     virtual QString code() const;
     virtual QList<QAction*> serviceMenu();
     QList<QAction*> feedContextActions(const QList<RootItem*>& selected_items,
-                                      RootItem* focused_item,
-                                      QObject& action_owner) override;
+                                       RootItem* focused_item,
+                                       QObject& action_owner) override;
     virtual QString additionalTooltip() const;
     virtual bool supportsFeedAdding() const;
     virtual QVariantHash customDatabaseData() const;
     virtual void setCustomDatabaseData(const QVariantHash& data);
     virtual void aboutToBeginFeedFetching(const QList<Feed*>& feeds,
-                                          const QHash<QString, QHash<ServiceRoot::BagOfMessages, QStringList>>&
-                                            stated_messages,
+                                          const QHash<QString, QHash<ServiceRoot::BagOfMessages, QStringList> >&
+                                          stated_messages,
                                           const QHash<QString, QStringList>& tagged_messages);
     virtual QList<Message> obtainNewMessages(Feed* feed,
                                              const QHash<ServiceRoot::BagOfMessages, QStringList>& stated_messages,

@@ -12,7 +12,8 @@
 #include "services/abstract/gui/formaddeditlabel.h"
 #include "services/abstract/serviceroot.h"
 
-LabelsNode::LabelsNode(RootItem* parent_item) : RootItem(parent_item) {
+LabelsNode::LabelsNode(RootItem* parent_item)
+  : RootItem(parent_item) {
   setKind(RootItem::Kind::Labels);
   setId(ID_LABELS);
   setIcon(qApp->icons()->fromTheme(QSL("tag-folder"), QSL("emblem-favorite")));
@@ -40,7 +41,9 @@ void LabelsNode::markAsReadUnread(RootItem::ReadStatus status) {
 void LabelsNode::updateCounts() {
   int account_id = account()->accountId();
 
-  auto acc = qApp->database()->worker()->readForArticleUpdate<QMap<int, ArticleCounts>>([account_id](const QSqlDatabase& db) {
+  auto acc = qApp->database()->worker()->readForArticleUpdate<QMap<int,
+                                                                   ArticleCounts> >(
+    [account_id](const QSqlDatabase& db) {
     return DatabaseQueries::getMessageCountsForAllLabels(db, account_id);
   });
 
@@ -62,10 +65,10 @@ Label* LabelsNode::labelByCustomId(const QString& custom_id) {
   auto chi = childItems();
 
   return qobject_cast<Label*>(qlinq::from(chi)
-                                .firstOrDefault([custom_id](RootItem* it) {
-                                  return it->customId() == custom_id;
-                                })
-                                .value_or(nullptr));
+                              .firstOrDefault([custom_id](RootItem* it) {
+    return it->customId() == custom_id;
+  })
+                              .value_or(nullptr));
 }
 
 QHash<QString, Label*> LabelsNode::getHashedLabels() const {
@@ -80,10 +83,10 @@ QHash<QString, Label*> LabelsNode::getHashedLabels() const {
 
 QList<Label*> LabelsNode::labels() const {
   return qlinq::from(childItems())
-    .select([](RootItem* it) {
-      return static_cast<Label*>(it);
-    })
-    .toList();
+         .select([](RootItem* it) {
+    return static_cast<Label*>(it);
+  })
+         .toList();
 }
 
 void LabelsNode::createLabel() {

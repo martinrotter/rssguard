@@ -22,7 +22,8 @@
 #include <QNetworkProxy>
 
 SettingsBrowserMail::SettingsBrowserMail(Settings* settings, QWidget* parent)
-  : SettingsPanel(settings, parent), m_ui(nullptr) {}
+  : SettingsPanel(settings, parent), m_ui(nullptr) {
+}
 
 void SettingsBrowserMail::loadUi() {
   m_ui = new Ui::SettingsBrowserMail();
@@ -38,10 +39,10 @@ void SettingsBrowserMail::loadUi() {
                                             false);
 
   m_ui->m_lblToolInfo
-    ->setHelpText(tr("On this page, you can set up a list of external tools which can open URLs. If "
-                     "you set up domain (without leading \"www.\") then the tool will be directly used "
-                     "to open all clicked links from that domain. You can separate multiple domains with ','."),
-                  false);
+  ->setHelpText(tr("On this page, you can set up a list of external tools which can open URLs. If "
+                   "you set up domain (without leading \"www.\") then the tool will be directly used "
+                   "to open all clicked links from that domain. You can separate multiple domains with ','."),
+                false);
 
   m_ui->m_btnAddTool->setIcon(qApp->icons()->fromTheme(QSL("list-add")));
   m_ui->m_btnEditTool->setIcon(qApp->icons()->fromTheme(QSL("document-edit")));
@@ -85,12 +86,12 @@ void SettingsBrowserMail::loadUi() {
           &QTreeWidget::currentItemChanged,
           this,
           [this](QTreeWidgetItem* current, QTreeWidgetItem* previous) {
-            Q_UNUSED(previous)
+    Q_UNUSED(previous)
 
-            m_ui->m_btnDeleteTool->setEnabled(current != nullptr);
-            m_ui->m_btnEditTool->setEnabled(current != nullptr);
-            m_ui->m_btnToolIcon->setEnabled(current != nullptr);
-          });
+    m_ui->m_btnDeleteTool->setEnabled(current != nullptr);
+    m_ui->m_btnEditTool->setEnabled(current != nullptr);
+    m_ui->m_btnToolIcon->setEnabled(current != nullptr);
+  });
   connect(m_ui->m_listTools, &QTreeWidget::itemChanged, this, [this](QTreeWidgetItem* item, int column) {
     if (column == 1) {
       updateExternalToolIcon(item);
@@ -127,7 +128,7 @@ void SettingsBrowserMail::selectBrowserExecutable() {
                                                            tr("Select web browser executable"),
                                                            qApp->homeFolder(),
                                                            {},
-  //: File filter for external browser selection dialog.
+                                                           //: File filter for external browser selection dialog.
 #if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
                                                            tr("Executables (*)"));
 #else
@@ -187,7 +188,7 @@ void SettingsBrowserMail::selectEmailExecutable() {
                                                      tr("Select e-mail executable"),
                                                      qApp->homeFolder(),
                                                      {},
-  //: File filter for external e-mail selection dialog.
+                                                     //: File filter for external e-mail selection dialog.
 #if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
                                                      tr("Executables (*)"));
 #else
@@ -205,20 +206,20 @@ void SettingsBrowserMail::loadSettings() {
   // Load settings of web browser GUI.
   m_ui->m_cmbExternalBrowserPreset->addItem(tr("Opera 12 or older"), QSL("-nosession %1"));
   m_ui->m_txtExternalBrowserExecutable
-    ->setText(settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalBrowserExecutable)).toString());
+  ->setText(settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalBrowserExecutable)).toString());
   m_ui->m_txtExternalBrowserArguments
-    ->setText(settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalBrowserArguments)).toString());
+  ->setText(settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalBrowserArguments)).toString());
   m_ui->m_grpCustomExternalBrowser
-    ->setChecked(settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalBrowserEnabled)).toBool());
+  ->setChecked(settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalBrowserEnabled)).toBool());
 
   // Load settings of e-mail.
   m_ui->m_cmbExternalEmailPreset->addItem(QSL("Mozilla Thunderbird"), QSL("-compose \"subject='%1',body='%2'\""));
   m_ui->m_txtExternalEmailExecutable
-    ->setText(settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalEmailExecutable)).toString());
+  ->setText(settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalEmailExecutable)).toString());
   m_ui->m_txtExternalEmailArguments
-    ->setText(settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalEmailArguments)).toString());
+  ->setText(settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalEmailArguments)).toString());
   m_ui->m_grpCustomExternalEmail
-    ->setChecked(settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalEmailEnabled)).toBool());
+  ->setChecked(settings()->value(GROUP(Browser), SETTING(Browser::CustomExternalEmailEnabled)).toBool());
 
   setExternalTools(ExternalTool::toolsFromSettings(settings()));
   onEndLoadSettings();
@@ -264,6 +265,7 @@ void SettingsBrowserMail::addExternalTool() {
   if (exec.isEmpty()) {
     return;
   }
+
 #endif
   QTreeWidgetItem* item =
     new QTreeWidgetItem(m_ui->m_listTools, {QFileInfo(exec).baseName(), QDir::toNativeSeparators(exec), QSL("")});
@@ -308,7 +310,7 @@ void SettingsBrowserMail::editSelectedExternalTool() {
 void SettingsBrowserMail::deleteSelectedExternalTool() {
   if (!m_ui->m_listTools->selectedItems().isEmpty()) {
     m_ui->m_listTools
-      ->takeTopLevelItem(m_ui->m_listTools->indexOfTopLevelItem(m_ui->m_listTools->selectedItems().first()));
+    ->takeTopLevelItem(m_ui->m_listTools->indexOfTopLevelItem(m_ui->m_listTools->selectedItems().first()));
   }
 }
 

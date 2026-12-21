@@ -17,7 +17,7 @@
 #include <QTest>
 
 class TestShortcutSettings : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void init();
@@ -59,6 +59,7 @@ ShortcutCatcher* TestShortcutSettings::catcher(DynamicShortcutsWidget& widget, Q
       return binding;
     }
   }
+
   return nullptr;
 }
 
@@ -140,11 +141,13 @@ void TestShortcutSettings::loadedDuplicatesAndRepopulation() {
   widget.populate({&first, &second});
   QCOMPARE(m_prompts, 0);
   bool warned = false;
+
   for (auto* label : widget.findChildren<QLabel*>()) {
     if (!label->isHidden() && label->text().contains(QStringLiteral("First (A) conflicts with Second (A)"))) {
       warned = true;
     }
   }
+
   QVERIFY(warned);
   QPointer<ShortcutCatcher> previous(catcher(widget, first));
   widget.populate({&first});

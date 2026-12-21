@@ -8,7 +8,7 @@
 #include "ui_settingsmediaplayer.h"
 
 class SettingsMediaPlayer : public SettingsPanel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SettingsMediaPlayer(Settings* settings, QWidget* parent = nullptr);
@@ -21,6 +21,7 @@ class SettingsMediaPlayer : public SettingsPanel {
     virtual void saveSettings();
 
 #if defined(ENABLE_MEDIAPLAYER_LIBMPV)
+
   private slots:
     void selectMpvConfigFolder();
 #endif

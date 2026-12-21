@@ -25,7 +25,8 @@ Notification::Notification(Notification::Event event,
                            const QString& sound_path,
                            int volume)
   : m_event(event), m_balloonEnabled(balloon), m_dialogEnabled(dialog), m_soundEnabled(play_sound),
-    m_soundPath(sound_path), m_volume(volume) {}
+  m_soundPath(sound_path), m_volume(volume) {
+}
 
 Notification::Event Notification::event() const {
   return m_event;
@@ -46,6 +47,7 @@ void Notification::setSoundPath(const QString& sound_path) {
 void Notification::playSound(Application* app) const {
   if (!m_soundPath.isEmpty()) {
 #if !defined(Q_OS_OS2)
+
     if (m_soundPath.endsWith(QSL(".wav"), Qt::CaseSensitivity::CaseInsensitive)) {
       qDebugNN << LOGSEC_CORE << "Using QSoundEffect to play notification sound.";
 
@@ -62,8 +64,8 @@ void Notification::playSound(Application* app) const {
       }
       else {
         play
-          ->setSource(QUrl::fromLocalFile(QDir::toNativeSeparators(app
-                                                                     ->replaceUserDataFolderPlaceholder(m_soundPath))));
+        ->setSource(QUrl::fromLocalFile(QDir::toNativeSeparators(app
+                                                                 ->replaceUserDataFolderPlaceholder(m_soundPath))));
       }
 
       play->setVolume(fractionalVolume());
@@ -91,8 +93,8 @@ void Notification::playSound(Application* app) const {
       }
       else {
         play
-          ->setSource(QUrl::fromLocalFile(QDir::toNativeSeparators(app
-                                                                     ->replaceUserDataFolderPlaceholder(m_soundPath))));
+        ->setSource(QUrl::fromLocalFile(QDir::toNativeSeparators(app
+                                                                 ->replaceUserDataFolderPlaceholder(m_soundPath))));
       }
 
       play->audioOutput()->setVolume(fractionalVolume());
@@ -109,13 +111,15 @@ void Notification::playSound(Application* app) const {
       }
       else {
         play->setMedia(QMediaContent(
-          QUrl::fromLocalFile(QDir::toNativeSeparators(app->replaceUserDataFolderPlaceholder(m_soundPath)))));
+                         QUrl::fromLocalFile(QDir::toNativeSeparators(app->replaceUserDataFolderPlaceholder(
+                                                                        m_soundPath)))));
       }
 
       play->setVolume(m_volume);
       play->play();
 #endif
     }
+
 #endif
   }
 }

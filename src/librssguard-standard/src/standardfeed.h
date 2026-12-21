@@ -26,9 +26,9 @@ struct FeedIconRequest;
 // Represents BASE class for feeds contained in FeedsModel.
 // NOTE: This class should be derived to create PARTICULAR feed types.
 class StandardFeed : public Feed {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class StandardCategory;
+  friend class StandardCategory;
 
   public:
     enum class SourceType {
@@ -113,8 +113,8 @@ class StandardFeed : public Feed {
     void setIgnoreCookies(bool ignore_cookies);
 
     struct HttpValidator {
-        QString value;
-        quint64 revision = 0;
+      QString value;
+      quint64 revision = 0;
     };
     HttpValidator httpValidator() const;
     void setLastEtag(const QString& etag, std::optional<quint64> expected_revision = {});
@@ -168,11 +168,11 @@ class StandardFeed : public Feed {
                                                          bool fetch_icons = true,
                                                          const QString& username = {},
                                                          const QString& password = {},
-                                                         const QList<QPair<QByteArray, QByteArray>>& http_headers = {},
+                                                         const QList<QPair<QByteArray, QByteArray> >& http_headers = {},
                                                          const QNetworkProxy& custom_proxy =
-                                                           QNetworkProxy::ProxyType::DefaultProxy,
+                                                         QNetworkProxy::ProxyType::DefaultProxy,
                                                          NetworkFactory::Http2Status http2_status =
-                                                           NetworkFactory::Http2Status::DontSet,
+                                                         NetworkFactory::Http2Status::DontSet,
                                                          bool ignore_cookies = false,
                                                          QList<IconLocation>* icon_candidates = nullptr,
                                                          int timeout = -1);
@@ -195,15 +195,15 @@ class StandardFeed : public Feed {
 
     static QString idealHttpAcceptForFeedType(Type type);
 
-    static QList<QPair<QByteArray, QByteArray>> httpHeadersToList(const QVariantHash& headers);
+    static QList<QPair<QByteArray, QByteArray> > httpHeadersToList(const QVariantHash& headers);
 
     struct Metadata {
-        QString m_title;
-        QString m_description;
-        Type m_type;
-        QString m_encoding;
-        QString m_source;
-        QImage m_icon;
+      QString m_title;
+      QString m_description;
+      Type m_type;
+      QString m_encoding;
+      QString m_source;
+      QImage m_icon;
     };
 
     FeedIconRequest metadataRequest() const;

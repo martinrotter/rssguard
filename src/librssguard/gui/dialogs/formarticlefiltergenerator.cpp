@@ -35,7 +35,6 @@
 #include <QtAlgorithms>
 
 namespace {
-
   QString jsStringLiteral(const QString& value) {
     const QByteArray json_array = QJsonDocument(QJsonArray({value})).toJson(QJsonDocument::JsonFormat::Compact);
     const QString literal = QString::fromUtf8(json_array);
@@ -77,14 +76,14 @@ namespace {
   bool isNumericField(int type) {
     return type == QMetaType::Type::Int || type == QMetaType::Type::Double;
   }
-
 } // namespace
 
 class FormArticleFilterGenerator::ConditionRow : public QWidget {
-    Q_DECLARE_TR_FUNCTIONS(FormArticleFilterGenerator)
+  Q_DECLARE_TR_FUNCTIONS(FormArticleFilterGenerator)
 
   public:
-    ConditionRow(const QList<Field>& fields, QWidget* parent) : QWidget(parent), m_fields(fields) {
+    ConditionRow(const QList<Field>& fields, QWidget* parent)
+      : QWidget(parent), m_fields(fields) {
       auto* layout = new QHBoxLayout(this);
       layout->setContentsMargins(0, 0, 0, 0);
 
@@ -119,26 +118,26 @@ class FormArticleFilterGenerator::ConditionRow : public QWidget {
       configure();
 
       connect(m_field, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this, [this]() {
-        configure();
-        changed();
-      });
+      configure();
+      changed();
+    });
       connect(m_operator, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this, [this]() {
-        changed();
-      });
+      changed();
+    });
       connect(m_value, &QLineEdit::textChanged, this, [this]() {
-        changed();
-      });
+      changed();
+    });
       connect(m_boolValue, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this, [this]() {
-        changed();
-      });
+      changed();
+    });
       connect(m_caseSensitive, &QCheckBox::toggled, this, [this]() {
-        changed();
-      });
+      changed();
+    });
       connect(remove, &PlainToolButton::clicked, this, [this]() {
-        if (m_removeCallback) {
-          m_removeCallback();
-        }
-      });
+      if (m_removeCallback) {
+        m_removeCallback();
+      }
+    });
     }
 
     void setChangedCallback(std::function<void()> callback) {
@@ -157,7 +156,7 @@ class FormArticleFilterGenerator::ConditionRow : public QWidget {
         const QString value = m_boolValue->currentData().toBool() ? QSL("true") : QSL("false");
 
         return QSL("%1 %2 %3")
-          .arg(selected_field.m_expression, operation == QSL("notEquals") ? QSL("!=") : QSL("=="), value);
+               .arg(selected_field.m_expression, operation == QSL("notEquals") ? QSL("!=") : QSL("=="), value);
       }
 
       if (isDateTimeField(selected_field.m_type)) {
@@ -236,14 +235,14 @@ class FormArticleFilterGenerator::ConditionRow : public QWidget {
         if (regular_expression.isError()) {
           if (error != nullptr) {
             *error = tr("The regular expression for '%1' is invalid: %2")
-                       .arg(selected_field.m_title, regular_expression.toString());
+              .arg(selected_field.m_title, regular_expression.toString());
           }
 
           return {};
         }
 
         return QSL("new RegExp(%1, %2).test(String(%3))")
-          .arg(jsStringLiteral(value), flags, selected_field.m_expression);
+               .arg(jsStringLiteral(value), flags, selected_field.m_expression);
       }
 
       const QString string_expression = m_caseSensitive->isChecked()
@@ -339,7 +338,7 @@ class FormArticleFilterGenerator::ConditionRow : public QWidget {
 };
 
 class FormArticleFilterGenerator::ActionRow : public QWidget {
-    Q_DECLARE_TR_FUNCTIONS(FormArticleFilterGenerator)
+  Q_DECLARE_TR_FUNCTIONS(FormArticleFilterGenerator)
 
   public:
     ActionRow(const QList<Action>& actions, const QList<Field>& writable_fields, QWidget* parent)
@@ -372,24 +371,24 @@ class FormArticleFilterGenerator::ActionRow : public QWidget {
       configure();
 
       connect(m_action, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this, [this]() {
-        configure();
-        changed();
-      });
+      configure();
+      changed();
+    });
       connect(m_field, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this, [this]() {
-        configure();
-        changed();
-      });
+      configure();
+      changed();
+    });
       connect(m_value, &QLineEdit::textChanged, this, [this]() {
-        changed();
-      });
+      changed();
+    });
       connect(m_boolValue, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this, [this]() {
-        changed();
-      });
+      changed();
+    });
       connect(remove, &PlainToolButton::clicked, this, [this]() {
-        if (m_removeCallback) {
-          m_removeCallback();
-        }
-      });
+      if (m_removeCallback) {
+        m_removeCallback();
+      }
+    });
     }
 
     void setChangedCallback(std::function<void()> callback) {
@@ -432,7 +431,8 @@ class FormArticleFilterGenerator::ActionRow : public QWidget {
                    "%1if (%2) {\n"
                    "%4  msg.%5(%2);\n"
                    "%1}")
-          .arg(indentation, label_id, jsStringLiteral(label_title), indentation + QSL("  "), selected_action.m_method);
+               .arg(indentation, label_id, jsStringLiteral(label_title), indentation + QSL("  "),
+                    selected_action.m_method);
       }
 
       if (selected_action.m_valueMode.startsWith(QSL("literal:"))) {
@@ -522,7 +522,8 @@ QString FormArticleFilterGenerator::generate() {
   return generator.exec() == QDialog::DialogCode::Accepted ? generator.m_generatedScript : QString();
 }
 
-FormArticleFilterGenerator::FormArticleFilterGenerator() : QDialog(nullptr) {
+FormArticleFilterGenerator::FormArticleFilterGenerator()
+  : QDialog(nullptr) {
   m_ui.setupUi(this);
   GuiUtilities::applyDialogProperties(*this, qApp->icons()->fromTheme(QSL("document-new"), QSL("list-add")));
   m_ui.m_cmbDecision->setItemData(0, QSL("Msg.Accept"));
@@ -532,22 +533,22 @@ FormArticleFilterGenerator::FormArticleFilterGenerator() : QDialog(nullptr) {
   m_ui.m_cmbFallbackDecision->setItemData(1, QSL("Msg.Ignore"));
   m_ui.m_cmbFallbackDecision->setItemData(2, QSL("Msg.Purge"));
   m_ui.m_helpDescription
-    ->setHelpText(tr("About the visual filter generator"),
-                  tr("<p><b>Build common article filters without writing JavaScript.</b> "
-                     "Choose actions and results for both matching and non-matching articles.</p>"
-                     "<ul>"
-                     "<li><b>All conditions</b> requires every condition to match; <b>at least one condition</b> "
-                     "matches any of them.</li>"
-                     "<li>Each outcome can change article properties or labels before its result is applied.</li>"
-                     "<li>For newly downloaded articles, both <b>Ignore</b> and <b>Purge</b> discard the article. "
-                     "Purge additionally deletes an article which is already stored.</li>"
-                     "<li>The generated script remains editable, testable, and can be expanded with advanced "
-                     "JavaScript features.</li>"
-                     "</ul>"
-                     "<p>See the <a href=\"https://rssguard.readthedocs.io/en/stable/features/filters.html\">"
-                     "article-filter documentation</a> for the complete scripting reference.</p>"),
-                  false,
-                  true);
+  ->setHelpText(tr("About the visual filter generator"),
+                tr("<p><b>Build common article filters without writing JavaScript.</b> "
+                   "Choose actions and results for both matching and non-matching articles.</p>"
+                   "<ul>"
+                   "<li><b>All conditions</b> requires every condition to match; <b>at least one condition</b> "
+                   "matches any of them.</li>"
+                   "<li>Each outcome can change article properties or labels before its result is applied.</li>"
+                   "<li>For newly downloaded articles, both <b>Ignore</b> and <b>Purge</b> discard the article. "
+                   "Purge additionally deletes an article which is already stored.</li>"
+                   "<li>The generated script remains editable, testable, and can be expanded with advanced "
+                   "JavaScript features.</li>"
+                   "</ul>"
+                   "<p>See the <a href=\"https://rssguard.readthedocs.io/en/stable/features/filters.html\">"
+                   "article-filter documentation</a> for the complete scripting reference.</p>"),
+                false,
+                true);
 
   auto addProperties = [this](const QMetaObject& meta_object, const QString& prefix, bool allow_writing) {
     for (int index = meta_object.propertyOffset(); index < meta_object.propertyCount(); index++) {
@@ -777,20 +778,20 @@ QString FormArticleFilterGenerator::buildScript(QString* error) const {
 
   auto append_actions =
     [error](QStringList& lines, const QList<ActionRow*>& actions, const QString& branch, const QString& indentation) {
-      for (int index = 0; index < actions.size(); index++) {
-        const QString action = actions.at(index)->statement(index, branch, indentation, error);
+    for (int index = 0; index < actions.size(); index++) {
+      const QString action = actions.at(index)->statement(index, branch, indentation, error);
 
-        if (action.isEmpty() && error != nullptr && !error->isEmpty()) {
-          return false;
-        }
-
-        if (!action.isEmpty()) {
-          lines.append(action);
-        }
+      if (action.isEmpty() && error != nullptr && !error->isEmpty()) {
+        return false;
       }
 
-      return true;
-    };
+      if (!action.isEmpty()) {
+        lines.append(action);
+      }
+    }
+
+    return true;
+  };
 
   if (conditions.isEmpty()) {
     QStringList lines = {QSL("/*"),

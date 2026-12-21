@@ -10,7 +10,7 @@
 
 FormEditNextcloudAccount::FormEditNextcloudAccount(QWidget* parent)
   : FormAccountDetails(qApp->icons()->miscIcon(QSL("nextcloud")), parent),
-    m_details(new NextcloudAccountDetails(this)) {
+  m_details(new NextcloudAccountDetails(this)) {
   insertScrollableCustomTab(m_details, tr("Server setup"), 0);
   activateTab(0);
 
@@ -30,11 +30,11 @@ void FormEditNextcloudAccount::apply() {
   account<NextcloudServiceRoot>()->network()->setAuthUsername(m_details->m_ui.m_txtUsername->lineEdit()->text());
   account<NextcloudServiceRoot>()->network()->setAuthPassword(m_details->m_ui.m_txtPassword->lineEdit()->text());
   account<NextcloudServiceRoot>()->network()->setForceServerSideUpdate(m_details->m_ui.m_checkServerSideUpdate
-                                                                         ->isChecked());
+                                                                       ->isChecked());
   account<NextcloudServiceRoot>()->network()->setBatchSize(m_details->m_ui.m_spinLimitMessages->value());
   account<NextcloudServiceRoot>()
-    ->network()
-    ->setDownloadOnlyUnreadMessages(m_details->m_ui.m_checkDownloadOnlyUnreadMessages->isChecked());
+  ->network()
+  ->setDownloadOnlyUnreadMessages(m_details->m_ui.m_checkDownloadOnlyUnreadMessages->isChecked());
 
   account<NextcloudServiceRoot>()->saveAccountDataToDatabase();
 

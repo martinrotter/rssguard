@@ -11,9 +11,9 @@
 class OAuth2Service;
 
 class GmailAccountDetails : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
-    friend class FormEditGmailAccount;
+  friend class FormEditGmailAccount;
 
   public:
     explicit GmailAccountDetails(QWidget* parent = nullptr);

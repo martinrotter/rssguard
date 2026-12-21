@@ -11,7 +11,8 @@
 #include <QKeySequenceEdit>
 #include <QSignalBlocker>
 
-ShortcutCatcher::ShortcutCatcher(QWidget* parent) : QWidget(parent) {
+ShortcutCatcher::ShortcutCatcher(QWidget* parent)
+  : QWidget(parent) {
   // Setup layout of the control
   m_layout = new QHBoxLayout(this);
 

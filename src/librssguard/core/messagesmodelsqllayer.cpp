@@ -8,7 +8,8 @@
 #include "definitions/globals.h"
 #include "miscellaneous/application.h"
 
-MessagesModelSqlLayer::MessagesModelSqlLayer() : m_filter(QSL(DEFAULT_SQL_MESSAGES_FILTER)) {
+MessagesModelSqlLayer::MessagesModelSqlLayer()
+  : m_filter(QSL(DEFAULT_SQL_MESSAGES_FILTER)) {
   // Used in <x>: SELECT <x1>, <x2> FROM ....;
   m_fieldNames = DatabaseQueries::messageTableAttributes();
 
@@ -42,7 +43,7 @@ void MessagesModelSqlLayer::addSortState(int column, Qt::SortOrder order, bool i
 
   int existing = m_sortColumns.indexOf(column);
   bool is_ctrl_pressed = !ignore_multicolumn_sorting &&
-                         Globals::hasFlag(QApplication::queryKeyboardModifiers(), Qt::KeyboardModifier::ControlModifier);
+    Globals::hasFlag(QApplication::queryKeyboardModifiers(), Qt::KeyboardModifier::ControlModifier);
 
   if (existing >= 0) {
     m_sortColumns.removeAt(existing);
@@ -211,6 +212,7 @@ QString MessagesModelSqlLayer::orderByClause() const {
     for (int i = 0; i < m_sortColumns.size(); i++) {
       // We need to map model/header column to source database column.
       auto target_column = mapColumnToDatabase(m_sortColumns[i]);
+
       if (target_column < 0 || target_column >= m_orderByNames.size()) {
         continue;
       }
@@ -241,7 +243,7 @@ QString MessagesModelSqlLayer::orderByClause() const {
     if (!used_columns.contains(MSG_DB_ID_INDEX)) {
       // Keep the database order stable when all user-selected values are equal.
       sorts.append(QSL("Messages.id %1")
-                     .arg(primary_sort_order == Qt::SortOrder::AscendingOrder ? QSL("ASC") : QSL("DESC")));
+                   .arg(primary_sort_order == Qt::SortOrder::AscendingOrder ? QSL("ASC") : QSL("DESC")));
     }
 
     return QL1S("ORDER BY ") + sorts.join(QSL(", "));

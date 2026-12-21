@@ -13,33 +13,33 @@
 #include <QUrlQuery>
 
 namespace {
+  QString rssGuardIconDataUrl() {
+    QFile icon_file(APP_ICON_PATH);
 
-QString rssGuardIconDataUrl() {
-  QFile icon_file(APP_ICON_PATH);
+    if (!icon_file.open(QIODevice::OpenModeFlag::ReadOnly)) {
+      return {};
+    }
 
-  if (!icon_file.open(QIODevice::OpenModeFlag::ReadOnly)) {
-    return {};
+    return QSL("data:image/png;base64,") + QString::fromLatin1(icon_file.readAll().toBase64());
   }
 
-  return QSL("data:image/png;base64,") + QString::fromLatin1(icon_file.readAll().toBase64());
-}
-
-QString oauthCompletionPage(bool success,
-                            const QString& success_text,
-                            const QString& failure_text,
-                            const QString& app_name) {
-  const QString icon_data_url = rssGuardIconDataUrl();
-  const QString title = success ? QObject::tr("Login successful") : QObject::tr("Login failed");
-  const QString message = success ? success_text : failure_text;
-  const QString status_class = success ? QSL("success") : QSL("failure");
-  const QString escaped_app_name = app_name.toHtmlEscaped();
-  const QString escaped_title = title.toHtmlEscaped();
-  const QString escaped_message = message.toHtmlEscaped();
-  const QString icon = icon_data_url.isEmpty()
+  QString oauthCompletionPage(bool success,
+                              const QString& success_text,
+                              const QString& failure_text,
+                              const QString& app_name) {
+    const QString icon_data_url = rssGuardIconDataUrl();
+    const QString title = success ? QObject::tr("Login successful") : QObject::tr("Login failed");
+    const QString message = success ? success_text : failure_text;
+    const QString status_class = success ? QSL("success") : QSL("failure");
+    const QString escaped_app_name = app_name.toHtmlEscaped();
+    const QString escaped_title = title.toHtmlEscaped();
+    const QString escaped_message = message.toHtmlEscaped();
+    const QString icon = icon_data_url.isEmpty()
                          ? QString()
                          : QSL("<img class=\"icon\" src=\"%1\" alt=\"%2\" />").arg(icon_data_url, escaped_app_name);
 
-  return QSL(R"(<!doctype html>
+    return QSL(
+      R"(<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -128,21 +128,22 @@ QString oauthCompletionPage(bool success,
   </main>
 </body>
 </html>)")
-    .arg(escaped_app_name,
-         escaped_title,
-         icon,
-         status_class,
-         success ? QSL("OK") : QSL("!"),
-         escaped_title,
-         escaped_message);
-}
-
+           .arg(escaped_app_name,
+                escaped_title,
+                icon,
+                status_class,
+                success ? QSL("OK") : QSL("!"),
+                escaped_title,
+                escaped_message);
+  }
 } // namespace
 
 OAuthHttpHandler::OAuthHttpHandler(const QString& success_text, QObject* parent)
-  : HttpServer(parent), m_successText(success_text) {}
+  : HttpServer(parent), m_successText(success_text) {
+}
 
-OAuthHttpHandler::~OAuthHttpHandler() {}
+OAuthHttpHandler::~OAuthHttpHandler() {
+}
 
 void OAuthHttpHandler::handleRedirection(const QVariantMap& data) {
   if (data.isEmpty()) {
@@ -192,9 +193,9 @@ void OAuthHttpHandler::answerClient(QTcpSocket* socket, const HttpRequest& reque
     const bool success = error.isEmpty() && !code.isEmpty() && !state.isEmpty();
     const QString failure_text = error.isEmpty()
                                    ? tr("Authorization did not finish correctly. Go back to %1 and try again.")
-                                       .arg(QSL(APP_NAME))
+      .arg(QSL(APP_NAME))
                                    : tr("Authorization was rejected or failed. Go back to %1 and try again.")
-                                       .arg(QSL(APP_NAME));
+      .arg(QSL(APP_NAME));
 
     handleRedirection(received_data);
 
@@ -204,9 +205,9 @@ void OAuthHttpHandler::answerClient(QTcpSocket* socket, const HttpRequest& reque
                                          "Content-Type: text/html; charset=utf-8\r\n"
                                          "Content-Length: %1\r\n"
                                          "\r\n")
-                                       .arg(QString::number(html_utf.size()))
-                                       .toLocal8Bit()
-                                       .append(html_utf);
+      .arg(QString::number(html_utf.size()))
+      .toLocal8Bit()
+      .append(html_utf);
 
     socket->write(reply_message);
   }

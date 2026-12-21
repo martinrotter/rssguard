@@ -17,13 +17,13 @@
 #define CONNECTION_READ  QSL("dbreader")
 #define CONNECTION_WRITE QSL("dbwriter")
 
-using DbReadFn = std::function<void(const QSqlDatabase&)>;
-using DbWriteFn = std::function<void(const QSqlDatabase&)>;
+using DbReadFn = std::function<void (const QSqlDatabase&)>;
+using DbWriteFn = std::function<void (const QSqlDatabase&)>;
 
 class DatabaseDriver;
 
 class RSSGUARD_DLLSPEC DatabaseWorker : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit DatabaseWorker(DatabaseDriver* driver);
@@ -68,21 +68,21 @@ inline T DatabaseWorker::write(const std::function<T(const QSqlDatabase&)>& func
   QMetaObject::invokeMethod(
     this,
     [&]() {
-      if (!m_dbWriter.isValid()) {
-        qDebugNN << LOGSEC_DB << "DB write setup job in thread" << NONQUOTE_W_SPACE_DOT(getThreadID());
-      }
+    if (!m_dbWriter.isValid()) {
+      qDebugNN << LOGSEC_DB << "DB write setup job in thread" << NONQUOTE_W_SPACE_DOT(getThreadID());
+    }
 
-      try {
-        m_dbWriter = connectionForWriting();
+    try {
+      m_dbWriter = connectionForWriting();
 
-        qDebugNN << LOGSEC_DB << "DB write job in thread" << NONQUOTE_W_SPACE_DOT(getThreadID());
+      qDebugNN << LOGSEC_DB << "DB write job in thread" << NONQUOTE_W_SPACE_DOT(getThreadID());
 
-        res = func(m_dbWriter);
-      }
-      catch (...) {
-        eptr = std::current_exception();
-      }
-    },
+      res = func(m_dbWriter);
+    }
+    catch (...) {
+      eptr = std::current_exception();
+    }
+  },
     Qt::ConnectionType::BlockingQueuedConnection);
 
   if (eptr) {
@@ -95,7 +95,9 @@ inline T DatabaseWorker::write(const std::function<T(const QSqlDatabase&)>& func
 template <typename T>
 inline T DatabaseWorker::read(const std::function<T(const QSqlDatabase&)>& func) {
   std::optional<T> result;
-  read([&](const QSqlDatabase& db) { result.emplace(func(db)); });
+  read([&](const QSqlDatabase& db) {
+    result.emplace(func(db));
+  });
   return std::move(result.value());
 }
 

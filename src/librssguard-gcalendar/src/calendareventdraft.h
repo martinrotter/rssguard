@@ -10,18 +10,18 @@
 class CalendarEventDraft {
   public:
     struct Fields {
-        QString m_title;
-        QString m_description;
-        QString m_location;
-        bool m_allDay = false;
-        QDate m_startDate;
-        QDate m_endDate; // Inclusive for an all-day event.
-        QTime m_startTime;
-        QTime m_endTime;
-        QByteArray m_zone;
-        int m_startOccurrence = 0;
-        int m_endOccurrence = 0;
-        QJsonArray m_recurrence;
+      QString m_title;
+      QString m_description;
+      QString m_location;
+      bool m_allDay = false;
+      QDate m_startDate;
+      QDate m_endDate;   // Inclusive for an all-day event.
+      QTime m_startTime;
+      QTime m_endTime;
+      QByteArray m_zone;
+      int m_startOccurrence = 0;
+      int m_endOccurrence = 0;
+      QJsonArray m_recurrence;
     };
 
     static CalendarEventDraft create(const QByteArray& zone, const QDateTime& now);

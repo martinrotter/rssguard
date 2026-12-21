@@ -26,7 +26,7 @@
 #include <QTest>
 
 class TestCookies : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void initTestCase();
@@ -46,10 +46,10 @@ class TestCookies : public QObject {
 
   private:
     struct Request {
-        QByteArray m_method;
-        QByteArray m_path;
-        QMap<QByteArray, QByteArray> m_headers;
-        QByteArray m_body;
+      QByteArray m_method;
+      QByteArray m_path;
+      QMap<QByteArray, QByteArray> m_headers;
+      QByteArray m_body;
     };
 
     QString url(const QString& path) const {
@@ -58,7 +58,7 @@ class TestCookies : public QObject {
 
     NetworkResult fetch(const QString& path,
                         bool ignore_cookies = false,
-                        const QList<QPair<QByteArray, QByteArray>>& headers = {}) {
+                        const QList<QPair<QByteArray, QByteArray> >& headers = {}) {
       return NetworkFactory::performNetworkOperation(url(path),
                                                      3000,
                                                      QByteArray(),
@@ -83,7 +83,7 @@ class TestCookies : public QObject {
                           const QByteArray& body,
                           QNetworkAccessManager::Operation operation,
                           const NetworkFactory::HttpRequestOptions& options,
-                          const QList<QPair<QByteArray, QByteArray>>& headers = {}) {
+                          const QList<QPair<QByteArray, QByteArray> >& headers = {}) {
       return NetworkFactory::performNetworkOperation(url(path),
                                                      3000,
                                                      body,
@@ -130,6 +130,7 @@ void TestCookies::initTestCase() {
       connect(socket, &QTcpSocket::readyRead, this, [this, socket, request = QByteArray()]() mutable {
         request += socket->readAll();
         const auto headers_end = request.indexOf("\r\n\r\n");
+
         if (headers_end < 0) {
           return;
         }
@@ -137,23 +138,29 @@ void TestCookies::initTestCase() {
         const auto lines = request.left(headers_end).split('\n');
         const auto request_line = lines.first().split(' ');
         Request incoming{request_line.value(0), request_line.value(1), {}, {}};
+
         for (const auto& line : lines) {
           const auto separator = line.indexOf(':');
+
           if (separator > 0) {
             incoming.m_headers.insert(line.left(separator).toLower(), line.mid(separator + 1).trimmed());
           }
         }
+
         const auto content_length = incoming.m_headers.value("content-length").toInt();
         const auto body_start = headers_end + 4;
+
         if (request.size() - body_start < content_length) {
           return;
         }
+
         incoming.m_body = request.mid(body_start, content_length);
         m_requests.append(incoming);
 
         const auto& path = incoming.m_path;
         QByteArray response_body = incoming.m_headers.value("cookie");
         QByteArray response = "HTTP/1.1 200 OK\r\n";
+
         if (path == "/seed") {
           response += "Set-Cookie: stored=login; Path=/\r\n";
         }
@@ -170,6 +177,7 @@ void TestCookies::initTestCase() {
         else if (path == "/method") {
           response_body = "updated";
         }
+
         socket->write(response + "Content-Length: " + QByteArray::number(response_body.size()) +
                       "\r\nConnection: close\r\n\r\n" + response_body);
         socket->disconnectFromHost();
@@ -207,6 +215,7 @@ void TestCookies::sendsCustomMethod() {
   QCOMPARE(m_body, QByteArray("updated"));
   QCOMPARE(m_requests.size(), requests);
   QCOMPARE(m_requests.last().m_path, QByteArray("/method"));
+
   for (const auto& received : std::as_const(m_requests)) {
     QCOMPARE(received.m_method, QByteArray("PATCH"));
     QCOMPARE(received.m_body, body);
@@ -279,6 +288,7 @@ void TestCookies::respectsDownloadPolicy() {
 
   setGlobalIgnoring(global_ignore);
   QCOMPARE(fetch(QSL("/redirect"), feed_ignore).m_networkError, QNetworkReply::NoError);
+
   if (global_ignore || feed_ignore) {
     QVERIFY(m_body.isEmpty());
   }
@@ -313,10 +323,12 @@ void TestCookies::preservesBrowserCookiesWhenSettingsAreReapplied() {
   const auto hasCookie = [](const QSignalSpy& changes, const QByteArray& value) {
     for (const auto& change : changes) {
       const auto cookie = qvariant_cast<QNetworkCookie>(change.at(0));
+
       if (cookie.name() == "browser" && cookie.value() == value) {
         return true;
       }
     }
+
     return false;
   };
   QNetworkCookie cookie("browser", "before-enabling");
@@ -358,9 +370,11 @@ void TestCookies::preservesBrowserCookiesWhenSettingsAreReapplied() {
 int main(int argc, char* argv[]) {
   QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
   QTemporaryDir directory;
+
   if (!directory.isValid()) {
     return 1;
   }
+
   const QString config = directory.path() + QDir::separator() + QSL(APP_CFG_PATH);
   QDir().mkpath(config);
   QSettings settings(config + QDir::separator() + QSL(APP_CFG_FILE), QSettings::IniFormat);

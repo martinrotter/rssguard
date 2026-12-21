@@ -16,13 +16,10 @@ class GeminiParser {
     enum class State {
       // Regular state.
       Normal,
-
       // Inside list.
       List,
-
       // Inside quote.
       Quote,
-
       // Inside PRE.
       Pre
     };

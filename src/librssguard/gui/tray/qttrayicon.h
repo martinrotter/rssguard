@@ -9,7 +9,7 @@
 #include <QTimer>
 
 class QtTrayIcon : public TrayIcon {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit QtTrayIcon(const QString& id,

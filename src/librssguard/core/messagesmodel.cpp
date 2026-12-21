@@ -36,12 +36,12 @@
 
 MessagesModel::MessagesModel(QObject* parent)
   : QAbstractTableModel(parent), m_canFetchMoreArticles(false), m_view(nullptr),
-    m_messageHighlighter(MessageHighlighter::NoHighlighting), m_customDateFormat(QString()),
-    m_customTimeFormat(QString()), m_customFormatForDatesOnly(QString()), m_newerArticlesRelativeTime(-1),
-    m_selectedItem(nullptr), m_unreadIconType(MessageUnreadIcon::Dot), m_additionalArticleId(0), m_lazyLoading(false),
-    m_showFeedIconInFeedColumn(qApp->settings()
-                                 ->value(GROUP(Messages), SETTING(Messages::ShowFeedIconInFeedColumn))
-                                 .toBool()) {
+  m_messageHighlighter(MessageHighlighter::NoHighlighting), m_customDateFormat(QString()),
+  m_customTimeFormat(QString()), m_customFormatForDatesOnly(QString()), m_newerArticlesRelativeTime(-1),
+  m_selectedItem(nullptr), m_unreadIconType(MessageUnreadIcon::Dot), m_additionalArticleId(0), m_lazyLoading(false),
+  m_showFeedIconInFeedColumn(qApp->settings()
+                             ->value(GROUP(Messages), SETTING(Messages::ShowFeedIconInFeedColumn))
+                             .toBool()) {
   updateFeedIconsDisplay();
   updateDateFormat();
   reloadLazyLoading();
@@ -187,10 +187,10 @@ void MessagesModel::showQueryError(const QString& error) {
                                   QSystemTrayIcon::MessageIcon::Critical),
                        GuiMessageDestination(true, true),
                        {GuiAction(tr("Edit query…"), m_selectedItem, [query = m_selectedItem]() {
-                         if (auto* form = qApp->mainForm(); form != nullptr) {
-                           form->editQuery(query);
-                         }
-                       })});
+      if (auto* form = qApp->mainForm(); form != nullptr) {
+        form->editQuery(query);
+      }
+    })});
 }
 
 void MessagesModel::fetchMoreArticles(int batch_size) {
@@ -224,7 +224,7 @@ void MessagesModel::fetchMoreArticles(int batch_size) {
       qApp->showGuiMessage(Notification::Event::GeneralEvent,
                            GuiMessage(QString(),
                                       tr("Loaded extra %1 articles in %2 miliseconds")
-                                        .arg(QString::number(more_messages.size()), QString::number(tmr.elapsed()))),
+                                      .arg(QString::number(more_messages.size()), QString::number(tmr.elapsed()))),
                            GuiMessageDestination(false, false, true));
     }
   }
@@ -289,11 +289,11 @@ void MessagesModel::fetchInitialArticles(int batch_size) {
                                     tr("Loaded %1 articles in %2 ms (%3 ms to clear cache, %4 ms for DB data transfer, "
                                        "%5 "
                                        "ms to fill dynamic data)")
-                                      .arg(QString::number(m_messages.size()),
-                                           QString::number(time_clear + time_fill + time_fetch),
-                                           QString::number(time_clear),
-                                           QString::number(time_fetch),
-                                           QString::number(time_fill))),
+                                    .arg(QString::number(m_messages.size()),
+                                         QString::number(time_clear + time_fill + time_fetch),
+                                         QString::number(time_clear),
+                                         QString::number(time_fetch),
+                                         QString::number(time_fill))),
                          GuiMessageDestination(false, false, true));
   }
 
@@ -335,7 +335,7 @@ bool MessagesModel::setData(const QModelIndex& idx, const QVariant& value, int r
       break;
 
     case MSG_MDL_LABELS:
-      msg.m_assignedLabels = value.value<QList<Label*>>();
+      msg.m_assignedLabels = value.value<QList<Label*> >();
       break;
 
     case MSG_MDL_CONTENTS_KIND:
@@ -356,8 +356,8 @@ void MessagesModel::setupFonts() {
 
   if (customize_font) {
     fon.fromString(qApp->settings()
-                     ->value(GROUP(Messages), Messages::ListFont, Application::font("MessagesView").toString())
-                     .toString());
+                   ->value(GROUP(Messages), Messages::ListFont, Application::font("MessagesView").toString())
+                   .toString());
   }
   else {
     fon = QApplication::font("MessagesView");
@@ -461,10 +461,10 @@ void MessagesModel::editFeedOfMessage(const Message& msg) {
   }
   else if (!fd->canBeEdited()) {
     qApp
-      ->showGuiMessage(Notification::Event::GeneralEvent,
-                       {tr("Cannot edit feed"),
-                        tr("The feed cannot be edited because this particular feed (or account) does not support it."),
-                        QSystemTrayIcon::MessageIcon::Warning});
+    ->showGuiMessage(Notification::Event::GeneralEvent,
+                     {tr("Cannot edit feed"),
+                      tr("The feed cannot be edited because this particular feed (or account) does not support it."),
+                      QSystemTrayIcon::MessageIcon::Warning});
   }
   else if (!qApp->feedUpdateLock()->tryLock()) {
     // Lock was not obtained because
@@ -537,7 +537,7 @@ void MessagesModel::reloadChangedLayout(const QModelIndexList& indices, bool rel
   }
 
   // Group indices by row.
-  QMap<int, QPair<int, int>> row_ranges; // row -> (minCol, maxCol)
+  QMap<int, QPair<int, int> > row_ranges; // row -> (minCol, maxCol)
 
   for (const QModelIndex& idx : indices) {
     int row = idx.row();
@@ -603,6 +603,7 @@ Message& MessagesModel::messageForRow(int row) {
 
 int MessagesModel::rowForMessage(int message_id) const {
   int i = 0;
+
   for (const auto& msg : m_messages) {
     if (msg.m_id == message_id) {
       return i;
@@ -681,7 +682,8 @@ bool MessagesModel::lazyLoading() const {
 
 Qt::ItemFlags MessagesModel::flags(const QModelIndex& index) const {
   if (index.isValid()) {
-    const auto flags = Qt::ItemFlag::ItemIsSelectable | Qt::ItemFlag::ItemIsEnabled | Qt::ItemFlag::ItemNeverHasChildren;
+    const auto flags = Qt::ItemFlag::ItemIsSelectable | Qt::ItemFlag::ItemIsEnabled |
+      Qt::ItemFlag::ItemNeverHasChildren;
     return index.column() == MSG_MDL_CONTENTS_KIND ? flags : flags | Qt::ItemFlag::ItemIsEditable;
   }
   else {
@@ -702,7 +704,7 @@ QList<Message> MessagesModel::messagesAt(const QList<int>& row_indices) const {
 
 QString escapeCsv(const QString& value) {
   bool needs_quoting = value.contains(QL1C(',')) || value.contains(QL1C(';')) || value.contains(QL1C('"')) ||
-                       value.contains(QL1C('\n')) || value.contains(QL1C('\r'));
+    value.contains(QL1C('\n')) || value.contains(QL1C('\r'));
 
   if (!needs_quoting) {
     return value;
@@ -932,9 +934,9 @@ QVariant MessagesModel::data(const QModelIndex& idx, int role) const {
         }
         else if (idx.column() == MSG_MDL_DCREATED_INDEX || idx.column() == MSG_MDL_DRETRIEVED_INDEX) {
           return qApp->localization()
-            ->loadedLocale()
-            .toString(data(idx, Qt::ItemDataRole::EditRole).toDateTime().toLocalTime(),
-                      QLocale::FormatType::LongFormat);
+                 ->loadedLocale()
+                 .toString(data(idx, Qt::ItemDataRole::EditRole).toDateTime().toLocalTime(),
+                           QLocale::FormatType::LongFormat);
         }
         else if (idx.column() == MSG_MDL_READ_INDEX && m_unreadIconType == MessageUnreadIcon::FeedIcon) {
           return data(idx.row(), MSG_MDL_FEED_TITLE_INDEX, Qt::ItemDataRole::EditRole);
@@ -1157,6 +1159,7 @@ bool MessagesModel::setMessageLabelsById(const QList<Message>& msgs) {
 
 void MessagesModel::updateSourceArticle(const Message& msg) {
   auto* feed = feedById(msg.m_feedId);
+
   if (feed == nullptr) {
     return;
   }
@@ -1166,9 +1169,11 @@ void MessagesModel::updateSourceArticle(const Message& msg) {
     QList<Message> msgs{msg};
     const auto report = DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), msgs, feed, true, false);
     report.throwIfFailed();
+
     if (report.m_all.isEmpty()) {
       return;
     }
+
     saved = report.m_all.constFirst();
   }
   catch (const ApplicationException& ex) {
@@ -1177,6 +1182,7 @@ void MessagesModel::updateSourceArticle(const Message& msg) {
   }
 
   const int row = rowForMessage(saved.m_id);
+
   if (row < 0 || row >= m_messages.size()) {
     return;
   }
@@ -1194,13 +1200,13 @@ void MessagesModel::updateSourceArticle(const Message& msg) {
 
 QString MessagesModel::formatLabels(const QList<Label*>& labels) const {
   auto label_titles = qlinq::from(labels)
-                        .select([](const Label* label) {
-                          return label != nullptr ? label->title() : QString();
-                        })
-                        .where([](const QString& title) {
-                          return !title.isEmpty();
-                        })
-                        .toList();
+    .select([](const Label* label) {
+    return label != nullptr ? label->title() : QString();
+  })
+    .where([](const QString& title) {
+    return !title.isEmpty();
+  })
+    .toList();
 
   return label_titles.join(QL1C(','));
 }
@@ -1239,14 +1245,14 @@ void MessagesModel::switchMessageImportance(int row_index) {
   });
 
   m_selectedItem->account()->onAfterSwitchMessageImportance(m_selectedItem,
-                                                            QList<QPair<Message, RootItem::Importance>>() << pair);
+                                                            QList<QPair<Message, RootItem::Importance> >() << pair);
 }
 
 void MessagesModel::switchBatchMessageImportance(const QModelIndexList& messages) {
   QStringList message_ids;
   message_ids.reserve(messages.size());
 
-  QList<QPair<Message, RootItem::Importance>> message_states;
+  QList<QPair<Message, RootItem::Importance> > message_states;
   message_states.reserve(messages.size());
 
   QModelIndexList changed_indices;
@@ -1376,31 +1382,33 @@ void MessagesModel::fetchFullArticleContents(const QModelIndexList& articles) {
 
   FormProgressWorker d(qApp->mainFormWidget());
   QList<Message> msgs = qlinq::from(articles)
-                          .where([this](const QModelIndex& idx) {
-                            return !data(idx.row(), MSG_MDL_URL_INDEX).toString().trimmed().isEmpty();
-                          })
-                          .select([this](const QModelIndex& idx) {
-                            return messageForRow(idx.row());
-                          })
-                          .toList();
+    .where([this](const QModelIndex& idx) {
+    return !data(idx.row(), MSG_MDL_URL_INDEX).toString().trimmed().isEmpty();
+  })
+    .select([this](const QModelIndex& idx) {
+    return messageForRow(idx.row());
+  })
+    .toList();
 
   d.doWork<Message>(
     tr("Fetch full article contents"),
     true,
     msgs,
     [&](Message msg) {
-      try {
-        constexpr auto format = ArticleFetchFormat::ReadableHtml;
-        msg.setFetchedContents(FeedReader::getFullArticle(feedById(msg.m_feedId), msg.m_url, format), format);
-        QMetaObject::invokeMethod(this, [this, msg]() { updateSourceArticle(msg); }, Qt::QueuedConnection);
-      }
-      catch (const ApplicationException& ex) {
-        qCriticalNN << LOGSEC_CORE << "Cannot fetch full article" << QUOTE_W_SPACE_DOT(ex.message());
-      }
-    },
+    try {
+      constexpr auto format = ArticleFetchFormat::ReadableHtml;
+      msg.setFetchedContents(FeedReader::getFullArticle(feedById(msg.m_feedId), msg.m_url, format), format);
+      QMetaObject::invokeMethod(this, [this, msg]() {
+        updateSourceArticle(msg);
+      }, Qt::QueuedConnection);
+    }
+    catch (const ApplicationException& ex) {
+      qCriticalNN << LOGSEC_CORE << "Cannot fetch full article" << QUOTE_W_SPACE_DOT(ex.message());
+    }
+  },
     [](int progress) {
-      return tr("Fetched %n article(s)...", nullptr, progress);
-    });
+    return tr("Fetched %n article(s)...", nullptr, progress);
+  });
 }
 
 void MessagesModel::switchBatchMessagesRead(const QModelIndexList& messages) {

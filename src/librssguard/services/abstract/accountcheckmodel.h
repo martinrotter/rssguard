@@ -13,7 +13,7 @@
 // This is common model which displays only categories/feeds
 // and allows user to place checkmarks.
 class RSSGUARD_DLLSPEC AccountCheckModel : public QAbstractItemModel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit AccountCheckModel(QObject* parent = nullptr);
@@ -68,7 +68,7 @@ class RSSGUARD_DLLSPEC AccountCheckModel : public QAbstractItemModel {
 };
 
 class RSSGUARD_DLLSPEC AccountCheckSortedModel : public QSortFilterProxyModel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit AccountCheckSortedModel(QObject* parent = nullptr);

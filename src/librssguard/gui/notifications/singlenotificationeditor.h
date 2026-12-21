@@ -10,7 +10,7 @@
 #include <QGroupBox>
 
 class SingleNotificationEditor : public QGroupBox {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit SingleNotificationEditor(const Notification& notification, QWidget* parent = nullptr);

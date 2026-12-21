@@ -8,9 +8,9 @@
 inline constexpr char GCALENDAR_SERVICE_CODE[] = "gcalendar";
 
 class GCalendarEntryPoint : public QObject, public ServiceEntryPoint {
-    Q_OBJECT
-    Q_PLUGIN_METADATA(IID "io.github.martinrotter.rssguard.gcalendar" FILE "plugin.json")
-    Q_INTERFACES(ServiceEntryPoint)
+  Q_OBJECT
+  Q_PLUGIN_METADATA(IID "io.github.martinrotter.rssguard.gcalendar" FILE "plugin.json")
+  Q_INTERFACES(ServiceEntryPoint)
 
   public:
     explicit GCalendarEntryPoint(QObject* parent = nullptr);

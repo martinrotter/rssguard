@@ -24,7 +24,9 @@
 #include <QStack>
 #include <QtConcurrentMap>
 
-QuiteRssImport::QuiteRssImport(StandardServiceRoot* account, QObject* parent) : QObject(parent), m_account(account) {}
+QuiteRssImport::QuiteRssImport(StandardServiceRoot* account, QObject* parent)
+  : QObject(parent), m_account(account) {
+}
 
 void QuiteRssImport::import() {
   m_dbFile = FileDialog::openFileName(qApp->mainFormWidget(),
@@ -62,11 +64,11 @@ void QuiteRssImport::import() {
     true,
     imported_feeds,
     [&](StandardFeed* fd) {
-      importArticles(fd, hashed_labels);
-    },
+    importArticles(fd, hashed_labels);
+  },
     [](int progress) {
-      return tr("Imported articles from %1 feeds...").arg(progress);
-    });
+    return tr("Imported articles from %1 feeds...").arg(progress);
+  });
 
   m_account->updateCounts();
   m_account->itemChanged(m_account->getSubTree<RootItem>());

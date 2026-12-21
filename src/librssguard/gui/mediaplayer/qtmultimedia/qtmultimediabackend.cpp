@@ -13,11 +13,11 @@
 QtMultimediaBackend::QtMultimediaBackend(Application* app, QWidget* parent)
   : PlayerBackend(app, parent),
 #if QT_VERSION_MAJOR == 6
-    m_audio(new QAudioOutput(this)),
+  m_audio(new QAudioOutput(this)),
 #endif
-    m_player(new QMediaPlayer(this)),
+  m_player(new QMediaPlayer(this)),
 
-    m_video(new QVideoWidget(this)) {
+  m_video(new QVideoWidget(this)) {
   layout()->addWidget(m_video);
 
   m_player->setVideoOutput(m_video);

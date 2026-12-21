@@ -32,15 +32,15 @@
 
 FeedDownloader::FeedDownloader()
   : QObject(), m_isUpdateRunning(false), m_isCacheSynchronizationRunning(false), m_stopFetching(false),
-    m_watcherLookup(new QFutureWatcher<FeedUpdateResult>(this)) {
+  m_watcherLookup(new QFutureWatcher<FeedUpdateResult>(this)) {
   qRegisterMetaType<FeedDownloadResults>("FeedDownloadResults");
 
-  connect(m_watcherLookup, &QFutureWatcher<FeedUpdateResult>::resultReadyAt, this, [=](int idx) {
+  connect(m_watcherLookup, &QFutureWatcher<FeedUpdateResult>::resultReadyAt, this, [ = ](int idx) {
     FeedUpdateResult res = m_watcherLookup->resultAt(idx);
 
     emit updateProgress(res.feed, m_watcherLookup->progressValue(), m_watcherLookup->progressMaximum());
   });
-  connect(m_watcherLookup, &QFutureWatcher<FeedUpdateResult>::finished, this, [=]() {
+  connect(m_watcherLookup, &QFutureWatcher<FeedUpdateResult>::finished, this, [ = ]() {
     finalizeUpdate();
   });
 }
@@ -124,12 +124,12 @@ void FeedDownloader::updateFeeds(const QList<Feed*>& feeds) {
       auto fds = scrambleFeedsWithSameHost(feeds_per_root.values(rt));
 
       QHash<QString, QStringList> per_acc_tags;
-      QHash<QString, QHash<ServiceRoot::BagOfMessages, QStringList>> per_acc_states;
+      QHash<QString, QHash<ServiceRoot::BagOfMessages, QStringList> > per_acc_states;
 
       // Obtain lists of local IDs.
       if (rt->wantsBaggedIdsOfExistingMessages()) {
         // Tags per account.
-        per_acc_tags = qApp->database()->worker()->read<QHash<QString, QStringList>>([&](const QSqlDatabase& db) {
+        per_acc_tags = qApp->database()->worker()->read<QHash<QString, QStringList> >([&](const QSqlDatabase& db) {
           return DatabaseQueries::bagsOfMessages(db, rt->labelsNode()->labels());
         });
 
@@ -137,8 +137,10 @@ void FeedDownloader::updateFeeds(const QList<Feed*>& feeds) {
         // Prepare bags.
         for (Feed* fd : std::as_const(fds)) {
           const auto per_feed_states =
-            qApp->database()->worker()->read<QHash<ServiceRoot::BagOfMessages, QStringList>>(
-              [&](const QSqlDatabase& db) { return DatabaseQueries::messageStateBags(db, fd); });
+            qApp->database()->worker()->read<QHash<ServiceRoot::BagOfMessages, QStringList> >(
+              [&](const QSqlDatabase& db) {
+            return DatabaseQueries::messageStateBags(db, fd);
+          });
 
           per_acc_states.insert(fd->customId(), per_feed_states);
 
@@ -172,7 +174,7 @@ void FeedDownloader::updateFeeds(const QList<Feed*>& feeds) {
     }
 
     std::function<FeedUpdateResult(const FeedUpdateRequest&)> func =
-      [=](const FeedUpdateRequest& fd) -> FeedUpdateResult {
+      [ = ](const FeedUpdateRequest& fd) -> FeedUpdateResult {
 #if defined(Q_OS_LINUX)
       setThreadPriority(Priority::Lowest);
 #endif
@@ -181,10 +183,10 @@ void FeedDownloader::updateFeeds(const QList<Feed*>& feeds) {
 
     m_watcherLookup->setFuture(QtConcurrent::mapped(
 #if QT_VERSION_MAJOR > 5
-      qApp->workHorsePool(),
+                                 qApp->workHorsePool(),
 #endif
-      m_feeds,
-      func));
+                                 m_feeds,
+                                 func));
   }
 }
 
@@ -196,6 +198,7 @@ bool FeedDownloader::checkIfFeedOverloaded(Feed* feed) {
   if (retry_after == m_overloadedHosts.end()) {
     return false;
   }
+
   if (retry_after->isValid() && *retry_after > QDateTime::currentDateTimeUtc()) {
     return true;
   }
@@ -207,6 +210,7 @@ bool FeedDownloader::checkIfFeedOverloaded(Feed* feed) {
 FeedUpdateResult FeedDownloader::updateThreadedFeed(const FeedUpdateRequest& fd) {
   if (!m_stopFetching) {
     bool completed = true;
+
     if (const auto failure = m_erroredAccounts.value(fd.account)) {
       try {
         std::rethrow_exception(failure);
@@ -282,6 +286,7 @@ bool FeedDownloader::updateOneFeed(ServiceRoot* acc,
   const auto restore_status = qScopeGuard([&]() {
     if (feed->status() == Feed::Status::Fetching) {
       feed->setStatus(previous_status, previous_status_text);
+
       if (update_feed_list) {
         acc->itemChanged({feed});
       }
@@ -332,15 +337,15 @@ bool FeedDownloader::updateOneFeed(ServiceRoot* acc,
       return false;
     }
 
-    QList<QPointer<MessageFilter>> feed_filters = feed->messageFilters();
+    QList<QPointer<MessageFilter> > feed_filters = feed->messageFilters();
     auto feed_filters_enabled = qlinq::from(feed_filters)
-                                  .where([](const QPointer<MessageFilter>& fltr) {
-                                    return !fltr.isNull() && fltr->enabled();
-                                  })
-                                  .orderBy([](const QPointer<MessageFilter>& fltr) {
-                                    return fltr->sortOrder();
-                                  })
-                                  .toList();
+      .where([](const QPointer<MessageFilter>& fltr) {
+      return !fltr.isNull() && fltr->enabled();
+    })
+      .orderBy([](const QPointer<MessageFilter>& fltr) {
+      return fltr->sortOrder();
+    })
+      .toList();
 
     if (!feed_filters_enabled.isEmpty()) {
       tmr.restart();
@@ -594,7 +599,7 @@ void FeedDownloader::removeDuplicateMessages(QList<Message>& messages) {
     return;
   }
 
-  using AnonymousMessageKey = QPair<QString, QPair<QString, QString>>;
+  using AnonymousMessageKey = QPair<QString, QPair<QString, QString> >;
 
   int messages_with_id = 0;
   int messages_with_custom_id = 0;
@@ -726,7 +731,7 @@ QList<Feed*> FeedDownloader::scrambleFeedsWithSameHost(const QList<Feed*>& feeds
   }
 
   // Group feeds by host.
-  QHash<QString, QList<Feed*>> feeds_by_host;
+  QHash<QString, QList<Feed*> > feeds_by_host;
   feeds_by_host.reserve(feeds.size() / 2); // Reasonable initial capacity.
 
   for (Feed* feed : feeds) {
@@ -735,6 +740,7 @@ QList<Feed*> FeedDownloader::scrambleFeedsWithSameHost(const QList<Feed*>& feeds
     // Extract host from URL quickly.
     QString host;
     int schemeEnd = source.indexOf(QSL("://"));
+
     if (schemeEnd != -1) {
       int host_start = schemeEnd + 3;
       int host_end = source.indexOf('/', host_start);
@@ -768,12 +774,15 @@ QList<Feed*> FeedDownloader::scrambleFeedsWithSameHost(const QList<Feed*>& feeds
   // Compact exhausted hosts out of each round without changing the order of the remaining hosts.
   for (qsizetype round = 0; !active_hosts.isEmpty(); ++round) {
     auto remaining = active_hosts.begin();
+
     for (const auto* host_feeds : std::as_const(active_hosts)) {
       result.append(host_feeds->at(round));
+
       if (round + 1 < host_feeds->size()) {
         *remaining++ = host_feeds;
       }
     }
+
     active_hosts.erase(remaining, active_hosts.end());
   }
 
@@ -843,6 +852,6 @@ const QHash<Feed*, QString>& FeedDownloadResults::erroredFeeds() const {
   return m_erroredFeeds;
 }
 
-const QHash<Feed*, QList<Message>>& FeedDownloadResults::updatedFeeds() const {
+const QHash<Feed*, QList<Message> >& FeedDownloadResults::updatedFeeds() const {
   return m_updatedFeeds;
 }

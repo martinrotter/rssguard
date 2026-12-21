@@ -45,7 +45,7 @@ class PacServer : public HttpServer {
 #endif
 
 class RSSGUARD_DLLSPEC WebFactory : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit WebFactory(QObject* parent = nullptr);
@@ -95,6 +95,7 @@ class RSSGUARD_DLLSPEC WebFactory : public QObject {
     bool downloadUrlToFile(const QUrl& url, const QString& file_name_hint) const;
 
 #if defined(WEB_ARTICLE_VIEWER_WEBENGINE)
+
   public:
     QWebEngineProfile* webEngineProfile() const;
     QList<QAction*> webEngineAttributeActions() const;

@@ -19,7 +19,8 @@ FormNextcloudFeedDetails::FormNextcloudFeedDetails(ServiceRoot* service_root,
                                                    const QString& url,
                                                    QWidget* parent)
   : FormFeedDetails(service_root, parent), m_feedDetails(new NextcloudFeedDetails(this)),
-    m_parentToSelect(parent_to_select), m_urlToProcess(url) {}
+  m_parentToSelect(parent_to_select), m_urlToProcess(url) {
+}
 
 void FormNextcloudFeedDetails::apply() {
   if (!m_creatingNew) {

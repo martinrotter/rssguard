@@ -23,7 +23,7 @@ class QAudioOutput;
 class QVideoWidget;
 
 class QtMultimediaBackend : public PlayerBackend {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit QtMultimediaBackend(Application* app, QWidget* parent = nullptr);
@@ -69,7 +69,7 @@ class QtMultimediaBackend : public PlayerBackend {
 
   private:
 #if QT_VERSION_MAJOR == 6
-    QAudioOutput* m_audio;
+    QAudioOutput * m_audio;
 #endif
 
     QMediaPlayer* m_player;

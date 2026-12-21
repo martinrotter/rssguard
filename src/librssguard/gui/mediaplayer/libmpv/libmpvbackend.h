@@ -10,7 +10,7 @@
 class LibMpvWidget;
 
 class LibMpvBackend : public PlayerBackend {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit LibMpvBackend(Application* app, QWidget* parent = nullptr);

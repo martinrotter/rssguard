@@ -11,7 +11,8 @@
 #include "services/abstract/gui/formaddeditprobe.h"
 #include "services/abstract/serviceroot.h"
 
-SearchsNode::SearchsNode(RootItem* parent_item) : RootItem(parent_item) {
+SearchsNode::SearchsNode(RootItem* parent_item)
+  : RootItem(parent_item) {
   setKind(RootItem::Kind::Probes);
   setId(ID_PROBES);
   setIcon(qApp->icons()->fromTheme(QSL("system-search")));
@@ -29,10 +30,10 @@ Search* SearchsNode::probeById(const QString& custom_id) {
   auto chi = childItems();
 
   return qobject_cast<Search*>(qlinq::from(chi)
-                                 .firstOrDefault([custom_id](RootItem* it) {
-                                   return it->customId() == custom_id;
-                                 })
-                                 .value_or(nullptr));
+                               .firstOrDefault([custom_id](RootItem* it) {
+    return it->customId() == custom_id;
+  })
+                               .value_or(nullptr));
 }
 
 QList<Search*> SearchsNode::probes() const {

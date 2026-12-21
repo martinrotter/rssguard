@@ -130,7 +130,6 @@ namespace UpdateArticle {
     Published = 1,
     Unread = 2
   };
-
 } // namespace UpdateArticle
 
 class TtRssNetworkFactory {

@@ -13,10 +13,13 @@ namespace {
   WindowDimming::Request::Opening dimmingOpening(QFileDialog::Options options) {
     using Opening = WindowDimming::Request::Opening;
 #if defined(Q_OS_WIN)
+
     // The blocking native picker does not dispatch Qt animation timers.
-    if (!options.testFlag(QFileDialog::DontUseNativeDialog) && !QCoreApplication::testAttribute(Qt::AA_DontUseNativeDialogs)) {
+    if (!options.testFlag(QFileDialog::DontUseNativeDialog) &&
+        !QCoreApplication::testAttribute(Qt::AA_DontUseNativeDialogs)) {
       return Opening::Immediate;
     }
+
 #else
     Q_UNUSED(options)
 #endif

@@ -12,7 +12,8 @@
 #include <QMouseEvent>
 #include <QStyle>
 
-TabBar::TabBar(QWidget* parent) : QTabBar(parent) {
+TabBar::TabBar(QWidget* parent)
+  : QTabBar(parent) {
   setDocumentMode(false);
   setUsesScrollButtons(true);
   setContextMenuPolicy(Qt::ContextMenuPolicy::CustomContextMenu);

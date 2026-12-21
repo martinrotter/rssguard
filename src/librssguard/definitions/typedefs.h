@@ -9,18 +9,20 @@
 #include <QPair>
 
 struct ArticleCounts {
-    int m_total = -1;
-    int m_unread = -1;
+  int m_total = -1;
+  int m_unread = -1;
 };
 
 struct IconLocation {
-    QString m_url;
+  QString m_url;
 
-    // The "bool" if true means that the URL is direct and download directly, if false then
-    // only use its domain and download via 3rd-party service.
-    bool m_isDirect;
+  // The "bool" if true means that the URL is direct and download directly, if false then
+  // only use its domain and download via 3rd-party service.
+  bool m_isDirect;
 
-    IconLocation(const QString& url, bool is_direct) : m_url(url), m_isDirect(is_direct) {}
+  IconLocation(const QString& url, bool is_direct)
+    : m_url(url), m_isDirect(is_direct) {
+  }
 };
 
 #endif // TYPEDEFS_H

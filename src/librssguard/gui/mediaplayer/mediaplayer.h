@@ -9,7 +9,7 @@
 #include "ui_mediaplayer.h"
 
 class MediaPlayer : public TabContent {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit MediaPlayer(QWidget* parent = nullptr);

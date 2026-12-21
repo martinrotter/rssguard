@@ -20,7 +20,7 @@ class Category;
 class QSortFilterProxyModel;
 
 class DiscoveredFeedsModel : public AccountCheckModel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit DiscoveredFeedsModel(QObject* parent = {});
@@ -33,35 +33,35 @@ class DiscoveredFeedsModel : public AccountCheckModel {
 };
 
 class FormDiscoverFeeds : public QDialog {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     struct DiscoverTask {
-        const FeedParser* m_parser;
-        QUrl m_url;
-        QList<DocumentWithUrl> m_documents;
+      const FeedParser* m_parser;
+      QUrl m_url;
+      QList<DocumentWithUrl> m_documents;
     };
 
     struct DiscoverDocumentsTask {
-        QUrl m_url;
-        bool m_deepDiscovery;
+      QUrl m_url;
+      bool m_deepDiscovery;
     };
 
     struct DiscoverDocumentsResult {
-        QUrl m_url;
-        QList<DocumentWithUrl> m_documents;
-        QList<QUrl> m_linkedUrls;
+      QUrl m_url;
+      QList<DocumentWithUrl> m_documents;
+      QList<QUrl> m_linkedUrls;
     };
 
     struct DiscoverLinkedDocumentTask {
-        QUrl m_masterUrl;
-        QUrl m_url;
+      QUrl m_masterUrl;
+      QUrl m_url;
     };
 
     struct DiscoverLinkedDocumentResult {
-        QUrl m_masterUrl;
-        DocumentWithUrl m_document;
-        bool m_success = false;
+      QUrl m_masterUrl;
+      DocumentWithUrl m_document;
+      bool m_success = false;
     };
 
     explicit FormDiscoverFeeds(ServiceRoot* service_root,
@@ -98,7 +98,7 @@ class FormDiscoverFeeds : public QDialog {
     DiscoverDocumentsResult fetchDocumentsForUrl(const DiscoverDocumentsTask& task);
     DiscoverLinkedDocumentResult fetchLinkedDocument(const DiscoverLinkedDocumentTask& task);
     void startDiscoveringLinkedDocuments(const QList<DiscoverLinkedDocumentTask>& tasks);
-    void startDiscoveringFeeds(const QHash<QUrl, QList<DocumentWithUrl>>& documents_by_url);
+    void startDiscoveringFeeds(const QHash<QUrl, QList<DocumentWithUrl> >& documents_by_url);
     void setDiscoveryRunning(bool running);
     bool discoveryRunning() const;
 
@@ -113,8 +113,8 @@ class FormDiscoverFeeds : public QDialog {
     QList<FeedParser*> m_parsers;
     QFutureWatcher<DiscoverDocumentsResult> m_watcherDocuments;
     QFutureWatcher<DiscoverLinkedDocumentResult> m_watcherLinkedDocuments;
-    QFutureWatcher<QList<StandardFeed*>> m_watcherLookup;
-    QHash<QUrl, QList<DocumentWithUrl>> m_documentsByUrl;
+    QFutureWatcher<QList<StandardFeed*> > m_watcherLookup;
+    QHash<QUrl, QList<DocumentWithUrl> > m_documentsByUrl;
     DiscoveredFeedsModel* m_discoveredModel;
     QSortFilterProxyModel* m_sortModel;
     bool m_deepDiscovery;

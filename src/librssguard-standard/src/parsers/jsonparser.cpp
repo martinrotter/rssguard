@@ -34,9 +34,12 @@ namespace {
   }
 } // namespace
 
-JsonParser::JsonParser(const QString& data) : FeedParser(data, DataType::Json) {}
+JsonParser::JsonParser(const QString& data)
+  : FeedParser(data, DataType::Json) {
+}
 
-JsonParser::~JsonParser() {}
+JsonParser::~JsonParser() {
+}
 
 QList<GuessedFeedWithIcons> JsonParser::discoverFeeds(ServiceRoot* root,
                                                       const QUrl& url,
@@ -48,7 +51,7 @@ QList<GuessedFeedWithIcons> JsonParser::discoverFeeds(ServiceRoot* root,
     return base_result;
   }
 
-  QList<QPair<QByteArray, QByteArray>> headers = {
+  QList<QPair<QByteArray, QByteArray> > headers = {
     {HTTP_HEADERS_ACCEPT, StandardFeed::idealHttpAcceptForFeedType(StandardFeed::Type::Json).toLocal8Bit()}};
 
   QList<GuessedFeedWithIcons> feeds;
@@ -196,6 +199,7 @@ QString JsonParser::jsonMessageUrl(const QJsonObject& msg_element) const {
 
 QString JsonParser::jsonMessageDescription(const QJsonObject& msg_element) const {
   const QString html = msg_element.value(QSL("content_html")).toString();
+
   if (!html.simplified().isEmpty()) {
     return html;
   }
@@ -219,9 +223,9 @@ QString JsonParser::jsonMessageId(const QJsonObject& msg_element) const {
   return msg_element[QSL("id")].toString();
 }
 
-QList<QSharedPointer<MessageEnclosure>> JsonParser::jsonMessageEnclosures(const QJsonObject& msg_element) const {
+QList<QSharedPointer<MessageEnclosure> > JsonParser::jsonMessageEnclosures(const QJsonObject& msg_element) const {
   auto json_att = msg_element[QSL("attachments")].toArray();
-  QList<QSharedPointer<MessageEnclosure>> enc;
+  QList<QSharedPointer<MessageEnclosure> > enc;
 
   for (const QJsonValue& att : std::as_const(json_att)) {
     QJsonObject att_obj = att.toObject();

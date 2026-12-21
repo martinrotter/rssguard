@@ -10,8 +10,8 @@
 #include <QPair>
 
 struct SortColumnsAndOrders {
-    QList<int> m_columns;
-    QList<Qt::SortOrder> m_orders;
+  QList<int> m_columns;
+  QList<Qt::SortOrder> m_orders;
 };
 
 class MessagesModelSqlLayer {

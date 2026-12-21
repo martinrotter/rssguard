@@ -14,7 +14,7 @@ class ArticleListNotification;
 class QScreen;
 
 class ToastNotificationsManager : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     enum NotificationPosition {

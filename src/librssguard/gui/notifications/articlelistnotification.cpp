@@ -72,7 +72,7 @@ ArticleListNotification::ArticleListNotification(QWidget* parent)
           &ArticleListNotification::showFeed);
 }
 
-void ArticleListNotification::loadResults(const QHash<Feed*, QList<Message>>& new_messages) {
+void ArticleListNotification::loadResults(const QHash<Feed*, QList<Message> >& new_messages) {
   qDebugNN << LOGSEC_NOTIFICATIONS << "Setting up RESULTS notification.";
   setupTimedClosing(false);
 

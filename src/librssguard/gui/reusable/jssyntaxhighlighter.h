@@ -8,7 +8,7 @@
 #include <QSyntaxHighlighter>
 
 class JsSyntaxHighlighter : public QSyntaxHighlighter {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit JsSyntaxHighlighter(QTextDocument* parent);

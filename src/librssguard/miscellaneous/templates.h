@@ -23,7 +23,7 @@ template <class T>
 static QList<T> toList(const QVariant& qv) {
   QList<T> data_list;
 
-  foreach (QVariant v, qv.value<QVariantList>()) {
+  foreach(QVariant v, qv.value<QVariantList>()) {
     data_list << v.value<T>();
   }
 

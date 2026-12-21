@@ -10,7 +10,9 @@
 
 #include <QRegularExpression>
 
-NotificationFactory::NotificationFactory(Settings* settings, QObject* parent) : QObject(parent), m_settings(settings) {}
+NotificationFactory::NotificationFactory(Settings* settings, QObject* parent)
+  : QObject(parent), m_settings(settings) {
+}
 
 QList<Notification> NotificationFactory::allNotifications() const {
   return m_notifications;

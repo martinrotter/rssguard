@@ -4,10 +4,13 @@
 
 #include "definitions/definitions.h"
 
-SqlException::SqlException(Type type, const QString& message) : ApplicationException(message), m_type(type) {}
+SqlException::SqlException(Type type, const QString& message)
+  : ApplicationException(message), m_type(type) {
+}
 
 SqlException::SqlException(const QSqlError& error, const QString& file, int line)
-  : ApplicationException(messageForError(error), file, line), m_type(Type::GeneralError) {}
+  : ApplicationException(messageForError(error), file, line), m_type(Type::GeneralError) {
+}
 
 QString SqlException::messageForError(const QSqlError& error) const {
   if (!error.isValid()) {

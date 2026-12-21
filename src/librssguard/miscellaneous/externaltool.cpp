@@ -27,7 +27,7 @@ ExternalTool::ExternalTool(QString name,
                            QStringList domains,
                            QByteArray icon_data)
   : m_name(std::move(name)), m_executable(std::move(executable)), m_parameters(std::move(parameters)),
-    m_domains(std::move(domains)), m_iconData(std::move(icon_data)) {
+  m_domains(std::move(domains)), m_iconData(std::move(icon_data)) {
   sanitizeParameters();
 }
 

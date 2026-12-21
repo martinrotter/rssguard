@@ -12,7 +12,7 @@ class FeedsModel;
 class FeedsView;
 
 class FeedsProxyModel : public FilteringProxyModel {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     // Enum which describes basic filtering schemes
@@ -102,7 +102,7 @@ class FeedsProxyModel : public FilteringProxyModel {
     FeedListFilter m_filter;
 
     // NOTE: The parameter type can be Category, Feed or Label only.
-    QMap<FeedListFilter, std::function<bool(const RootItem*)>> m_filters;
+    QMap<FeedListFilter, std::function<bool(const RootItem*)> > m_filters;
 };
 
 Q_DECLARE_METATYPE(FeedsProxyModel::FeedListFilter)

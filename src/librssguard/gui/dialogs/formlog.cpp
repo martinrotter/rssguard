@@ -9,7 +9,8 @@
 #include <QPushButton>
 #include <QScrollBar>
 
-FormLog::FormLog(QWidget* parent) : QDialog(parent) {
+FormLog::FormLog(QWidget* parent)
+  : QDialog(parent) {
   m_ui.setupUi(this);
 
   GuiUtilities::applyDialogProperties(*this,
@@ -24,7 +25,8 @@ FormLog::FormLog(QWidget* parent) : QDialog(parent) {
   connect(btn_discard, &QPushButton::clicked, this, &FormLog::clearLog);
 }
 
-FormLog::~FormLog() {}
+FormLog::~FormLog() {
+}
 
 void FormLog::clearLog() {
   m_ui.m_txtLog->clear();

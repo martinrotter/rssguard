@@ -4,9 +4,13 @@
 
 #include <QKeyEvent>
 
-NonClosableMenu::NonClosableMenu(QWidget* parent) : QMenu(parent) {}
+NonClosableMenu::NonClosableMenu(QWidget* parent)
+  : QMenu(parent) {
+}
 
-NonClosableMenu::NonClosableMenu(const QString& title, QWidget* parent) : QMenu(title, parent) {}
+NonClosableMenu::NonClosableMenu(const QString& title, QWidget* parent)
+  : QMenu(title, parent) {
+}
 
 bool NonClosableMenu::shouldActionClose(QAction* action) const {
   return false;

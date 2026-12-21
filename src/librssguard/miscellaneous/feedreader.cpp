@@ -46,7 +46,7 @@
 
 FeedReader::FeedReader(Application* application)
   : QObject(application), m_application(application), m_autoUpdateTimer(new QTimer(this)), m_feedDownloader(nullptr),
-    m_feedFetchingPaused(false) {
+  m_feedFetchingPaused(false) {
   m_feedsModel = new FeedsModel(this);
   m_feedsProxyModel = new FeedsProxyModel(m_feedsModel, this);
   m_messagesModel = new MessagesModel(this);
@@ -58,9 +58,9 @@ FeedReader::FeedReader(Application* application)
   if (m_application->settings()->value(GROUP(Feeds), SETTING(Feeds::FeedsUpdateOnStartup)).toBool()) {
     qDebugNN << LOGSEC_CORE << "Requesting update for all feeds on application startup.";
     QTimer::singleShot(m_application->settings()
-                           ->value(GROUP(Feeds), SETTING(Feeds::FeedsUpdateStartupDelay))
-                           .toDouble() *
-                         1000,
+                       ->value(GROUP(Feeds), SETTING(Feeds::FeedsUpdateStartupDelay))
+                       .toDouble() *
+                       1000,
                        this,
                        &FeedReader::updateAllFeedsOnStartup);
   }
@@ -81,10 +81,10 @@ void FeedReader::updateAllFeedsOnStartup() {
   else {
     qWarningNN << LOGSEC_CORE << "Feed fetch on startup is skipped, because fetching is paused.";
     m_application
-      ->showGuiMessage(Notification::Event::GeneralEvent,
-                       GuiMessage(tr("Not fetched on startup"),
-                                  tr("Fetching of feeds on app startup was skipped because auto-fetching is paused."),
-                                  QSystemTrayIcon::MessageIcon::Warning));
+    ->showGuiMessage(Notification::Event::GeneralEvent,
+                     GuiMessage(tr("Not fetched on startup"),
+                                tr("Fetching of feeds on app startup was skipped because auto-fetching is paused."),
+                                QSystemTrayIcon::MessageIcon::Warning));
   }
 
   connect(m_autoUpdateTimer, &QTimer::timeout, this, &FeedReader::executeNextAutoUpdate);
@@ -102,6 +102,7 @@ FeedReader::~FeedReader() {
       qDebugNN << LOGSEC_CORE << "Service" << QUOTE_W_SPACE(service->code()) << "will be deleted by runtime.";
     }
   }
+
   // qDeleteAll(m_feedServices);
 
   qDeleteAll(m_messageFilters);
@@ -135,19 +136,19 @@ void FeedReader::updateFeeds(const QList<Feed*>& feeds, bool update_switched_off
 
   if (!m_application->feedUpdateLock()->tryLock()) {
     m_application
-      ->showGuiMessage(Notification::Event::GeneralEvent,
-                       {tr("Cannot fetch articles at this point"),
-                        tr("You cannot fetch new articles now because another critical operation is ongoing."),
-                        QSystemTrayIcon::MessageIcon::Warning});
+    ->showGuiMessage(Notification::Event::GeneralEvent,
+                     {tr("Cannot fetch articles at this point"),
+                      tr("You cannot fetch new articles now because another critical operation is ongoing."),
+                      QSystemTrayIcon::MessageIcon::Warning});
     return;
   }
 
   auto my_feeds = update_switched_off_too ? feeds
                                           : qlinq::from(feeds)
-                                              .where([](const Feed* feed) {
-                                                return !feed->isSwitchedOff();
-                                              })
-                                              .toList();
+    .where([](const Feed* feed) {
+    return !feed->isSwitchedOff();
+  })
+    .toList();
 
   if (my_feeds.isEmpty()) {
     m_application->feedUpdateLock()->unlock();
@@ -180,8 +181,8 @@ void FeedReader::initializeFeedDownloader() {
     m_feedDownloaderThread = new QThread();
 
     // Downloader setup.
-    qRegisterMetaType<QList<Feed*>>("QList<Feed*>");
-    qRegisterMetaType<QList<CacheForServiceRoot*>>("QList<CacheForServiceRoot*>");
+    qRegisterMetaType<QList<Feed*> >("QList<Feed*>");
+    qRegisterMetaType<QList<CacheForServiceRoot*> >("QList<CacheForServiceRoot*>");
 
     m_feedDownloader->moveToThread(m_feedDownloaderThread);
 
@@ -253,6 +254,7 @@ void FeedReader::showMessageFiltersManager() {
 
 QString FeedReader::fullArticleExtractionUnavailableReason() {
 #if defined(Q_OS_WIN)
+
   if (QOperatingSystemVersion::current() < QOperatingSystemVersion::Windows10) {
     const auto reason = tr("Full-article fetching requires Windows 10 or later.");
     static std::once_flag warning;
@@ -261,6 +263,7 @@ QString FeedReader::fullArticleExtractionUnavailableReason() {
     });
     return reason;
   }
+
 #endif
   return {};
 }
@@ -279,9 +282,11 @@ QString FeedReader::getFullArticle(Feed* feed, const QUrl& url, ArticleFetchForm
     case ArticleFetchFormat::ReadableHtml:
       format_option = QSL("--format=html");
       break;
+
     case ArticleFetchFormat::PlainText:
       format_option = QSL("--format=text");
       break;
+
     case ArticleFetchFormat::FullPageHtml:
       format_option = QSL("--format=raw");
       break;
@@ -357,7 +362,7 @@ void FeedReader::loadSavedMessageFilters() {
   // Load all message filters from database.
   // All plugin services will hook active filters to
   // all feeds.
-  m_messageFilters = m_application->database()->worker()->read<QList<MessageFilter*>>([&](const QSqlDatabase& db) {
+  m_messageFilters = m_application->database()->worker()->read<QList<MessageFilter*> >([&](const QSqlDatabase& db) {
     return DatabaseQueries::getMessageFilters(db);
   });
 
@@ -368,10 +373,10 @@ void FeedReader::loadSavedMessageFilters() {
 
 MessageFilter* FeedReader::addMessageFilter(const QString& title, const QString& script) {
   auto fltr_names = qlinq::from(m_messageFilters)
-                      .select([](const MessageFilter* fl) {
-                        return fl->name();
-                      })
-                      .toList();
+    .select([](const MessageFilter* fl) {
+    return fl->name();
+  })
+    .toList();
 
   auto unique_title = TextFactory::ensureUniqueName(title, fltr_names);
 
@@ -513,20 +518,20 @@ void FeedReader::executeNextAutoUpdate() {
     m_globalAutoUpdateOnlyUnfocused;
   auto roots = m_feedsModel->serviceRoots();
   const auto full_caches = qlinq::from(roots)
-                             .select([](ServiceRoot* root) -> CacheForServiceRoot* {
-                               auto* cache = root->toCache();
+    .select([](ServiceRoot* root) -> CacheForServiceRoot* {
+    auto* cache = root->toCache();
 
-                               if (cache != nullptr) {
-                                 return cache;
-                               }
-                               else {
-                                 return nullptr;
-                               }
-                             })
-                             .where([](CacheForServiceRoot* cache) {
-                               return cache != nullptr && cache->hasCachedData();
-                             })
-                             .toList();
+    if (cache != nullptr) {
+      return cache;
+    }
+    else {
+      return nullptr;
+    }
+  })
+    .where([](CacheForServiceRoot* cache) {
+    return cache != nullptr && cache->hasCachedData();
+  })
+    .toList();
 
   // Skip this round of auto-updating, but only if user disabled it when main window is active
   // and there are no caches to synchronize and no feeds forced to fetch by accounts.
@@ -589,8 +594,8 @@ void FeedReader::executeNextAutoUpdate() {
     updateFeeds(feeds_for_update);
 
     if (qlinq::from(feeds_for_update).any([](const Feed* fd) {
-          return !fd->isQuiet();
-        })) {
+      return !fd->isQuiet();
+    })) {
       // NOTE: OSD/bubble informing about performing of scheduled update can be shown now.
       m_application->showGuiMessage(Notification::Event::ArticlesFetchingStarted,
                                     {tr("Starting auto-download of some feeds' articles"),
@@ -615,6 +620,7 @@ void FeedReader::onFeedUpdatesFinished(FeedDownloadResults updated_feeds) {
 
   if (!updated_feeds.erroredFeeds().isEmpty()) {
     QList<GuiAction> actions;
+
     if (auto* form = m_application->mainForm(); form != nullptr) {
       actions.append(GuiAction(tr("Show feeds with errors"), form, [form]() {
         form->showFeedsWithErrors();

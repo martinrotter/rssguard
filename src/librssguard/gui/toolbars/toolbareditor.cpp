@@ -10,7 +10,8 @@
 #include <QKeyEvent>
 #include <QWidgetAction>
 
-ToolBarEditor::ToolBarEditor(QWidget* parent) : QWidget(parent), m_ui(new Ui::ToolBarEditor), m_toolBar(nullptr) {
+ToolBarEditor::ToolBarEditor(QWidget* parent)
+  : QWidget(parent), m_ui(new Ui::ToolBarEditor), m_toolBar(nullptr) {
   m_ui->setupUi(this);
 
   // Create connections.
@@ -99,7 +100,7 @@ void ToolBarEditor::loadEditor(const QList<QAction*>& activated_actions, const Q
         if (const QAction* action = toolButton->defaultAction(); action) {
           const QString objectName = action->objectName();
           const QString name = action_item->data(Qt::ItemDataRole::UserRole).toString() +
-                               (objectName.isEmpty() ? "" : "[" + objectName.toStdString() + "]").c_str();
+            (objectName.isEmpty() ? "" : "[" + objectName.toStdString() + "]").c_str();
 
           action_item->setData(Qt::ItemDataRole::UserRole, name);
         }
@@ -167,7 +168,7 @@ void ToolBarEditor::updateActionsAvailability() {
                                       m_ui->m_listActivatedActions->currentRow() > 0);
   m_ui->m_btnMoveActionDown->setEnabled(m_ui->m_listActivatedActions->selectedItems().size() == 1 &&
                                         m_ui->m_listActivatedActions->currentRow() <
-                                          m_ui->m_listActivatedActions->count() - 1);
+                                        m_ui->m_listActivatedActions->count() - 1);
   m_ui->m_btnAddSelectedAction->setEnabled(m_ui->m_listAvailableActions->selectedItems().size() > 0);
 }
 
@@ -231,8 +232,8 @@ void ToolBarEditor::addSelectedAction() {
     QListWidgetItem* selected_item = items.at(0);
 
     m_ui->m_listActivatedActions
-      ->insertItem(m_ui->m_listActivatedActions->currentRow() + 1,
-                   m_ui->m_listAvailableActions->takeItem(m_ui->m_listAvailableActions->row(selected_item)));
+    ->insertItem(m_ui->m_listActivatedActions->currentRow() + 1,
+                 m_ui->m_listAvailableActions->takeItem(m_ui->m_listAvailableActions->row(selected_item)));
     m_ui->m_listActivatedActions->setCurrentRow(m_ui->m_listActivatedActions->currentRow() + 1);
     emit setupChanged();
   }
@@ -251,8 +252,8 @@ void ToolBarEditor::deleteSelectedAction() {
     }
     else {
       m_ui->m_listAvailableActions
-        ->insertItem(m_ui->m_listAvailableActions->currentRow() + 1,
-                     m_ui->m_listActivatedActions->takeItem(m_ui->m_listActivatedActions->row(selected_item)));
+      ->insertItem(m_ui->m_listAvailableActions->currentRow() + 1,
+                   m_ui->m_listActivatedActions->takeItem(m_ui->m_listActivatedActions->row(selected_item)));
       m_ui->m_listAvailableActions->sortItems(Qt::SortOrder::AscendingOrder);
       m_ui->m_listAvailableActions->setCurrentRow(m_ui->m_listAvailableActions->currentRow() + 1);
     }

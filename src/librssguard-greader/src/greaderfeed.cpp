@@ -14,7 +14,9 @@
 
 #include <QPointer>
 
-GreaderFeed::GreaderFeed(RootItem* parent) : Feed(parent) {}
+GreaderFeed::GreaderFeed(RootItem* parent)
+  : Feed(parent) {
+}
 
 GreaderServiceRoot* GreaderFeed::serviceRoot() const {
   return qobject_cast<GreaderServiceRoot*>(account());

@@ -6,8 +6,9 @@
 
 #include <QtGlobal>
 
-MessageCountSpinBox::MessageCountSpinBox(QWidget* parent) : QSpinBox(parent) {
-  connect(this, QOverload<int>::of(&QSpinBox::valueChanged), this, [=](int value) {
+MessageCountSpinBox::MessageCountSpinBox(QWidget* parent)
+  : QSpinBox(parent) {
+  connect(this, QOverload<int>::of(&QSpinBox::valueChanged), this, [ = ](int value) {
     if (value <= 0) {
       setSuffix(QSL(" ") + tr("= unlimited"));
     }

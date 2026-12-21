@@ -15,7 +15,7 @@
 class ApplicationPaths;
 
 class RSSGUARD_DLLSPEC Settings : public QSettings {
-    Q_OBJECT
+  Q_OBJECT
 
   public:
     explicit Settings(const QString& file_name,
