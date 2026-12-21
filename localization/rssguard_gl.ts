@@ -1717,9 +1717,37 @@ ID propio de elemento: %5</translation>
   <context>
     <name>FilterMessage</name>
     <message>
-      <location filename="../src/librssguard/filtering/filterobjects.cpp" line="278"/>
+      <location filename="../src/librssguard/filtering/filterobjects.cpp" line="284"/>
       <source>Expected a JSON object for article JSON data.</source>
       <translation type="unfinished">Expected a JSON object for article JSON data.</translation>
+    </message>
+  </context>
+  <context>
+    <name>FilterUtils</name>
+    <message>
+      <location filename="../src/librssguard/filtering/filterobjects.cpp" line="786"/>
+      <source>invalid URL &apos;%1&apos;</source>
+      <translation type="unfinished">invalid URL &apos;%1&apos;</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/filtering/filterobjects.cpp" line="799"/>
+      <source>HTTP request body must be string or ArrayBuffer</source>
+      <translation type="unfinished">HTTP request body must be string or ArrayBuffer</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/filtering/filterobjects.cpp" line="860"/>
+      <source>%1 request to &apos;%2&apos; failed: %3</source>
+      <translation type="unfinished">%1 request to &apos;%2&apos; failed: %3</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/filtering/filterobjects.cpp" line="894"/>
+      <source>GET request to &apos;%1&apos; failed with HTTP status %2</source>
+      <translation type="unfinished">GET request to &apos;%1&apos; failed with HTTP status %2</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard/filtering/filterobjects.cpp" line="906"/>
+      <source>response from &apos;%1&apos; is not valid JSON: %2</source>
+      <translation type="unfinished">response from &apos;%1&apos; is not valid JSON: %2</translation>
     </message>
   </context>
   <context>
