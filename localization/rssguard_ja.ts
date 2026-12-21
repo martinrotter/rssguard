@@ -29,7 +29,7 @@
     <message>
       <location filename="../src/librssguard/services/abstract/gui/accountdetails.ui" line="26"/>
       <source>Important</source>
-      <translation>重要な記事</translation>
+      <translation>重要記事</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/gui/accountdetails.ui" line="33"/>
@@ -161,12 +161,12 @@ version by clicking this popup notification.</source>
     <message>
       <location filename="../src/librssguard/gui/reusable/articleamountcontrol.ui" line="224"/>
       <source>Do not remove important articles</source>
-      <translation>重要な記事を削除しない</translation>
+      <translation>重要記事を削除しない</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/articleamountcontrol.ui" line="231"/>
       <source>Do not remove unread articles</source>
-      <translation>未読の記事を削除しない</translation>
+      <translation>未読記事を削除しない</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/articleamountcontrol.ui" line="238"/>
@@ -609,12 +609,12 @@ Number of disabled feeds: %3</source>
     <message>
       <location filename="../src/librssguard/database/databasecleaner.cpp" line="156"/>
       <source>Removing important articles...</source>
-      <translation>重要な記事を削除中…</translation>
+      <translation>重要記事を削除中…</translation>
     </message>
     <message>
       <location filename="../src/librssguard/database/databasecleaner.cpp" line="162"/>
       <source>Important articles purged...</source>
-      <translation>重要な記事の削除が完了しました…</translation>
+      <translation>重要記事の削除が完了しました…</translation>
     </message>
   </context>
   <context>
@@ -2841,7 +2841,7 @@ Icon themes base folder -&gt; &quot;%6&quot;</source>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formdatabasecleanup.ui" line="89"/>
       <source>Remove all important articles</source>
-      <translation>重要な記事をすべて削除</translation>
+      <translation>重要記事をすべて削除</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/dialogs/formdatabasecleanup.ui" line="101"/>
@@ -6699,12 +6699,12 @@ Login tokens expiration: %2</source>
     <message>
       <location filename="../src/librssguard/services/abstract/importantnode.cpp" line="16"/>
       <source>Important articles</source>
-      <translation>重要な記事</translation>
+      <translation>重要記事</translation>
     </message>
     <message>
       <location filename="../src/librssguard/services/abstract/importantnode.cpp" line="17"/>
       <source>You can find all important articles here.</source>
-      <translation>重要な記事はすべてここで見ることができます</translation>
+      <translation>重要記事はすべてここで見ることができます</translation>
     </message>
   </context>
   <context>
@@ -8019,7 +8019,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="268"/>
       <source>Highlight important articles</source>
-      <translation>重要な記事をハイライト</translation>
+      <translation>重要記事をハイライト</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="273"/>
@@ -8044,7 +8044,7 @@ Prediction against the current database. Later changes, script side effects and 
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="297"/>
       <source>Show important articles</source>
-      <translation>重要な記事のみを表示</translation>
+      <translation>重要記事のみを表示</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/toolbars/messagestoolbar.cpp" line="304"/>
@@ -8843,67 +8843,67 @@ List of supported readers:</source>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="710"/>
       <source>Feeds, folders and accounts with unread articles. In the article list, unread or important articles when article highlighting is on, and the unread article icon.</source>
-      <translation type="unfinished">Feeds, folders and accounts with unread articles. In the article list, unread or important articles when article highlighting is on, and the unread article icon.</translation>
+      <translation>未読記事があるフィード、フォルダー、アカウントの文字色。記事リストでは、記事の強調表示が有効な場合の未読・重要記事や、未読アイコンにも適用されます。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="714"/>
       <source>Feeds which received unread articles since you last opened them, and the folders and accounts that contain them.</source>
-      <translation type="unfinished">Feeds which received unread articles since you last opened them, and the folders and accounts that contain them.</translation>
+      <translation>前回開いてから新しい未読記事を受信したフィードと、それらを含むフォルダーおよびアカウント。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="718"/>
       <source>Feeds whose last fetch failed, or which were empty while &quot;Report feed as broken when it contains no articles&quot; is on, and the folders and accounts that contain them.</source>
-      <translation type="unfinished">Feeds whose last fetch failed, or which were empty while &quot;Report feed as broken when it contains no articles&quot; is on, and the folders and accounts that contain them.</translation>
+      <translation>前回の取得に失敗したフィード、または &quot;記事が含まれていないフィードを破損として報告する&quot; が有効な状態で空だったフィードと、それらを含むフォルダーおよびアカウント。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="722"/>
       <source>Accepted articles and successful saves in the article filter test results.</source>
-      <translation type="unfinished">Accepted articles and successful saves in the article filter test results.</translation>
+      <translation>記事フィルターのテスト結果における、条件に一致した(受け入れられた)記事および保存に成功した項目。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="725"/>
       <source>Switched-off feeds and disabled article filters.</source>
-      <translation type="unfinished">Switched-off feeds and disabled article filters.</translation>
+      <translation>無効化されたフィードおよび記事フィルター。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="728"/>
       <source>Background of folders in the feed list.</source>
-      <translation type="unfinished">Background of folders in the feed list.</translation>
+      <translation>フィードリスト内のフォルダーの背景色。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="731"/>
       <source>Unread article counts in the feed list.</source>
-      <translation type="unfinished">Unread article counts in the feed list.</translation>
+      <translation>フィードリスト内の未読記事数。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="738"/>
       <source>Used instead in selected rows.</source>
-      <translation type="unfinished">Used instead in selected rows.</translation>
+      <translation>選択された行では代わりにこちらが使用されます。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="748"/>
       <source>unread items</source>
-      <translation type="unfinished">unread items</translation>
+      <translation>未読アイテム</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="751"/>
       <source>unread items (selected)</source>
-      <translation type="unfinished">unread items (selected)</translation>
+      <translation>未読アイテム（選択時）</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="757"/>
       <source>errored items (selected)</source>
-      <translation type="unfinished">errored items (selected)</translation>
+      <translation>エラーアイテム（選択時）</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="763"/>
       <source>items with new articles (selected)</source>
-      <translation type="unfinished">items with new articles (selected)</translation>
+      <translation>新着記事があるアイテム（選択時）</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="766"/>
       <source>filter test results: success</source>
-      <translation type="unfinished">filter test results: success</translation>
+      <translation>フィルターテスト結果: 成功</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="769"/>
@@ -8918,12 +8918,12 @@ List of supported readers:</source>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="775"/>
       <source>folders background (selected)</source>
-      <translation type="unfinished">folders background (selected)</translation>
+      <translation>フォルダの背景（選択時）</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="781"/>
       <source>article counts (selected)</source>
-      <translation type="unfinished">article counts (selected)</translation>
+      <translation>記事数（選択時）</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="778"/>
@@ -10738,7 +10738,7 @@ This can tremendously speed up the application if you have hundreds of thousands
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="316"/>
       <source>Hide article counts if there are no unread articles</source>
-      <translation>未読の記事がない場合は記事カウントを非表示にする</translation>
+      <translation>未読記事がない場合は記事カウントを非表示にする</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="330"/>
@@ -10758,7 +10758,7 @@ This can tremendously speed up the application if you have hundreds of thousands
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="357"/>
       <source>Also always show article counts from labels and important articles</source>
-      <translation>また、ラベルと重要な記事からの記事数を常に表示</translation>
+      <translation>また、ラベルと重要記事からの記事数を常に表示</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="364"/>
@@ -10773,7 +10773,7 @@ This can tremendously speed up the application if you have hundreds of thousands
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="378"/>
       <source>Select last selected feed list item on application startup</source>
-      <translation type="unfinished">Select last selected feed list item on application startup</translation>
+      <translation>アプリ起動時に前回選択していたフィードリストのアイテムを選択</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="406"/>
