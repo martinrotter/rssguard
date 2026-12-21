@@ -637,10 +637,31 @@ void TestFeedCloning::commandPaletteUsesActiveAccountActions() {
   QCOMPARE(find_rows(QSL("Fetch all feeds")).size(), 1);
   search(QSL("command palette"));
   QVERIFY(find_rows(opener->text()).isEmpty());
-  search(QSL("add feed"));
-  const auto add_feed = find_rows(QSL("Add feed"));
-  QCOMPARE(add_feed.size(), 1);
-  QVERIFY(add_feed.first().data(Qt::AccessibleDescriptionRole).toString().contains(m_account->title()));
+  // The selected account's add commands are the main ones, which show their shortcuts.
+  struct AddCommand {
+    QString query;
+    QString mainActionName;
+    QString mainTitle;
+    QString accountTitle;
+  };
+
+  for (const auto& command :
+       {AddCommand{QSL("add feed"), QSL("m_actionAddFeedIntoSelectedItem"), QSL("Add new feed"), QSL("Add feed")},
+        AddCommand{QSL("add folder"),
+                   QSL("m_actionAddCategoryIntoSelectedItem"),
+                   QSL("Add new folder"),
+                   QSL("Add folder")}}) {
+    auto* main_action = m_window->findChild<QAction*>(command.mainActionName);
+    QVERIFY(main_action != nullptr && !main_action->shortcut().isEmpty());
+    search(command.query);
+    QVERIFY(find_rows(command.accountTitle).isEmpty());
+    const auto main_rows = find_rows(command.mainTitle);
+    QCOMPARE(main_rows.size(), 1);
+    QVERIFY(main_rows.first()
+            .data(Qt::AccessibleDescriptionRole)
+            .toString()
+            .contains(main_action->shortcut().toString(QKeySequence::NativeText)));
+  }
 
   search(QSL("import feeds"));
   const auto imports = find_rows(QSL("Import feeds"));
@@ -673,6 +694,13 @@ void TestFeedCloning::commandPaletteUsesActiveAccountActions() {
   QCoreApplication::processEvents();
   opener->trigger();
   QTRY_VERIFY(popup->isVisible());
+
+  // Accounts outside the selection keep their own add commands.
+  search(QSL("add feed"));
+  const auto add_feed = find_rows(QSL("Add feed"));
+  QCOMPARE(add_feed.size(), 1);
+  QVERIFY(add_feed.first().data(Qt::AccessibleDescriptionRole).toString().contains(m_account->title()));
+
   search(QSL("import feeds"));
   const auto account_import = [&find_rows, &belongs_to_other]() {
     const auto rows = find_rows(QSL("Import feeds"));
