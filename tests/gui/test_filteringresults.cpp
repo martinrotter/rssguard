@@ -1017,7 +1017,8 @@ void TestFilteringResults::feedBatchUpdatesCountsOnce() {
     const bool fetched = i < batch_size && !(preflight_error && i % 2 == 1);
 
     if (i < batch_size) {
-      QCOMPARE(feed->status(), fetched ? Feed::Status::NewMessages : preflight_status);
+      QCOMPARE(feed->status(), fetched ? Feed::Status::Normal : preflight_status);
+      QCOMPARE(feed->hasNewArticles(), fetched);
 
       if (!fetched) {
         QVERIFY(feed->statusString().contains(QSL("Controlled preflight error.")));

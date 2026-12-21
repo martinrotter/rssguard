@@ -40,12 +40,11 @@ class RSSGUARD_DLLSPEC Feed : public RootItem {
       SpecificAutoUpdate = 2
     };
 
-    // Specifies the actual "status" of the feed.
-    // For example if it has new messages, error
-    // occurred, and so on.
+    // Result of the last fetch of the feed, or a fetch in progress.
+    // Whether the feed has new articles is tracked separately, see hasNewArticles().
     enum class Status {
       Normal = 0,
-      NewMessages = 1,
+      // Value 1 was "new articles", now hasNewArticles().
       NetworkError = 2,
       AuthError = 3,
       ParsingError = 4,
@@ -90,6 +89,10 @@ class RSSGUARD_DLLSPEC Feed : public RootItem {
     Status status() const;
     QString statusString() const;
     void setStatus(Feed::Status status, const QString& status_text = {});
+
+    // Unread articles arrived since the user last opened the feed.
+    bool hasNewArticles() const;
+    void setHasNewArticles(bool has_new_articles);
 
     QString source() const;
     void setSource(const QString& source);
@@ -136,6 +139,7 @@ class RSSGUARD_DLLSPEC Feed : public RootItem {
     QString m_source;
     Status m_status;
     QString m_statusString;
+    bool m_hasNewArticles{};
     AutoUpdateType m_autoUpdateType;
     int m_autoUpdateInterval{}; // In seconds.
     QDateTime m_lastUpdated;

@@ -439,11 +439,14 @@ void SettingsGui::loadSettings() {
     lay->addWidget(rst_btn);
     lay->addWidget(clear_btn);
 
-    m_ui->m_layoutCustomColors
-    ->setWidget(row,
-                QFormLayout::ItemRole::LabelRole,
-                new QLabel(TextFactory::capitalizeFirstLetter(SkinEnums::palleteColorText(palette_enum.first)),
-                           this));
+    auto* lbl =
+      new QLabel(TextFactory::capitalizeFirstLetter(SkinEnums::palleteColorText(palette_enum.first)), this);
+    const QString description = SkinEnums::palleteColorDescription(palette_enum.first);
+
+    lbl->setToolTip(description);
+    clr_btn->setToolTip(description);
+
+    m_ui->m_layoutCustomColors->setWidget(row, QFormLayout::ItemRole::LabelRole, lbl);
     m_ui->m_layoutCustomColors->setLayout(row, QFormLayout::ItemRole::FieldRole, lay);
 
     row++;

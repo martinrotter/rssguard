@@ -529,7 +529,7 @@ void FeedsProxyModel::initializeFilters() {
   m_filters[FeedListFilter::ShowWithNewArticles] = [](const RootItem* item) {
     Feed* feed = item->toFeed();
 
-    return feed != nullptr && feed->status() == Feed::Status::NewMessages;
+    return feed != nullptr && feed->hasNewArticles();
   };
 }
 

@@ -52,6 +52,7 @@ class SkinEnums : public QObject {
     };
 
     static QString palleteColorText(PaletteColors col);
+    static QString palleteColorDescription(PaletteColors col);
 
     Q_ENUM(PaletteColors)
 };

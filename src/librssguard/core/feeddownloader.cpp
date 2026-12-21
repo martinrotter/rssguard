@@ -482,19 +482,21 @@ bool FeedDownloader::updateOneFeed(ServiceRoot* acc,
     qDebugNN << LOGSEC_FEEDDOWNLOADER << "Updating messages in DB took" << NONQUOTE_W_SPACE(tmr.nsecsElapsed() / 1000)
              << "microseconds.";
 
-    if (feed->status() != Feed::Status::NewMessages) {
-      feed->setStatus((!updated_messages.m_all.isEmpty() || !updated_messages.m_unread.isEmpty())
-                        ? Feed::Status::NewMessages
-                        : Feed::Status::Normal);
+    feed->setStatus(Feed::Status::Normal);
+
+    // Only opening the feed or reading all its articles clears this, not a fetch.
+    if (!updated_messages.m_newUnread.isEmpty()) {
+      feed->setHasNewArticles(true);
     }
 
-    qDebugNN << LOGSEC_FEEDDOWNLOADER << updated_messages.m_unread.size() << " unread messages and"
+    qDebugNN << LOGSEC_FEEDDOWNLOADER << updated_messages.m_newUnread.size() << " new unread messages,"
+             << NONQUOTE_W_SPACE(updated_messages.m_unread.size()) << "unread messages and"
              << NONQUOTE_W_SPACE(updated_messages.m_all.size()) << "total messages for feed"
              << QUOTE_W_SPACE(feed->customId()) << "stored in DB.";
 
     {
       QMutexLocker lck_results(&m_mutexResults);
-      m_results.appendUpdatedFeed(feed, updated_messages.m_unread);
+      m_results.appendUpdatedFeed(feed, updated_messages.m_newUnread);
     }
   }
   catch (const FeedFetchException& feed_ex) {

@@ -344,6 +344,7 @@ void TestDatabaseQueries::updatesMixedArticleBatch() {
 
   QCOMPARE(int(seeded.m_all.size()), existing_per_lookup * lookup_kind_count);
   QCOMPARE(seeded.m_unread.size(), seeded.m_all.size());
+  QCOMPARE(seeded.m_newUnread.size(), seeded.m_all.size());
 
   for (const Message& message : std::as_const(seeded_messages)) {
     QVERIFY(message.m_id > 0);
@@ -409,6 +410,8 @@ void TestDatabaseQueries::updatesMixedArticleBatch() {
 
   QCOMPARE(updated.m_all.size(), incoming_messages.size());
   QCOMPARE(updated.m_unread.size(), incoming_messages.size());
+  // Updated articles were unread already, only the inserted ones are new.
+  QCOMPARE(int(updated.m_newUnread.size()), new_per_lookup * lookup_kind_count);
 
   for (int i = 0; i < existing_per_lookup; ++i) {
     QCOMPARE(incoming_messages.at(i).m_id, seeded_messages.at(i).m_id);
@@ -1053,6 +1056,8 @@ void TestDatabaseQueries::overwriteAndOrdinaryPolicies() {
   QCOMPARE(stored.m_isRead, expected_read);
   QCOMPARE(stored.m_isImportant, expected_star);
   QCOMPARE(updated.m_unread.size(), saved && !expected_read ? 1 : 0);
+  // The article was read. Synchronized accounts only restore the service's read state, which is not new.
+  QCOMPARE(updated.m_newUnread.size(), saved && !expected_read && !syncable ? 1 : 0);
 
   if (!forced) {
     const Message& expected = preview.first().m_expectedStored;

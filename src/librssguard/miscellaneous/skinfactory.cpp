@@ -704,28 +704,66 @@ QVariant Skin::colorForModel(SkinEnums::PaletteColors type, bool use_skin_colors
   return (use_skin_colors && m_colorPalette.contains(type)) ? m_colorPalette[type] : QVariant();
 }
 
+QString SkinEnums::palleteColorDescription(PaletteColors col) {
+  switch (col) {
+    case SkinEnums::PaletteColors::FgInteresting:
+      return QObject::tr("Feeds, folders and accounts with unread articles. In the article list, unread or important "
+                         "articles when article highlighting is on, and the unread article icon.");
+
+    case SkinEnums::PaletteColors::FgNewMessages:
+      return QObject::tr("Feeds which received unread articles since you last opened them, and the folders and "
+                         "accounts that contain them.");
+
+    case SkinEnums::PaletteColors::FgError:
+      return QObject::tr("Feeds whose last fetch failed, or which were empty while \"Report feed as broken when it "
+                         "contains no articles\" is on, and the folders and accounts that contain them.");
+
+    case SkinEnums::PaletteColors::Allright:
+      return QObject::tr("Accepted articles and successful saves in the article filter test results.");
+
+    case SkinEnums::PaletteColors::FgDisabledFeed:
+      return QObject::tr("Switched-off feeds and disabled article filters.");
+
+    case SkinEnums::PaletteColors::BgFolder:
+      return QObject::tr("Background of folders in the feed list.");
+
+    case SkinEnums::PaletteColors::FgArticleCounts:
+      return QObject::tr("Unread article counts in the feed list.");
+
+    case SkinEnums::PaletteColors::FgSelectedInteresting:
+    case SkinEnums::PaletteColors::FgSelectedNewMessages:
+    case SkinEnums::PaletteColors::FgSelectedError:
+    case SkinEnums::PaletteColors::BgSelectedFolder:
+    case SkinEnums::PaletteColors::FgSelectedArticleCounts:
+      return QObject::tr("Used instead in selected rows.");
+
+    default:
+      return {};
+  }
+}
+
 QString SkinEnums::palleteColorText(PaletteColors col) {
   switch (col) {
     case SkinEnums::PaletteColors::FgInteresting:
-      return QObject::tr("interesting stuff");
+      return QObject::tr("unread items");
 
     case SkinEnums::PaletteColors::FgSelectedInteresting:
-      return QObject::tr("interesting stuff (highlighted)");
+      return QObject::tr("unread items (selected)");
 
     case SkinEnums::PaletteColors::FgError:
       return QObject::tr("errored items");
 
     case SkinEnums::PaletteColors::FgSelectedError:
-      return QObject::tr("errored items (highlighted)");
+      return QObject::tr("errored items (selected)");
 
     case SkinEnums::PaletteColors::FgNewMessages:
       return QObject::tr("items with new articles");
 
     case SkinEnums::PaletteColors::FgSelectedNewMessages:
-      return QObject::tr("items with new articles (highlighted)");
+      return QObject::tr("items with new articles (selected)");
 
     case SkinEnums::PaletteColors::Allright:
-      return QObject::tr("OK-ish color");
+      return QObject::tr("filter test results: success");
 
     case SkinEnums::PaletteColors::FgDisabledFeed:
       return QObject::tr("disabled items");
@@ -734,13 +772,13 @@ QString SkinEnums::palleteColorText(PaletteColors col) {
       return QObject::tr("folders background");
 
     case SkinEnums::PaletteColors::BgSelectedFolder:
-      return QObject::tr("folders background (highlighted)");
+      return QObject::tr("folders background (selected)");
 
     case SkinEnums::PaletteColors::FgArticleCounts:
       return QObject::tr("article counts");
 
     case SkinEnums::PaletteColors::FgSelectedArticleCounts:
-      return QObject::tr("article counts (highlighted)");
+      return QObject::tr("article counts (selected)");
 
     default:
       return {};

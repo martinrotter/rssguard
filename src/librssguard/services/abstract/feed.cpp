@@ -34,7 +34,7 @@ Feed::Feed(const QString& title, const QString& custom_id, const QIcon& icon, Ro
 
 Feed::Feed(const Feed& other)
   : RootItem(other), m_status(other.m_status), m_statusString(other.m_statusString),
-  m_totalCount(other.m_totalCount), m_unreadCount(other.m_unreadCount) {
+  m_hasNewArticles(other.m_hasNewArticles), m_totalCount(other.m_totalCount), m_unreadCount(other.m_unreadCount) {
   setKind(RootItem::Kind::Feed);
 
   setSource(other.source());
@@ -52,32 +52,6 @@ Feed::Feed(const Feed& other)
 
 QVariant Feed::data(int column, int role) const {
   switch (role) {
-    case HIGHLIGHTED_FOREGROUND_ROLE:
-      switch (status()) {
-        case Status::NewMessages:
-          return qApp->skins()->colorForModel(SkinEnums::PaletteColors::FgSelectedNewMessages);
-
-        case Status::Normal:
-          if (countOfUnreadMessages() > 0) {
-            return qApp->skins()->colorForModel(SkinEnums::PaletteColors::FgSelectedInteresting);
-          }
-          else {
-            return QVariant();
-          }
-
-        case Status::NetworkError:
-        case Status::ParsingError:
-        case Status::AuthError:
-        case Status::SqlError:
-        case Status::OtherError:
-        case Status::FilteringError:
-        case Status::ContainsNoArticles:
-          return qApp->skins()->colorForModel(SkinEnums::PaletteColors::FgSelectedError);
-
-        default:
-          return QVariant();
-      }
-
     case TEXT_DIRECTION_ROLE: {
       if (column == FDS_MODEL_TITLE_INDEX) {
         return rtlBehavior() == RtlBehavior::Everywhere ? Qt::LayoutDirection::RightToLeft
@@ -88,35 +62,32 @@ QVariant Feed::data(int column, int role) const {
       }
     }
 
-    case Qt::ItemDataRole::ForegroundRole: {
-      if (isSwitchedOff()) {
+    case Qt::ItemDataRole::ForegroundRole:
+    case HIGHLIGHTED_FOREGROUND_ROLE: {
+      const bool selected = role == HIGHLIGHTED_FOREGROUND_ROLE;
+
+      // Skins have no color for selected disabled feeds.
+      if (!selected && isSwitchedOff()) {
         return qApp->skins()->colorForModel(SkinEnums::PaletteColors::FgDisabledFeed);
       }
 
-      switch (status()) {
-        case Status::NewMessages:
-          return qApp->skins()->colorForModel(SkinEnums::PaletteColors::FgNewMessages);
-
-        case Status::Normal:
-          if (countOfUnreadMessages() > 0) {
-            return qApp->skins()->colorForModel(SkinEnums::PaletteColors::FgInteresting);
-          }
-          else {
-            return QVariant();
-          }
-
-        case Status::NetworkError:
-        case Status::ParsingError:
-        case Status::AuthError:
-        case Status::SqlError:
-        case Status::OtherError:
-        case Status::FilteringError:
-        case Status::ContainsNoArticles:
-          return qApp->skins()->colorForModel(SkinEnums::PaletteColors::FgError);
-
-        default:
-          return QVariant();
+      // A fetch in progress is not an error, so the feed keeps its new/unread color meanwhile.
+      if (isErrorStatus(status())) {
+        return qApp->skins()->colorForModel(selected ? SkinEnums::PaletteColors::FgSelectedError
+                                                     : SkinEnums::PaletteColors::FgError);
       }
+
+      if (hasNewArticles()) {
+        return qApp->skins()->colorForModel(selected ? SkinEnums::PaletteColors::FgSelectedNewMessages
+                                                     : SkinEnums::PaletteColors::FgNewMessages);
+      }
+
+      if (countOfUnreadMessages() > 0) {
+        return qApp->skins()->colorForModel(selected ? SkinEnums::PaletteColors::FgSelectedInteresting
+                                                     : SkinEnums::PaletteColors::FgInteresting);
+      }
+
+      return QVariant();
     }
 
     default:
@@ -230,11 +201,12 @@ void Feed::setCountOfAllMessages(int count_all_messages) {
 }
 
 void Feed::setCountOfUnreadMessages(int count_unread_messages) {
-  if (status() == Status::NewMessages && count_unread_messages < m_unreadCount) {
-    setStatus(Status::Normal);
-  }
-
   m_unreadCount = count_unread_messages;
+
+  // New articles are unread by definition.
+  if (count_unread_messages <= 0) {
+    setHasNewArticles(false);
+  }
 }
 
 bool Feed::canBeEdited() const {
@@ -265,7 +237,7 @@ Feed::Status Feed::status() const {
 }
 
 bool Feed::isErrorStatus(Feed::Status status) {
-  if (status == Feed::Status::Fetching || status == Feed::Status::NewMessages || status == Feed::Status::Normal) {
+  if (status == Feed::Status::Fetching || status == Feed::Status::Normal) {
     return false;
   }
   else {
@@ -282,6 +254,22 @@ void Feed::setStatus(Feed::Status status, const QString& status_text) {
   }
 
   recalculateVisualStateUpwards();
+}
+
+bool Feed::hasNewArticles() const {
+  return m_hasNewArticles;
+}
+
+void Feed::setHasNewArticles(bool has_new_articles) {
+  if (m_hasNewArticles == has_new_articles) {
+    return;
+  }
+
+  m_hasNewArticles = has_new_articles;
+
+  if (qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::PropagateFeedListStates)).toBool()) {
+    recalculateVisualStateUpwards();
+  }
 }
 
 QString Feed::source() const {
@@ -391,9 +379,6 @@ QString Feed::getStatusDescription() const {
     case Status::Normal:
       return tr("no errors");
 
-    case Status::NewMessages:
-      return tr("has new articles");
-
     case Status::AuthError:
       return tr("authentication error");
 
@@ -482,6 +467,10 @@ QString Feed::additionalTooltip() const {
 
   if (!m_statusString.simplified().isEmpty()) {
     stat += QSL(" (%1)").arg(m_statusString);
+  }
+
+  if (m_hasNewArticles) {
+    stat += QSL(", ") + tr("has new articles");
   }
 
   auto fltrs = qlinq::from(m_messageFilters)

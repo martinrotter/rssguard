@@ -551,7 +551,7 @@ void FormMessageFiltersManager::updateItemFromFilter(QListWidgetItem* item,
     item->setToolTip(tr("This filter was saved!"));
     item->setForeground(filter->enabled() ? QBrush()
                                           : QBrush(qApp->skins()
-                                                   ->colorForModel(SkinEnums::PaletteColors::FgInteresting)
+                                                   ->colorForModel(SkinEnums::PaletteColors::FgDisabledFeed)
                                                    .value<QColor>()));
   }
   else {

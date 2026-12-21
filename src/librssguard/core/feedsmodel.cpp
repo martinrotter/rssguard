@@ -322,7 +322,7 @@ QModelIndex FeedsModel::indexForItem(const RootItem* item) const {
 
 bool FeedsModel::hasAnyFeedNewMessages() const {
   return qlinq::from(m_rootItem->getSubTreeFeeds()).any([](const Feed* feed) {
-    return feed->status() == Feed::Status::NewMessages;
+    return feed->hasNewArticles();
   });
 }
 
@@ -570,6 +570,26 @@ void FeedsModel::purgeArticles(const QList<Feed*>& feeds) {
 
   notifyWithCounts();
   emit dataChangeNotificationTriggered(nullptr, ExternalDataChange::DatabaseCleaned);
+}
+
+void FeedsModel::markNewArticlesSeen(RootItem* item) {
+  if (item == nullptr || (item->kind() != RootItem::Kind::Feed && item->kind() != RootItem::Kind::Category &&
+                          item->kind() != RootItem::Kind::ServiceRoot)) {
+    return;
+  }
+
+  QList<RootItem*> changed_feeds;
+
+  for (Feed* feed : item->getSubTreeFeeds()) {
+    if (feed->hasNewArticles()) {
+      feed->setHasNewArticles(false);
+      changed_feeds.append(feed);
+    }
+  }
+
+  if (!changed_feeds.isEmpty()) {
+    onItemDataChanged(changed_feeds);
+  }
 }
 
 QVariant FeedsModel::data(const QModelIndex& index, int role) const {

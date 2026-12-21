@@ -719,19 +719,26 @@ bool RootItem::isAboutToBeDeleted() const {
 }
 
 QVariant RootItem::visualForegroundColor(int role) const {
+  const bool selected = role == HIGHLIGHTED_FOREGROUND_ROLE;
+
   switch (m_visualStatus) {
     case VisualStatus::Error:
-      return qApp->skins()->colorForModel(role == HIGHLIGHTED_FOREGROUND_ROLE
-                                            ? SkinEnums::PaletteColors::FgSelectedError
-                                            : SkinEnums::PaletteColors::FgError);
+      return qApp->skins()->colorForModel(selected ? SkinEnums::PaletteColors::FgSelectedError
+                                                   : SkinEnums::PaletteColors::FgError);
 
     case VisualStatus::NewMessages:
-      return qApp->skins()->colorForModel(role == HIGHLIGHTED_FOREGROUND_ROLE
-                                            ? SkinEnums::PaletteColors::FgSelectedNewMessages
-                                            : SkinEnums::PaletteColors::FgNewMessages);
+      return qApp->skins()->colorForModel(selected ? SkinEnums::PaletteColors::FgSelectedNewMessages
+                                                   : SkinEnums::PaletteColors::FgNewMessages);
 
     case VisualStatus::Normal:
     default:
+      // Folders and accounts use the same unread color as feeds, if they show the state of their feeds.
+      if ((kind() == Kind::Category || kind() == Kind::ServiceRoot) && countOfUnreadMessages() > 0 &&
+          qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::PropagateFeedListStates)).toBool()) {
+        return qApp->skins()->colorForModel(selected ? SkinEnums::PaletteColors::FgSelectedInteresting
+                                                     : SkinEnums::PaletteColors::FgInteresting);
+      }
+
       return QVariant();
   }
 }
@@ -743,7 +750,7 @@ RootItem::VisualStatus RootItem::visualStatus() const {
     if (Feed::isErrorStatus(feed_status)) {
       return VisualStatus::Error;
     }
-    else if (feed_status == Feed::Status::NewMessages) {
+    else if (toFeed()->hasNewArticles()) {
       return VisualStatus::NewMessages;
     }
   }

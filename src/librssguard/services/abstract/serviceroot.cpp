@@ -1402,6 +1402,11 @@ MessageUpdateReport ServiceRoot::updateMessages(QList<Message>& messages,
       return !removed_id_set.contains(msg.m_id);
     })
       .toList();
+    report.m_newUnread = qlinq::from(report.m_newUnread)
+      .where([&](const Message& msg) {
+      return !removed_id_set.contains(msg.m_id);
+    })
+      .toList();
   }
   catch (...) {
     report.captureFailure();

@@ -1850,6 +1850,10 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
 
     if (!saved.m_isRead && !saved.m_isDeleted) {
       report.m_unread.append(saved);
+
+      if (receipt.m_newIfUnread) {
+        report.m_newUnread.append(saved);
+      }
     }
   };
 
@@ -1875,6 +1879,8 @@ MessageUpdateReport DatabaseQueries::updateMessages(DatabaseFactory* db_factory,
           message.m_id = stored->m_id;
           receipt.m_id = stored->m_id;
         }
+
+        receipt.m_newIfUnread = stored == existing.constEnd() || (stored->m_isRead && !policy.m_syncable);
 
         switch (receipt.m_decision.m_action) {
           case MessageSaveAction::Skip:

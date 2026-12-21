@@ -55,6 +55,9 @@ struct MessageWriteResult {
   bool m_labelsChanged = false;
   bool m_labelsChecked = false;
   bool m_removedByCleanup = false;
+  // Saved unread, the article counts as new: it was not stored yet, or was read and its
+  // local feed marks updated articles unread. Synchronized accounts decide read states themselves.
+  bool m_newIfUnread = false;
   QString m_error;
 };
 
@@ -68,11 +71,13 @@ struct MessageSavePreview {
 };
 
 // The result of persistence. m_all/m_unread contain inserted and updated articles.
+// m_newUnread contains those of them which became unread by this save.
 // Metadata-only updates appear in receipts. Detailed mode verifies label changes.
 // A failed batch retains confirmed writes and the original exception. Callers
 // which propagate failures must call throwIfFailed() before using the result.
 struct MessageUpdateReport {
   QList<Message> m_unread;
+  QList<Message> m_newUnread;
   QList<Message> m_all;
   QList<MessageWriteResult> m_results;
   QString m_error;

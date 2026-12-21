@@ -99,7 +99,7 @@ QList<Message> GmailServiceRoot::obtainNewMessages(Feed* feed,
   Feed::Status error = Feed::Status::Normal;
   QList<Message> messages = network()->messages(feed, stated_messages, error, networkProxy());
 
-  if (error != Feed::Status::NewMessages && error != Feed::Status::Normal) {
+  if (error != Feed::Status::Normal) {
     throw FeedFetchException(error);
   }
 

@@ -57,6 +57,15 @@ FeedsView::FeedsView(QWidget* parent)
   connect(this, &FeedsView::expanded, this, &FeedsView::onIndexExpanded);
   connect(this, &FeedsView::collapsed, this, &FeedsView::onIndexCollapsed);
 
+  // Clicking the already selected item does not change the selection, but the user looked at it again.
+  connect(this, &FeedsView::clicked, this, [this](const QModelIndex& index) {
+    RootItem* item = m_sourceModel->itemForIndex(m_proxyModel->mapToSource(index));
+
+    if (item != nullptr && item == selectedItem()) {
+      m_sourceModel->markNewArticlesSeen(item);
+    }
+  });
+
   m_searchExpansionDelayer.setSingleShot(true);
   m_searchExpansionDelayer.setInterval(200);
   connect(&m_searchExpansionDelayer, &QTimer::timeout, this, [this]() {
@@ -1161,6 +1170,7 @@ void FeedsView::selectionChanged(const QItemSelection& selected, const QItemSele
   }
 
   emit itemSelected(selected_item);
+  m_sourceModel->markNewArticlesSeen(selected_item);
 
   if (!selectedIndexes().isEmpty() &&
       qApp->settings()->value(GROUP(Feeds), SETTING(Feeds::AutoExpandOnSelection)).toBool()) {

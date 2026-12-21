@@ -161,10 +161,12 @@ void TestFeedDeletion::copiedFeedPreservesStatusAndCounts() {
   Feed original;
   original.setCountOfAllMessages(9);
   original.setCountOfUnreadMessages(3);
-  original.setStatus(Feed::Status::NewMessages, QSL("original status"));
+  original.setStatus(Feed::Status::NetworkError, QSL("original status"));
+  original.setHasNewArticles(true);
 
   const Feed copy(original);
-  QCOMPARE(copy.status(), Feed::Status::NewMessages);
+  QCOMPARE(copy.status(), Feed::Status::NetworkError);
+  QVERIFY(copy.hasNewArticles());
   QCOMPARE(copy.statusString(), original.statusString());
   QCOMPARE(copy.countOfAllMessages(), 9);
   QCOMPARE(copy.countOfUnreadMessages(), 3);

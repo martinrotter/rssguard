@@ -10,6 +10,10 @@ Fixed:
 * Fixed a crash during background database reads, including while refreshing Google Calendar.
 * The command palette no longer cuts off keyboard shortcuts such as "Ctrl+O" on scaled displays.
 * The command palette no longer lists separate "Add folder" and "Add feed" commands without shortcuts for the selected account, next to the main commands that have them.
+* Feed list colors are consistent. "Items with new articles" means unread articles arrived since you last opened the feed. Updated articles you already read no longer count, and the next fetch no longer clears it. It clears when you open the feed or read all its articles.
+* Feeds keep their new or unread color while they are fetched, and folders and accounts show the unread color too.
+* New article notifications no longer include updates of articles which were already unread.
+* Custom skin colors have clearer names, such as "unread items" instead of "interesting stuff" and "(selected)" instead of "(highlighted)", and tooltips explaining where each color is used. The feed list colors are documented.
 
 5.3.1
 -----

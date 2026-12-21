@@ -22,6 +22,31 @@ Each "account" offers account-specific actions that are accessible in the releva
 
 Available actions and setup fields depend on the selected service. See [Supported Feed Readers](../supported-readers) for the available account types. To keep subscriptions directly in RSS Guard, start with [Standard RSS, Atom, JSON and other feeds](../services/standard).
 
+## Feed list colors
+Bold items have unread articles. The color of a feed shows the first state that applies, in this order:
+
+| Color | When it applies |
+|---|---|
+| Disabled items | The feed is switched off. |
+| Errored items | The last fetch failed, or the feed was empty while `Report feed as broken when it contains no articles` is on. |
+| Items with new articles | Unread articles arrived since you last opened the feed. |
+| Unread items | The feed has unread articles. |
+| Default text color | None of the above. |
+
+A feed has new articles when a fetch adds unread articles, or, for local feeds such as RSS/Atom, when an update makes a read article unread. That only happens with `Keep the stored read state during ordinary updates` off, or with filters that use `msg.overwrite = true`. Read state synchronized from an online service never counts as new.
+
+The feed stops having new articles when:
+* you select it, or the folder or account that contains it, in the feed list;
+* you click it again while it is selected;
+* it has no unread articles left, for example after `Mark all as read`;
+* RSS Guard restarts.
+
+A fetch never clears the state, even when it fails or brings nothing new. While a feed is being fetched, it shows no error color.
+
+Folders and accounts show errors and new articles of the feeds they contain, then their own unread articles, in the same order. This requires `Propagate feed state to parent nodes` in `Settings -> Feeds & articles`, which is on by default.
+
+Colors marked `(selected)` in `Settings -> User interface -> Custom skin colors` are used instead for the selected row. See [Custom skin colors](skins.md#custom-skin-colors).
+
 ## External tool icons
 
 In **Tools → Settings → External apps & tools → External tools**, select a tool and click **Change icon…** next to **Edit tool path**. Choose **Choose image…** to assign a custom icon, or **Use automatic icon** to restore the icon detected from the executable. The list previews the result; **Apply** or **OK** saves it.

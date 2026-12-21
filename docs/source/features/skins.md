@@ -72,12 +72,15 @@ Skin colors for dialogs and controls only work well with some styles. In practic
 ## Custom Skin Colors
 RSS Guard also lets you override some predefined skin colors in `Settings -> User interface -> Custom skin colors`.
 
-These colors are used dynamically for things such as:
-* items with new articles
-* interesting items
-* errored items
-* disabled items
-* an OK-ish status color used in some views
+Hover over a color there to see where it is used. The colors are:
+* `Unread items`: feeds, folders and accounts with unread articles; unread or important articles when article highlighting is on; the unread article icon
+* `Items with new articles`: feeds with unread articles which arrived since you last opened them
+* `Errored items`: feeds whose last fetch failed
+* `Disabled items`: switched-off feeds and disabled article filters
+* `Filter test results: success`: accepted articles and successful saves in the article filter test results
+* `Folders background` and `Article counts` in the feed list
+
+Colors marked `(selected)` are used instead in selected rows. See [Feed list colors](gui-concepts.md#feed-list-colors) for when each feed list color applies.
 
 This is useful when you like a skin overall but want better contrast or slightly different highlight colors.
 

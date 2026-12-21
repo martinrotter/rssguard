@@ -26,7 +26,7 @@ function(add_rssguard_test TEST_TARGET)
 
     if(TEST_TARGET STREQUAL "test_mediawikiparser" OR TEST_TARGET STREQUAL "test_feedicons" OR
        TEST_TARGET STREQUAL "test_feedvalidators" OR TEST_TARGET STREQUAL "test_feeddeletion" OR
-       TEST_TARGET STREQUAL "test_feedcloning")
+       TEST_TARGET STREQUAL "test_feedcloning" OR TEST_TARGET STREQUAL "test_feedliststates")
       set(TEST_EXTRA_PATH "$<TARGET_FILE_DIR:rssguard-standard>$<SEMICOLON>${CMAKE_SOURCE_DIR}/resources/scripts/libmpv$<SEMICOLON>")
     elseif(TEST_TARGET STREQUAL "test_styleditemdelegate" OR TEST_TARGET STREQUAL "test_zoom" OR
            TEST_TARGET STREQUAL "test_labelsmenu" OR TEST_TARGET STREQUAL "test_cookies" OR
@@ -304,6 +304,12 @@ if(ENABLE_TESTING)
   target_compile_definitions(test_feedcloning PRIVATE TEST_STANDARD_PLUGIN="$<TARGET_FILE:rssguard-standard>")
   target_include_directories(test_feedcloning PRIVATE ${CMAKE_BINARY_DIR}/src/librssguard)
   set_tests_properties(test_feedcloning PROPERTIES TIMEOUT 120)
+
+  add_rssguard_test(test_feedliststates gui/test_feedliststates.cpp)
+  add_dependencies(test_feedliststates rssguard-standard)
+  target_compile_definitions(test_feedliststates PRIVATE TEST_STANDARD_PLUGIN="$<TARGET_FILE:rssguard-standard>")
+  target_include_directories(test_feedliststates PRIVATE ${CMAKE_BINARY_DIR}/src/librssguard)
+  set_tests_properties(test_feedliststates PROPERTIES TIMEOUT 120)
 
   # These GUI classes are internal to the library and have no Windows DLL exports.
   add_rssguard_test(test_labelsmenu

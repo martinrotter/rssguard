@@ -82,6 +82,10 @@ class RSSGUARD_DLLSPEC FeedsModel : public QAbstractItemModel {
     // Determines if any feed has any new messages.
     bool hasAnyFeedNewMessages() const;
 
+    // The user opened the item, so its feeds no longer have new articles.
+    // Only feeds, folders and accounts are considered opened with their feeds.
+    void markNewArticlesSeen(RootItem* item);
+
     // Access to root item.
     RootItem* rootItem() const;
 
