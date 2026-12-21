@@ -8873,67 +8873,67 @@ Lijst met ondersteunde lezers:</translation>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="710"/>
       <source>Feeds, folders and accounts with unread articles. In the article list, unread or important articles when article highlighting is on, and the unread article icon.</source>
-      <translation type="unfinished">Feeds, folders and accounts with unread articles. In the article list, unread or important articles when article highlighting is on, and the unread article icon.</translation>
+      <translation>Feeds, mappen en accounts met ongelezen artikelen. In de artikellijst, ongelezen of belangrijke artikelen wanneer de markering van het artikel is ingeschakeld en het ongelezen artikelpictogram.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="714"/>
       <source>Feeds which received unread articles since you last opened them, and the folders and accounts that contain them.</source>
-      <translation type="unfinished">Feeds which received unread articles since you last opened them, and the folders and accounts that contain them.</translation>
+      <translation>Feeds die ongelezen artikelen ontvangen sinds je ze voor het laatst hebt geopend, en de mappen en accounts die ze bevatten.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="718"/>
       <source>Feeds whose last fetch failed, or which were empty while &quot;Report feed as broken when it contains no articles&quot; is on, and the folders and accounts that contain them.</source>
-      <translation type="unfinished">Feeds whose last fetch failed, or which were empty while &quot;Report feed as broken when it contains no articles&quot; is on, and the folders and accounts that contain them.</translation>
+      <translation>Feeds waarvan de laatste ophalen is mislukt, of welke leeg waren terwijl &quot;Rapport-feed als defect wanneer het geen artikelen bevat&quot; ingeschakeld is, en de mappen en accounts die ze bevatten.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="722"/>
       <source>Accepted articles and successful saves in the article filter test results.</source>
-      <translation type="unfinished">Accepted articles and successful saves in the article filter test results.</translation>
+      <translation>Aanvaarde artikelen en succesvolle opslaan in de testresultaten van het artikel.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="725"/>
       <source>Switched-off feeds and disabled article filters.</source>
-      <translation type="unfinished">Switched-off feeds and disabled article filters.</translation>
+      <translation>Uitgeschakeld feeds en uitgeschakelde artikelfilters.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="728"/>
       <source>Background of folders in the feed list.</source>
-      <translation type="unfinished">Background of folders in the feed list.</translation>
+      <translation>Achtergrond van mappen in de feedlijst.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="731"/>
       <source>Unread article counts in the feed list.</source>
-      <translation type="unfinished">Unread article counts in the feed list.</translation>
+      <translation>Ongelezen artikelen teller in de feedlijst.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="738"/>
       <source>Used instead in selected rows.</source>
-      <translation type="unfinished">Used instead in selected rows.</translation>
+      <translation>In plaats daarvan in geselecteerde rijen gebruikt.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="748"/>
       <source>unread items</source>
-      <translation type="unfinished">unread items</translation>
+      <translation>ongelezen artikelen</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="751"/>
       <source>unread items (selected)</source>
-      <translation type="unfinished">unread items (selected)</translation>
+      <translation>ongelezen items (geselecteerd)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="757"/>
       <source>errored items (selected)</source>
-      <translation type="unfinished">errored items (selected)</translation>
+      <translation>items met fouten (geselecteerd)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="763"/>
       <source>items with new articles (selected)</source>
-      <translation type="unfinished">items with new articles (selected)</translation>
+      <translation>items met nieuwe artikelen (geselecteerd)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="766"/>
       <source>filter test results: success</source>
-      <translation type="unfinished">filter test results: success</translation>
+      <translation>resultaten filtertests: succes</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="769"/>
@@ -8948,12 +8948,12 @@ Lijst met ondersteunde lezers:</translation>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="775"/>
       <source>folders background (selected)</source>
-      <translation type="unfinished">folders background (selected)</translation>
+      <translation>mappen achtergrond (geselecteerd)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="781"/>
       <source>article counts (selected)</source>
-      <translation type="unfinished">article counts (selected)</translation>
+      <translation>artikeltelling (geselecteerd)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="778"/>
@@ -10805,7 +10805,7 @@ Dit kan de applicatie enorm versnellen als je honderdduizenden artikelen hebt, m
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="378"/>
       <source>Select last selected feed list item on application startup</source>
-      <translation type="unfinished">Select last selected feed list item on application startup</translation>
+      <translation>Selecteer laatst geselecteerde feed lijst item bij het opstarten van de applicatie</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="406"/>
