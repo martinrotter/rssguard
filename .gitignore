@@ -10,6 +10,7 @@
 *.a
 *.lib
 *.exe
+!resources/scripts/uncrustify/bin/uncrustify.exe
 *.out
 *.app
 *.autosave

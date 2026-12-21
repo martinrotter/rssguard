@@ -8,6 +8,8 @@ Added:
 Fixed:
 * The feed list remembers whether it was shown or hidden across restarts and keeps its width when shown again. (#2561, #2562)
 * Fixed a crash during background database reads, including while refreshing Google Calendar.
+* The command palette no longer cuts off keyboard shortcuts such as "Ctrl+O" on scaled displays.
+* The command palette no longer lists separate "Add folder" and "Add feed" commands without shortcuts for the selected account, next to the main commands that have them.
 
 5.3.1
 -----

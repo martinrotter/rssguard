@@ -2,6 +2,7 @@
 
 #include "gui/reusable/searchlistpopup.h"
 
+#include <climits>
 #include <utility>
 
 #include <QApplication>
@@ -11,6 +12,8 @@
 #include <QListView>
 #include <QMetaType>
 #include <QMouseEvent>
+#include <QPaintEngine>
+#include <QPainter>
 #include <QRegion>
 #include <QScreen>
 #include <QSignalSpy>
@@ -30,10 +33,99 @@ namespace {
   QRect anchorAt(const QPoint& point = QGuiApplication::primaryScreen()->availableGeometry().center()) {
     return QRect(point, QSize(1, 1));
   }
+
+  // Records the text a delegate draws, after any eliding.
+  class TextCaptureEngine : public QPaintEngine {
+    public:
+      TextCaptureEngine()
+        : QPaintEngine(QPaintEngine::AllFeatures) {
+      }
+
+      QStringList texts;
+
+      bool begin(QPaintDevice*) override {
+        return true;
+      }
+
+      bool end() override {
+        return true;
+      }
+
+      void updateState(const QPaintEngineState&) override {}
+      void drawPixmap(const QRectF&, const QPixmap&, const QRectF&) override {}
+      void drawPath(const QPainterPath&) override {}
+      void drawPolygon(const QPointF*, int, PolygonDrawMode) override {}
+      void drawRects(const QRectF*, int) override {}
+
+      void drawTextItem(const QPointF&, const QTextItem& text_item) override {
+        texts.append(text_item.text());
+      }
+
+      Type type() const override {
+        return QPaintEngine::User;
+      }
+  };
+
+  class TextCaptureDevice : public QPaintDevice {
+    public:
+      explicit TextCaptureDevice(const QSize& size)
+        : m_size(size) {
+      }
+
+      QPaintEngine* paintEngine() const override {
+        return &m_engine;
+      }
+
+      QStringList texts() const {
+        return m_engine.texts;
+      }
+
+    protected:
+      int metric(PaintDeviceMetric metric) const override {
+        switch (metric) {
+          case PdmWidth:
+            return m_size.width();
+
+          case PdmHeight:
+            return m_size.height();
+
+          case PdmWidthMM:
+            return m_size.width() * 254 / 960;
+
+          case PdmHeightMM:
+            return m_size.height() * 254 / 960;
+
+          case PdmNumColors:
+            return INT_MAX;
+
+          case PdmDepth:
+            return 32;
+
+          case PdmDpiX:
+          case PdmDpiY:
+          case PdmPhysicalDpiX:
+          case PdmPhysicalDpiY:
+            return 96;
+
+          case PdmDevicePixelRatio:
+            return 1;
+
+          case PdmDevicePixelRatioScaled:
+            return int(QPaintDevice::devicePixelRatioFScale());
+
+          default:
+            return QPaintDevice::metric(metric);
+        }
+      }
+
+    private:
+      QSize m_size;
+      mutable TextCaptureEngine m_engine;
+  };
 } // namespace
 
 class TestSearchListPopup : public QObject {
-    Q_OBJECT
+  Q_OBJECT
 
   private slots:
     void initTestCase();
@@ -45,6 +137,7 @@ class TestSearchListPopup : public QObject {
     void resetsQueryAndPreservesPreparedRows();
     void doesNotActivateDuringInputMethodComposition();
     void fitsOnScreen();
+    void drawsShortcutsWithoutEliding();
 };
 
 void TestSearchListPopup::initTestCase() {
@@ -55,8 +148,8 @@ void TestSearchListPopup::initTestCase() {
 void TestSearchListPopup::activatesEnabledRowsWithKeyboardAndMouse() {
   SearchListPopup popup;
   const QVector<SearchListPopup::Row> rows{row(1, QStringLiteral("Fetch feed"), QStringLiteral("Feeds")),
-                                          row(2, QStringLiteral("Remove feed"), QStringLiteral("Feeds"), false),
-                                          row(3, QStringLiteral("Read article"), QStringLiteral("Articles"))};
+                                           row(2, QStringLiteral("Remove feed"), QStringLiteral("Feeds"), false),
+                                           row(3, QStringLiteral("Read article"), QStringLiteral("Articles"))};
   popup.setRows(rows);
   QSignalSpy activated(&popup, &SearchListPopup::activationRequested);
   QSignalSpy dismissed(&popup, &SearchListPopup::dismissed);
@@ -132,7 +225,8 @@ void TestSearchListPopup::pinGesturesKeepThePopupOpen() {
 
   popup.setLayoutDirection(Qt::RightToLeft);
   const auto rtl_rect = view->visualRect(second);
-  QTest::mouseClick(view->viewport(), Qt::LeftButton, Qt::NoModifier, QPoint(rtl_rect.left() + 8, rtl_rect.center().y()));
+  QTest::mouseClick(view->viewport(), Qt::LeftButton, Qt::NoModifier,
+                    QPoint(rtl_rect.left() + 8, rtl_rect.center().y()));
   QCOMPARE(pin_requests.count(), 1);
   QCOMPARE(pin_requests.takeFirst().first().toInt(), 2);
 
@@ -144,9 +238,11 @@ void TestSearchListPopup::pinGesturesKeepThePopupOpen() {
 void TestSearchListPopup::revealsHeadingWhenReturningToFirstResult() {
   SearchListPopup popup;
   QVector<SearchListPopup::Row> rows;
+
   for (int id = 0; id < 25; ++id) {
     rows.append(row(id, QStringLiteral("Command %1").arg(id), QStringLiteral("Commands")));
   }
+
   popup.setRows(std::move(rows));
   popup.openAt(anchorAt(), QStringLiteral("Search"), {});
   auto* view = popup.findChild<QListView*>();
@@ -273,6 +369,7 @@ void TestSearchListPopup::fitsOnScreen() {
   const QRect screen = QGuiApplication::primaryScreen()->availableGeometry();
   SearchListPopup popup;
   QVector<SearchListPopup::Row> rows;
+
   for (int id = 0; id < 25; ++id) {
     rows.append(row(id, QStringLiteral("Command %1").arg(id)));
   }
@@ -283,6 +380,63 @@ void TestSearchListPopup::fitsOnScreen() {
   const QPoint editor_position = popup.findChild<QLineEdit*>()->mapToGlobal(QPoint());
   popup.setRows({row(8, QStringLiteral("Settings"))});
   QCOMPARE(popup.findChild<QLineEdit*>()->mapToGlobal(QPoint()), editor_position);
+}
+
+void TestSearchListPopup::drawsShortcutsWithoutEliding() {
+  SearchListPopup popup;
+  const QStringList shortcuts{QStringLiteral("Ctrl+O"),
+                              QStringLiteral("Ctrl+N"),
+                              QStringLiteral("Ctrl+Shift+O"),
+                              QStringLiteral("Ctrl+Shift+N"),
+                              QStringLiteral("Alt+Shift+Del")};
+  QVector<SearchListPopup::Row> rows;
+
+  for (int i = 0; i < shortcuts.size(); ++i) {
+    auto entry = row(i + 1, QStringLiteral("Open in external browser"));
+    entry.detail = QStringLiteral("Articles");
+    entry.trailingText = shortcuts.at(i);
+    rows.append(entry);
+  }
+
+  popup.setRows(rows);
+  auto* view = popup.findChild<QListView*>();
+  QVERIFY(view != nullptr);
+  auto* delegate = view->itemDelegate();
+  auto* model = view->model();
+  QCOMPARE(model->rowCount(), int(rows.size()));
+
+  // Unhinted fonts at fractional sizes give widths such as 45.25 px, as on scaled displays.
+  for (int tenths = 60; tenths <= 160; tenths += 5) {
+    QFont font = view->font();
+    font.setHintingPreference(QFont::PreferNoHinting);
+    font.setPointSizeF(tenths / 10.0);
+
+    for (int i = 0; i < model->rowCount(); ++i) {
+      // Shortcuts wider than a third of the row are shortened on purpose.
+      if (QFontMetricsF(font).horizontalAdvance(shortcuts.at(i)) > 150.0) {
+        continue;
+      }
+
+      QStyleOptionViewItem option;
+      option.initFrom(view);
+      option.font = font;
+      option.rect = QRect(0, 0, 560, 48);
+      option.state |= QStyle::State_Enabled;
+
+      TextCaptureDevice device(option.rect.size());
+      {
+        QPainter painter(&device);
+        delegate->paint(&painter, option, model->index(i, 0));
+      }
+
+      QVERIFY2(device.texts().contains(shortcuts.at(i)),
+               qPrintable(QStringLiteral("Shortcut '%1' at %2 pt (%3 px wide) was drawn as %4")
+                          .arg(shortcuts.at(i),
+                               QString::number(font.pointSizeF()),
+                               QString::number(QFontMetricsF(font).horizontalAdvance(shortcuts.at(i))),
+                               device.texts().join(QStringLiteral(" | ")))));
+    }
+  }
 }
 
 QTEST_MAIN(TestSearchListPopup)

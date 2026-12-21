@@ -255,16 +255,21 @@ void CommandPalette::collect(Session& session) {
 
   session.accounts = qApp->feedReader()->feedsModel()->serviceRoots();
   const auto& accounts = session.accounts;
+  const auto& context = session.context;
+  const ServiceRoot* selection_account =
+    context.focusedFeed && !context.focusedFeed->deleting() ? context.focusedFeed->account() : nullptr;
 
   for (auto* account : accounts) {
     if (!account->deleting()) {
       add(account->serviceMenu(), account, Source::Account);
       add(account->addItemMenu(), account, Source::AddItem);
-      add(m_form.createAccountAddActions(*account, session.actionOwner), account, Source::AddItem);
+
+      // The main "Add new folder/feed" commands already act on the selected account and show their shortcuts.
+      if (account != selection_account) {
+        add(m_form.createAccountAddActions(*account, session.actionOwner), account, Source::AddItem);
+      }
     }
   }
-
-  const auto& context = session.context;
 
   if (!context.feedsTab) {
     return;
@@ -549,6 +554,7 @@ void CommandPalette::showResults(const QString& query, bool preserve_selection) 
       added.insert(entry.row.id);
     };
     QSet<QString> shown_pins;
+
     for (const auto& pin : pins) {
       if (pin.isEmpty() || shown_pins.contains(pin)) {
         continue;
@@ -556,6 +562,7 @@ void CommandPalette::showResults(const QString& query, bool preserve_selection) 
 
       for (int id : matches) {
         const auto& entry = session.entries[id];
+
         if (entry.stableKey == pin && entry.row.enabled) {
           append(entry, tr("Pinned"));
           shown_pins.insert(pin);
@@ -625,8 +632,10 @@ void CommandPalette::showResults(const QString& query, bool preserve_selection) 
   }
 
   QHash<int, bool> pin_states;
+
   for (const auto& row : std::as_const(rows)) {
     const auto& key = session.entries[row.id].stableKey;
+
     if (!key.isEmpty()) {
       pin_states.insert(row.id, pins.contains(key));
     }
@@ -641,12 +650,14 @@ void CommandPalette::togglePin(int id) {
   }
 
   const auto& key = m_session->entries[id].stableKey;
+
   if (key.isEmpty()) {
     return;
   }
 
   auto* settings = qApp->settings();
   auto pins = settings->value(GROUP(GUI), GUI::CommandPalettePins).toStringList();
+
   if (pins.removeAll(key) == 0) {
     pins.append(key);
   }

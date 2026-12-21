@@ -2,6 +2,7 @@
 
 #include "gui/reusable/searchlistpopup.h"
 
+#include <cmath>
 #include <utility>
 
 #include <QAbstractListModel>
@@ -42,9 +43,9 @@ namespace {
 class SearchListPopup::RowModel final : public QAbstractListModel {
   public:
     struct Entry {
-        Row row;
-        bool heading = false;
-        std::optional<bool> pinned;
+      Row row;
+      bool heading = false;
+      std::optional<bool> pinned;
     };
 
     using QAbstractListModel::QAbstractListModel;
@@ -84,6 +85,7 @@ class SearchListPopup::RowModel final : public QAbstractListModel {
 
     std::optional<int> availableId(const QModelIndex& index) const {
       const auto* item = entry(index);
+
       if (item != nullptr && !item->heading && item->row.enabled && item->row.id >= 0) {
         return item->row.id;
       }
@@ -98,17 +100,21 @@ class SearchListPopup::RowModel final : public QAbstractListModel {
 
     QVariant data(const QModelIndex& index, int role) const override {
       const auto* item = entry(index);
+
       if (item == nullptr) {
         return {};
       }
 
       const auto& row = item->row;
+
       switch (role) {
         case Qt::DisplayRole:
         case Qt::AccessibleTextRole:
           return row.title;
+
         case Qt::AccessibleDescriptionRole: {
           QStringList description{row.detail, row.trailingText};
+
           if (item->pinned.value_or(false)) {
             description.append(tr("Pinned"));
           }
@@ -116,17 +122,20 @@ class SearchListPopup::RowModel final : public QAbstractListModel {
           description.removeAll(QString());
           return description.join(QStringLiteral(", "));
         }
+
         case Qt::ToolTipRole: {
           const QString text = row.detail.isEmpty() ? row.title : tr("%1\n%2").arg(row.title, row.detail);
           const auto escaped = text.toHtmlEscaped().replace(QLatin1Char('\n'), QStringLiteral("<br>"));
           return QString(QStringLiteral("<qt>") + escaped + QStringLiteral("</qt>"));
         }
+
         case Qt::CheckStateRole:
           if (row.checked.has_value()) {
             return *row.checked ? Qt::Checked : Qt::Unchecked;
           }
 
           return {};
+
         default:
           return {};
       }
@@ -190,10 +199,13 @@ class SearchListPopup::RowDelegate final : public QStyledItemDelegate {
       const int icon_box = small_icon + 6;
       const int gap = qMax(6, margin);
       const int centered_icon_y = content.center().y() - (icon_box - 1) / 2;
-      const auto visual = [&item](const QRect& rect) { return QStyle::visualRect(item.direction, item.rect, rect); };
+      const auto visual = [&item](const QRect& rect) {
+      return QStyle::visualRect(item.direction, item.rect, rect);
+    };
 
       if (!row.icon.isNull()) {
         const QRect box = visual(QRect(content.left(), centered_icon_y, icon_box, icon_box));
+
         if (row.iconAccent.isValid() && !selected && enabled) {
           QColor background = row.iconAccent;
           background.setAlphaF(0.16);
@@ -210,13 +222,16 @@ class SearchListPopup::RowDelegate final : public QStyledItemDelegate {
 
       const int left = content.left() + icon_box + gap;
       int right = qMin(content.right() + 1, item.rect.right() + 1 - PinSlotWidth);
-      if (entry.pinned.has_value() && (entry.pinned.value() || selected || item.state.testFlag(QStyle::State_MouseOver))) {
+
+      if (entry.pinned.has_value() &&
+          (entry.pinned.value() || selected || item.state.testFlag(QStyle::State_MouseOver))) {
         drawPin(painter, pinSlot(item.rect, item.direction), foreground, entry.pinned.value());
       }
 
       if (!row.trailingText.isEmpty()) {
-        const int trailing_width = qBound(0, detail_metrics.horizontalAdvance(row.trailingText),
-                                          content.width() / 3);
+        // Round up: a width rounded down makes drawText() elide text that would fit.
+        const int trailing_width =
+          qBound(0, int(std::ceil(QFontMetricsF(item.font).horizontalAdvance(row.trailingText))), content.width() / 3);
         right -= trailing_width;
         drawText(painter, item, visual(QRect(right, content.top(), trailing_width, content.height())), item.font,
                  secondary, row.trailingText);
@@ -255,6 +270,7 @@ class SearchListPopup::RowDelegate final : public QStyledItemDelegate {
                    const QModelIndex& index) override {
       const auto* entry = index.isValid() ? static_cast<const RowModel*>(index.model())->entry(index) : nullptr;
       const auto slot = pinSlot(option.rect, option.direction);
+
       if (view != nullptr && event->type() == QEvent::ToolTip && entry != nullptr && entry->pinned.has_value() &&
           slot.contains(event->pos())) {
         QToolTip::showText(event->globalPos(),
@@ -270,20 +286,21 @@ class SearchListPopup::RowDelegate final : public QStyledItemDelegate {
   private:
     static void drawPin(QPainter* painter, const QRect& slot, const QColor& color, bool pinned) {
       static const QPainterPath shape = []() {
-        QPainterPath path;
-        path.moveTo(-3.5, -5.5);
-        path.lineTo(3.5, -5.5);
-        path.lineTo(2.5, -1.0);
-        path.lineTo(4.5, 1.0);
-        path.lineTo(4.5, 2.0);
-        path.lineTo(-4.5, 2.0);
-        path.lineTo(-4.5, 1.0);
-        path.lineTo(-2.5, -1.0);
-        path.closeSubpath();
-        path.moveTo(0.0, 2.0);
-        path.lineTo(0.0, 6.0);
-        return path;
-      }();
+      QPainterPath path;
+      path.moveTo(-3.5, -5.5);
+      path.lineTo(3.5, -5.5);
+      path.lineTo(2.5, -1.0);
+      path.lineTo(4.5, 1.0);
+      path.lineTo(4.5, 2.0);
+      path.lineTo(-4.5, 2.0);
+      path.lineTo(-4.5, 1.0);
+      path.lineTo(-2.5, -1.0);
+      path.closeSubpath();
+      path.moveTo(0.0, 2.0);
+      path.lineTo(0.0, 6.0);
+      return path;
+    }
+          ();
 
       painter->save();
       painter->setRenderHint(QPainter::Antialiasing);
@@ -328,8 +345,8 @@ class SearchListPopup::RowDelegate final : public QStyledItemDelegate {
 
 SearchListPopup::SearchListPopup(QWidget* parent)
   : QFrame(parent, Qt::Popup), m_context(new QLabel(this)), m_editor(new QLineEdit(this)),
-    m_results(new QListView(this)), m_emptyState(new QLabel(tr("No matching items"), this)),
-    m_model(new RowModel(this)) {
+  m_results(new QListView(this)), m_emptyState(new QLabel(tr("No matching items"), this)),
+  m_model(new RowModel(this)) {
   setFrameShape(QFrame::StyledPanel);
   setFrameShadow(QFrame::Plain);
   setAutoFillBackground(true);
@@ -410,6 +427,7 @@ void SearchListPopup::setRows(QVector<Row> rows, std::optional<int> preferred_id
   for (int position = 0; position < m_model->rowCount(); ++position) {
     const QModelIndex index = m_model->index(position, 0);
     const auto id = m_model->availableId(index);
+
     if (id) {
       if (!first.isValid()) {
         first = index;
@@ -479,11 +497,13 @@ bool SearchListPopup::eventFilter(QObject* watched, QEvent* event) {
   auto* key_event = static_cast<QKeyEvent*>(event);
   auto modifiers = key_event->modifiers();
   modifiers.setFlag(Qt::KeypadModifier, false);
+
   if (modifiers == Qt::ShiftModifier && (key_event->key() == Qt::Key_Enter || key_event->key() == Qt::Key_Return)) {
     if (const auto id = m_model->pinId(m_results->currentIndex())) {
       if (!key_event->isAutoRepeat()) {
         emit pinRequested(*id);
       }
+
       return true;
     }
   }
@@ -497,6 +517,7 @@ bool SearchListPopup::eventFilter(QObject* watched, QEvent* event) {
     case Qt::Key_Down:
       moveSelection(key_event->key() == Qt::Key_Up ? -1 : 1);
       return true;
+
     case Qt::Key_PageUp:
     case Qt::Key_PageDown: {
       const int current_height = qMax(1, m_results->sizeHintForRow(m_results->currentIndex().row()));
@@ -504,14 +525,17 @@ bool SearchListPopup::eventFilter(QObject* watched, QEvent* event) {
       moveSelection(key_event->key() == Qt::Key_PageUp ? -1 : 1, page);
       return true;
     }
+
     case Qt::Key_Enter:
     case Qt::Key_Return:
       activate(m_results->currentIndex());
       return true;
+
     case Qt::Key_Escape:
       m_dismissal = Dismissal::Cancelled;
       hide();
       return true;
+
     default:
       return QFrame::eventFilter(watched, event);
   }
@@ -519,12 +543,14 @@ bool SearchListPopup::eventFilter(QObject* watched, QEvent* event) {
 
 bool SearchListPopup::handlePinMouse(QEvent* event) {
   const auto type = event->type();
+
   if (!m_open || (type != QEvent::MouseButtonPress && type != QEvent::MouseButtonDblClick &&
                   type != QEvent::MouseButtonRelease)) {
     return false;
   }
 
   const auto* mouse = static_cast<QMouseEvent*>(event);
+
   if (mouse->button() != Qt::LeftButton) {
     return false;
   }
@@ -538,11 +564,14 @@ bool SearchListPopup::handlePinMouse(QEvent* event) {
   const auto id = m_model->pinId(index);
   const bool over_pin = id && pinSlot(m_results->visualRect(index), m_results->layoutDirection()).contains(pos);
   auto& pressed = static_cast<RowDelegate*>(m_results->itemDelegate())->pressedPin;
+
   if (type != QEvent::MouseButtonRelease) {
     pressed.reset();
+
     if (over_pin) {
       pressed.emplace(index);
     }
+
     return over_pin;
   }
 
@@ -552,18 +581,22 @@ bool SearchListPopup::handlePinMouse(QEvent* event) {
 
   const bool clicked = over_pin && *pressed == index;
   pressed.reset();
+
   if (clicked) {
     if (m_model->availableId(index)) {
       m_results->setCurrentIndex(index);
     }
+
     emit pinRequested(*id);
   }
+
   return true;
 }
 
 void SearchListPopup::keyPressEvent(QKeyEvent* event) {
   if (event->key() == Qt::Key_Escape) {
     event->accept();
+
     if (!m_composing) {
       m_dismissal = Dismissal::Cancelled;
       hide();
@@ -592,6 +625,7 @@ void SearchListPopup::mousePressEvent(QMouseEvent* event) {
 
 void SearchListPopup::hideEvent(QHideEvent* event) {
   QFrame::hideEvent(event);
+
   if (m_open) {
     m_open = false;
     static_cast<RowDelegate*>(m_results->itemDelegate())->pressedPin.reset();
@@ -610,15 +644,19 @@ void SearchListPopup::activate(const QModelIndex& index) {
 
 void SearchListPopup::moveSelection(int direction, int steps) {
   int position = m_results->currentIndex().row();
+
   if (position < 0 && direction < 0) {
     position = m_model->rowCount();
   }
 
   auto index = m_results->currentIndex();
+
   for (int next = position + direction; next >= 0 && next < m_model->rowCount(); next += direction) {
     const QModelIndex candidate = m_model->index(next, 0);
+
     if (m_model->availableId(candidate)) {
       index = candidate;
+
       if (--steps == 0) {
         break;
       }
@@ -638,17 +676,21 @@ void SearchListPopup::scrollToResult(const QModelIndex& index) {
 
   const auto previous = m_model->index(index.row() - 1, 0);
   const auto* entry = m_model->entry(previous);
+
   if (entry != nullptr && entry->heading) {
     m_results->scrollTo(previous, QAbstractItemView::EnsureVisible);
   }
+
   m_results->scrollTo(index, QAbstractItemView::EnsureVisible);
 }
 
 void SearchListPopup::updateGeometryForAnchor() {
   auto* target_screen = QGuiApplication::screenAt(m_anchor.center());
+
   if (target_screen == nullptr) {
     target_screen = parentWidget() == nullptr ? QGuiApplication::primaryScreen() : parentWidget()->screen();
   }
+
   if (target_screen == nullptr) {
     return;
   }
@@ -660,26 +702,30 @@ void SearchListPopup::updateGeometryForAnchor() {
   m_context->setText(QFontMetrics(m_context->font()).elidedText(m_contextText, Qt::ElideRight, context_width));
 
   int results_height = 0;
+
   for (int row = 0; row < qMin(9, m_model->rowCount()); ++row) {
     results_height += m_results->sizeHintForRow(row);
   }
 
   const auto empty_height = m_emptyState->sizeHint().height() + 12;
   const auto fixed_height = margins.top() + margins.bottom() + 2 * frameWidth() +
-                            m_editor->sizeHint().height() + layout()->spacing() +
-                            (m_context->isHidden() ? 0 : m_context->sizeHint().height() + layout()->spacing());
+    m_editor->sizeHint().height() + layout()->spacing() +
+    (m_context->isHidden() ? 0 : m_context->sizeHint().height() + layout()->spacing());
   const int preferred_height = fixed_height + (results_height > 0 ? results_height : empty_height);
   const int below = screen_area.bottom() - m_anchor.bottom();
   const int above = m_anchor.top() - screen_area.top();
+
   if (!m_openBelow.has_value()) {
     m_openBelow = below >= preferred_height || below >= above;
   }
+
   const bool keep_top = !*m_openBelow && isVisible();
   const int available = keep_top ? screen_area.bottom() - geometry().top() + 1 : (*m_openBelow ? below : above);
   const int space = qMax(available, fixed_height + 24);
   const int height = qMin(preferred_height, qMin(space, screen_area.height()));
   const int x = qBound(screen_area.left(), m_anchor.center().x() - width / 2, screen_area.right() - width + 1);
-  const int preferred_y = keep_top ? geometry().top() : (*m_openBelow ? m_anchor.bottom() + 1 : m_anchor.top() - height);
+  const int preferred_y = keep_top ? geometry().top() : (*m_openBelow ? m_anchor.bottom() + 1 : m_anchor.top() -
+                                                         height);
   const int y = qBound(screen_area.top(), preferred_y, screen_area.bottom() - height + 1);
   setGeometry(x, y, width, height);
 }
