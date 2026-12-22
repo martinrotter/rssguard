@@ -215,6 +215,12 @@ void TestFeedFetchSpacing::plainBatchFetchesEveryFeedOnce() {
   const QList<Feed*> feeds = addFeeds(QSL("a.test"), 20) + addFeeds(QSL("b.test"), 20) + addFeeds(QSL("c.test"), 1);
   QSignalSpy progress(m_reader.get(), &FeedReader::feedUpdatesProgress);
   QSignalSpy finished(m_reader.get(), &FeedReader::feedUpdatesFinished);
+  QSet<const Feed*> reported;
+
+  // Read the feed directly, QVariant cannot hold it without a declared metatype on Qt 5.
+  connect(m_reader.get(), &FeedReader::feedUpdatesProgress, this, [&reported](const Feed* feed) {
+    reported.insert(feed);
+  });
 
   m_reader->updateFeeds(feeds);
   QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 1, 20000);
@@ -236,10 +242,7 @@ void TestFeedFetchSpacing::plainBatchFetchesEveryFeedOnce() {
   QCOMPARE(m_account->m_slotRequests, int(feeds.size()));
   QCOMPARE(progress.size(), int(feeds.size()));
 
-  QSet<const Feed*> reported;
-
   for (int i = 0; i < progress.size(); ++i) {
-    reported.insert(progress.at(i).at(0).value<const Feed*>());
     QCOMPARE(progress.at(i).at(1).toInt(), i + 1);
     QCOMPARE(progress.at(i).at(2).toInt(), int(feeds.size()));
   }
