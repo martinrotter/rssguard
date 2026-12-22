@@ -1726,27 +1726,27 @@ Item ID: %5</translation>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="786"/>
       <source>invalid URL &apos;%1&apos;</source>
-      <translation type="unfinished">invalid URL &apos;%1&apos;</translation>
+      <translation>ongeldige URL &apos;%1&apos;</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="799"/>
       <source>HTTP request body must be string or ArrayBuffer</source>
-      <translation type="unfinished">HTTP request body must be string or ArrayBuffer</translation>
+      <translation>HTTP verzoek moet string of ArrayBuffer zijn</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="860"/>
       <source>%1 request to &apos;%2&apos; failed: %3</source>
-      <translation type="unfinished">%1 request to &apos;%2&apos; failed: %3</translation>
+      <translation>%1 verzoek aan &apos;%2&apos; mislukt: %3</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="894"/>
       <source>GET request to &apos;%1&apos; failed with HTTP status %2</source>
-      <translation type="unfinished">GET request to &apos;%1&apos; failed with HTTP status %2</translation>
+      <translation>GET verzoek voor &apos;%1&apos; mislukt met HTTP-status %2</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="906"/>
       <source>response from &apos;%1&apos; is not valid JSON: %2</source>
-      <translation type="unfinished">response from &apos;%1&apos; is not valid JSON: %2</translation>
+      <translation>reactie van &apos;%1&apos; is ongeldige JSON: %2</translation>
     </message>
   </context>
   <context>
@@ -12574,7 +12574,7 @@ Laad standaardfeeds: Zal kleine set van verschillende interessante feeds laden.<
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="281"/>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="297"/>
       <source>waiting for the host was cancelled</source>
-      <translation type="unfinished">waiting for the host was cancelled</translation>
+      <translation>wachten op de host werd geannuleerd</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="468"/>
