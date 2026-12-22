@@ -12541,7 +12541,7 @@ OPMLファイルからの読み込み：標準のOPML 2.0ファイルをイン�
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="281"/>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="297"/>
       <source>waiting for the host was cancelled</source>
-      <translation type="unfinished">waiting for the host was cancelled</translation>
+      <translation>ホストへの接続待機がキャンセルされました</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="468"/>
