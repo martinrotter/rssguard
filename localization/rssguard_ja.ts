@@ -1719,27 +1719,27 @@ Item custom ID: %5</source>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="786"/>
       <source>invalid URL &apos;%1&apos;</source>
-      <translation type="unfinished">invalid URL &apos;%1&apos;</translation>
+      <translation>無効なURL &apos;%1&apos;</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="799"/>
       <source>HTTP request body must be string or ArrayBuffer</source>
-      <translation type="unfinished">HTTP request body must be string or ArrayBuffer</translation>
+      <translation>HTTP リクエストの本文は文字列または ArrayBuffer である必要があります</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="860"/>
       <source>%1 request to &apos;%2&apos; failed: %3</source>
-      <translation type="unfinished">%1 request to &apos;%2&apos; failed: %3</translation>
+      <translation>&apos;%2&apos; への %1 リクエストに失敗しました: %3</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="894"/>
       <source>GET request to &apos;%1&apos; failed with HTTP status %2</source>
-      <translation type="unfinished">GET request to &apos;%1&apos; failed with HTTP status %2</translation>
+      <translation>&apos;%1&apos; への GET リクエストが HTTP ステータス %2 で失敗しました</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="906"/>
       <source>response from &apos;%1&apos; is not valid JSON: %2</source>
-      <translation type="unfinished">response from &apos;%1&apos; is not valid JSON: %2</translation>
+      <translation>&apos;%1&apos; からの応答は有効な JSON ではありません: %2</translation>
     </message>
   </context>
   <context>
