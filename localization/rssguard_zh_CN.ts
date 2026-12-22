@@ -8878,57 +8878,57 @@ List of supported readers:</source>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="718"/>
       <source>Feeds whose last fetch failed, or which were empty while &quot;Report feed as broken when it contains no articles&quot; is on, and the folders and accounts that contain them.</source>
-      <translation type="unfinished">Feeds whose last fetch failed, or which were empty while &quot;Report feed as broken when it contains no articles&quot; is on, and the folders and accounts that contain them.</translation>
+      <translation>上次获取失败的源，或者启用了 &quot;源不含文章时报告源损坏&quot;选项时没有内容的源，以及包含这些源的文件夹和账户。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="722"/>
       <source>Accepted articles and successful saves in the article filter test results.</source>
-      <translation type="unfinished">Accepted articles and successful saves in the article filter test results.</translation>
+      <translation>文章筛选测试结果中已接受的文章和成功的保存。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="725"/>
       <source>Switched-off feeds and disabled article filters.</source>
-      <translation type="unfinished">Switched-off feeds and disabled article filters.</translation>
+      <translation>关闭的源和已停用的文章过滤器。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="728"/>
       <source>Background of folders in the feed list.</source>
-      <translation type="unfinished">Background of folders in the feed list.</translation>
+      <translation>源列表中文件夹的背景。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="731"/>
       <source>Unread article counts in the feed list.</source>
-      <translation type="unfinished">Unread article counts in the feed list.</translation>
+      <translation>源列表中的未读文章数。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="738"/>
       <source>Used instead in selected rows.</source>
-      <translation type="unfinished">Used instead in selected rows.</translation>
+      <translation>在选定的行中使用。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="748"/>
       <source>unread items</source>
-      <translation type="unfinished">unread items</translation>
+      <translation>未读项</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="751"/>
       <source>unread items (selected)</source>
-      <translation type="unfinished">unread items (selected)</translation>
+      <translation>未读项 (已选)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="757"/>
       <source>errored items (selected)</source>
-      <translation type="unfinished">errored items (selected)</translation>
+      <translation>错误的项目（已选）</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="763"/>
       <source>items with new articles (selected)</source>
-      <translation type="unfinished">items with new articles (selected)</translation>
+      <translation>带有新文章的项（已选）</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="766"/>
       <source>filter test results: success</source>
-      <translation type="unfinished">filter test results: success</translation>
+      <translation>筛选器测试结果：成功</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="769"/>
@@ -8943,12 +8943,12 @@ List of supported readers:</source>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="775"/>
       <source>folders background (selected)</source>
-      <translation type="unfinished">folders background (selected)</translation>
+      <translation>文件夹背景(已选)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="781"/>
       <source>article counts (selected)</source>
-      <translation type="unfinished">article counts (selected)</translation>
+      <translation>文章数 (已选)</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="778"/>
@@ -10798,7 +10798,7 @@ This can tremendously speed up the application if you have hundreds of thousands
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="378"/>
       <source>Select last selected feed list item on application startup</source>
-      <translation type="unfinished">Select last selected feed list item on application startup</translation>
+      <translation>在应用程序启动时选择上次选定的源列表项</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/settings/settingsfeedsmessages.ui" line="406"/>
