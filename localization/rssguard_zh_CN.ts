@@ -1718,27 +1718,27 @@ Item custom ID: %5</source>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="786"/>
       <source>invalid URL &apos;%1&apos;</source>
-      <translation type="unfinished">invalid URL &apos;%1&apos;</translation>
+      <translation>无效的 URL &apos;%1&apos;</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="799"/>
       <source>HTTP request body must be string or ArrayBuffer</source>
-      <translation type="unfinished">HTTP request body must be string or ArrayBuffer</translation>
+      <translation>HTTP 请求正文必须是字符串或 ArrayBuffer</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="860"/>
       <source>%1 request to &apos;%2&apos; failed: %3</source>
-      <translation type="unfinished">%1 request to &apos;%2&apos; failed: %3</translation>
+      <translation>到 &apos;%2&apos; 的 %1请求失败： %3</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="894"/>
       <source>GET request to &apos;%1&apos; failed with HTTP status %2</source>
-      <translation type="unfinished">GET request to &apos;%1&apos; failed with HTTP status %2</translation>
+      <translation>到 &apos;%1&apos; 的 GET 请求失败，HTTP 状态 %2</translation>
     </message>
     <message>
       <location filename="../src/librssguard/filtering/filterobjects.cpp" line="906"/>
       <source>response from &apos;%1&apos; is not valid JSON: %2</source>
-      <translation type="unfinished">response from &apos;%1&apos; is not valid JSON: %2</translation>
+      <translation>来自 &apos;%1&apos; 的响应不是有效的 JSON: %2</translation>
     </message>
   </context>
   <context>
@@ -8868,12 +8868,12 @@ List of supported readers:</source>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="710"/>
       <source>Feeds, folders and accounts with unread articles. In the article list, unread or important articles when article highlighting is on, and the unread article icon.</source>
-      <translation type="unfinished">Feeds, folders and accounts with unread articles. In the article list, unread or important articles when article highlighting is on, and the unread article icon.</translation>
+      <translation>包含未读文章的源、文件夹和账户。在文章列表中，当开启文章高亮功能时，未读或重要的文章；此外还有未读文章图标。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="714"/>
       <source>Feeds which received unread articles since you last opened them, and the folders and accounts that contain them.</source>
-      <translation type="unfinished">Feeds which received unread articles since you last opened them, and the folders and accounts that contain them.</translation>
+      <translation>自您上次打开以来收到未读文章的源，以及包含它们的文件夹和账户。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="718"/>
