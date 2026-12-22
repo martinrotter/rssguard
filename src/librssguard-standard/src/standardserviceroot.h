@@ -12,6 +12,7 @@
 #include <QPair>
 #include <QPointer>
 #include <QSet>
+#include <QWaitCondition>
 
 class StandardCategory;
 class FeedsImportExportModel;
@@ -48,6 +49,7 @@ class StandardServiceRoot : public ServiceRoot {
                                                        const QHash<ServiceRoot::BagOfMessages, QStringList>&
                                                        stated_messages,
                                                        const QHash<QString, QStringList>& tagged_messages) override;
+    virtual qint64 acquireFeedFetchSlot(Feed* feed) override;
 
     virtual std::optional<Message> modifyArticleOnOpen(Feed& feed, const Message& message) override;
 
@@ -56,8 +58,21 @@ class StandardServiceRoot : public ServiceRoot {
                                        RootItem* focused_item,
                                        QObject& action_owner) override;
 
+    // Waits for the host's next free slot. Do not use for feed fetching, which must not
+    // block its threads: the feed downloader uses acquireFeedFetchSlot() instead.
+    // Throws ApplicationException if the wait is interrupted.
     void spaceHost(const QString& host, const QString& url);
+
+    // Makes running and future spaceHost() waits fail at once, until resumeHostWaits() is called.
+    // Use it when the operation which makes the requests is cancelled. Calls can be nested.
+    void interruptHostWaits();
+    void resumeHostWaits();
+    bool hostWaitsInterrupted();
     void resetHostSpacing(const QString& host, const QDateTime& next_dt);
+
+    // Takes the host's slot and returns 0 if a request can be made now.
+    // Otherwise returns milliseconds until the host's next free slot.
+    qint64 acquireHostSlot(const QString& host);
 
     // If set to number > 0, then requests to fetch feeds
     // will be spaced by the given number (in seconds).
@@ -95,6 +110,8 @@ class StandardServiceRoot : public ServiceRoot {
     int m_spacingSameHostsRequests;
     QHash<QString, QDateTime> m_spacingHosts;
     QMutex m_spacingMutex;
+    QWaitCondition m_spacingWait;
+    int m_hostWaitInterrupts = 0;
 };
 
 #endif // STANDARDSERVICEROOT_H

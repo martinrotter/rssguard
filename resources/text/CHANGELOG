@@ -14,6 +14,7 @@ Fixed:
 * Feeds keep their new or unread color while they are fetched, and folders and accounts show the unread color too.
 * New article notifications no longer include updates of articles which were already unread.
 * Custom skin colors have clearer names, such as "unread items" instead of "interesting stuff" and "(selected)" instead of "(highlighted)", and tooltips explaining where each color is used. The feed list colors are documented.
+* With "Feed fetch spacing" set for an RSS/ATOM/JSON account, feeds waiting for their host no longer hold up feeds from other hosts. Stopping the fetch or quitting the app no longer waits for them either.
 
 5.3.1
 -----

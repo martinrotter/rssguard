@@ -500,6 +500,11 @@ void ServiceRoot::aboutToBeginFeedFetching(const QList<Feed*>& feeds,
   Q_UNUSED(tagged_messages)
 }
 
+qint64 ServiceRoot::acquireFeedFetchSlot(Feed* feed) {
+  Q_UNUSED(feed)
+  return 0;
+}
+
 void ServiceRoot::itemChanged(const QList<RootItem*>& items) {
   emit dataChanged(items);
 }

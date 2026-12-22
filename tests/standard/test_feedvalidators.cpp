@@ -14,8 +14,12 @@
 #include <algorithm>
 
 #include <QAction>
+#include <QDialog>
 #include <QDir>
+#include <QElapsedTimer>
 #include <QPluginLoader>
+#include <QPushButton>
+#include <QScopeGuard>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTcpServer>
@@ -23,6 +27,7 @@
 #include <QTemporaryDir>
 #include <QTemporaryFile>
 #include <QTest>
+#include <QThreadPool>
 #include <QTimer>
 
 namespace {
@@ -46,6 +51,8 @@ class TestFeedValidators : public QObject {
     void commitOnlyAfterSuccessfulStorage();
     void calendarEventsPopulateArticles_data();
     void calendarEventsPopulateArticles();
+    void hostSpacingKeepsFetchThreadsFree();
+    void cancelledMetadataFetchDoesNotWaitForHost();
 };
 
 void TestFeedValidators::commitOnlyAfterSuccessfulStorage() {
@@ -286,6 +293,289 @@ void TestFeedValidators::calendarEventsPopulateArticles() {
   QVERIFY(article.m_contents.contains(QSL("Meeting room")));
   QVERIFY(article.m_contents.contains(QSL("Review plans and prepare the agenda<br/>Budget planning")));
   QVERIFY(article.m_rawContents.contains(QSL("DTSTART;VALUE=DATE")));
+}
+
+void TestFeedValidators::hostSpacingKeepsFetchThreadsFree() {
+  const QByteArray body = "<rss version=\"2.0\"><channel><title>Test</title><item>"
+    "<title>Article</title><guid>id-1</guid></item></channel></rss>";
+  QTcpServer server;
+  QVERIFY(server.listen(QHostAddress::LocalHost));
+  QElapsedTimer clock;
+  QList<qint64> requests;
+  clock.start();
+  connect(&server, &QTcpServer::newConnection, this, [&]() {
+    QTcpSocket* socket = server.nextPendingConnection();
+    connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
+    connect(socket, &QTcpSocket::readyRead, socket, [&, socket, request = QByteArray()]() mutable {
+      request += socket->readAll();
+
+      if (!request.contains("\r\n\r\n")) {
+        return;
+      }
+
+      requests.append(clock.elapsed());
+      socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/rss+xml\r\nContent-Length: " +
+                    QByteArray::number(body.size()) + "\r\nConnection: close\r\n\r\n" + body);
+      socket->disconnectFromHost();
+    });
+  });
+
+  QTemporaryFile file;
+  QVERIFY(file.open());
+  QCOMPARE(file.write(body), qint64(body.size()));
+  file.close();
+
+  QPluginLoader loader(QString::fromUtf8(TEST_STANDARD_PLUGIN));
+  auto* plugin = qobject_cast<ServiceEntryPoint*>(loader.instance());
+  QVERIFY2(plugin, qPrintable(loader.errorString()));
+  SeedAccount seed;
+  seed.setTitle(QSL("Spacing account"));
+  const QStringList sources = {QSL("http://127.0.0.1:%1/first").arg(server.serverPort()),
+                               QSL("http://127.0.0.1:%1/second").arg(server.serverPort()),
+                               file.fileName()};
+  qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+    DatabaseQueries::createOverwriteAccount(db, &seed);
+
+    for (const QString& source : sources) {
+      Feed seed_feed(&seed);
+      seed_feed.setCustomId(source);
+      seed_feed.setTitle(source);
+      seed_feed.setSource(source);
+      DatabaseQueries::createOverwriteFeed(db, &seed_feed, seed.accountId(), NO_PARENT_CATEGORY);
+    }
+  });
+
+  std::unique_ptr<ServiceRoot> account;
+  const auto roots = plugin->initializeSubtree();
+
+  for (auto* root : roots) {
+    if (root->accountId() == seed.accountId()) {
+      account.reset(root);
+    }
+    else {
+      delete root;
+    }
+  }
+
+  QVERIFY(account);
+  account->start(false);
+  account->setNetworkProxy(QNetworkProxy::NoProxy);
+
+  auto account_config = account->customDatabaseData();
+  account_config[QSL("requests_spacing")] = 1;
+  account->setCustomDatabaseData(account_config);
+
+  QList<Feed*> web_feeds;
+  Feed* file_feed = nullptr;
+  const auto feeds = account->getSubTreeFeeds();
+  QCOMPARE(feeds.size(), 3);
+
+  for (Feed* feed : feeds) {
+    const bool is_file = feed->source() == file.fileName();
+    auto config = feed->customDatabaseData();
+    config[QSL("source_type")] = int(is_file ? StandardFeed::SourceType::LocalFile : StandardFeed::SourceType::Url);
+    config[QSL("type")] = int(StandardFeed::Type::Rss2X);
+    config[QSL("use_account_proxy")] = true;
+    config[QSL("encoding")] = QSL("UTF-8");
+    feed->setCustomDatabaseData(config);
+
+    if (is_file) {
+      file_feed = feed;
+    }
+    else {
+      web_feeds.append(feed);
+    }
+  }
+
+  QVERIFY(file_feed);
+  QCOMPARE(web_feeds.size(), 2);
+
+  // The host slot is taken once, another feed of the host is told how long to wait.
+  QCOMPARE(account->acquireFeedFetchSlot(web_feeds.at(0)), qint64(0));
+  const qint64 wait = account->acquireFeedFetchSlot(web_feeds.at(1));
+  QVERIFY2(wait > 0 && wait <= 1000, qPrintable(QString::number(wait)));
+  QVERIFY(account->acquireFeedFetchSlot(web_feeds.at(0)) > 0);
+
+  // Feeds which are not downloaded from a host never wait.
+  QCOMPARE(account->acquireFeedFetchSlot(file_feed), qint64(0));
+  QCOMPARE(account->acquireFeedFetchSlot(file_feed), qint64(0));
+  QVERIFY(requests.isEmpty());
+
+  // With one fetch thread, a feed sleeping for its host would hold the local feed back.
+#if QT_VERSION_MAJOR > 5
+  QThreadPool* pool = qApp->workHorsePool();
+#else
+  QThreadPool* pool = QThreadPool::globalInstance();
+#endif
+  const int previous_threads = pool->maxThreadCount();
+  const auto restore_threads = qScopeGuard([&]() {
+    pool->setMaxThreadCount(previous_threads);
+  });
+  pool->setMaxThreadCount(1);
+
+  QList<const Feed*> finished_feeds;
+  QList<qint64> finished_times;
+  const auto progress = connect(qApp->feedReader(), &FeedReader::feedUpdatesProgress, this, [&](const Feed* feed) {
+    finished_feeds.append(feed);
+    finished_times.append(clock.elapsed());
+  });
+  const auto disconnect_progress = qScopeGuard([&]() {
+    disconnect(progress);
+  });
+  QSignalSpy finished(qApp->feedReader(), &FeedReader::feedUpdatesFinished);
+  QSignalSpy unlocked(qApp->feedUpdateLock(), &Mutex::unlocked);
+  qApp->feedReader()->updateFeeds(feeds, true);
+  QVERIFY(!finished.isEmpty() || finished.wait(15000));
+  QVERIFY(!unlocked.isEmpty() || unlocked.wait(10000));
+
+  for (Feed* feed : feeds) {
+    QVERIFY2(feed->status() == Feed::Status::Normal, qPrintable(feed->statusString()));
+  }
+
+  // Requests to the host keep their distance, counted from the slot taken above.
+  QCOMPARE(requests.size(), 2);
+  QVERIFY2(requests.at(1) - requests.at(0) >= 950, qPrintable(QString::number(requests.at(1) - requests.at(0))));
+
+  // The local feed did not wait for the host: it finished before the first request was even allowed.
+  QCOMPARE(finished_feeds.size(), 3);
+  QCOMPARE(finished_feeds.first(), file_feed);
+  QVERIFY2(finished_times.first() < requests.at(0),
+           qPrintable(QSL("%1 vs %2").arg(finished_times.first()).arg(requests.at(0))));
+}
+
+void TestFeedValidators::cancelledMetadataFetchDoesNotWaitForHost() {
+  const QByteArray body = "<rss version=\"2.0\"><channel><title>Test</title><item>"
+    "<title>Article</title><guid>id-1</guid></item></channel></rss>";
+  QTcpServer server;
+  QVERIFY(server.listen(QHostAddress::LocalHost));
+  QSet<QByteArray> requested_feeds;
+  connect(&server, &QTcpServer::newConnection, this, [&]() {
+    QTcpSocket* socket = server.nextPendingConnection();
+    connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
+    connect(socket, &QTcpSocket::readyRead, socket, [&, socket, request = QByteArray()]() mutable {
+      request += socket->readAll();
+
+      if (!request.contains("\r\n\r\n")) {
+        return;
+      }
+
+      const QByteArray path = request.split(' ').value(1);
+
+      if (path.startsWith("/feed-")) {
+        requested_feeds.insert(path);
+        socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/rss+xml\r\nContent-Length: " +
+                      QByteArray::number(body.size()) + "\r\nConnection: close\r\n\r\n" + body);
+      }
+      else {
+        // Icons and the like.
+        socket->write("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+      }
+
+      socket->disconnectFromHost();
+    });
+  });
+
+  QPluginLoader loader(QString::fromUtf8(TEST_STANDARD_PLUGIN));
+  auto* plugin = qobject_cast<ServiceEntryPoint*>(loader.instance());
+  QVERIFY2(plugin, qPrintable(loader.errorString()));
+  SeedAccount seed;
+  seed.setTitle(QSL("Metadata spacing account"));
+  qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+    DatabaseQueries::createOverwriteAccount(db, &seed);
+
+    for (int i = 0; i < 3; ++i) {
+      Feed seed_feed(&seed);
+      seed_feed.setCustomId(QSL("metadata-%1").arg(i));
+      seed_feed.setTitle(seed_feed.customId());
+      seed_feed.setSource(QSL("http://127.0.0.1:%1/feed-%2").arg(server.serverPort()).arg(i));
+      DatabaseQueries::createOverwriteFeed(db, &seed_feed, seed.accountId(), NO_PARENT_CATEGORY);
+    }
+  });
+
+  std::unique_ptr<ServiceRoot> account;
+  const auto roots = plugin->initializeSubtree();
+
+  for (auto* root : roots) {
+    if (root->accountId() == seed.accountId()) {
+      account.reset(root);
+    }
+    else {
+      delete root;
+    }
+  }
+
+  QVERIFY(account);
+  account->start(false);
+  account->setNetworkProxy(QNetworkProxy::NoProxy);
+
+  // Far longer than the test may run.
+  const qint64 spacing = 60;
+  auto account_config = account->customDatabaseData();
+  account_config[QSL("requests_spacing")] = spacing;
+  account->setCustomDatabaseData(account_config);
+
+  const auto feeds = account->getSubTreeFeeds();
+  QList<RootItem*> selection;
+  QCOMPARE(feeds.size(), 3);
+
+  for (Feed* feed : feeds) {
+    auto config = feed->customDatabaseData();
+    config[QSL("type")] = int(StandardFeed::Type::Rss2X);
+    config[QSL("use_account_proxy")] = true;
+    config[QSL("encoding")] = QSL("UTF-8");
+    feed->setCustomDatabaseData(config);
+    selection.append(feed);
+  }
+
+  QObject action_owner;
+  const auto actions = account->feedContextActions(selection, feeds.first(), action_owner);
+  const QString metadata_title = QCoreApplication::translate("StandardServiceRoot", "Fetch metadata");
+  const auto metadata = std::find_if(actions.cbegin(), actions.cend(), [&metadata_title](const QAction* action) {
+    return action->text() == metadata_title;
+  });
+  QVERIFY(metadata != actions.cend());
+
+  // One feed is fetched at once, the others wait for the host. Cancel the progress dialog then.
+  bool cancel_clicked = false;
+  QTimer cancel_timer;
+  cancel_timer.setInterval(100);
+  connect(&cancel_timer, &QTimer::timeout, this, [&]() {
+    auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+
+    if (dialog == nullptr || requested_feeds.isEmpty()) {
+      return;
+    }
+
+    for (auto* button : dialog->findChildren<QPushButton*>()) {
+      if (button->isEnabled()) {
+        cancel_timer.stop();
+        cancel_clicked = true;
+        button->click();
+        return;
+      }
+    }
+  });
+  cancel_timer.start();
+
+  QElapsedTimer clock;
+  clock.start();
+  (*metadata)->trigger();
+  cancel_timer.stop();
+
+  QVERIFY(cancel_clicked);
+  QVERIFY2(clock.elapsed() < 10000, qPrintable(QString::number(clock.elapsed())));
+  QCOMPARE(requested_feeds.size(), 1);
+
+  // Cancelled feeds did not become errored.
+  for (Feed* feed : feeds) {
+    QVERIFY2(feed->status() != Feed::Status::OtherError, qPrintable(feed->statusString()));
+  }
+
+  // Slots of the cancelled feeds were given back and waiting works again.
+  const qint64 wait = account->acquireFeedFetchSlot(feeds.first());
+  QVERIFY2(wait > spacing * 1000 - 15000 && wait <= spacing * 1000, qPrintable(QString::number(wait)));
+  QVERIFY(qApp->feedUpdateLock()->tryLock());
+  qApp->feedUpdateLock()->unlock();
 }
 
 int main(int argc, char* argv[]) {

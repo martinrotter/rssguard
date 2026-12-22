@@ -71,8 +71,18 @@ FeedsImportExportModel::FeedsImportExportModel(StandardServiceRoot* account, QOb
 
 FeedsImportExportModel::~FeedsImportExportModel() {
   if (m_watcherLookup.isRunning()) {
+    // Lookups which wait for their host give up at once, otherwise closing would wait for them.
+    if (m_account != nullptr) {
+      m_account->interruptHostWaits();
+    }
+
     m_watcherLookup.cancel();
     m_watcherLookup.waitForFinished();
+
+    if (m_account != nullptr) {
+      m_account->resumeHostWaits();
+    }
+
     QCoreApplication::processEvents();
   }
 

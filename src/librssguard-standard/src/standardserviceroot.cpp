@@ -57,6 +57,7 @@
 #include <vector>
 
 #include <QAction>
+#include <QDeadlineTimer>
 #include <QElapsedTimer>
 #include <QPointer>
 #include <QScopeGuard>
@@ -264,37 +265,97 @@ void StandardServiceRoot::spaceHost(const QString& host, const QString& url) {
     return;
   }
 
-  m_spacingMutex.lock();
+  QMutexLocker lck(&m_spacingMutex);
+  const QDateTime now = QDateTime::currentDateTimeUtc();
+  const QDateTime last_slot = m_spacingHosts.value(host);
+  const qint64 msecs_to_wait = last_slot.isValid() ? now.msecsTo(last_slot.addSecs(m_spacingSameHostsRequests)) : 0;
 
-  QDateTime host_last_fetched = m_spacingHosts.value(host);
-  QDateTime now = QDateTime::currentDateTimeUtc();
-  int secs_to_wait = 0;
+  if (msecs_to_wait <= 0) {
+    // The host was not used within the spacing period.
+    resetHostSpacing(host, now);
+    return;
+  }
 
-  if (host_last_fetched.isValid()) {
-    // No last fetch time saved yet.
-    QDateTime last = host_last_fetched.addSecs(m_spacingSameHostsRequests);
+  if (m_hostWaitInterrupts > 0) {
+    // Nobody waits for the result anymore, so the host's slot is left to others.
+    throw ApplicationException(tr("waiting for the host was cancelled"));
+  }
 
-    if (last < now) {
-      // This host was last fetched sometimes in the past and not within the critical spacing window.
-      // We can therefore fetch now.
-      secs_to_wait = 0;
-    }
-    else {
-      secs_to_wait = now.secsTo(last);
+  resetHostSpacing(host, now.addMSecs(msecs_to_wait));
+  qDebugNN << LOGSEC_STANDARD << "Freezing feed with URL" << QUOTE_W_SPACE(url) << "for"
+           << NONQUOTE_W_SPACE(msecs_to_wait)
+           << "milliseconds, because its host was used for fetching another feed during the spacing period.";
+
+  QDeadlineTimer deadline(msecs_to_wait);
+
+  // The wait is woken up early only to be interrupted.
+  while (m_hostWaitInterrupts <= 0 && !deadline.hasExpired()) {
+    m_spacingWait.wait(&m_spacingMutex, deadline);
+  }
+
+  if (m_hostWaitInterrupts > 0 && !deadline.hasExpired()) {
+    throw ApplicationException(tr("waiting for the host was cancelled"));
+  }
+
+  qDebugNN << LOGSEC_STANDARD << "Freezing feed with URL" << QUOTE_W_SPACE(url) << "is done.";
+}
+
+void StandardServiceRoot::interruptHostWaits() {
+  QMutexLocker lck(&m_spacingMutex);
+  const QDateTime now = QDateTime::currentDateTimeUtc();
+
+  ++m_hostWaitInterrupts;
+
+  // Interrupted waits make no requests, so the slots they took in the future are given back.
+  for (auto slot = m_spacingHosts.begin(); slot != m_spacingHosts.end(); ++slot) {
+    if (slot.value() > now) {
+      slot.value() = now;
     }
   }
 
-  resetHostSpacing(host, now.addSecs(secs_to_wait));
+  m_spacingWait.wakeAll();
+}
 
-  m_spacingMutex.unlock();
+void StandardServiceRoot::resumeHostWaits() {
+  QMutexLocker lck(&m_spacingMutex);
 
-  if (secs_to_wait > 0) {
-    qDebugNN << LOGSEC_STANDARD << "Freezing feed with URL" << QUOTE_W_SPACE(url) << "for"
-             << NONQUOTE_W_SPACE(secs_to_wait)
-             << "seconds, because its host was used for fetching another feed during the spacing period.";
-    QThread::sleep(ulong(secs_to_wait));
-    qDebugNN << LOGSEC_STANDARD << "Freezing feed with URL" << QUOTE_W_SPACE(url) << "is done.";
+  m_hostWaitInterrupts = qMax(0, m_hostWaitInterrupts - 1);
+}
+
+bool StandardServiceRoot::hostWaitsInterrupted() {
+  QMutexLocker lck(&m_spacingMutex);
+
+  return m_hostWaitInterrupts > 0;
+}
+
+qint64 StandardServiceRoot::acquireHostSlot(const QString& host) {
+  if (m_spacingSameHostsRequests <= 0 || host.simplified().isEmpty()) {
+    return 0;
   }
+
+  QMutexLocker lck(&m_spacingMutex);
+  const QDateTime now = QDateTime::currentDateTimeUtc();
+  const QDateTime last_slot = m_spacingHosts.value(host);
+
+  if (last_slot.isValid()) {
+    const qint64 msecs_to_wait = now.msecsTo(last_slot.addSecs(m_spacingSameHostsRequests));
+
+    if (msecs_to_wait > 0) {
+      return msecs_to_wait;
+    }
+  }
+
+  resetHostSpacing(host, now);
+  return 0;
+}
+
+qint64 StandardServiceRoot::acquireFeedFetchSlot(Feed* feed) {
+  auto* standard_feed = static_cast<StandardFeed*>(feed);
+
+  // Only feeds downloaded from URLs make requests to remote hosts here.
+  return standard_feed->sourceType() == StandardFeed::SourceType::Url
+           ? acquireHostSlot(QUrl(standard_feed->source()).host())
+           : 0;
 }
 
 void StandardServiceRoot::resetHostSpacing(const QString& host, const QDateTime& next_dt) {
@@ -339,8 +400,7 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
     {HTTP_HEADERS_ACCEPT, StandardFeed::idealHttpAcceptForFeedType(f->type()).toLocal8Bit()}};
 
   if (f->sourceType() == StandardFeed::SourceType::Url) {
-    spaceHost(host, f->source());
-
+    // The feed downloader took the host's slot with acquireFeedFetchSlot() before calling this.
     qDebugNN << LOGSEC_STANDARD << "Downloading URL" << QUOTE_W_SPACE(feed->source()) << "to obtain feed data.";
 
     headers << StandardFeed::httpHeadersToList(f->httpHeaders());
@@ -1026,6 +1086,21 @@ void StandardServiceRoot::fetchMetadataForSelection(QList<QPointer<RootItem> > s
 
   // Each worker writes to its own job. doWork() waits for them before we apply any results.
   FormProgressWorker worker(qApp->mainFormWidget());
+  bool cancelled = false;
+
+  // Jobs which wait for their host give up at once, otherwise the dialog would wait for them.
+  connect(&worker, &FormProgressWorker::cancelRequested, this, [this, &cancelled]() {
+    if (!cancelled) {
+      cancelled = true;
+      interruptHostWaits();
+    }
+  });
+
+  const auto resume_waits = qScopeGuard([this, &cancelled]() {
+    if (cancelled) {
+      resumeHostWaits();
+    }
+  });
 
   worker.doWork<MetadataJob*>(
     tr("Fetching metadata for %n feeds", nullptr, work.size()),
@@ -1036,7 +1111,10 @@ void StandardServiceRoot::fetchMetadataForSelection(QList<QPointer<RootItem> > s
       job->m_result = StandardFeed::fetchMetadata(job->m_request, *this);
     }
     catch (const ApplicationException& ex) {
-      job->m_result = ex.message();
+      // A cancelled job has no result, it must not turn into an error of its feed.
+      if (!hostWaitsInterrupted()) {
+        job->m_result = ex.message();
+      }
     }
   },
     [](int progress) {

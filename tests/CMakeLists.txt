@@ -342,6 +342,10 @@ if(ENABLE_TESTING)
   target_include_directories(test_labelsmenu PRIVATE ${CMAKE_BINARY_DIR}/src/librssguard)
   set_tests_properties(test_labelsmenu PROPERTIES TIMEOUT 60)
 
+  # Feeds which wait for their host must not hold fetch threads or delay stopping.
+  add_rssguard_test(test_feedfetchspacing core/test_feedfetchspacing.cpp)
+  set_tests_properties(test_feedfetchspacing PROPERTIES TIMEOUT 120)
+
   add_rssguard_test(test_feedvalidators
     standard/test_feedvalidators.cpp
   )

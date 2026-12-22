@@ -8,22 +8,27 @@
 #include "services/abstract/cacheforserviceroot.h"
 #include "services/abstract/feed.h"
 
+#include <atomic>
 #include <exception>
 
 #include <QException>
-#include <QFutureWatcher>
 #include <QHash>
 #include <QMutex>
 #include <QObject>
 #include <QPair>
 
 class MessageFilter;
+class QThreadPool;
+class QTimer;
 
 struct FeedUpdateRequest {
   Feed* feed = nullptr;
   ServiceRoot* account = nullptr;
   QHash<ServiceRoot::BagOfMessages, QStringList> stated_messages;
   QHash<QString, QStringList> tagged_messages;
+
+  // The account refused to fetch the feed sooner (milliseconds since epoch).
+  qint64 not_before = 0;
 };
 
 // Represents results of batch feed updates.
@@ -44,10 +49,6 @@ class FeedDownloadResults {
     QHash<Feed*, QString> m_erroredFeeds;
     QSet<ServiceRoot*> m_updatedAccounts;
     bool m_updateFeedListDuringFetching = false;
-};
-
-struct FeedUpdateResult {
-  Feed* feed = nullptr;
 };
 
 // This class offers means to "update" feeds and "special" categories.
@@ -87,7 +88,13 @@ class FeedDownloader : public QObject {
     void removeTooOldMessages(Feed* feed, QList<Message>& msgs);
 
     QList<Feed*> scrambleFeedsWithSameHost(const QList<Feed*>& feeds) const;
-    FeedUpdateResult updateThreadedFeed(const FeedUpdateRequest& fd);
+    void updateThreadedFeed(const FeedUpdateRequest& fd);
+
+    // Starts every waiting feed which has a free thread and whose account allows it now.
+    // Feeds which must wait keep no thread, they are retried later. Runs in downloader's thread.
+    void dispatchFeeds();
+    void onFeedFinished(Feed* feed);
+    QThreadPool* fetchPool() const;
 
   private:
     std::atomic<bool> m_isUpdateRunning;
@@ -98,7 +105,12 @@ class FeedDownloader : public QObject {
     QMutex m_mutexOverloadedHosts;
     QHash<ServiceRoot*, std::exception_ptr> m_erroredAccounts;
     QList<FeedUpdateRequest> m_feeds = {};
-    QFutureWatcher<FeedUpdateResult>* m_watcherLookup;
+
+    // Indices into m_feeds which were not started yet, in fetch order.
+    QList<int> m_waitingFeeds;
+    int m_runningFeeds = 0;
+    std::atomic<int> m_finishedFeeds;
+    QTimer* m_dispatchTimer;
     FeedDownloadResults m_results;
     QHash<QString, QDateTime> m_overloadedHosts;
 };

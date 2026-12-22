@@ -98,6 +98,12 @@ class RSSGUARD_DLLSPEC ServiceRoot : public RootItem {
                                           stated_messages,
                                           const QHash<QString, QStringList>& tagged_messages);
 
+    // Called by the feed downloader right before it fetches the feed.
+    // Returns 0 if the feed can be fetched now, which also takes its fetch slot.
+    // Otherwise returns milliseconds to wait before asking again and takes nothing.
+    // Must not block: the downloader fetches other feeds meanwhile.
+    virtual qint64 acquireFeedFetchSlot(Feed* feed);
+
     // Returns list of specific actions for "Add new item" main window menu.
     // So typical list of returned actions could look like:
     //  a) Add new feed

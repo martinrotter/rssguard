@@ -28,21 +28,16 @@
 #include <QElapsedTimer>
 #include <QScopeGuard>
 #include <QString>
-#include <QtConcurrentMap>
+#include <QThreadPool>
+#include <QTimer>
 
 FeedDownloader::FeedDownloader()
   : QObject(), m_isUpdateRunning(false), m_isCacheSynchronizationRunning(false), m_stopFetching(false),
-  m_watcherLookup(new QFutureWatcher<FeedUpdateResult>(this)) {
+  m_finishedFeeds(0), m_dispatchTimer(new QTimer(this)) {
   qRegisterMetaType<FeedDownloadResults>("FeedDownloadResults");
 
-  connect(m_watcherLookup, &QFutureWatcher<FeedUpdateResult>::resultReadyAt, this, [ = ](int idx) {
-    FeedUpdateResult res = m_watcherLookup->resultAt(idx);
-
-    emit updateProgress(res.feed, m_watcherLookup->progressValue(), m_watcherLookup->progressMaximum());
-  });
-  connect(m_watcherLookup, &QFutureWatcher<FeedUpdateResult>::finished, this, [ = ]() {
-    finalizeUpdate();
-  });
+  m_dispatchTimer->setSingleShot(true);
+  connect(m_dispatchTimer, &QTimer::timeout, this, &FeedDownloader::dispatchFeeds);
 }
 
 FeedDownloader::~FeedDownloader() {
@@ -91,6 +86,9 @@ void FeedDownloader::updateFeeds(const QList<Feed*>& feeds) {
     m_results.clear(update_feed_list);
   }
   m_feeds.clear();
+  m_waitingFeeds.clear();
+  m_runningFeeds = 0;
+  m_finishedFeeds = 0;
   m_stopFetching = false;
 
   if (feeds.isEmpty()) {
@@ -173,21 +171,118 @@ void FeedDownloader::updateFeeds(const QList<Feed*>& feeds) {
       }
     }
 
-    std::function<FeedUpdateResult(const FeedUpdateRequest&)> func =
-      [ = ](const FeedUpdateRequest& fd) -> FeedUpdateResult {
+    m_waitingFeeds.reserve(m_feeds.size());
+
+    for (int i = 0; i < m_feeds.size(); ++i) {
+      m_waitingFeeds.append(i);
+    }
+
+    dispatchFeeds();
+  }
+}
+
+QThreadPool* FeedDownloader::fetchPool() const {
+#if QT_VERSION_MAJOR > 5
+  return qApp->workHorsePool();
+#else
+  return QThreadPool::globalInstance();
+#endif
+}
+
+void FeedDownloader::dispatchFeeds() {
+  m_dispatchTimer->stop();
+
+  if (!m_isUpdateRunning) {
+    return;
+  }
+
+  QThreadPool* pool = fetchPool();
+  const int max_running_feeds = qMax(1, pool->maxThreadCount());
+  const qint64 now = QDateTime::currentMSecsSinceEpoch();
+  qint64 next_retry = 0;
+  QList<Feed*> skipped_feeds;
+
+  for (auto waiting = m_waitingFeeds.begin(); waiting != m_waitingFeeds.end();) {
+    FeedUpdateRequest* request = &m_feeds[*waiting];
+
+    if (m_stopFetching) {
+      // Feeds which did not start are not fetched at all.
+      skipped_feeds.append(request->feed);
+      waiting = m_waitingFeeds.erase(waiting);
+      continue;
+    }
+
+    if (m_runningFeeds >= max_running_feeds) {
+      // A finished feed dispatches again.
+      next_retry = 0;
+      break;
+    }
+
+    if (request->not_before <= now && !m_erroredAccounts.contains(request->account)) {
+      qint64 msecs_to_wait = 0;
+
+      try {
+        msecs_to_wait = request->account->acquireFeedFetchSlot(request->feed);
+      }
+      catch (...) {
+        qCriticalNN << LOGSEC_FEEDDOWNLOADER << "Account failed to decide when to fetch feed"
+                    << QUOTE_W_SPACE_DOT(request->feed->customId());
+      }
+
+      request->not_before = msecs_to_wait > 0 ? now + msecs_to_wait : 0;
+    }
+
+    if (request->not_before > now) {
+      // The feed has to wait, others can be fetched meanwhile.
+      next_retry = next_retry == 0 ? request->not_before : qMin(next_retry, request->not_before);
+      ++waiting;
+      continue;
+    }
+
+    waiting = m_waitingFeeds.erase(waiting);
+    ++m_runningFeeds;
+
+    // Requests are not added or removed while the update runs, so the pointer stays valid.
+    pool->start([this, request]() {
 #if defined(Q_OS_LINUX)
       setThreadPriority(Priority::Lowest);
 #endif
-      return updateThreadedFeed(fd);
-    };
 
-    m_watcherLookup->setFuture(QtConcurrent::mapped(
-#if QT_VERSION_MAJOR > 5
-                                 qApp->workHorsePool(),
-#endif
-                                 m_feeds,
-                                 func));
+      try {
+        updateThreadedFeed(*request);
+      }
+      catch (...) {
+        qCriticalNN << LOGSEC_FEEDDOWNLOADER << "Unexpected error when fetching feed"
+                    << QUOTE_W_SPACE_DOT(request->feed->customId());
+      }
+
+      Feed* feed = request->feed;
+
+      QMetaObject::invokeMethod(
+        this,
+        [this, feed]() {
+        --m_runningFeeds;
+        onFeedFinished(feed);
+        dispatchFeeds();
+      },
+        Qt::ConnectionType::QueuedConnection);
+    });
   }
+
+  for (Feed* feed : std::as_const(skipped_feeds)) {
+    onFeedFinished(feed);
+  }
+
+  if (m_waitingFeeds.isEmpty() && m_runningFeeds == 0) {
+    finalizeUpdate();
+  }
+  else if (next_retry > 0) {
+    m_dispatchTimer->start(int(qBound(qint64(1), next_retry - now, qint64(60 * 60 * 1000))));
+  }
+}
+
+void FeedDownloader::onFeedFinished(Feed* feed) {
+  emit updateProgress(feed, ++m_finishedFeeds, int(m_feeds.size()));
 }
 
 bool FeedDownloader::checkIfFeedOverloaded(Feed* feed) {
@@ -207,7 +302,7 @@ bool FeedDownloader::checkIfFeedOverloaded(Feed* feed) {
   return false;
 }
 
-FeedUpdateResult FeedDownloader::updateThreadedFeed(const FeedUpdateRequest& fd) {
+void FeedDownloader::updateThreadedFeed(const FeedUpdateRequest& fd) {
   if (!m_stopFetching) {
     bool completed = true;
 
@@ -229,12 +324,6 @@ FeedUpdateResult FeedDownloader::updateThreadedFeed(const FeedUpdateRequest& fd)
       fd.feed->setLastUpdated(QDateTime::currentDateTimeUtc());
     }
   }
-
-  FeedUpdateResult res;
-
-  res.feed = fd.feed;
-
-  return res;
 }
 
 void FeedDownloader::skipFeedUpdateWithError(ServiceRoot* acc, Feed* feed, const ApplicationException& ex) {
@@ -256,7 +345,11 @@ void FeedDownloader::skipFeedUpdateWithError(ServiceRoot* acc, Feed* feed, const
 void FeedDownloader::stopRunningUpdate() {
   m_stopFetching = true;
 
-  if (!m_isUpdateRunning && !m_isCacheSynchronizationRunning) {
+  if (m_isUpdateRunning) {
+    // Drops feeds which wait for their turn, running ones finish on their own.
+    dispatchFeeds();
+  }
+  else if (!m_isCacheSynchronizationRunning) {
     emit stopRequestProcessed();
   }
 }
@@ -564,7 +657,7 @@ bool FeedDownloader::updateOneFeed(ServiceRoot* acc,
   }
 
   qDebugNN << LOGSEC_FEEDDOWNLOADER << "Made progress in feed updates, total feeds count "
-           << m_watcherLookup->progressValue() + 1 << "/" << m_feeds.size() << " (id of feed is " << feed->id() << ").";
+           << m_finishedFeeds + 1 << "/" << m_feeds.size() << " (id of feed is " << feed->id() << ").";
   return true;
 }
 
