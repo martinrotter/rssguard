@@ -32,8 +32,12 @@ class MessagesModelSqlLayer {
                                  int offset,
                                  int additional_article_id = -1) const;
 
+    // Returns IDs of all articles matching the filter, in the current sort order.
+    QList<int> fetchMessageIds(int additional_article_id = -1) const;
+
   private:
     QString selectStatement(int limit, int offset, int additional_article_id = -1) const;
+    QString filterClause(int additional_article_id) const;
     QString orderByClause() const;
     QString limitOffset(int limit, int offset) const;
     QString formatFields() const;

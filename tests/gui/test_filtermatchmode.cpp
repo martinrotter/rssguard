@@ -122,6 +122,8 @@ class TestFilterMatchMode : public QObject {
     void articlesRefreshWhenOnlyModeChanges();
     void articlesFilterByContentKind();
     void textSearchIntersectsWithBothModes();
+    void articleTextSearchMatchesEveryColumn_data();
+    void articleTextSearchMatchesEveryColumn();
     void selectedArticleRetainsItsException();
     void modeControlsAreSeparateFromCriteria_data();
     void modeControlsAreSeparateFromCriteria();
@@ -718,6 +720,95 @@ void TestFilterMatchMode::textSearchIntersectsWithBothModes() {
   QVERIFY(articleTitles().isEmpty());
   trigger(toolbar, QSL("articlelist_no_filtering"));
   QCOMPARE(articleTitles(), (QSet<QString>{QSL("Important")}));
+}
+
+void TestFilterMatchMode::articleTextSearchMatchesEveryColumn_data() {
+  using SearchMode = SearchLineEdit::SearchMode;
+  using Fields = BaseToolBar::SearchFields;
+  const QSet<QString> all{QSL("Both"), QSL("Unread"), QSL("Important"), QSL("Neither")};
+
+  QTest::addColumn<int>("search_mode");
+  QTest::addColumn<bool>("case_sensitive");
+  QTest::addColumn<int>("criteria");
+  QTest::addColumn<QString>("phrase");
+  QTest::addColumn<QSet<QString> >("expected");
+
+  QTest::newRow("title") << int(SearchMode::FixedString) << false << int(Fields::SearchAll) << QSL("important")
+                         << QSet<QString>{QSL("Important")};
+  QTest::newRow("title, case sensitive") << int(SearchMode::FixedString) << true << int(Fields::SearchAll)
+                                         << QSL("important") << QSet<QString>{};
+  QTest::newRow("contents") << int(SearchMode::FixedString) << false << int(Fields::SearchAll) << QSL("MODE article")
+                            << all;
+  QTest::newRow("contents, titles only") << int(SearchMode::FixedString) << false << int(Fields::SearchTitleOnly)
+                                         << QSL("MODE article") << QSet<QString>{};
+  QTest::newRow("titles only") << int(SearchMode::FixedString) << false << int(Fields::SearchTitleOnly) << QSL("e")
+                               << QSet<QString>{QSL("Unread"), QSL("Neither")};
+  QTest::newRow("feed title") << int(SearchMode::FixedString) << true << int(Fields::SearchAll) << QSL("Enabled unread")
+                              << all;
+
+  // Columns which are not texts are matched by their text form too.
+  QTest::newRow("flag") << int(SearchMode::FixedString) << true << int(Fields::SearchAll) << QSL("true")
+                        << QSet<QString>{QSL("Both"), QSL("Important"), QSL("Neither")};
+  QTest::newRow("date") << int(SearchMode::RegularExpression) << true << int(Fields::SearchAll)
+                        << QSL("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}") << all;
+
+  QTest::newRow("wildcard") << int(SearchMode::Wildcard) << false << int(Fields::SearchAll) << QSL("nei*r")
+                            << QSet<QString>{QSL("Neither")};
+  QTest::newRow("regular expression, titles only") << int(SearchMode::RegularExpression) << true
+                                                   << int(Fields::SearchTitleOnly) << QSL("^(Both|Neither)$")
+                                                   << QSet<QString>{QSL("Both"), QSL("Neither")};
+  QTest::newRow("invalid regular expression") << int(SearchMode::RegularExpression) << false << int(Fields::SearchAll)
+                                              << QSL("(") << QSet<QString>{};
+  QTest::newRow("no match") << int(SearchMode::FixedString) << false << int(Fields::SearchAll) << QSL("zzz-nothing")
+                            << QSet<QString>{};
+  QTest::newRow("empty phrase") << int(SearchMode::FixedString) << false << int(Fields::SearchAll) << QString() << all;
+}
+
+void TestFilterMatchMode::articleTextSearchMatchesEveryColumn() {
+  QFETCH(int, search_mode);
+  QFETCH(bool, case_sensitive);
+  QFETCH(int, criteria);
+  QFETCH(QString, phrase);
+  QFETCH(QSet<QString>, expected);
+
+  selectArticles();
+
+  const auto search = [this](SearchLineEdit::SearchMode mode, Qt::CaseSensitivity sensitivity, int fields,
+                             const QString& text) {
+    return QMetaObject::invokeMethod(viewer()->messagesView(),
+                                     "searchMessages",
+                                     Qt::ConnectionType::DirectConnection,
+                                     Q_ARG(SearchLineEdit::SearchMode, mode),
+                                     Q_ARG(Qt::CaseSensitivity, sensitivity),
+                                     Q_ARG(int, fields),
+                                     Q_ARG(QString, text));
+  };
+
+  QVERIFY(search(SearchLineEdit::SearchMode(search_mode),
+                 case_sensitive ? Qt::CaseSensitivity::CaseSensitive : Qt::CaseSensitivity::CaseInsensitive,
+                 criteria,
+                 phrase));
+  QCOMPARE(articleTitles(), expected);
+
+  // The same search gives the same articles when it is repeated.
+  QVERIFY(search(SearchLineEdit::SearchMode(search_mode),
+                 case_sensitive ? Qt::CaseSensitivity::CaseSensitive : Qt::CaseSensitivity::CaseInsensitive,
+                 criteria,
+                 phrase));
+  QCOMPARE(articleTitles(), expected);
+
+  // List filters still narrow the found articles down.
+  trigger(viewer()->messagesToolBar(), QSL("articlelist_show_unread"));
+
+  QSet<QString> expected_unread = expected;
+
+  expected_unread.intersect({QSL("Both"), QSL("Unread")});
+  QCOMPARE(articleTitles(), expected_unread);
+
+  QVERIFY(search(SearchLineEdit::SearchMode::FixedString,
+                 Qt::CaseSensitivity::CaseInsensitive,
+                 int(BaseToolBar::SearchFields::SearchAll),
+                 {}));
 }
 
 void TestFilterMatchMode::selectedArticleRetainsItsException() {

@@ -116,6 +116,11 @@ class FEED_PARSER_DLLSPEC FeedParser {
     bool dontUseRawXmlSaving() const;
     void setDontUseRawXmlSaving(bool no_raw_xml_saving);
 
+    // Raw contents of articles (Message::m_rawContents) are only read by article filters,
+    // producing them can be skipped when no filter will see the articles.
+    bool rawContentsNeeded() const;
+    void setRawContentsNeeded(bool needed);
+
     const std::function<QByteArray(const QUrl&)>& resourceHandler() const;
     void setResourceHandler(std::function<QByteArray(const QUrl&)> res_handler);
 
@@ -191,6 +196,7 @@ class FEED_PARSER_DLLSPEC FeedParser {
     QJsonDocument m_json;
     QString m_mrssNamespace;
     bool m_dontUseRawXmlSaving = false;
+    bool m_rawContentsNeeded = true;
     bool m_fetchComments = false;
     StandardFeed::ArticleDateTimeBehavior m_articleDateMode = StandardFeed::ArticleDateTimeBehavior::Published;
 };

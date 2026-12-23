@@ -15,6 +15,11 @@ Fixed:
 * New article notifications no longer include updates of articles which were already unread.
 * Custom skin colors have clearer names, such as "unread items" instead of "interesting stuff" and "(selected)" instead of "(highlighted)", and tooltips explaining where each color is used. The feed list colors are documented.
 * With "Feed fetch spacing" set for an RSS/ATOM/JSON account, feeds waiting for their host no longer hold up feeds from other hosts. Stopping the fetch or quitting the app no longer waits for them either.
+* Fetching RSS/ATOM feeds takes less processor time, mostly for feeds which send article text as escaped HTML.
+* Fetching RSS/ATOM/JSON feeds with no article filter assigned takes less processor time and much less memory when many new articles arrive. The raw article data (`msg.rawContents`) is now prepared only for feeds with an article filter assigned.
+* Searching the article list is several times faster and no longer freezes the window for seconds when tens of thousands of articles are shown.
+* Marking a feed, folder or whole account as read (or unread) is much faster in large databases where only a few articles change state.
+* Changing the sort order of the article list is several times faster with many articles shown. The loaded articles are reordered instead of being read from the database again.
 
 5.3.1
 -----

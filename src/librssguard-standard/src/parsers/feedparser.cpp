@@ -369,7 +369,11 @@ QList<Message> FeedParser::messages() {
         new_message.m_url = xmlMessageUrl(message_item);
         new_message.m_created = xmlMessageDateCreated(message_item);
         new_message.m_customId = xmlMessageId(message_item);
-        new_message.m_rawContents = xmlMessageRawContents(message_item);
+
+        if (m_rawContentsNeeded) {
+          new_message.m_rawContents = xmlMessageRawContents(message_item);
+        }
+
         new_message.m_enclosures = xmlMessageEnclosures(message_item);
         new_message.m_enclosures.append(xmlMrssGetEnclosures(message_item));
         new_message.m_categories.append(xmlMessageCategories(message_item));
@@ -397,7 +401,11 @@ QList<Message> FeedParser::messages() {
         new_message.m_url = jsonMessageUrl(message_item);
         new_message.m_created = jsonMessageDateCreated(message_item);
         new_message.m_customId = jsonMessageId(message_item);
-        new_message.m_rawContents = jsonMessageRawContents(message_item);
+
+        if (m_rawContentsNeeded) {
+          new_message.m_rawContents = jsonMessageRawContents(message_item);
+        }
+
         new_message.m_enclosures = jsonMessageEnclosures(message_item);
 
         messages.append(new_message);
@@ -421,7 +429,11 @@ QList<Message> FeedParser::messages() {
         new_message.m_url = objMessageUrl(message_item);
         new_message.m_created = objMessageDateCreated(message_item);
         new_message.m_customId = objMessageId(message_item);
-        new_message.m_rawContents = objMessageRawContents(message_item);
+
+        if (m_rawContentsNeeded) {
+          new_message.m_rawContents = objMessageRawContents(message_item);
+        }
+
         new_message.m_enclosures = objMessageEnclosures(message_item);
 
         messages.append(new_message);
@@ -577,20 +589,24 @@ QString FeedParser::xmlRawChild(const QDomElement& container) const {
   }
   else {
     QString raw;
-    auto children = container.childNodes();
 
-    for (int i = 0; i < children.size(); i++) {
-      auto child = children.at(i);
+    for (QDomNode child = container.firstChild(); !child.isNull(); child = child.nextSibling()) {
+      switch (child.nodeType()) {
+        case QDomNode::NodeType::TextNode:
+        case QDomNode::NodeType::CDATASectionNode:
+          // Parsed text is taken as it is. Saving a text node to XML escapes it
+          // and unescaping that gives the very same text, only much slower.
+          raw += child.nodeValue();
+          break;
 
-      if (child.isCDATASection()) {
-        raw += child.toCDATASection().data();
-      }
-      else {
-        QString raw_ch;
-        QTextStream str(&raw_ch);
+        default: {
+          QString raw_ch;
+          QTextStream str(&raw_ch);
 
-        child.save(str, 0);
-        raw += WebFactory::unescapeHtml(raw_ch);
+          child.save(str, 0);
+          raw += WebFactory::unescapeHtml(raw_ch);
+          break;
+        }
       }
     }
 
@@ -724,6 +740,14 @@ bool FeedParser::dontUseRawXmlSaving() const {
 
 void FeedParser::setDontUseRawXmlSaving(bool no_raw_xml_saving) {
   m_dontUseRawXmlSaving = no_raw_xml_saving;
+}
+
+bool FeedParser::rawContentsNeeded() const {
+  return m_rawContentsNeeded;
+}
+
+void FeedParser::setRawContentsNeeded(bool needed) {
+  m_rawContentsNeeded = needed;
 }
 
 const QString& FeedParser::dateTimeFormat() const {

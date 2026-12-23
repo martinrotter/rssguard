@@ -2,6 +2,7 @@
 
 #include "database/databasequeries.h"
 #include "exceptions/applicationexception.h"
+#include "filtering/messagefilter.h"
 #include "miscellaneous/application.h"
 #include "miscellaneous/feedreader.h"
 #include "miscellaneous/mutex.h"
@@ -210,12 +211,15 @@ void TestFeedValidators::commitOnlyAfterSuccessfulStorage() {
 
 void TestFeedValidators::calendarEventsPopulateArticles_data() {
   QTest::addColumn<QByteArray>("line_ending");
-  QTest::newRow("CRLF") << QByteArray("\r\n");
-  QTest::newRow("LF") << QByteArray("\n");
+  QTest::addColumn<bool>("filter_assigned");
+  QTest::newRow("CRLF") << QByteArray("\r\n") << true;
+  QTest::newRow("LF") << QByteArray("\n") << true;
+  QTest::newRow("LF, no article filter") << QByteArray("\n") << false;
 }
 
 void TestFeedValidators::calendarEventsPopulateArticles() {
   QFETCH(QByteArray, line_ending);
+  QFETCH(bool, filter_assigned);
   QByteArray calendar =
     "BEGIN:VCALENDAR\n"
     "VERSION:2.0\n"
@@ -275,6 +279,13 @@ void TestFeedValidators::calendarEventsPopulateArticles() {
   config[QSL("encoding")] = QSL("UTF-8");
   feed->setCustomDatabaseData(config);
 
+  // Raw contents of articles are only produced for article filters.
+  MessageFilter filter;
+
+  if (filter_assigned) {
+    feed->appendMessageFilter(&filter);
+  }
+
   QList<Message> messages;
   try {
     messages = account->obtainNewMessagesForUpdate(feed, {}, {}).messages;
@@ -292,7 +303,8 @@ void TestFeedValidators::calendarEventsPopulateArticles() {
   QCOMPARE(article.m_created.toLocalTime().date(), QDate(2025, 11, 5));
   QVERIFY(article.m_contents.contains(QSL("Meeting room")));
   QVERIFY(article.m_contents.contains(QSL("Review plans and prepare the agenda<br/>Budget planning")));
-  QVERIFY(article.m_rawContents.contains(QSL("DTSTART;VALUE=DATE")));
+  QCOMPARE(article.m_rawContents.contains(QSL("DTSTART;VALUE=DATE")), filter_assigned);
+  QCOMPARE(article.m_rawContents.isEmpty(), !filter_assigned);
 }
 
 void TestFeedValidators::hostSpacingKeepsFetchThreadsFree() {

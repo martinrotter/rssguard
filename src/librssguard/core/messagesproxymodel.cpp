@@ -184,7 +184,76 @@ bool MessagesProxyModel::filterAcceptsRow(int source_row, const QModelIndex& sou
   // But also, we want to see messages which have their dirty states cached, because
   // otherwise they would just disappear from the list for example when batch marked as read
   // which is distracting.
-  return QSortFilterProxyModel::filterAcceptsRow(source_row, source_parent) && filterAcceptsMessage(source_row);
+  //
+  // The cheap check of article state goes first, the text search is run for the remaining articles only.
+  return filterAcceptsMessage(source_row) && searchAcceptsRow(source_row, source_parent);
+}
+
+bool MessagesProxyModel::searchAcceptsRow(int source_row, const QModelIndex& source_parent) const {
+#if QT_VERSION_MAJOR == 5
+  // Qt 5 keeps wildcard and fixed string patterns in a form which cannot be used here.
+  return QSortFilterProxyModel::filterAcceptsRow(source_row, source_parent);
+#else
+  const int key_column = filterKeyColumn();
+
+  if ((key_column != -1 && key_column != MSG_MDL_TITLE_INDEX) || filterRole() != Qt::ItemDataRole::EditRole) {
+    return QSortFilterProxyModel::filterAcceptsRow(source_row, source_parent);
+  }
+
+  const QRegularExpression expression = filterRegularExpression();
+
+  if (expression.pattern().isEmpty()) {
+    return true;
+  }
+
+  if (!expression.isValid()) {
+    return false;
+  }
+
+  // This gives the same result as matching the text of every column of the article,
+  // but the texts of the article are matched directly, without conversions, and first,
+  // as they are what is usually searched for.
+  const Message& msg = m_sourceModel->messageForRow(source_row);
+
+  if (msg.m_title.contains(expression)) {
+    return true;
+  }
+
+  if (key_column == MSG_MDL_TITLE_INDEX) {
+    return false;
+  }
+
+  if (msg.m_contents.contains(expression) || msg.m_url.contains(expression) || msg.m_author.contains(expression) ||
+      msg.m_feedTitle.contains(expression) || msg.m_customId.contains(expression) ||
+      msg.m_customData.contains(expression)) {
+    return true;
+  }
+
+  // The other columns hold numbers, flags and dates, their text form is matched too.
+  const int column_count = m_sourceModel->columnCount();
+
+  for (int column = 0; column < column_count; column++) {
+    switch (column) {
+      case MSG_MDL_TITLE_INDEX:
+      case MSG_MDL_CONTENTS_INDEX:
+      case MSG_MDL_URL_INDEX:
+      case MSG_MDL_AUTHOR_INDEX:
+      case MSG_MDL_FEED_TITLE_INDEX:
+      case MSG_MDL_CUSTOM_ID_INDEX:
+      case MSG_MDL_CUSTOM_DATA_INDEX:
+        break;
+
+      default:
+        if (m_sourceModel->data(source_row, column, Qt::ItemDataRole::EditRole).toString().contains(expression)) {
+          return true;
+        }
+
+        break;
+    }
+  }
+
+  return false;
+#endif
 }
 
 void MessagesProxyModel::setMessageListFilter(MessageListFilter filter, FilterMatchMode mode) {

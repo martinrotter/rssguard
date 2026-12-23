@@ -612,6 +612,9 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
   }
 
   parser->setDontUseRawXmlSaving(f->dontUseRawXmlSaving());
+
+  // Raw contents of articles are only read by article filters.
+  parser->setRawContentsNeeded(!f->messageFilters().isEmpty());
   messages = parser->messages();
 
   qDebugNN << LOGSEC_STANDARD << "XML parsing for feed" << QUOTE_W_SPACE(f->title()) << "took"

@@ -453,10 +453,15 @@ void DatabaseQueries::markMessagesByCondition(const QSqlDatabase& db,
                                               RootItem::ReadStatus read) {
   SqlQuery q(db);
 
-  QString sql = QSL("UPDATE Messages SET is_read = :read WHERE %1;").arg(where_clause);
+  // Articles which already are in the wanted state are left alone. Without that,
+  // the database rewrites every matching article, even if nothing changes for it.
+  QString sql =
+    QSL("UPDATE Messages SET is_read = :read WHERE Messages.is_read != :read_now AND (%1);").arg(where_clause);
+  const int is_read = read == RootItem::ReadStatus::Read ? 1 : 0;
 
   q.prepare(sql);
-  q.bindValue(QSL(":read"), read == RootItem::ReadStatus::Read ? 1 : 0);
+  q.bindValue(QSL(":read"), is_read);
+  q.bindValue(QSL(":read_now"), is_read);
   q.exec();
 }
 

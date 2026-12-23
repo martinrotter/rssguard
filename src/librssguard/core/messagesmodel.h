@@ -42,6 +42,10 @@ class MessagesModel : public QAbstractTableModel, public MessagesModelSqlLayer {
     // NOTE: This activates the SQL query and populates the model with new data.
     // Not all data are necessarily fetched, some might be lazy-fetched later.
     void fetchInitialArticles(int batch_size = BATCH_SIZE);
+
+    // Puts articles into the current sort order. Loaded articles are only reordered
+    // when that is possible, otherwise they are loaded from the database again.
+    void sortArticles();
     void fetchMoreArticles(int batch_size = BATCH_SIZE);
 
     void fetchFullArticleContents(const QModelIndexList& articles);
@@ -142,6 +146,10 @@ class MessagesModel : public QAbstractTableModel, public MessagesModelSqlLayer {
     QString formatLabels(const QList<Label*>& labels) const;
 
     void fillComputedMessageData(Message* msg);
+
+    // Reorders loaded articles according to the current sort order,
+    // returns false if they have to be loaded again instead.
+    bool reorderLoadedArticles();
     void setupHeaderData();
     void showQueryError(const QString& error);
 

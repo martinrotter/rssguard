@@ -67,6 +67,9 @@ class MessagesProxyModel : public FilteringProxyModel {
 
     bool filterAcceptsMessage(int msg_row_index) const;
 
+    // Says whether the article matches the text searched for.
+    bool searchAcceptsRow(int source_row, const QModelIndex& source_parent) const;
+
     virtual bool lessThan(const QModelIndex& left, const QModelIndex& right) const;
     virtual bool filterAcceptsRow(int source_row, const QModelIndex& source_parent) const;
 

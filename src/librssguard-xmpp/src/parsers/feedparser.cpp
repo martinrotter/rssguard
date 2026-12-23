@@ -374,20 +374,24 @@ QString FeedParser::xmlRawChild(const QDomElement& container) const {
   }
   else {
     QString raw;
-    auto children = container.childNodes();
 
-    for (int i = 0; i < children.size(); i++) {
-      auto child = children.at(i);
+    for (QDomNode child = container.firstChild(); !child.isNull(); child = child.nextSibling()) {
+      switch (child.nodeType()) {
+        case QDomNode::NodeType::TextNode:
+        case QDomNode::NodeType::CDATASectionNode:
+          // Parsed text is taken as it is. Saving a text node to XML escapes it
+          // and unescaping that gives the very same text, only much slower.
+          raw += child.nodeValue();
+          break;
 
-      if (child.isCDATASection()) {
-        raw += child.toCDATASection().data();
-      }
-      else {
-        QString raw_ch;
-        QTextStream str(&raw_ch);
+        default: {
+          QString raw_ch;
+          QTextStream str(&raw_ch);
 
-        child.save(str, 0);
-        raw += WebFactory::unescapeHtml(raw_ch);
+          child.save(str, 0);
+          raw += WebFactory::unescapeHtml(raw_ch);
+          break;
+        }
       }
     }
 

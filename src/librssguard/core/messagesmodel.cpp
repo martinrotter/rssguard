@@ -240,6 +240,80 @@ void MessagesModel::fetchAllArticles() {
   fetchMoreArticles(0);
 }
 
+void MessagesModel::sortArticles() {
+  if (!reorderLoadedArticles()) {
+    fetchInitialArticles();
+  }
+}
+
+bool MessagesModel::reorderLoadedArticles() {
+  if (m_canFetchMoreArticles || m_messages.isEmpty()) {
+    // Only part of the articles is loaded, another order needs another part.
+    return false;
+  }
+
+  const int additional_article_id = m_additionalArticleId;
+  QList<int> sorted_ids;
+
+  try {
+    // The database still does the sorting, so the order is the very same as with full load,
+    // but only IDs of the articles are read, which is much faster than reading them whole.
+    sorted_ids = fetchMessageIds(additional_article_id);
+  }
+  catch (const ApplicationException& ex) {
+    qWarningNN << LOGSEC_MESSAGEMODEL
+               << "Cannot get order of articles, loading them again:" << QUOTE_W_SPACE_DOT(ex.message());
+    return false;
+  }
+
+  if (sorted_ids.size() != m_messages.size()) {
+    // Loaded articles are not the articles which are in the database now.
+    return false;
+  }
+
+  QHash<int, int> rows_of_ids;
+
+  rows_of_ids.reserve(m_messages.size());
+
+  for (int row = 0; row < m_messages.size(); row++) {
+    rows_of_ids.insert(m_messages.at(row).m_id, row);
+  }
+
+  if (rows_of_ids.size() != m_messages.size()) {
+    return false;
+  }
+
+  QList<int> sorted_rows;
+
+  sorted_rows.reserve(sorted_ids.size());
+
+  for (int id : std::as_const(sorted_ids)) {
+    const auto row = rows_of_ids.constFind(id);
+
+    if (row == rows_of_ids.constEnd()) {
+      return false;
+    }
+
+    sorted_rows.append(row.value());
+  }
+
+  QList<Message> sorted_messages;
+
+  sorted_messages.reserve(m_messages.size());
+
+  beginResetModel();
+
+  for (int row : std::as_const(sorted_rows)) {
+    sorted_messages.append(m_messages.at(row));
+  }
+
+  m_messages.swap(sorted_messages);
+  m_pagedAdditionalArticleId = additional_article_id;
+  endResetModel();
+
+  return true;
+}
+
 void MessagesModel::fetchInitialArticles(int batch_size) {
   qDebugNN << LOGSEC_MESSAGEMODEL << "Repopulate started.";
 

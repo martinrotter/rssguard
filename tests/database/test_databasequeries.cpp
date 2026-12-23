@@ -145,6 +145,7 @@ class TestDatabaseQueries : public QObject {
     void overwriteAndOrdinaryPolicies();
     void permanentDeletionWins_data();
     void permanentDeletionWins();
+    void markingReadWritesOnlyChangedArticles();
     void notificationsExcludeTrash_data();
     void notificationsExcludeTrash();
     void deletionDuringWriteIsNotReported();
@@ -880,6 +881,81 @@ void TestDatabaseQueries::articleWriteErrorsPropagate() {
                            .throwIfFailed(),
                            SqlException);
   drop_trigger();
+}
+
+void TestDatabaseQueries::markingReadWritesOnlyChangedArticles() {
+  QList<Message> articles;
+
+  for (int i = 0; i < 6; i++) {
+    Message article =
+      makeMessage(QSL("mark-read"), i, m_secondFeed->id(), m_account->accountId(), QSL("mark-read-%1").arg(i));
+
+    article.m_isRead = i < 4;
+    articles.append(article);
+  }
+
+  DatabaseQueries::updateMessages(&m_database, &m_settings, articles, m_secondFeed, false, true).throwIfFailed();
+
+  const QString mine = QSL("custom_id LIKE 'mark-read-%'");
+  const QString in_feed = QSL("feed = %1 AND is_deleted = 0 AND is_pdeleted = 0").arg(m_secondFeed->id());
+  const QString in_account = QSL("account_id = %1 AND is_pdeleted = 0").arg(m_account->accountId());
+
+  m_database.worker()->write([&](const QSqlDatabase& db) {
+    const auto count = [&db](const QString& condition) {
+      return scalarQuery(db, QSL("SELECT COUNT(*) FROM Messages WHERE %1;").arg(condition));
+    };
+
+    // Number of articles written by the last statement.
+    const auto written = [&db]() {
+      return scalarQuery(db, QSL("SELECT changes();"));
+    };
+    QStringList ids;
+    QSqlQuery query(db);
+
+    QVERIFY(query.exec(QSL("SELECT id FROM Messages WHERE %1;").arg(mine)));
+
+    while (query.next()) {
+      ids.append(query.value(0).toString());
+    }
+
+    query.finish();
+    QCOMPARE(ids.size(), 6);
+    QCOMPARE(count(mine + QSL(" AND is_read = 1")), 4);
+
+    // Only the two unread articles are written, nothing is written the second time.
+    DatabaseQueries::markMessagesReadUnread(db, ids, RootItem::ReadStatus::Read);
+    QCOMPARE(written(), 2);
+    QCOMPARE(count(mine + QSL(" AND is_read = 1")), 6);
+    DatabaseQueries::markMessagesReadUnread(db, ids, RootItem::ReadStatus::Read);
+    QCOMPARE(written(), 0);
+    QCOMPARE(count(mine + QSL(" AND is_read = 1")), 6);
+
+    // One article goes back to unread.
+    DatabaseQueries::markMessagesReadUnread(db, {ids.constFirst()}, RootItem::ReadStatus::Unread);
+    QCOMPARE(written(), 1);
+    QCOMPARE(count(mine + QSL(" AND is_read = 0")), 1);
+
+    // Whole feed.
+    const int read_in_feed = count(in_feed + QSL(" AND is_read = 1"));
+
+    QVERIFY(read_in_feed >= 5);
+    DatabaseQueries::markFeedsReadUnread(db, {QString::number(m_secondFeed->id())}, RootItem::ReadStatus::Unread);
+    QCOMPARE(written(), read_in_feed);
+    QCOMPARE(count(in_feed + QSL(" AND is_read = 1")), 0);
+    DatabaseQueries::markFeedsReadUnread(db, {QString::number(m_secondFeed->id())}, RootItem::ReadStatus::Unread);
+    QCOMPARE(written(), 0);
+
+    // Whole account.
+    const int unread_in_account = count(in_account + QSL(" AND is_read = 0"));
+
+    QVERIFY(unread_in_account >= 6);
+    DatabaseQueries::markAccountReadUnread(db, m_account->accountId(), RootItem::ReadStatus::Read);
+    QCOMPARE(written(), unread_in_account);
+    QCOMPARE(count(in_account + QSL(" AND is_read = 0")), 0);
+    QCOMPARE(count(mine + QSL(" AND is_read = 1")), 6);
+    DatabaseQueries::markAccountReadUnread(db, m_account->accountId(), RootItem::ReadStatus::Read);
+    QCOMPARE(written(), 0);
+  });
 }
 
 void TestDatabaseQueries::init() {

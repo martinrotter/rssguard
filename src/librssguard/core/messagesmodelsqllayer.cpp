@@ -117,6 +117,34 @@ QList<Message> MessagesModelSqlLayer::fetchMessages(const QHash<QString, Label*>
   return msgs;
 }
 
+QList<int> MessagesModelSqlLayer::fetchMessageIds(int additional_article_id) const {
+  const QString order_by = orderByClause();
+  QString fields = m_fieldNames.at(MSG_DB_ID_INDEX);
+
+  if (order_by.contains(m_orderByNames.at(MSG_DB_LABELS_IDS))) {
+    // Labels are sorted by the name given to their column, so the column has to be there.
+    fields += QL1S(", ") + m_fieldNames.at(MSG_DB_LABELS_IDS);
+  }
+
+  const QString statement = QL1S("SELECT ") + fields + QL1S(" FROM Messages WHERE ") +
+    filterClause(additional_article_id) + QL1C(' ') + order_by + QL1C(';');
+  QList<int> ids;
+
+  qApp->database()->worker()->read([&](const QSqlDatabase& db) {
+    SqlQuery q(db);
+
+    q.exec(statement);
+
+    while (q.next()) {
+      ids.append(q.value(0).toInt());
+    }
+
+    q.finish();
+  });
+
+  return ids;
+}
+
 QString MessagesModelSqlLayer::formatFields() const {
   return m_fieldNames.join(QSL(", "));
 }
@@ -187,17 +215,17 @@ int MessagesModelSqlLayer::mapColumnToDatabase(int column) const {
 }
 
 QString MessagesModelSqlLayer::selectStatement(int limit, int offset, int additional_article_id) const {
-  QString fltr;
+  return QL1S("SELECT ") + formatFields() + QL1S(" FROM Messages WHERE ") + filterClause(additional_article_id) +
+         QL1S(" ") + orderByClause() + QL1S(" ") + limitOffset(limit, offset) + QL1C(';');
+}
 
+QString MessagesModelSqlLayer::filterClause(int additional_article_id) const {
   if (additional_article_id <= 0) {
-    fltr = m_filter;
+    return m_filter;
   }
   else {
-    fltr = QSL("(%1) OR Messages.id = %2").arg(m_filter, QString::number(additional_article_id));
+    return QSL("(%1) OR Messages.id = %2").arg(m_filter, QString::number(additional_article_id));
   }
-
-  return QL1S("SELECT ") + formatFields() + QL1S(" FROM Messages WHERE ") + fltr + QL1S(" ") + orderByClause() +
-         QL1S(" ") + limitOffset(limit, offset) + QL1C(';');
 }
 
 QString MessagesModelSqlLayer::orderByClause() const {

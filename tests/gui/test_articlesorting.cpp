@@ -29,6 +29,7 @@
 #include <QSettings>
 #include <QSignalBlocker>
 #include <QSignalSpy>
+#include <QSqlQuery>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTimer>
@@ -111,6 +112,11 @@ class TestArticleSorting : public QObject {
     void invalidSortingFallsBack();
     void sortingValidationIsIndependentOfLayout();
     void feedSelectionUsesModelSorting();
+    void articleIdsFollowOrderOfArticles();
+    void headerSortingMatchesFreshLoad_data();
+    void headerSortingMatchesFreshLoad();
+    void headerSortingSeesArticlesChangedInDatabase();
+    void headerSortingKeepsSelectedArticle();
     void secondaryCtrlSortingKeepsPrimaryIndicator();
     void hiddenSortingSurvivesVisibilityAndProfiles();
     void profileToggleRefreshesArticles_data();
@@ -124,6 +130,7 @@ class TestArticleSorting : public QObject {
     MessagesView* view() const;
     void loadItem(RootItem* item);
     QStringList articles() const;
+    QStringList articlesWithFeeds() const;
     bool toggleProfiles(bool settings_dialog);
 
     std::unique_ptr<FormMain> m_window;
@@ -221,6 +228,226 @@ QStringList TestArticleSorting::articles() const {
   }
 
   return articles;
+}
+
+QStringList TestArticleSorting::articlesWithFeeds() const {
+  const QAbstractItemModel* model = view()->model();
+  QStringList articles;
+
+  for (int row = 0; row < model->rowCount(); ++row) {
+    articles.append(model->data(model->index(row, MSG_MDL_TITLE_INDEX), Qt::EditRole).toString() + QSL("|") +
+                    model->data(model->index(row, MSG_MDL_AUTHOR_INDEX), Qt::EditRole).toString() + QSL("|") +
+                    model->data(model->index(row, MSG_MDL_FEED_TITLE_INDEX), Qt::EditRole).toString());
+  }
+
+  return articles;
+}
+
+void TestArticleSorting::articleIdsFollowOrderOfArticles() {
+  class SqlLayer : public MessagesModelSqlLayer {
+    public:
+      using MessagesModelSqlLayer::fetchMessageIds;
+      using MessagesModelSqlLayer::fetchMessages;
+  };
+
+  const auto ids_of = [](const QList<Message>& articles) {
+    QList<int> ids;
+
+    for (const Message& article : articles) {
+      ids.append(article.m_id);
+    }
+
+    return ids;
+  };
+  const QString in_account = QSL("Messages.account_id = %1 AND Messages.is_deleted = 0 AND Messages.is_pdeleted = 0")
+    .arg(m_account->accountId());
+  SqlLayer sql;
+
+  sql.setFilter(in_account);
+
+  const QList<int> unsorted_ids = sql.fetchMessageIds();
+
+  QCOMPARE(unsorted_ids.size(), 8);
+  QCOMPARE(unsorted_ids, ids_of(sql.fetchMessages({}, 0, 0)));
+
+  // Every column, including those which are sorted by another column or not at all.
+  for (int column = 0; column <= MSG_MDL_CONTENTS_KIND; column++) {
+    for (const auto order : {Qt::AscendingOrder, Qt::DescendingOrder}) {
+      sql.clearSortStates();
+      sql.addSortState(column, order, true);
+
+      const QList<int> ids = sql.fetchMessageIds();
+
+      QCOMPARE(ids.size(), 8);
+      QCOMPARE(ids, ids_of(sql.fetchMessages({}, 0, 0)));
+    }
+  }
+
+  // More sort keys.
+  sql.clearSortStates();
+  sql.addSortState(MSG_MDL_DCREATED_INDEX, Qt::DescendingOrder, true);
+  sql.addSortState(MSG_MDL_LABELS, Qt::AscendingOrder, true);
+  sql.addSortState(MSG_MDL_TITLE_INDEX, Qt::AscendingOrder, true);
+  QCOMPARE(sql.sortColumnAndOrders().m_columns.size(), 3);
+  QCOMPARE(sql.fetchMessageIds(), ids_of(sql.fetchMessages({}, 0, 0)));
+
+  // Article which is listed although it does not match the filter.
+  const int additional_id = unsorted_ids.constLast();
+
+  sql.setFilter(in_account + QSL(" AND Messages.feed = %1").arg(m_first->id()));
+
+  const QList<int> ids_of_feed = sql.fetchMessageIds();
+
+  QCOMPARE(ids_of_feed.size(), 4);
+  QVERIFY(!ids_of_feed.contains(additional_id));
+
+  const QList<int> ids_with_additional = sql.fetchMessageIds(additional_id);
+
+  QCOMPARE(ids_with_additional.size(), 5);
+  QVERIFY(ids_with_additional.contains(additional_id));
+  QCOMPARE(ids_with_additional, ids_of(sql.fetchMessages({}, 0, 0, additional_id)));
+}
+
+void TestArticleSorting::headerSortingMatchesFreshLoad_data() {
+  QTest::addColumn<int>("column");
+  QTest::addColumn<Qt::SortOrder>("order");
+  QTest::addColumn<QStringList>("expected");
+
+  QTest::newRow("title") << MSG_MDL_TITLE_INDEX << Qt::AscendingOrder
+                         << QStringList{QSL("Alpha|Z|First feed"),
+                 QSL("Alpha|A|First feed"),
+                 QSL("Alpha|Z|Second feed"),
+                 QSL("Alpha|A|Second feed"),
+                 QSL("Beta|B|First feed"),
+                 QSL("Beta|B|Second feed"),
+                 QSL("Zulu|A|First feed"),
+                 QSL("Zulu|A|Second feed")};
+  QTest::newRow("title, descending") << MSG_MDL_TITLE_INDEX << Qt::DescendingOrder
+                                     << QStringList{QSL("Zulu|A|Second feed"),
+                 QSL("Zulu|A|First feed"),
+                 QSL("Beta|B|Second feed"),
+                 QSL("Beta|B|First feed"),
+                 QSL("Alpha|A|Second feed"),
+                 QSL("Alpha|Z|Second feed"),
+                 QSL("Alpha|A|First feed"),
+                 QSL("Alpha|Z|First feed")};
+  QTest::newRow("author") << MSG_MDL_AUTHOR_INDEX << Qt::AscendingOrder << QStringList();
+  QTest::newRow("feed, descending") << MSG_MDL_FEED_TITLE_INDEX << Qt::DescendingOrder << QStringList();
+  QTest::newRow("id, descending") << MSG_MDL_ID_INDEX << Qt::DescendingOrder << QStringList();
+  QTest::newRow("date") << MSG_MDL_DCREATED_INDEX << Qt::AscendingOrder << QStringList();
+  QTest::newRow("labels") << MSG_MDL_LABELS << Qt::AscendingOrder << QStringList();
+  QTest::newRow("kind, descending") << MSG_MDL_CONTENTS_KIND << Qt::DescendingOrder << QStringList();
+}
+
+void TestArticleSorting::headerSortingMatchesFreshLoad() {
+  QFETCH(int, column);
+  QFETCH(Qt::SortOrder, order);
+  QFETCH(QStringList, expected);
+
+  loadItem(m_account);
+  QCOMPARE(articlesWithFeeds().size(), 8);
+
+  // This is what a click on the header of the column does.
+  view()->header()->setSortIndicator(column, order);
+
+  const QStringList sorted = articlesWithFeeds();
+  const SortStates sorts = sortStates(headerState(view()));
+
+  QCOMPARE(sorts.constFirst().first, column);
+  QCOMPARE(sorts.constFirst().second, order);
+  QCOMPARE(sorted.size(), 8);
+
+  if (!expected.isEmpty()) {
+    QCOMPARE(sorted, expected);
+  }
+
+  // Sorting the other way round and back gives the same list.
+  view()->header()->setSortIndicator(column,
+                                     order == Qt::AscendingOrder ? Qt::DescendingOrder : Qt::AscendingOrder);
+  QCOMPARE(articlesWithFeeds().size(), 8);
+  view()->header()->setSortIndicator(column, order);
+  QCOMPARE(articlesWithFeeds(), sorted);
+
+  // Articles loaded from scratch come in the same order.
+  viewer()->saveSize();
+  loadItem(nullptr);
+  QCOMPARE(articlesWithFeeds().size(), 0);
+  loadItem(m_account);
+  QCOMPARE(sortStates(headerState(view())), sorts);
+  QCOMPARE(articlesWithFeeds(), sorted);
+}
+
+void TestArticleSorting::headerSortingSeesArticlesChangedInDatabase() {
+  loadItem(m_second);
+  view()->header()->setSortIndicator(MSG_MDL_TITLE_INDEX, Qt::AscendingOrder);
+  QCOMPARE(articles(), QStringList({QSL("Alpha|Z"), QSL("Alpha|A"), QSL("Beta|B"), QSL("Zulu|A")}));
+
+  // Article stored behind the back of the article list appears when the list is sorted.
+  Message extra;
+
+  extra.m_title = QSL("Mike");
+  extra.m_author = QSL("M");
+  extra.m_customId = QSL("extra-article");
+  extra.m_accountId = m_account->accountId();
+  extra.m_feedId = m_second->id();
+  extra.m_created = QDateTime::fromMSecsSinceEpoch(1700000000000);
+  extra.m_retrieved = extra.m_created;
+
+  QList<Message> extras{extra};
+
+  DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), extras, m_second, false, true).throwIfFailed();
+
+  const auto remove_extras = [](const QString& custom_id_pattern) {
+    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+      QSqlQuery query(db);
+
+      query.exec(QSL("DELETE FROM Messages WHERE custom_id LIKE '%1';").arg(custom_id_pattern));
+    });
+  };
+  const auto cleanup = qScopeGuard([&]() {
+    remove_extras(QSL("extra-article%"));
+  });
+
+  view()->header()->setSortIndicator(MSG_MDL_TITLE_INDEX, Qt::DescendingOrder);
+  QCOMPARE(articles(), QStringList({QSL("Zulu|A"), QSL("Mike|M"), QSL("Beta|B"), QSL("Alpha|A"), QSL("Alpha|Z")}));
+
+  // The same number of articles, but one of them is another article.
+  extra.m_title = QSL("November");
+  extra.m_author = QSL("N");
+  extra.m_customId = QSL("extra-article-2");
+  extras = {extra};
+  DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), extras, m_second, false, true).throwIfFailed();
+  remove_extras(QSL("extra-article"));
+  view()->header()->setSortIndicator(MSG_MDL_TITLE_INDEX, Qt::AscendingOrder);
+  QCOMPARE(articles(),
+           QStringList({QSL("Alpha|Z"), QSL("Alpha|A"), QSL("Beta|B"), QSL("November|N"), QSL("Zulu|A")}));
+
+  // Removed article disappears.
+  remove_extras(QSL("extra-article%"));
+  view()->header()->setSortIndicator(MSG_MDL_TITLE_INDEX, Qt::DescendingOrder);
+  QCOMPARE(articles(), QStringList({QSL("Zulu|A"), QSL("Beta|B"), QSL("Alpha|A"), QSL("Alpha|Z")}));
+}
+
+void TestArticleSorting::headerSortingKeepsSelectedArticle() {
+  loadItem(m_second);
+  view()->header()->setSortIndicator(MSG_MDL_TITLE_INDEX, Qt::AscendingOrder);
+
+  const QAbstractItemModel* model = view()->model();
+
+  view()->setCurrentIndex(model->index(2, MSG_MDL_TITLE_INDEX));
+  QCOMPARE(model->data(view()->currentIndex().siblingAtColumn(MSG_MDL_TITLE_INDEX), Qt::EditRole).toString(),
+           QSL("Beta"));
+
+  for (const auto order : {Qt::DescendingOrder, Qt::AscendingOrder}) {
+    view()->header()->setSortIndicator(MSG_MDL_TITLE_INDEX, order);
+    QCOMPARE(articles().size(), 4);
+    QVERIFY(view()->currentIndex().isValid());
+    QCOMPARE(model->data(view()->currentIndex().siblingAtColumn(MSG_MDL_TITLE_INDEX), Qt::EditRole).toString(),
+             QSL("Beta"));
+    QCOMPARE(view()->selectionModel()->selectedRows().size(), 1);
+  }
+
+  QCOMPARE(view()->currentIndex().row(), 2);
 }
 
 void TestArticleSorting::completeSortingSurvivesRestore_data() {

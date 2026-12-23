@@ -25,6 +25,7 @@ function(add_rssguard_test TEST_TARGET)
     endif()
 
     if(TEST_TARGET STREQUAL "test_mediawikiparser" OR TEST_TARGET STREQUAL "test_feedicons" OR
+       TEST_TARGET STREQUAL "test_feedparser" OR TEST_TARGET STREQUAL "benchmark_feedparser" OR
        TEST_TARGET STREQUAL "test_feedvalidators" OR TEST_TARGET STREQUAL "test_feeddeletion" OR
        TEST_TARGET STREQUAL "test_feedcloning" OR TEST_TARGET STREQUAL "test_feedliststates")
       set(TEST_EXTRA_PATH "$<TARGET_FILE_DIR:rssguard-standard>$<SEMICOLON>${CMAKE_SOURCE_DIR}/resources/scripts/libmpv$<SEMICOLON>")
@@ -362,6 +363,14 @@ if(ENABLE_TESTING)
   set_target_properties(test_mediawikiparser PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/src/librssguard-standard)
 
+  add_rssguard_test(test_feedparser
+    standard/test_feedparser.cpp
+  )
+  target_link_libraries(test_feedparser PRIVATE rssguard-standard)
+  target_include_directories(test_feedparser PRIVATE ${CMAKE_SOURCE_DIR}/src/librssguard-standard)
+  set_target_properties(test_feedparser PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/src/librssguard-standard)
+
   add_rssguard_test(test_feedicons
     standard/test_feedicons.cpp
   )
@@ -380,4 +389,13 @@ if(ENABLE_BENCHMARKS)
   )
 
   set_tests_properties(benchmark_textfactory PROPERTIES LABELS "benchmark")
+
+  add_rssguard_test(benchmark_feedparser
+    benchmarks/benchmark_feedparser.cpp
+  )
+  target_link_libraries(benchmark_feedparser PRIVATE rssguard-standard)
+  target_include_directories(benchmark_feedparser PRIVATE ${CMAKE_SOURCE_DIR}/src/librssguard-standard)
+  set_target_properties(benchmark_feedparser PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/src/librssguard-standard)
+  set_tests_properties(benchmark_feedparser PROPERTIES LABELS "benchmark")
 endif()

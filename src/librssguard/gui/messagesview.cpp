@@ -277,7 +277,7 @@ void MessagesView::onSortIndicatorChanged(int column, Qt::SortOrder order) {
 
   m_sourceModel->addSortState(column, order, false);
   updateSortIndicator();
-  m_sourceModel->fetchInitialArticles();
+  m_sourceModel->sortArticles();
   reselectArticle(true, false, m_sourceModel->additionalArticleId());
 }
 
@@ -1346,6 +1346,20 @@ void MessagesView::searchMessages(SearchLineEdit::SearchMode mode,
 
   m_processingRightMouseButton = true;
 
+  // Each of these changes filters the whole article list again, so only real changes are made,
+  // and they are made before the phrase is set.
+  const int key_column = BaseToolBar::SearchFields(custom_criteria) == BaseToolBar::SearchFields::SearchTitleOnly
+                           ? MSG_MDL_TITLE_INDEX
+                           : -1;
+
+  if (m_proxyModel->filterKeyColumn() != key_column) {
+    m_proxyModel->setFilterKeyColumn(key_column);
+  }
+
+  if (m_proxyModel->filterCaseSensitivity() != sensitivity) {
+    m_proxyModel->setFilterCaseSensitivity(sensitivity);
+  }
+
   switch (mode) {
     case SearchLineEdit::SearchMode::Wildcard:
       m_proxyModel->setFilterWildcard(phrase);
@@ -1360,13 +1374,6 @@ void MessagesView::searchMessages(SearchLineEdit::SearchMode mode,
       m_proxyModel->setFilterFixedString(phrase);
       break;
   }
-
-  m_proxyModel->setFilterCaseSensitivity(sensitivity);
-
-  BaseToolBar::SearchFields where_search = BaseToolBar::SearchFields(custom_criteria);
-
-  m_proxyModel->setFilterKeyColumn(where_search == BaseToolBar::SearchFields::SearchTitleOnly ? MSG_MDL_TITLE_INDEX
-                                                                                              : -1);
 
   m_processingRightMouseButton = false;
 
