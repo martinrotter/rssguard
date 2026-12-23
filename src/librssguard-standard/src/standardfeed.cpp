@@ -391,6 +391,7 @@ StandardFeed::Metadata StandardFeed::fetchMetadata(const FeedIconRequest& reques
 void StandardFeed::applyMetadata(const Metadata& metadata) {
   const QString previous_source = source();
   const Type previous_type = type();
+  const QString previous_encoding = encoding();
   setTitle(metadata.m_title);
   setDescription(metadata.m_description);
   setType(metadata.m_type);
@@ -401,7 +402,7 @@ void StandardFeed::applyMetadata(const Metadata& metadata) {
     setSource(metadata.m_source);
   }
 
-  if (source() != previous_source || type() != previous_type) {
+  if (source() != previous_source || type() != previous_type || encoding() != previous_encoding) {
     setLastEtag({});
   }
 
@@ -809,14 +810,21 @@ StandardFeed::HttpValidator StandardFeed::httpValidator() const {
   return m_validator;
 }
 
-void StandardFeed::setLastEtag(const QString& etag, std::optional<quint64> expected_revision) {
+void StandardFeed::setHttpValidator(const QString& etag,
+                                    const QByteArray& content_hash,
+                                    std::optional<quint64> expected_revision) {
   QMutexLocker lock(&m_validatorMutex);
 
   if (!expected_revision || *expected_revision == m_validator.revision) {
     // A purge or edit must invalidate a pending first fetch even when the old ETag was empty.
     ++m_validator.revision;
     m_validator.value = etag;
+    m_validator.contentHash = content_hash;
   }
+}
+
+void StandardFeed::setLastEtag(const QString& etag, std::optional<quint64> expected_revision) {
+  setHttpValidator(etag, {}, expected_revision);
 }
 
 StandardFeed::Type StandardFeed::type() const {

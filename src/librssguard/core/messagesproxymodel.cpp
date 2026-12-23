@@ -9,16 +9,6 @@
 
 #include <QTimer>
 
-namespace {
-  bool datesAreInSameIsoWeek(const QDate& first, const QDate& second) {
-    int first_week_year;
-    int second_week_year;
-
-    return first.weekNumber(&first_week_year) == second.weekNumber(&second_week_year) &&
-           first_week_year == second_week_year;
-  }
-} // namespace
-
 MessagesProxyModel::MessagesProxyModel(MessagesModel* source_model, QObject* parent)
   : FilteringProxyModel(parent), m_sourceModel(source_model), m_filter(MessageListFilter::NoFiltering) {
   setObjectName(QSL("MessagesProxyModel"));
@@ -53,53 +43,40 @@ void MessagesProxyModel::initializeFilters() {
   };
 
   m_filters[MessageListFilter::ShowToday] = [this](int msg_row_index) {
-    const QDateTime current_dt = QDateTime::currentDateTime();
-    const QDate current_d = current_dt.date();
-    const QDateTime msg_created =
-      m_sourceModel->data(msg_row_index, MSG_MDL_DCREATED_INDEX, Qt::ItemDataRole::EditRole).toDateTime();
+    const DateLimits& limits = dateLimits();
 
-    return current_d.startOfDay() <= msg_created && msg_created <= current_d.endOfDay();
+    return articleCreatedBetween(msg_row_index, limits.m_todayFrom, limits.m_todayTo);
   };
 
   m_filters[MessageListFilter::ShowYesterday] = [this](int msg_row_index) {
-    const QDateTime current_dt = QDateTime::currentDateTime();
-    const QDate current_d = current_dt.date();
-    const QDateTime msg_created =
-      m_sourceModel->data(msg_row_index, MSG_MDL_DCREATED_INDEX, Qt::ItemDataRole::EditRole).toDateTime();
+    const DateLimits& limits = dateLimits();
 
-    return current_d.addDays(-1).startOfDay() <= msg_created && msg_created <= current_d.addDays(-1).endOfDay();
+    return articleCreatedBetween(msg_row_index, limits.m_yesterdayFrom, limits.m_yesterdayTo);
   };
 
   m_filters[MessageListFilter::ShowLast24Hours] = [this](int msg_row_index) {
-    const QDateTime current_dt = QDateTime::currentDateTime();
-    const QDateTime msg_created =
-      m_sourceModel->data(msg_row_index, MSG_MDL_DCREATED_INDEX, Qt::ItemDataRole::EditRole).toDateTime();
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
 
-    return current_dt.addSecs(-24 * 60 * 60) <= msg_created && msg_created <= current_dt;
+    return articleCreatedBetween(msg_row_index, now - qint64(24) * 60 * 60 * 1000, now);
   };
 
   m_filters[MessageListFilter::ShowLast48Hours] = [this](int msg_row_index) {
-    const QDateTime current_dt = QDateTime::currentDateTime();
-    const QDateTime msg_created =
-      m_sourceModel->data(msg_row_index, MSG_MDL_DCREATED_INDEX, Qt::ItemDataRole::EditRole).toDateTime();
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
 
-    return current_dt.addSecs(-48 * 60 * 60) <= msg_created && msg_created <= current_dt;
+    return articleCreatedBetween(msg_row_index, now - qint64(48) * 60 * 60 * 1000, now);
   };
 
+  // Weeks are ISO weeks, they start on Monday.
   m_filters[MessageListFilter::ShowThisWeek] = [this](int msg_row_index) {
-    const QDate current_date = QDateTime::currentDateTime().date();
-    const QDateTime message_created =
-      m_sourceModel->data(msg_row_index, MSG_MDL_DCREATED_INDEX, Qt::ItemDataRole::EditRole).toDateTime();
+    const DateLimits& limits = dateLimits();
 
-    return datesAreInSameIsoWeek(current_date, message_created.toLocalTime().date());
+    return articleCreatedBetween(msg_row_index, limits.m_thisWeekFrom, limits.m_nextWeekFrom - 1);
   };
 
   m_filters[MessageListFilter::ShowLastWeek] = [this](int msg_row_index) {
-    const QDate last_week_date = QDateTime::currentDateTime().date().addDays(-7);
-    const QDateTime message_created =
-      m_sourceModel->data(msg_row_index, MSG_MDL_DCREATED_INDEX, Qt::ItemDataRole::EditRole).toDateTime();
+    const DateLimits& limits = dateLimits();
 
-    return datesAreInSameIsoWeek(last_week_date, message_created.toLocalTime().date());
+    return articleCreatedBetween(msg_row_index, limits.m_lastWeekFrom, limits.m_thisWeekFrom - 1);
   };
 
   m_filters[MessageListFilter::ShowOnlyWithAttachments] = [this](int msg_row_index) {
@@ -131,6 +108,42 @@ void MessagesProxyModel::initializeFilters() {
     const auto kind = m_sourceModel->messageForRow(row).m_contentsKind;
     return kind == Kind::FetchedHtml || kind == Kind::FetchedText || kind == Kind::FetchedRaw;
   };
+}
+
+const MessagesProxyModel::DateLimits& MessagesProxyModel::dateLimits() const {
+  const qint64 now = QDateTime::currentMSecsSinceEpoch();
+
+  // The limits are kept for a short while only, so that a change of system clock or time zone is noticed,
+  // and never past the end of the day they were made for.
+  if (m_dateLimits.m_computedAt < 0 || now < m_dateLimits.m_computedAt || now - m_dateLimits.m_computedAt >= 1000 ||
+      now < m_dateLimits.m_todayFrom || now > m_dateLimits.m_todayTo) {
+    const QDate today = QDateTime::fromMSecsSinceEpoch(now).date();
+    const QDate yesterday = today.addDays(-1);
+    const QDate monday = today.addDays(1 - today.dayOfWeek());
+
+    m_dateLimits.m_computedAt = now;
+    m_dateLimits.m_todayFrom = today.startOfDay().toMSecsSinceEpoch();
+    m_dateLimits.m_todayTo = today.endOfDay().toMSecsSinceEpoch();
+    m_dateLimits.m_yesterdayFrom = yesterday.startOfDay().toMSecsSinceEpoch();
+    m_dateLimits.m_yesterdayTo = yesterday.endOfDay().toMSecsSinceEpoch();
+    m_dateLimits.m_lastWeekFrom = monday.addDays(-7).startOfDay().toMSecsSinceEpoch();
+    m_dateLimits.m_thisWeekFrom = monday.startOfDay().toMSecsSinceEpoch();
+    m_dateLimits.m_nextWeekFrom = monday.addDays(7).startOfDay().toMSecsSinceEpoch();
+  }
+
+  return m_dateLimits;
+}
+
+bool MessagesProxyModel::articleCreatedBetween(int msg_row_index, qint64 from, qint64 to) const {
+  const QDateTime& created = m_sourceModel->messageForRow(msg_row_index).m_created;
+
+  if (!created.isValid()) {
+    return false;
+  }
+
+  const qint64 created_msecs = created.toMSecsSinceEpoch();
+
+  return from <= created_msecs && created_msecs <= to;
 }
 
 bool MessagesProxyModel::filterAcceptsMessage(int msg_row_index) const {
@@ -230,6 +243,11 @@ bool MessagesProxyModel::searchAcceptsRow(int source_row, const QModelIndex& sou
   }
 
   // The other columns hold numbers, flags and dates, their text form is matched too.
+  // Making those texts is what takes the most time, so it is only done if the search can find something in them.
+  if (!searchCanMatchValueColumns(expression.pattern())) {
+    return false;
+  }
+
   const int column_count = m_sourceModel->columnCount();
 
   for (int column = 0; column < column_count; column++) {
@@ -254,6 +272,65 @@ bool MessagesProxyModel::searchAcceptsRow(int source_row, const QModelIndex& sou
 
   return false;
 #endif
+}
+
+bool MessagesProxyModel::searchCanMatchValueColumns(const QString& pattern) const {
+  if (pattern == m_valueColumnsPattern) {
+    return m_valueColumnsCanMatch;
+  }
+
+  // Texts of numbers, flags ("true", "false") and dates ("2026-12-23T10:20:30.000+00:00") are made
+  // of these characters only, numbers with a fraction can add "e", "nan" and "inf".
+  static const QString value_characters = QSL("0123456789-+.:tzruefalsni");
+
+  // The answer is "no" only when the pattern is plain text which holds a character that no such text has.
+  // Anything else in the pattern (classes, alternatives, repetitions) gives "yes", to be on the safe side.
+  bool plain_text = true;
+  bool has_foreign_character = false;
+
+  for (qsizetype i = 0; i < pattern.size() && plain_text; i++) {
+    QChar character = pattern.at(i);
+    const bool is_ascii_letter_or_digit =
+      character.unicode() < 128 && (character.isLetterOrNumber() || character == QL1C('_'));
+
+    if (character == QL1C('\\')) {
+      // Escaped character stands for itself, unless it is a letter or digit, those are classes and other constructs.
+      if (++i >= pattern.size()) {
+        plain_text = false;
+        break;
+      }
+
+      character = pattern.at(i);
+
+      if (character.unicode() < 128 && character.isLetterOrNumber()) {
+        plain_text = false;
+        break;
+      }
+    }
+    else if (character.unicode() < 128 && !is_ascii_letter_or_digit) {
+      // Unescaped punctuation can have a special meaning.
+      plain_text = false;
+      break;
+    }
+
+    if (character.isSurrogate()) {
+      has_foreign_character = true;
+    }
+    else if (character.unicode() < 128) {
+      has_foreign_character = has_foreign_character || !value_characters.contains(character.toLower());
+    }
+    else {
+      // Search which ignores case matches a few other characters with ASCII letters, the long s with "s" for example.
+      has_foreign_character = has_foreign_character ||
+        (character.toLower().unicode() >= 128 && character.toUpper().unicode() >= 128 &&
+         character.toCaseFolded().unicode() >= 128);
+    }
+  }
+
+  m_valueColumnsPattern = pattern;
+  m_valueColumnsCanMatch = !plain_text || !has_foreign_character;
+
+  return m_valueColumnsCanMatch;
 }
 
 void MessagesProxyModel::setMessageListFilter(MessageListFilter filter, FilterMatchMode mode) {

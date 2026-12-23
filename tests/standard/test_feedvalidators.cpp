@@ -50,6 +50,9 @@ class TestFeedValidators : public QObject {
 
   private slots:
     void commitOnlyAfterSuccessfulStorage();
+    void unchangedFeedDataAreNotProcessedAgain();
+    void unchangedFeedDataAreNotStoredAgain();
+    void unchangedLocalFileIsNotProcessedAgain();
     void calendarEventsPopulateArticles_data();
     void calendarEventsPopulateArticles();
     void hostSpacingKeepsFetchThreadsFree();
@@ -207,6 +210,342 @@ void TestFeedValidators::commitOnlyAfterSuccessfulStorage() {
   QVERIFY(feed->source().endsWith(QL1S("/new-feed")));
   QVERIFY(refresh());
   QCOMPARE(requests.last(), QByteArray());
+}
+
+namespace {
+  const QByteArray s_feedBody = "<rss version=\"2.0\"><channel><title>Test</title><item>"
+    "<title>Article</title><guid>id-1</guid></item></channel></rss>";
+
+  // Seeds an account with one feed and opens it through the real standard plugin.
+  std::unique_ptr<ServiceRoot> openAccountWithFeed(const QString& title, const QString& source,
+                                                   const QVariantHash& setup) {
+    static QPluginLoader loader(QString::fromUtf8(TEST_STANDARD_PLUGIN));
+    auto* plugin = qobject_cast<ServiceEntryPoint*>(loader.instance());
+
+    if (plugin == nullptr) {
+      return nullptr;
+    }
+
+    SeedAccount seed;
+    seed.setTitle(title);
+    Feed seed_feed(&seed);
+    seed_feed.setCustomId(title);
+    seed_feed.setTitle(title);
+    seed_feed.setSource(source);
+    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+      DatabaseQueries::createOverwriteAccount(db, &seed);
+      DatabaseQueries::createOverwriteFeed(db, &seed_feed, seed.accountId(), NO_PARENT_CATEGORY);
+    });
+
+    std::unique_ptr<ServiceRoot> account;
+
+    for (auto* root : plugin->initializeSubtree()) {
+      if (root->accountId() == seed.accountId()) {
+        account.reset(root);
+      }
+      else {
+        delete root;
+      }
+    }
+
+    if (!account) {
+      return nullptr;
+    }
+
+    account->start(false);
+    account->setNetworkProxy(QNetworkProxy::NoProxy);
+
+    if (account->getSubTreeFeeds().size() != 1) {
+      return nullptr;
+    }
+
+    Feed* feed = account->getSubTreeFeeds().first();
+    auto config = feed->customDatabaseData();
+
+    config[QSL("type")] = int(StandardFeed::Type::Rss2X);
+    config[QSL("use_account_proxy")] = true;
+    config[QSL("encoding")] = QSL("UTF-8");
+
+    for (auto it = setup.cbegin(); it != setup.cend(); ++it) {
+      config[it.key()] = it.value();
+    }
+
+    feed->setCustomDatabaseData(config);
+    return account;
+  }
+
+  // Serves the given feed data and remembers the ETag which each request came with.
+  void serveFeed(QTcpServer& server, const QByteArray& body, const QByteArray& etag, QList<QByteArray>& requests) {
+    QObject::connect(&server, &QTcpServer::newConnection, &server, [&]() {
+      QTcpSocket* socket = server.nextPendingConnection();
+      QObject::connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
+      QObject::connect(socket, &QTcpSocket::readyRead, socket, [&, socket, request = QByteArray()]() mutable {
+        request += socket->readAll();
+
+        if (!request.contains("\r\n\r\n")) {
+          return;
+        }
+
+        QByteArray validator;
+
+        for (const QByteArray& line : request.split('\n')) {
+          if (line.toLower().startsWith("if-none-match:")) {
+            validator = line.mid(line.indexOf(':') + 1).trimmed();
+          }
+        }
+
+        requests.append(validator);
+
+        if (!etag.isEmpty() && validator == etag) {
+          socket->write("HTTP/1.1 304 Not Modified\r\nConnection: close\r\n\r\n");
+        }
+        else {
+          const QByteArray header = etag.isEmpty() ? QByteArray() : "ETag: " + etag + "\r\n";
+          socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/rss+xml\r\n" + header +
+                        "Content-Length: " + QByteArray::number(body.size()) + "\r\nConnection: close\r\n\r\n" + body);
+        }
+
+        socket->disconnectFromHost();
+      });
+    });
+  }
+
+  // Number of articles which a fetch of the feed gives for processing, -1 if the fetch fails.
+  // Articles count as stored only if that is asked for.
+  int fetchedArticles(ServiceRoot* account, Feed* feed, bool articles_get_stored) {
+    try {
+      const auto fetched = account->obtainNewMessagesForUpdate(feed, {}, {});
+
+      if (articles_get_stored && fetched.afterMessagesStored) {
+        fetched.afterMessagesStored();
+      }
+
+      return int(fetched.messages.size());
+    }
+    catch (const ApplicationException&) {
+      return -1;
+    }
+  }
+} // namespace
+
+void TestFeedValidators::unchangedFeedDataAreNotProcessedAgain() {
+  QTcpServer server;
+  QVERIFY(server.listen(QHostAddress::LocalHost));
+  QByteArray body = s_feedBody;
+  QByteArray etag;
+  QList<QByteArray> requests;
+  serveFeed(server, body, etag, requests);
+
+  auto account = openAccountWithFeed(QSL("Unchanged data account"),
+                                     QSL("http://127.0.0.1:%1/feed").arg(server.serverPort()),
+                                     {});
+  QVERIFY(account);
+  Feed* feed = account->getSubTreeFeeds().first();
+
+  // Data which were downloaded but whose articles were not stored are processed again.
+  QCOMPARE(fetchedArticles(account.get(), feed, false), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, false), 1);
+
+  // Once the articles are stored, the same data give nothing to process. They are still downloaded.
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  QCOMPARE(requests, QList<QByteArray>({{}, {}, {}, {}, {}}));
+
+  // Changed data are processed, even when the change is a single character.
+  body.replace("id-1", "id-2");
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  body.replace("<title>Article</title>", "<title>article</title>");
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+
+  // Data which fail to be processed do not replace what is remembered.
+  const QByteArray stored_body = body;
+
+  body = "<broken";
+  QCOMPARE(fetchedArticles(account.get(), feed, true), -1);
+  body = stored_body;
+  body.replace("id-2", "id-3");
+  QCOMPARE(fetchedArticles(account.get(), feed, false), 1);
+  body = stored_body;
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+
+  // Cleanup of the database can remove articles, so everything is processed again after it.
+  account->onDatabaseCleanup();
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+
+  // A reset which comes between download and storing of articles wins.
+  body.replace("id-2", "id-4");
+
+  const auto pending = account->obtainNewMessagesForUpdate(feed, {}, {});
+
+  QCOMPARE(pending.messages.size(), 1);
+  QVERIFY(pending.afterMessagesStored);
+  account->onDatabaseCleanup();
+  pending.afterMessagesStored();
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+
+  // Article filters see every article of the feed, so a new or changed filter gets the same data again.
+  MessageFilter filter(7);
+
+  filter.setScript(QSL("function filterMessage() { return Msg.Accept; }"));
+  feed->appendMessageFilter(&filter);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  filter.setScript(QSL("function filterMessage() { return Msg.Ignore; }"));
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  filter.setSortOrder(3);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  filter.setEnabled(false);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+
+  // A switched off filter does nothing, removing it changes nothing.
+  feed->removeMessageFilter(&filter);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+
+  // Comments are downloaded from other addresses and change on their own, such feeds are always processed.
+  auto config = feed->customDatabaseData();
+
+  config[QSL("fetch_comments")] = true;
+  feed->setCustomDatabaseData(config);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  config[QSL("fetch_comments")] = false;
+  feed->setCustomDatabaseData(config);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+
+  // A server which starts sending ETag with the same data: nothing to process, and the ETag is used next time.
+  requests.clear();
+  etag = "\"one\"";
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  QCOMPARE(requests, QList<QByteArray>({{}, etag}));
+
+  // A server which changes ETag but sends the same data.
+  etag = "\"two\"";
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  QCOMPARE(requests.mid(2), QList<QByteArray>({"\"one\"", etag}));
+
+  // HTTP/304 keeps what is remembered about the data, the server may stop sending ETag later.
+  etag.clear();
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  QCOMPARE(requests.mid(4), QList<QByteArray>({"\"two\"", {}}));
+  body.replace("id-4", "id-5");
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+}
+
+void TestFeedValidators::unchangedFeedDataAreNotStoredAgain() {
+  QTcpServer server;
+  QVERIFY(server.listen(QHostAddress::LocalHost));
+  QByteArray body = s_feedBody;
+  QByteArray etag;
+  QList<QByteArray> requests;
+  serveFeed(server, body, etag, requests);
+
+  auto account = openAccountWithFeed(QSL("Unchanged storage account"),
+                                     QSL("http://127.0.0.1:%1/feed").arg(server.serverPort()),
+                                     {});
+  QVERIFY(account);
+  Feed* feed = account->getSubTreeFeeds().first();
+
+  const auto refresh = [&]() {
+    QSignalSpy finished(qApp->feedReader(), &FeedReader::feedUpdatesFinished);
+    QSignalSpy unlocked(qApp->feedUpdateLock(), &Mutex::unlocked);
+    qApp->feedReader()->updateFeeds({feed}, true);
+    return (!finished.isEmpty() || finished.wait(10000)) && (!unlocked.isEmpty() || unlocked.wait(10000));
+  };
+  const auto run_sql = [&](const QString& sql) {
+    return qApp->database()->worker()->read<int>([&](const QSqlDatabase& db) {
+      SqlQuery query(db);
+      query.exec(sql.arg(feed->id()));
+      return query.next() ? query.value(0).toInt() : -1;
+    });
+  };
+  const auto stored = [&]() {
+    return run_sql(QSL("SELECT COUNT(*) FROM Messages WHERE feed = %1;"));
+  };
+
+  // Articles which fail to be stored are processed again with the same data.
+  qApp->database()->worker()->write([](const QSqlDatabase& db) {
+    SqlQuery query(db);
+    query.exec(QSL("CREATE TEMP TRIGGER reject_feed_item BEFORE INSERT ON Messages "
+                   "BEGIN SELECT RAISE(ABORT, 'controlled write failure'); END;"));
+  });
+  QVERIFY(refresh());
+  QCOMPARE(feed->status(), Feed::Status::SqlError);
+  QCOMPARE(stored(), 0);
+  qApp->database()->worker()->write([](const QSqlDatabase& db) {
+    SqlQuery query(db);
+    query.exec(QSL("DROP TRIGGER reject_feed_item;"));
+  });
+  QVERIFY(refresh());
+  QCOMPARE(feed->status(), Feed::Status::Normal);
+  QCOMPARE(stored(), 1);
+
+  // The same data are downloaded but not processed: an article removed behind the back of the application stays away.
+  qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+    SqlQuery query(db);
+    query.exec(QSL("DELETE FROM Messages WHERE feed = %1;").arg(feed->id()));
+  });
+  QVERIFY(refresh());
+  QCOMPARE(feed->status(), Feed::Status::Normal);
+  QCOMPARE(stored(), 0);
+  QCOMPARE(requests.size(), 3);
+
+  // A feed which had an error and sends the same data again is working again.
+  const QByteArray stored_body = body;
+
+  body = "<broken";
+  QVERIFY(refresh());
+  QCOMPARE(feed->status(), Feed::Status::ParsingError);
+  body = stored_body;
+  QVERIFY(refresh());
+  QCOMPARE(feed->status(), Feed::Status::Normal);
+  QCOMPARE(stored(), 0);
+
+  // Changed data bring the articles in.
+  body.replace("</item>", "</item><item><title>Second</title><guid>id-2</guid></item>");
+  QVERIFY(refresh());
+  QCOMPARE(stored(), 2);
+  QVERIFY(refresh());
+  QCOMPARE(stored(), 2);
+}
+
+void TestFeedValidators::unchangedLocalFileIsNotProcessedAgain() {
+  QTemporaryFile file;
+  QVERIFY(file.open());
+  QCOMPARE(file.write(s_feedBody), qint64(s_feedBody.size()));
+  file.close();
+
+  auto account = openAccountWithFeed(QSL("Unchanged file account"),
+                                     file.fileName(),
+                                     {{QSL("source_type"), int(StandardFeed::SourceType::LocalFile)}});
+  QVERIFY(account);
+  Feed* feed = account->getSubTreeFeeds().first();
+
+  QCOMPARE(fetchedArticles(account.get(), feed, false), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+
+  QByteArray changed = s_feedBody;
+
+  changed.replace("id-1", "id-2");
+  QVERIFY(file.open());
+  QVERIFY(file.resize(0));
+  QCOMPARE(file.write(changed), qint64(changed.size()));
+  file.close();
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
 }
 
 void TestFeedValidators::calendarEventsPopulateArticles_data() {

@@ -12,6 +12,7 @@
 #include "miscellaneous/settings.h"
 #include "miscellaneous/settingskeys.h"
 #include "services/abstract/category.h"
+#include "services/abstract/unreadnode.h"
 
 #include <memory>
 
@@ -32,6 +33,7 @@
 #include <QSqlQuery>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QThreadPool>
 #include <QTimer>
 
 namespace {
@@ -117,6 +119,10 @@ class TestArticleSorting : public QObject {
     void headerSortingMatchesFreshLoad();
     void headerSortingSeesArticlesChangedInDatabase();
     void headerSortingKeepsSelectedArticle();
+    void headerSortingRefreshesFeedTitles();
+    void headerSortingDropsArticlesReadInUnreadNode();
+    void articleActionsFollowSelection();
+    void leavingBigArticleListShowsNextList();
     void secondaryCtrlSortingKeepsPrimaryIndicator();
     void hiddenSortingSurvivesVisibilityAndProfiles();
     void profileToggleRefreshesArticles_data();
@@ -448,6 +454,236 @@ void TestArticleSorting::headerSortingKeepsSelectedArticle() {
   }
 
   QCOMPARE(view()->currentIndex().row(), 2);
+}
+
+void TestArticleSorting::headerSortingRefreshesFeedTitles() {
+  loadItem(m_account);
+  view()->header()->setSortIndicator(MSG_MDL_TITLE_INDEX, Qt::AscendingOrder);
+  QCOMPARE(articlesWithFeeds().filter(QSL("|Second feed")).size(), 4);
+
+  // Feed gets renamed while its articles are listed, as its edit dialog does.
+  const QString original_title = m_second->title();
+  const auto restore_title = qScopeGuard([&]() {
+    m_second->setTitle(original_title);
+  });
+
+  m_second->setTitle(QSL("Renamed feed"));
+  view()->header()->setSortIndicator(MSG_MDL_TITLE_INDEX, Qt::DescendingOrder);
+
+  const QStringList sorted = articlesWithFeeds();
+
+  QCOMPARE(sorted.size(), 8);
+  QCOMPARE(sorted.filter(QSL("|Renamed feed")).size(), 4);
+  QCOMPARE(sorted.filter(QSL("|First feed")).size(), 4);
+  QCOMPARE(sorted.constFirst(), QSL("Zulu|A|Renamed feed"));
+}
+
+void TestArticleSorting::headerSortingDropsArticlesReadInUnreadNode() {
+  const auto mark_all_unread = [this]() {
+    qApp->database()->worker()->write([this](const QSqlDatabase& db) {
+      DatabaseQueries::markAccountReadUnread(db, m_account->accountId(), RootItem::ReadStatus::Unread);
+    });
+  };
+  const auto cleanup = qScopeGuard(mark_all_unread);
+
+  mark_all_unread();
+
+  auto* unread_node = m_account->unreadNode();
+
+  QVERIFY(unread_node != nullptr);
+  loadItem(unread_node);
+  view()->header()->setSortIndicator(MSG_MDL_TITLE_INDEX, Qt::AscendingOrder);
+  QCOMPARE(articles().size(), 8);
+
+  const QAbstractItemModel* model = view()->model();
+  const auto read_titles = [&]() {
+    QStringList titles;
+
+    for (int row = 0; row < model->rowCount(); row++) {
+      if (model->data(model->index(row, MSG_MDL_READ_INDEX), Qt::EditRole).toInt() != 0) {
+        titles.append(model->data(model->index(row, MSG_MDL_TITLE_INDEX), Qt::EditRole).toString());
+      }
+    }
+
+    return titles;
+  };
+
+  // Two articles are read in the list, they stay listed until the list is loaded again.
+  view()->selectionModel()->select(QItemSelection(model->index(4, 0), model->index(5, model->columnCount() - 1)),
+                                   QItemSelectionModel::ClearAndSelect);
+  QVERIFY(QMetaObject::invokeMethod(view(), "markSelectedMessagesRead", Qt::DirectConnection));
+  QCOMPARE(articles().size(), 8);
+  QCOMPARE(read_titles(), QStringList({QSL("Beta"), QSL("Beta")}));
+
+  // Sorting loads the list again, as the read articles do not belong to it anymore.
+  view()->header()->setSortIndicator(MSG_MDL_TITLE_INDEX, Qt::DescendingOrder);
+  QCOMPARE(articles(),
+           QStringList({QSL("Zulu|A"), QSL("Zulu|A"), QSL("Alpha|A"), QSL("Alpha|Z"), QSL("Alpha|A"), QSL("Alpha|Z")}));
+  QCOMPARE(read_titles(), QStringList());
+}
+
+void TestArticleSorting::leavingBigArticleListShowsNextList() {
+  // A list with this many articles is freed out of the GUI thread when another list replaces it.
+  constexpr int bulk_count = 1500;
+  QList<Message> bulk;
+
+  for (int i = 0; i < bulk_count; ++i) {
+    Message article;
+
+    article.m_title = QSL("Bulk %1").arg(i, 4, 10, QL1C('0'));
+    article.m_author = QSL("bulk");
+    article.m_customId = QSL("bulk-%1").arg(i);
+    article.m_contents = QSL("Contents of bulk article %1.").arg(i);
+    article.m_url = QSL("https://example.test/bulk/%1").arg(i);
+    article.m_accountId = m_account->accountId();
+    article.m_feedId = m_first->id();
+    article.m_created = QDateTime::fromMSecsSinceEpoch(1700000000000).addSecs(i);
+    article.m_retrieved = article.m_created;
+    article.m_enclosures.append(QSharedPointer<MessageEnclosure>(new MessageEnclosure(QSL("https://example.test/%1.mp3")
+                                                                                      .arg(i),
+                                                                                      QSL("audio/mpeg"))));
+    bulk.append(article);
+  }
+
+  DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), bulk, m_first, false, true).throwIfFailed();
+
+  const auto remove_bulk = qScopeGuard([]() {
+    qApp->database()->worker()->write([](const QSqlDatabase& db) {
+      QSqlQuery query(db);
+
+      query.exec(QSL("DELETE FROM Messages WHERE custom_id LIKE 'bulk-%';"));
+    });
+  });
+
+  const QAbstractItemModel* model = view()->model();
+  const QStringList second_feed = {QSL("Alpha|Z"), QSL("Alpha|A"), QSL("Beta|B"), QSL("Zulu|A")};
+
+  view()->header()->setSortIndicator(MSG_MDL_TITLE_INDEX, Qt::AscendingOrder);
+
+  for (int round = 0; round < 3; ++round) {
+    loadItem(m_account);
+    QCOMPARE(model->rowCount(), bulk_count + 8);
+
+    // An article is opened, so its data are held outside of the list too when the list goes away.
+    const QModelIndex opened = model->index(700 + round, MSG_MDL_TITLE_INDEX);
+    const QString opened_title = opened.data(Qt::EditRole).toString();
+
+    QVERIFY(opened_title.startsWith(QSL("Bulk ")));
+    view()->setCurrentIndex(opened);
+
+    // The big list is replaced with a small one.
+    loadItem(m_second);
+    QCOMPARE(articles(), second_feed);
+
+    // The big list is replaced with another big one.
+    loadItem(m_account);
+    loadItem(m_first);
+    QCOMPARE(model->rowCount(), bulk_count + 4);
+    QCOMPARE(model->index(3 + round, MSG_MDL_TITLE_INDEX).data(Qt::EditRole).toString(),
+             QSL("Bulk %1").arg(round, 4, 10, QL1C('0')));
+    QCOMPARE(model->index(model->rowCount() - 1, MSG_MDL_TITLE_INDEX).data(Qt::EditRole).toString(), QSL("Zulu"));
+
+    // The big list is replaced with nothing.
+    loadItem(nullptr);
+    QCOMPARE(model->rowCount(), 0);
+  }
+
+  QVERIFY(QThreadPool::globalInstance()->waitForDone(30000));
+  loadItem(m_second);
+  QCOMPARE(articles(), second_feed);
+}
+
+void TestArticleSorting::articleActionsFollowSelection() {
+  loadItem(m_account);
+
+  QAbstractItemModel* model = view()->model();
+  QItemSelectionModel* selection = view()->selectionModel();
+  const int last_column = model->columnCount() - 1;
+
+  QCOMPARE(model->rowCount(), 8);
+
+  const auto enabled = [this](const QString& action_name) {
+    auto* action = m_window->findChild<QAction*>(action_name);
+
+    return action != nullptr && action->isEnabled();
+  };
+
+  // Actions for any number of articles, for exactly one article, and the two which look at the articles.
+  const auto check = [&](bool any_article, bool one_article, bool can_delete) {
+    QCOMPARE(enabled(QSL("m_actionMarkSelectedMessagesAsRead")), any_article);
+    QCOMPARE(enabled(QSL("m_actionMarkSelectedMessagesAsUnread")), any_article);
+    QCOMPARE(enabled(QSL("m_actionSwitchImportanceOfSelectedMessages")), any_article);
+    QCOMPARE(enabled(QSL("m_actionCopyDataOfSelectedArticles")), any_article);
+    QCOMPARE(enabled(QSL("m_actionMarkArticlesBelowRead")), one_article);
+    QCOMPARE(enabled(QSL("m_actionOpenSelectedMessagesInternally")), one_article);
+    QCOMPARE(enabled(QSL("m_actionGoToMotherFeed")), one_article);
+    QCOMPARE(enabled(QSL("m_actionDeleteSelectedMessages")), can_delete);
+    QCOMPARE(enabled(QSL("m_actionRestoreSelectedMessages")), false);
+  };
+  const auto rows = [&](int from, int to) {
+    return QItemSelection(model->index(from, 0), model->index(to, last_column));
+  };
+
+  view()->clearSelection();
+  check(false, false, false);
+  QVERIFY(!view()->currentIndex().isValid());
+
+  // One article.
+  view()->setCurrentIndex(model->index(1, MSG_MDL_TITLE_INDEX));
+  QCOMPARE(selection->selectedRows().size(), 1);
+  check(true, true, true);
+
+  // One range of articles.
+  selection->select(rows(0, 2), QItemSelectionModel::ClearAndSelect);
+  QCOMPARE(selection->selectedRows().size(), 3);
+  check(true, false, true);
+
+  // More ranges, as Ctrl+click gives them.
+  selection->select(model->index(5, 0), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+  selection->select(model->index(7, 0), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+  QCOMPARE(selection->selectedRows().size(), 5);
+  check(true, false, true);
+
+  // Ranges which share rows.
+  QItemSelection overlapping = rows(0, 3);
+
+  overlapping.append(QItemSelectionRange(model->index(2, 0), model->index(5, last_column)));
+  selection->select(overlapping, QItemSelectionModel::ClearAndSelect);
+  QCOMPARE(selection->selectedRows().size(), 6);
+  check(true, false, true);
+
+  // Two ranges with one and the same row are one selected article.
+  QItemSelection same_row = rows(4, 4);
+
+  same_row.append(QItemSelectionRange(model->index(4, 0), model->index(4, last_column)));
+  selection->select(same_row, QItemSelectionModel::ClearAndSelect);
+  QCOMPARE(selection->selectedRows().size(), 1);
+  view()->setCurrentIndex(model->index(4, MSG_MDL_TITLE_INDEX));
+  check(true, true, true);
+
+  // All articles.
+  view()->selectAll();
+  QCOMPARE(selection->selectedRows().size(), 8);
+  check(true, false, true);
+
+  // A cell alone is not a selected article.
+  selection->select(model->index(2, MSG_MDL_TITLE_INDEX), QItemSelectionModel::ClearAndSelect);
+  QCOMPARE(selection->selectedRows().size(), 0);
+  check(false, false, false);
+
+  // One whole row and a cell of another row give one selected article.
+  selection->select(rows(6, 6), QItemSelectionModel::ClearAndSelect);
+  selection->select(model->index(2, MSG_MDL_TITLE_INDEX), QItemSelectionModel::Select);
+  QCOMPARE(selection->selectedRows().size(), 1);
+  view()->setCurrentIndex(model->index(6, MSG_MDL_TITLE_INDEX));
+  check(true, true, true);
+
+  view()->clearSelection();
+  check(false, false, false);
+
+  qApp->database()->worker()->write([this](const QSqlDatabase& db) {
+    DatabaseQueries::markAccountReadUnread(db, m_account->accountId(), RootItem::ReadStatus::Unread);
+  });
 }
 
 void TestArticleSorting::completeSortingSurvivesRestore_data() {

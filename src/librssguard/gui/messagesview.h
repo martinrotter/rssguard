@@ -10,6 +10,8 @@
 #include "gui/reusable/searchlineedit.h"
 #include "services/abstract/rootitem.h"
 
+#include <functional>
+
 #include <QHeaderView>
 #include <QTimer>
 
@@ -55,6 +57,15 @@ class MessagesView : public BaseTreeView {
     void setupArticleMarkingPolicy();
     void saveActiveColumnProfile();
     void restoreInitialColumnProfile();
+
+    // Number of selected articles.
+    //
+    // NOTE: This stays cheap with tens of thousands of selected articles,
+    // selectionModel()->selectedRows() checks every cell of every selected row.
+    int selectedRowCount() const;
+
+    // Calls the visitor with every selected row (its first column) until the visitor returns false.
+    void visitSelectedRows(const std::function<bool(const QModelIndex&)>& visitor) const;
 
     QModelIndex selectedArticle() const;
     QModelIndex nextUnreadArticle(int excluded_article_id = 0) const;
@@ -148,6 +159,9 @@ class MessagesView : public BaseTreeView {
 
   private:
     void reselectIndexes(const QModelIndexList& indexes);
+
+    // Says whether every selected range spans all columns, which is what selecting of rows gives.
+    bool selectionHoldsWholeRows(const QItemSelection& selection) const;
     void reselectArticle(bool ensure_article_reviewed, bool do_not_modify_selection, int article_id);
     void createConnections();
     void initializeContextMenu();

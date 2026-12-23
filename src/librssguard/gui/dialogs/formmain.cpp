@@ -637,9 +637,9 @@ void FormMain::onFeedUpdatesProgress(const Feed* feed, int current, int total) {
 
 void FormMain::updateMessageButtonsAvailability() {
   const auto* messages_view = tabWidget()->feedMessageViewer()->messagesView();
-  const auto selected_rows = messages_view->selectionModel()->selectedRows();
-  const bool one_message_selected = selected_rows.size() == 1;
-  const bool atleast_one_message_selected = !selected_rows.isEmpty();
+  const int selected_row_count = messages_view->selectedRowCount();
+  const bool one_message_selected = selected_row_count == 1;
+  const bool atleast_one_message_selected = selected_row_count > 0;
   const RootItem* selected_feed_item = tabWidget()->feedMessageViewer()->feedsView()->selectedItem();
   const bool one_feed_selected = selected_feed_item != nullptr && selected_feed_item->kind() == RootItem::Kind::Feed;
 
@@ -647,15 +647,13 @@ void FormMain::updateMessageButtonsAvailability() {
   bool can_delete = false;
   bool can_restore = false;
 
-  for (const auto& row : selected_rows) {
+  messages_view->visitSelectedRows([&](const QModelIndex& row) {
     const auto source_row = messages_view->model()->mapToSource(row);
     can_delete = can_delete || messages_model->canDeleteMessage(source_row);
     can_restore = can_restore || messages_model->canRestoreMessage(source_row);
 
-    if (can_delete && can_restore) {
-      break;
-    }
-  }
+    return !(can_delete && can_restore);
+  });
 
   m_ui->m_actionMarkArticlesBelowUnread->setEnabled(one_message_selected);
   m_ui->m_actionMarkArticlesAboveUnread->setEnabled(one_message_selected);
@@ -696,8 +694,7 @@ void FormMain::updateFeedButtonsAvailability() {
   const bool category_selected = anything_selected && selected_item->kind() == RootItem::Kind::Category;
   const bool service_selected = anything_selected && selected_item->kind() == RootItem::Kind::ServiceRoot;
   const bool manual_feed_sort = !m_ui->m_actionSortFeedsAlphabetically->isChecked();
-  const bool atleast_one_message_selected =
-    !tabWidget()->feedMessageViewer()->messagesView()->selectionModel()->selectedRows().isEmpty();
+  const bool atleast_one_message_selected = tabWidget()->feedMessageViewer()->messagesView()->selectedRowCount() > 0;
 
   m_ui->m_actionRearrangeFeeds->setEnabled(manual_feed_sort && (service_selected || category_selected));
   m_ui->m_actionRearrangeCategories->setEnabled(manual_feed_sort && (service_selected || category_selected));

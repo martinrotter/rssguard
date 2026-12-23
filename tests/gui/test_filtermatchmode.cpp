@@ -18,6 +18,7 @@
 #include "services/abstract/accountcheckmodel.h"
 #include "services/abstract/category.h"
 
+#include <functional>
 #include <memory>
 
 #include <QActionGroup>
@@ -31,6 +32,7 @@
 #include <QSet>
 #include <QSettings>
 #include <QSignalSpy>
+#include <QSqlQuery>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTimer>
@@ -121,9 +123,11 @@ class TestFilterMatchMode : public QObject {
     void editingFeedRefreshesEveryArticleFeedTitle();
     void articlesRefreshWhenOnlyModeChanges();
     void articlesFilterByContentKind();
+    void articlesFilterByDayAndWeek();
     void textSearchIntersectsWithBothModes();
     void articleTextSearchMatchesEveryColumn_data();
     void articleTextSearchMatchesEveryColumn();
+    void articleTextSearchAgreesWithPlainMatching();
     void selectedArticleRetainsItsException();
     void modeControlsAreSeparateFromCriteria_data();
     void modeControlsAreSeparateFromCriteria();
@@ -703,6 +707,188 @@ void TestFilterMatchMode::articlesFilterByContentKind() {
   QCOMPARE(articleTitles(), (QSet<QString>{QSL("Important")}));
 }
 
+void TestFilterMatchMode::articlesFilterByDayAndWeek() {
+  const QDateTime now = QDateTime::currentDateTime();
+  const QDate today = now.date();
+  const QDate monday = today.addDays(1 - today.dayOfWeek());
+
+  if (now.secsTo(today.endOfDay()) < 120 || today.startOfDay().secsTo(now) < 120) {
+    QSKIP("Too close to midnight, the day could change during the test.");
+  }
+
+  // Articles sit right at the limits of days and weeks and one millisecond out of them.
+  const QList<QPair<QString, QDateTime> > dated = {
+    {QSL("Day a minute ago"), now.addSecs(-60)},
+    {QSL("Day in a minute"), now.addSecs(60)},
+    {QSL("Day today first"), today.startOfDay()},
+    {QSL("Day today last"), today.endOfDay()},
+    {QSL("Day tomorrow first"), today.endOfDay().addMSecs(1)},
+    {QSL("Day yesterday last"), today.startOfDay().addMSecs(-1)},
+    {QSL("Day yesterday first"), today.addDays(-1).startOfDay()},
+    {QSL("Day before yesterday last"), today.addDays(-1).startOfDay().addMSecs(-1)},
+    {QSL("Day 24 hours inside"), now.addSecs(-24 * 60 * 60 + 60)},
+    {QSL("Day 24 hours outside"), now.addSecs(-24 * 60 * 60 - 60)},
+    {QSL("Day 48 hours inside"), now.addSecs(-48 * 60 * 60 + 60)},
+    {QSL("Day 48 hours outside"), now.addSecs(-48 * 60 * 60 - 60)},
+    {QSL("Day this week first"), monday.startOfDay()},
+    {QSL("Day this week last"), monday.addDays(7).startOfDay().addMSecs(-1)},
+    {QSL("Day next week first"), monday.addDays(7).startOfDay()},
+    {QSL("Day last week last"), monday.startOfDay().addMSecs(-1)},
+    {QSL("Day last week first"), monday.addDays(-7).startOfDay()},
+    {QSL("Day before last week"), monday.addDays(-7).startOfDay().addMSecs(-1)},
+    {QSL("Day a year ago"), now.addYears(-1)},
+    {QSL("Day same week a year ago"), monday.addDays(-364).startOfDay().addSecs(12 * 60 * 60)},
+    {QSL("Day at epoch"), QDateTime::fromMSecsSinceEpoch(0)}};
+  QList<Message> articles;
+
+  for (const auto& entry : dated) {
+    Message article;
+
+    article.m_title = entry.first;
+    article.m_customId = entry.first;
+    article.m_contents = QSL("Day filter article");
+    article.m_accountId = m_account->accountId();
+    article.m_feedId = m_enabledRead->id();
+    article.m_isRead = true;
+    article.m_created = entry.second.toUTC();
+    article.m_retrieved = article.m_created;
+    articles.append(article);
+  }
+
+  DatabaseQueries::updateMessages(qApp->database(), qApp->settings(), articles, m_enabledRead, false, true)
+  .throwIfFailed();
+
+  const auto remove_articles = qScopeGuard([this]() {
+    qApp->database()->worker()->write([this](const QSqlDatabase& db) {
+      QSqlQuery query(db);
+
+      query.prepare(QSL("DELETE FROM Messages WHERE feed = :feed;"));
+      query.bindValue(QSL(":feed"), m_enabledRead->id());
+      query.exec();
+    });
+  });
+
+  auto* toolbar = viewer()->messagesToolBar();
+  auto* model = viewer()->messagesView()->model();
+  const auto feed_index =
+    qApp->feedReader()->feedsProxyModel()->mapFromSource(qApp->feedReader()->feedsModel()->indexForItem(m_enabledRead));
+
+  QVERIFY(feed_index.isValid());
+  viewer()->feedsView()->selectionModel()->setCurrentIndex(feed_index,
+                                                           QItemSelectionModel::ClearAndSelect |
+                                                           QItemSelectionModel::Rows);
+  QTRY_COMPARE(model->rowCount(), dated.size());
+  clearArticleSelection();
+
+  // What each filter has to show is worked out from the dates the list really holds, with dates and not timestamps.
+  QHash<QString, QDateTime> created;
+
+  for (int row = 0; row < model->rowCount(); ++row) {
+    created.insert(model->index(row, MSG_MDL_TITLE_INDEX).data(Qt::EditRole).toString(),
+                   model->index(row, MSG_MDL_DCREATED_INDEX).data(Qt::EditRole).toDateTime());
+  }
+
+  for (const auto& entry : dated) {
+    QCOMPARE(created.value(entry.first).toMSecsSinceEpoch(), entry.second.toMSecsSinceEpoch());
+  }
+
+  const auto same_week = [](const QDate& first, const QDate& second) {
+    int first_year = 0;
+    int second_year = -1;
+
+    return first.weekNumber(&first_year) == second.weekNumber(&second_year) && first_year == second_year;
+  };
+  const auto expected = [&](const std::function<bool(const QDateTime&)>& accepts) {
+    QSet<QString> titles;
+
+    for (auto it = created.cbegin(); it != created.cend(); ++it) {
+      if (accepts(it.value())) {
+        titles.insert(it.key());
+      }
+    }
+
+    return titles;
+  };
+  const auto shown_by = [&](const QString& filter) {
+    trigger(toolbar, QSL("articlelist_no_filtering"));
+    trigger(toolbar, filter);
+
+    return articleTitles();
+  };
+
+  const QSet<QString> today_titles = expected([&](const QDateTime& dt) {
+    return today.startOfDay() <= dt && dt <= today.endOfDay();
+  });
+
+  QCOMPARE(today_titles,
+           (QSet<QString>{QSL("Day a minute ago"), QSL("Day in a minute"), QSL("Day today first"),
+                          QSL("Day today last")}));
+  QCOMPARE(shown_by(QSL("articlelist_show_today")), today_titles);
+
+  const QSet<QString> yesterday_titles = expected([&](const QDateTime& dt) {
+    return today.addDays(-1).startOfDay() <= dt && dt <= today.addDays(-1).endOfDay();
+  });
+
+  QVERIFY(yesterday_titles.contains(QSL("Day yesterday first")));
+  QVERIFY(yesterday_titles.contains(QSL("Day yesterday last")));
+  QVERIFY(!yesterday_titles.contains(QSL("Day before yesterday last")));
+  QVERIFY(!yesterday_titles.contains(QSL("Day today first")));
+  QCOMPARE(shown_by(QSL("articlelist_show_yesterday")), yesterday_titles);
+
+  // These two go by the current time, which moves on during the test, the articles are a minute from the limits.
+  for (int hours : {24, 48}) {
+    const QDateTime current = QDateTime::currentDateTime();
+    const QSet<QString> hour_titles = expected([&](const QDateTime& dt) {
+      return current.addSecs(-hours * 60 * 60) <= dt && dt <= current;
+    });
+
+    QVERIFY(hour_titles.contains(QSL("Day a minute ago")));
+    QVERIFY(hour_titles.contains(QSL("Day 24 hours inside")));
+    QVERIFY(!hour_titles.contains(QSL("Day in a minute")));
+    QVERIFY(!hour_titles.contains(QSL("Day 48 hours outside")));
+    QCOMPARE(hour_titles.contains(QSL("Day 24 hours outside")), hours == 48);
+    QCOMPARE(hour_titles.contains(QSL("Day 48 hours inside")), hours == 48);
+    QCOMPARE(shown_by(QSL("articlelist_show_last%1hours").arg(hours)), hour_titles);
+  }
+
+  const QSet<QString> this_week_titles = expected([&](const QDateTime& dt) {
+    return same_week(today, dt.toLocalTime().date());
+  });
+
+  QVERIFY(this_week_titles.contains(QSL("Day this week first")));
+  QVERIFY(this_week_titles.contains(QSL("Day this week last")));
+  QVERIFY(this_week_titles.contains(QSL("Day in a minute")));
+  QVERIFY(!this_week_titles.contains(QSL("Day next week first")));
+  QVERIFY(!this_week_titles.contains(QSL("Day last week last")));
+  QVERIFY(!this_week_titles.contains(QSL("Day same week a year ago")));
+  QCOMPARE(shown_by(QSL("articlelist_show_this_week")), this_week_titles);
+
+  const QSet<QString> last_week_titles = expected([&](const QDateTime& dt) {
+    return same_week(today.addDays(-7), dt.toLocalTime().date());
+  });
+
+  QVERIFY(last_week_titles.contains(QSL("Day last week first")));
+  QVERIFY(last_week_titles.contains(QSL("Day last week last")));
+  QVERIFY(!last_week_titles.contains(QSL("Day before last week")));
+  QVERIFY(!last_week_titles.contains(QSL("Day this week first")));
+  QCOMPARE(shown_by(QSL("articlelist_show_last_week")), last_week_titles);
+
+  // Filters of days still combine with the other filters.
+  trigger(toolbar, QSL("articlelist_no_filtering"));
+  trigger(toolbar, QSL("articlelist_show_today"));
+  trigger(toolbar, QSL("articlelist_show_yesterday"));
+  QCOMPARE(articleTitles(), today_titles + yesterday_titles);
+  trigger(toolbar, QSL("filter_match_all"));
+  QVERIFY(articleTitles().isEmpty());
+  trigger(toolbar, QSL("articlelist_show_yesterday"));
+  trigger(toolbar, QSL("articlelist_show_this_week"));
+  QCOMPARE(articleTitles(), today_titles);
+
+  trigger(toolbar, QSL("articlelist_no_filtering"));
+  trigger(toolbar, QSL("filter_match_any"));
+  QCOMPARE(articleTitles().size(), dated.size());
+}
+
 void TestFilterMatchMode::textSearchIntersectsWithBothModes() {
   selectArticles();
   auto* toolbar = viewer()->messagesToolBar();
@@ -809,6 +995,144 @@ void TestFilterMatchMode::articleTextSearchMatchesEveryColumn() {
                  Qt::CaseSensitivity::CaseInsensitive,
                  int(BaseToolBar::SearchFields::SearchAll),
                  {}));
+}
+
+void TestFilterMatchMode::articleTextSearchAgreesWithPlainMatching() {
+  selectArticles();
+
+  auto* model = viewer()->messagesView()->model();
+  const int column_count = model->columnCount();
+
+  // Text of every column of every article, as the search sees it.
+  QHash<QString, QStringList> texts;
+  QSet<QChar> characters;
+
+  for (int row = 0; row < model->rowCount(); ++row) {
+    QStringList article_texts;
+
+    for (int column = 0; column < column_count; ++column) {
+      article_texts.append(model->index(row, column).data(Qt::EditRole).toString());
+
+      for (const QChar character : article_texts.constLast()) {
+        characters.insert(character);
+      }
+    }
+
+    texts.insert(model->index(row, MSG_MDL_TITLE_INDEX).data(Qt::EditRole).toString(), article_texts);
+  }
+
+  QCOMPARE(texts.size(), 4);
+  QVERIFY(characters.contains(QL1C('T')));
+  QVERIFY(characters.contains(QL1C('+')));
+  QVERIFY(characters.contains(QL1C(':')));
+  QVERIFY(characters.contains(QL1C('f')));
+
+  using SearchMode = SearchLineEdit::SearchMode;
+
+  struct Search {
+    SearchMode m_mode;
+    QString m_phrase;
+  };
+
+  QList<Search> searches;
+
+  // Every character which some column holds, in both cases, and characters which no column holds.
+  for (const QChar character : std::as_const(characters)) {
+    searches.append({SearchMode::FixedString, QString(character)});
+    searches.append({SearchMode::FixedString, QString(character.toUpper())});
+    searches.append({SearchMode::FixedString, QString(character.toLower())});
+  }
+
+  for (const QString& phrase :
+       {QSL("true"), QSL("false"), QSL("TRUE"), QSL("fals"), QSL("rue"),
+        QSL("rust"), QSL("tea"), QSL("z"), QSL("T1"), QSL("-"),
+        QSL(":"), QSL("."), QSL(".000Z"), QSL("+"), QSL("e"),
+        QSL("20"), QSL("0"), QSL("1"), QSL("d"), QSL("x"),
+        QSL("q"), QSL("zzz"), QSL("Filter"), QSL("mode article"), QSL(" "),
+        QSL("_"), QSL("\\"), QSL("a.c"), QSL("(tr"), QSL("[0"),
+        QSL("fal\u017Fe"), QSL("\u017F"), QSL("\u212A"), QSL("\u0130"), QSL("\u0131"),
+        QSL("\u00E9"), QSL("\u017E"), QSL("\u0434"), QSL("tru\u00E9"), QSL("\u4E2D"),
+        QString::fromUcs4(U"\U0001F600"), QSL("0\u0434")}) {
+    searches.append({SearchMode::FixedString, phrase});
+    searches.append({SearchMode::Wildcard, phrase});
+  }
+
+  for (const QString& phrase :
+       {QSL("true"), QSL("d|1"), QSL("d|q"), QSL("\\d\\d:"), QSL("\\w"), QSL("x*"),
+        QSL("^$"), QSL("fal.e"), QSL("[ft]"), QSL("\\."), QSL("\\-"), QSL("d"),
+        QSL("\\d"), QSL("d\\."), QSL("tru\\e"), QSL("T\\d"), QSL("(?i)TRUE"), QSL("^false$"),
+        QSL("\\x74rue"), QSL("\\Qd\\E|1"), QSL("\u0434|e"), QSL("\\"), QSL("d\\"), QSL("(")}) {
+    searches.append({SearchMode::RegularExpression, phrase});
+  }
+
+  for (const QString& phrase : {QSL("tru?"), QSL("d*"), QSL("*"), QSL("fal?e"), QSL("[0-9]"), QSL("q?")}) {
+    searches.append({SearchMode::Wildcard, phrase});
+  }
+
+  int searches_with_some_articles = 0;
+  int searches_with_no_article = 0;
+
+  for (const Search& searched : std::as_const(searches)) {
+    for (const auto sensitivity : {Qt::CaseSensitivity::CaseSensitive, Qt::CaseSensitivity::CaseInsensitive}) {
+      // The same expression as the list makes, used on every text with no shortcuts.
+      QString pattern = searched.m_phrase;
+
+      if (searched.m_mode == SearchMode::FixedString) {
+        pattern = QRegularExpression::escape(pattern);
+      }
+      else if (searched.m_mode == SearchMode::Wildcard) {
+        pattern = QRegularExpression::wildcardToRegularExpression(pattern,
+                                                                  QRegularExpression::UnanchoredWildcardConversion);
+      }
+
+      const QRegularExpression expression(pattern,
+                                          sensitivity == Qt::CaseSensitivity::CaseInsensitive
+                                            ? QRegularExpression::PatternOption::CaseInsensitiveOption
+                                            : QRegularExpression::PatternOption::NoPatternOption);
+      QSet<QString> expected;
+
+      for (auto it = texts.cbegin(); it != texts.cend(); ++it) {
+        for (const QString& text : it.value()) {
+          if (pattern.isEmpty() || (expression.isValid() && text.contains(expression))) {
+            expected.insert(it.key());
+            break;
+          }
+        }
+      }
+
+      QVERIFY(QMetaObject::invokeMethod(viewer()->messagesView(),
+                                        "searchMessages",
+                                        Qt::ConnectionType::DirectConnection,
+                                        Q_ARG(SearchLineEdit::SearchMode, searched.m_mode),
+                                        Q_ARG(Qt::CaseSensitivity, sensitivity),
+                                        Q_ARG(int, int(BaseToolBar::SearchFields::SearchAll)),
+                                        Q_ARG(QString, searched.m_phrase)));
+
+      const QSet<QString> shown = articleTitles();
+
+      if (shown != expected) {
+        qWarning() << "Search mode" << int(searched.m_mode) << "case sensitive"
+                   << (sensitivity == Qt::CaseSensitivity::CaseSensitive) << "phrase" << searched.m_phrase << "pattern"
+                   << pattern;
+      }
+
+      QCOMPARE(shown, expected);
+      searches_with_some_articles += expected.isEmpty() ? 0 : 1;
+      searches_with_no_article += expected.isEmpty() ? 1 : 0;
+    }
+  }
+
+  // Both outcomes are well covered.
+  QVERIFY(searches_with_some_articles > 50);
+  QVERIFY(searches_with_no_article > 50);
+
+  QVERIFY(QMetaObject::invokeMethod(viewer()->messagesView(),
+                                    "searchMessages",
+                                    Qt::ConnectionType::DirectConnection,
+                                    Q_ARG(SearchLineEdit::SearchMode, SearchMode::FixedString),
+                                    Q_ARG(Qt::CaseSensitivity, Qt::CaseSensitivity::CaseInsensitive),
+                                    Q_ARG(int, int(BaseToolBar::SearchFields::SearchAll)),
+                                    Q_ARG(QString, QString())));
 }
 
 void TestFilterMatchMode::selectedArticleRetainsItsException() {

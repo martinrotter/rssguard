@@ -20,6 +20,11 @@ Fixed:
 * Searching the article list is several times faster and no longer freezes the window for seconds when tens of thousands of articles are shown.
 * Marking a feed, folder or whole account as read (or unread) is much faster in large databases where only a few articles change state.
 * Changing the sort order of the article list is several times faster with many articles shown. The loaded articles are reordered instead of being read from the database again.
+* Selecting thousands of articles at once is several times faster, and marking, starring or deleting such a selection is faster too.
+* Article list filters which go by date (today, yesterday, last 24/48 hours, this week, last week) are about twenty times faster with many articles shown.
+* Feeds whose data did not change since the last fetch are no longer parsed and compared with the database again, even if the server does not support ETag. This also works for feeds read from local files and scripts. Feeds which fetch comments or download full articles during fetching are processed as before.
+* Selecting a feed while a list with tens of thousands of articles is shown no longer freezes the window for a moment. The articles of the previous list are now freed in the background.
+* Searching the article list for ordinary words is about three times faster again. Numbers, flags and dates of articles are only checked when the searched text could be found in them.
 
 5.3.1
 -----

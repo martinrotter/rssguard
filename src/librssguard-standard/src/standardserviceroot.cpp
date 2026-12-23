@@ -57,6 +57,7 @@
 #include <vector>
 
 #include <QAction>
+#include <QCryptographicHash>
 #include <QDeadlineTimer>
 #include <QElapsedTimer>
 #include <QPointer>
@@ -76,6 +77,28 @@ namespace {
     }
 
     return false;
+  }
+
+  // Hash which changes when the same feed data could give different articles than the last time.
+  //
+  // NOTE: This runs for every downloaded feed and only has to tell changed data from unchanged data,
+  // it guards nothing. SHA-1 is several times faster here than SHA-256.
+  QByteArray feedDataHash(const StandardFeed* feed, const QByteArray& feed_data) {
+    QCryptographicHash hash(QCryptographicHash::Algorithm::Sha1);
+
+    hash.addData(feed_data);
+
+    // Article filters see every article of the feed, so changed filters have to see the same articles again.
+    for (const QPointer<MessageFilter>& filter : feed->messageFilters()) {
+      if (filter.isNull() || !filter->enabled()) {
+        continue;
+      }
+
+      hash.addData(QSL("\nfilter %1 %2\n").arg(filter->id()).arg(filter->sortOrder()).toUtf8());
+      hash.addData(filter->script().toUtf8());
+    }
+
+    return hash.result();
   }
 } // namespace
 
@@ -399,16 +422,40 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
   QList<QPair<QByteArray, QByteArray> > headers = {
     {HTTP_HEADERS_ACCEPT, StandardFeed::idealHttpAcceptForFeedType(f->type()).toLocal8Bit()}};
 
+  const QString requested_source = f->source();
+  const auto requested_source_type = f->sourceType();
+  const auto requested_type = f->type();
+  const auto validator = f->httpValidator();
+  QString etag;
+
+  // The validator is saved only after the articles are stored.
+  // A failed parse or write must retry the last successfully stored version.
+  const auto stage_validator = [&](const QByteArray& content_hash) {
+    if (after_messages_stored == nullptr || requested_type == StandardFeed::Type::MediaWiki ||
+        (etag == validator.value && content_hash == validator.contentHash)) {
+      return;
+    }
+
+    *after_messages_stored = [feed = QPointer<StandardFeed>(f),
+                              requested_source,
+                              requested_source_type,
+                              requested_type,
+                              revision = validator.revision,
+                              etag,
+                              content_hash]() {
+      if (feed && feed->source() == requested_source && feed->type() == requested_type &&
+          feed->sourceType() == requested_source_type) {
+        feed->setHttpValidator(etag, content_hash, revision);
+      }
+    };
+  };
+
   if (f->sourceType() == StandardFeed::SourceType::Url) {
     // The feed downloader took the host's slot with acquireFeedFetchSlot() before calling this.
     qDebugNN << LOGSEC_STANDARD << "Downloading URL" << QUOTE_W_SPACE(feed->source()) << "to obtain feed data.";
 
     headers << StandardFeed::httpHeadersToList(f->httpHeaders());
     headers << NetworkFactory::generateBasicAuthHeader(f->protection(), f->username(), f->password());
-
-    const QString requested_source = f->source();
-    const auto requested_type = f->type();
-    const auto validator = f->httpValidator();
 
     if (requested_type != StandardFeed::Type::MediaWiki && !validator.value.isEmpty()) {
       headers.append({QSL("If-None-Match").toLocal8Bit(), validator.value.toLocal8Bit()});
@@ -448,18 +495,11 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
         source_url = network_result.m_url;
       }
 
-      const QString etag = network_result.m_headers.value(QSL("etag"));
+      etag = network_result.m_headers.value(QSL("etag"));
 
-      if (after_messages_stored && requested_type != StandardFeed::Type::MediaWiki && etag != validator.value &&
-          (network_result.m_httpCode != HTTP_CODE_NOT_MODIFIED || !etag.isEmpty())) {
-        // A failed parse or write must retry the last successfully stored version.
-        *after_messages_stored =
-          [feed = QPointer<StandardFeed>(f), requested_source, requested_type, revision = validator.revision, etag]() {
-          if (feed && feed->source() == requested_source && feed->type() == requested_type &&
-              feed->sourceType() == StandardFeed::SourceType::Url) {
-            feed->setLastEtag(etag, revision);
-          }
-        };
+      if (network_result.m_httpCode == HTTP_CODE_NOT_MODIFIED && etag.isEmpty()) {
+        // HTTP/304 does not have to repeat the ETag, the one sent to the server stays.
+        etag = validator.value;
       }
 
       if (network_result.m_httpCode == HTTP_CODE_NOT_MODIFIED && feed_contents.trimmed().isEmpty()) {
@@ -472,6 +512,9 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
         // content was not modified since.
         qWarningNN << LOGSEC_STANDARD << QUOTE_W_SPACE(feed->source())
                    << "reported HTTP/304, meaning that the remote file did not change since last time we checked it.";
+
+        // The stored articles still match the feed data, only the ETag could change.
+        stage_validator(validator.contentHash);
         return {};
       }
     }
@@ -526,6 +569,25 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
 
       throw FeedFetchException(Feed::Status::OtherError, ex.message());
     }
+  }
+
+  // Many servers send no ETag or ignore it and send the same feed data again and again.
+  // Data which were already processed are recognized here, so that they are not parsed
+  // and compared with the database for nothing, the same way as with HTTP/304.
+  //
+  // NOTE: This is only done when the articles come from the feed data alone. Comments and full articles
+  // are downloaded from other places, which change on their own.
+  const bool articles_come_from_feed_data_only =
+    f->type() != StandardFeed::Type::MediaWiki && !f->fetchCommentsEnabled() &&
+    !(f->articleFetchFormat() && f->articleDownloadTiming() == StandardFeed::ArticleDownloadTiming::DuringRefresh);
+  const QByteArray content_hash = articles_come_from_feed_data_only ? feedDataHash(f, feed_contents) : QByteArray();
+
+  if (!content_hash.isEmpty() && content_hash == validator.contentHash) {
+    qDebugNN << LOGSEC_STANDARD << "Feed data of" << QUOTE_W_SPACE(feed->source())
+             << "did not change since they were processed the last time, there is nothing new.";
+
+    stage_validator(content_hash);
+    return {};
   }
 
   QString formatted_feed_contents = TextFactory::fromEncoding(feed_contents, f->encoding());
@@ -651,6 +713,9 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
     *after_messages_stored = [parser]() {
       parser->commitCustomDatabaseData();
     };
+  }
+  else {
+    stage_validator(content_hash);
   }
 
   return messages;

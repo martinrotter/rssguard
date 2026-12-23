@@ -31,6 +31,7 @@
 #include <QPainterPath>
 #include <QSqlError>
 #include <QSqlField>
+#include <QThreadPool>
 
 #define RAD_COLOR 0, 180, 0
 
@@ -305,6 +306,9 @@ bool MessagesModel::reorderLoadedArticles() {
 
   for (int row : std::as_const(sorted_rows)) {
     sorted_messages.append(m_messages.at(row));
+
+    // Data taken from feeds are refreshed, as they are when articles are loaded again.
+    fillComputedMessageData(&sorted_messages.last());
   }
 
   m_messages.swap(sorted_messages);
@@ -313,6 +317,37 @@ bool MessagesModel::reorderLoadedArticles() {
 
   return true;
 }
+
+namespace {
+  // Frees articles which the article list does not show anymore.
+  class ArticlesDisposal : public QRunnable {
+    public:
+      explicit ArticlesDisposal(QList<Message>& articles) {
+        m_articles.swap(articles);
+      }
+
+      virtual void run() {
+        m_articles.clear();
+      }
+
+    private:
+      QList<Message> m_articles;
+  };
+
+  // Empties the list of articles.
+  //
+  // NOTE: Freeing tens of thousands of articles takes long enough to be felt when another feed gets selected,
+  // so a big list is freed out of the GUI thread. The articles of the list were made out of the GUI thread too,
+  // by the database worker.
+  void disposeArticles(QList<Message>& articles) {
+    if (articles.size() < 1000) {
+      articles.clear();
+    }
+    else {
+      QThreadPool::globalInstance()->start(new ArticlesDisposal(articles));
+    }
+  }
+} // namespace
 
 void MessagesModel::fetchInitialArticles(int batch_size) {
   qDebugNN << LOGSEC_MESSAGEMODEL << "Repopulate started.";
@@ -325,7 +360,7 @@ void MessagesModel::fetchInitialArticles(int batch_size) {
   beginResetModel();
   m_canFetchMoreArticles = false;
   m_pagedAdditionalArticleId = 0;
-  m_messages.clear();
+  disposeArticles(m_messages);
   time_clear = tmr.elapsed();
   tmr.restart();
 

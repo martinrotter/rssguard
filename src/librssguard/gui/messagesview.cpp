@@ -853,14 +853,14 @@ void MessagesView::mouseMoveEvent(QMouseEvent* event) {
 void MessagesView::selectionChanged(const QItemSelection& selected, const QItemSelection& deselected) {
   cancelDelayedArticleMarking();
 
-  const QModelIndexList selected_rows = selectionModel()->selectedRows();
+  const int selected_row_count = selectedRowCount();
   const QModelIndex current_index = currentIndex();
   const QModelIndex mapped_current_index = m_proxyModel->mapToSource(current_index);
 
   qDebugNN << LOGSEC_GUI << "Current row changed - proxy" << QUOTE_W_SPACE(current_index) << "and source"
            << QUOTE_W_SPACE_DOT(mapped_current_index);
 
-  if (mapped_current_index.isValid() && selected_rows.size() == 1) {
+  if (mapped_current_index.isValid() && selected_row_count == 1) {
     Message message = m_sourceModel->messageForRow(m_proxyModel->mapToSource(current_index).row());
 
     // Set this message as read only if current item
@@ -890,10 +890,10 @@ void MessagesView::selectionChanged(const QItemSelection& selected, const QItemS
     requestArticleHiding();
   }
 
-  if (selected_rows.size() > 1) {
+  if (selected_row_count > 1) {
     qApp->showGuiMessage(Notification::Event::GeneralEvent,
-                         GuiMessage(tr("%n selected article(s)", nullptr, selected_rows.size()),
-                                    tr("%n selected article(s)", nullptr, selected_rows.size())),
+                         GuiMessage(tr("%n selected article(s)", nullptr, selected_row_count),
+                                    tr("%n selected article(s)", nullptr, selected_row_count)),
                          GuiMessageDestination(false, false, true));
   }
   else {
@@ -902,7 +902,7 @@ void MessagesView::selectionChanged(const QItemSelection& selected, const QItemS
                          GuiMessageDestination(false, false, true));
   }
 
-  if (selected_rows.isEmpty()) {
+  if (selected_row_count == 0) {
     setCurrentIndex({});
   }
 
@@ -947,11 +947,10 @@ void MessagesView::markSelectedMessagesReadDelayed() {
   const int delayed_article_id = m_delayedArticleId;
   m_delayedArticleId = 0;
 
-  const QModelIndexList selected_rows = selectionModel()->selectedRows();
   const QModelIndex current_index = currentIndex();
   const QModelIndex mapped_current_index = m_proxyModel->mapToSource(current_index);
 
-  if (delayed_article_id == 0 || selected_rows.size() != 1 || !mapped_current_index.isValid() ||
+  if (delayed_article_id == 0 || selectedRowCount() != 1 || !mapped_current_index.isValid() ||
       !selectionModel()->isRowSelected(current_index.row(), current_index.parent()) || m_processingRightMouseButton ||
       m_articleMarkingPolicy != ArticleMarkingPolicy::MarkWithDelay) {
     return;
@@ -967,7 +966,7 @@ void MessagesView::markSelectedMessagesReadDelayed() {
 
   const QModelIndex new_current_index = m_proxyModel->mapToSource(currentIndex());
 
-  if (selectionModel()->selectedRows().size() == 1 && new_current_index.isValid() &&
+  if (selectedRowCount() == 1 && new_current_index.isValid() &&
       selectionModel()->isRowSelected(currentIndex().row(), currentIndex().parent())) {
     const Message current_message = m_sourceModel->messageForRow(new_current_index.row());
 
@@ -1301,6 +1300,75 @@ void MessagesView::selectItemWithCursorAction(CursorAction act) {
   if (index_previous.isValid()) {
     setCurrentIndex(index_previous);
     setFocus();
+  }
+}
+
+bool MessagesView::selectionHoldsWholeRows(const QItemSelection& selection) const {
+  const int last_column = m_proxyModel->columnCount() - 1;
+
+  for (const QItemSelectionRange& range : selection) {
+    if (range.parent().isValid() || range.left() != 0 || range.right() != last_column) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+int MessagesView::selectedRowCount() const {
+  const QItemSelection selection = selectionModel()->selection();
+
+  if (!selectionHoldsWholeRows(selection)) {
+    return selectionModel()->selectedRows().size();
+  }
+
+  // Rows are counted from the selected ranges, a row which is in more ranges counts once.
+  QList<QPair<int, int> > row_ranges;
+
+  row_ranges.reserve(selection.size());
+
+  for (const QItemSelectionRange& range : selection) {
+    row_ranges.append({range.top(), range.bottom()});
+  }
+
+  std::sort(row_ranges.begin(), row_ranges.end());
+
+  int count = 0;
+  int counted_up_to = -1;
+
+  for (const QPair<int, int>& rows : std::as_const(row_ranges)) {
+    const int from = qMax(rows.first, counted_up_to + 1);
+
+    if (rows.second >= from) {
+      count += rows.second - from + 1;
+      counted_up_to = rows.second;
+    }
+  }
+
+  return count;
+}
+
+void MessagesView::visitSelectedRows(const std::function<bool(const QModelIndex&)>& visitor) const {
+  const QItemSelection selection = selectionModel()->selection();
+
+  if (!selectionHoldsWholeRows(selection)) {
+    const QModelIndexList selected_rows = selectionModel()->selectedRows();
+
+    for (const QModelIndex& row : selected_rows) {
+      if (!visitor(row)) {
+        return;
+      }
+    }
+
+    return;
+  }
+
+  for (const QItemSelectionRange& range : selection) {
+    for (int row = range.top(); row <= range.bottom(); row++) {
+      if (!visitor(m_proxyModel->index(row, 0))) {
+        return;
+      }
+    }
   }
 }
 

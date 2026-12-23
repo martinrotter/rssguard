@@ -112,11 +112,22 @@ class StandardFeed : public Feed {
     bool ignoreCookies() const;
     void setIgnoreCookies(bool ignore_cookies);
 
+    // Says what the feed data looked like when its articles were stored the last time.
+    // It is used to tell that there is nothing new to process.
     struct HttpValidator {
+      // ETag sent by the server, the server itself tells that the data did not change.
       QString value;
+
+      // Hash of the processed feed data, for feed sources which have no (working) ETag.
+      QByteArray contentHash;
       quint64 revision = 0;
     };
     HttpValidator httpValidator() const;
+    void setHttpValidator(const QString& etag,
+                          const QByteArray& content_hash,
+                          std::optional<quint64> expected_revision = {});
+
+    // Sets ETag and forgets the hash of feed data.
     void setLastEtag(const QString& etag, std::optional<quint64> expected_revision = {});
 
     QString dateTimeFormat() const;
