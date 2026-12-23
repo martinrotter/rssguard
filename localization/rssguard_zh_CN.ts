@@ -12538,7 +12538,7 @@ Load default feeds: Will load small set of various interesting feeds.</source>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="281"/>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="297"/>
       <source>waiting for the host was cancelled</source>
-      <translation type="unfinished">waiting for the host was cancelled</translation>
+      <translation>已取消等待该主机</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="468"/>
