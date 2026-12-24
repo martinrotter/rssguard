@@ -998,6 +998,11 @@ void TestFilterMatchMode::articleTextSearchMatchesEveryColumn() {
 }
 
 void TestFilterMatchMode::articleTextSearchAgreesWithPlainMatching() {
+#if QT_VERSION_MAJOR == 5
+  // The article list of Qt 5 builds searches with the stock code of Qt, which treats wildcards
+  // and case in its own way. The faster search checked here is only compiled with Qt 6.
+  QSKIP("The article list search of Qt 5 builds is not covered by this test.");
+#else
   selectArticles();
 
   auto* model = viewer()->messagesView()->model();
@@ -1133,6 +1138,7 @@ void TestFilterMatchMode::articleTextSearchAgreesWithPlainMatching() {
                                     Q_ARG(Qt::CaseSensitivity, Qt::CaseSensitivity::CaseInsensitive),
                                     Q_ARG(int, int(BaseToolBar::SearchFields::SearchAll)),
                                     Q_ARG(QString, QString())));
+#endif
 }
 
 void TestFilterMatchMode::selectedArticleRetainsItsException() {
