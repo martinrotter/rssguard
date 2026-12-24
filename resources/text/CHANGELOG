@@ -25,6 +25,7 @@ Fixed:
 * Feeds whose data did not change since the last fetch are no longer parsed and compared with the database again, even if the server does not support ETag. This also works for feeds read from local files and scripts. Feeds which fetch comments or download full articles during fetching are processed as before.
 * Selecting a feed while a list with tens of thousands of articles is shown no longer freezes the window for a moment. The articles of the previous list are now freed in the background.
 * Searching the article list for ordinary words is about three times faster again. Numbers, flags and dates of articles are only checked when the searched text could be found in them.
+* XMPP accounts in Windows packages now use the QXmpp 1.17.2 release instead of an older development version. It brings QXmpp's own fixes for reconnecting after a lost connection and for PubSub.
 
 5.3.1
 -----
