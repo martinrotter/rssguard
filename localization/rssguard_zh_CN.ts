@@ -2574,7 +2574,7 @@ Icon themes base folder -&gt; &quot;%6&quot;</source>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="258"/>
       <source>Custom recurrence is retained until you explicitly replace it. To change recurrence for an occurrence, edit the whole series.</source>
-      <translation>保留自定义重现，直到您明确替换它。要更改出现的重现，请编辑整个序列。</translation>
+      <translation>保留自定义重现，直到您明确替换它。要更改活动发生的重现，请编辑整个序列。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="268"/>
@@ -2619,7 +2619,7 @@ Icon themes base folder -&gt; &quot;%6&quot;</source>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="238"/>
       <source>Choose occurrence</source>
-      <translation>选择发生</translation>
+      <translation>选择出现</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="242"/>
@@ -5806,7 +5806,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1044"/>
       <source>Duplicate event occurrence in calendar response.</source>
-      <translation>日历响应中出现重复的活动。</translation>
+      <translation>日历响应中重复的活动发生。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1131"/>
@@ -9576,7 +9576,7 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="21"/>
       <source>Choose which occurrence of the ambiguous local time to use.</source>
-      <translation>选择要使用哪个模糊的本地时间。</translation>
+      <translation>选择使用哪次出现的这个模糊本地时间。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="67"/>
