@@ -55,6 +55,7 @@ class TestFeedValidators : public QObject {
     void unchangedLocalFileIsNotProcessedAgain();
     void calendarEventsPopulateArticles_data();
     void calendarEventsPopulateArticles();
+    void calendarPropertiesWithParameters();
     void hostSpacingKeepsFetchThreadsFree();
     void cancelledMetadataFetchDoesNotWaitForHost();
 };
@@ -644,6 +645,89 @@ void TestFeedValidators::calendarEventsPopulateArticles() {
   QVERIFY(article.m_contents.contains(QSL("Review plans and prepare the agenda<br/>Budget planning")));
   QCOMPARE(article.m_rawContents.contains(QSL("DTSTART;VALUE=DATE")), filter_assigned);
   QCOMPARE(article.m_rawContents.isEmpty(), !filter_assigned);
+}
+
+void TestFeedValidators::calendarPropertiesWithParameters() {
+  const QByteArray calendar =
+    "BEGIN:VCALENDAR\r\n"
+    "VERSION:2.0\r\n"
+    "PRODID:Microsoft Exchange Server 2010\r\n"
+    "BEGIN:VTIMEZONE\r\n"
+    "TZID:W. Europe Standard Time\r\n"
+    "BEGIN:STANDARD\r\n"
+    "DTSTART:16010101T030000\r\n"
+    "TZOFFSETFROM:+0200\r\n"
+    "TZOFFSETTO:+0100\r\n"
+    "END:STANDARD\r\n"
+    "END:VTIMEZONE\r\n"
+    "BEGIN:VTIMEZONE\r\n"
+    "TZID:America/New_York\r\n"
+    "END:VTIMEZONE\r\n"
+    "BEGIN:VTIMEZONE\r\n"
+    "TZID:Customized Time Zone\r\n"
+    "END:VTIMEZONE\r\n"
+    // Outlook, name of the time zone contains spaces.
+    "BEGIN:VEVENT\r\n"
+    "UID:outlook-1\r\n"
+    "SUMMARY:Weekly meeting\r\n"
+    "DTSTART;TZID=W. Europe Standard Time:20260702T140000\r\n"
+    "DTEND;TZID=W. Europe Standard Time:20260702T150000\r\n"
+    "LOCATION:Room 1\r\n"
+    "END:VEVENT\r\n"
+    // Google, more parameters and a line folded inside of them.
+    "BEGIN:VEVENT\r\n"
+    "DTSTART;VALUE=DATE-TIME;TZID=America/New_York:20260115T090000\r\n"
+    "ORGANIZER;CN=\"Team: planning\":mailto:team@example.test\r\n"
+    "UID:google-1\r\n"
+    "ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=ACCEPTED;CN=Some One\r\n"
+    " ;X-NUM-GUESTS=0:mailto:someone@example.test\r\n"
+    "SUMMARY:Planning\r\n"
+    "END:VEVENT\r\n"
+    // Time zone which is not known, clock time is used as local time.
+    "BEGIN:VEVENT\r\n"
+    "UID;X-SOURCE=import:custom-1\r\n"
+    "SUMMARY:Custom time zone\r\n"
+    "DTSTART;TZID=\"Customized Time Zone\":20260702T140000\r\n"
+    "END:VEVENT\r\n"
+    "END:VCALENDAR\r\n";
+  QTemporaryFile file;
+  QVERIFY(file.open());
+  QCOMPARE(file.write(calendar), qint64(calendar.size()));
+  file.close();
+
+  auto account = openAccountWithFeed(QSL("Calendar parameters account"),
+                                     file.fileName(),
+                                     {{QSL("source_type"), int(StandardFeed::SourceType::LocalFile)},
+                                       {QSL("type"), int(StandardFeed::Type::iCalendar)}});
+  QVERIFY(account);
+
+  QList<Message> messages;
+  try {
+    messages = account->obtainNewMessagesForUpdate(account->getSubTreeFeeds().first(), {}, {}).messages;
+  }
+  catch (const ApplicationException& ex) {
+    QFAIL(qPrintable(ex.message()));
+  }
+  QCOMPARE(messages.size(), 3);
+
+  const auto& outlook = messages.at(0);
+  QCOMPARE(outlook.m_customId, QSL("outlook-1"));
+  QCOMPARE(outlook.m_title, QSL("Weekly meeting"));
+  QVERIFY(outlook.m_createdFromFeed);
+  QCOMPARE(outlook.m_created.toUTC().toString(Qt::DateFormat::ISODate), QSL("2026-07-02T12:00:00Z"));
+  QVERIFY(outlook.m_contents.contains(QSL("Location: Room 1<br/>")));
+
+  const auto& google = messages.at(1);
+  QCOMPARE(google.m_customId, QSL("google-1"));
+  QCOMPARE(google.m_title, QSL("Planning"));
+  QCOMPARE(google.m_author, QSL("mailto:team@example.test"));
+  QCOMPARE(google.m_created.toUTC().toString(Qt::DateFormat::ISODate), QSL("2026-01-15T14:00:00Z"));
+
+  const auto& custom = messages.at(2);
+  QCOMPARE(custom.m_customId, QSL("custom-1"));
+  QCOMPARE(custom.m_title, QSL("Custom time zone"));
+  QVERIFY(custom.m_createdFromFeed);
+  QCOMPARE(custom.m_created.toLocalTime().toString(Qt::DateFormat::ISODate), QSL("2026-07-02T14:00:00"));
 }
 
 void TestFeedValidators::hostSpacingKeepsFetchThreadsFree() {
