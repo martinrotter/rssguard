@@ -1640,7 +1640,7 @@ Item custom ID: %5</source>
     <message>
       <location filename="../src/librssguard/gui/feedsview.cpp" line="750"/>
       <source>Do you really want to rearrange the subfolders of selected items alphabetically? This action cannot be undone.</source>
-      <translation>選択したアイテムのサブフォルダをアルファベット順に並べ替えてもよろしいですか？この操作は元に戻せません</translation>
+      <translation>選択したアイテムのサブフォルダをアルファベット順に並べ替えてもよろしいですか？この操作は元に戻せません。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/feedsview.cpp" line="769"/>
@@ -4368,7 +4368,7 @@ Maybe the filter title is not unique. If that&apos;s the case, then change it.</
       <location filename="../src/librssguard/gui/dialogs/formmessagefiltersmanager.cpp" line="789"/>
       <source>The article filter &apos;%1&apos; will be assigned to %n feed(s) in folder &apos;%2&apos; and its subfolders.</source>
       <translation>
-        <numerusform>記事フィルター &apos;%1&apos; は、フォルダー &apos;%2&apos; およびそのサブフォルダー内の %n 件のフィードに適用されます</numerusform>
+        <numerusform>記事フィルター &apos;%1&apos; は、フォルダ &apos;%2&apos; およびそのサブフォルダ内の %n 件のフィードに適用されます。</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -4935,7 +4935,7 @@ You have to restart manually.</source>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardimportexport.cpp" line="438"/>
       <source>All feeds in this folder are already in the selected destination</source>
-      <translation>このフォルダー内のすべてのフィードは、すでに選択した移動先にあります</translation>
+      <translation>このフォルダ内のすべてのフィードは、すでに選択した移動先にあります</translation>
     </message>
     <message>
       <location filename="../src/librssguard-standard/src/gui/formstandardimportexport.cpp" line="155"/>
@@ -8871,17 +8871,17 @@ List of supported readers:</source>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="710"/>
       <source>Feeds, folders and accounts with unread articles. In the article list, unread or important articles when article highlighting is on, and the unread article icon.</source>
-      <translation>未読記事があるフィード、フォルダー、アカウントの文字色。記事リストでは、記事の強調表示が有効な場合の未読・重要記事や、未読アイコンにも適用されます。</translation>
+      <translation>未読記事があるフィード、フォルダ、アカウントの文字色。記事リストでは、記事の強調表示が有効な場合の未読・重要記事や、未読アイコンにも適用されます。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="714"/>
       <source>Feeds which received unread articles since you last opened them, and the folders and accounts that contain them.</source>
-      <translation>前回開いてから新しい未読記事を受信したフィードと、それらを含むフォルダーおよびアカウント。</translation>
+      <translation>前回開いてから新しい未読記事を受信したフィードと、それらを含むフォルダおよびアカウント。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="718"/>
       <source>Feeds whose last fetch failed, or which were empty while &quot;Report feed as broken when it contains no articles&quot; is on, and the folders and accounts that contain them.</source>
-      <translation>前回の取得に失敗したフィード、または &quot;記事が含まれていないフィードを破損として報告する&quot; が有効な状態で空だったフィードと、それらを含むフォルダーおよびアカウント。</translation>
+      <translation>前回の取得に失敗したフィード、または &quot;記事が含まれていないフィードを破損として報告する&quot; が有効な状態で空だったフィードと、それらを含むフォルダおよびアカウント。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="722"/>
@@ -8896,7 +8896,7 @@ List of supported readers:</source>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="728"/>
       <source>Background of folders in the feed list.</source>
-      <translation>フィードリスト内のフォルダーの背景色。</translation>
+      <translation>フィードリスト内のフォルダの背景色。</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/skinfactory.cpp" line="731"/>
@@ -11911,7 +11911,7 @@ If that is the case, then you need to set some time gaps when fetching those fee
     <message>
       <location filename="../src/librssguard-standard/src/standardcategory.cpp" line="51"/>
       <source>Cannot save folder data: %1</source>
-      <translation>フォルダーデータを保存できません: %1</translation>
+      <translation>フォルダデータを保存できません: %1</translation>
     </message>
   </context>
   <context>
