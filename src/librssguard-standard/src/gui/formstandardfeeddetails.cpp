@@ -428,7 +428,7 @@ void FormStandardFeedDetails::apply() {
     }
 
     std_feed->setCreationDate(QDateTime::currentDateTime());
-    std_feed->setLastEtag({});
+    std_feed->resetHttpValidator();
 
     int new_parent_id;
 

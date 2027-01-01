@@ -120,15 +120,21 @@ class StandardFeed : public Feed {
 
       // Hash of the processed feed data, for feed sources which have no (working) ETag.
       QByteArray contentHash;
+
+      // Fingerprint of article filters and application settings which the feed data were processed with.
+      // ETag and hash of the feed data mean nothing once these change.
+      QByteArray processingSetup;
       quint64 revision = 0;
     };
     HttpValidator httpValidator() const;
-    void setHttpValidator(const QString& etag,
-                          const QByteArray& content_hash,
-                          std::optional<quint64> expected_revision = {});
 
-    // Sets ETag and forgets the hash of feed data.
-    void setLastEtag(const QString& etag, std::optional<quint64> expected_revision = {});
+    // Saves the validator, but only if the current one still has the same revision,
+    // which means that it was neither reset nor replaced in the meantime.
+    void setHttpValidator(const HttpValidator& validator);
+
+    // Makes the next fetch process all articles again. This has to be called when stored articles
+    // are removed or when the feed itself is changed.
+    void resetHttpValidator();
 
     QString dateTimeFormat() const;
     void setDateTimeFormat(const QString& dt_format);

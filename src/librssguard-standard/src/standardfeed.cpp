@@ -403,7 +403,7 @@ void StandardFeed::applyMetadata(const Metadata& metadata) {
   }
 
   if (source() != previous_source || type() != previous_type || encoding() != previous_encoding) {
-    setLastEtag({});
+    resetHttpValidator();
   }
 
   qApp->database()->worker()->write([&](const QSqlDatabase& db) {
@@ -810,21 +810,23 @@ StandardFeed::HttpValidator StandardFeed::httpValidator() const {
   return m_validator;
 }
 
-void StandardFeed::setHttpValidator(const QString& etag,
-                                    const QByteArray& content_hash,
-                                    std::optional<quint64> expected_revision) {
+void StandardFeed::setHttpValidator(const HttpValidator& validator) {
   QMutexLocker lock(&m_validatorMutex);
 
-  if (!expected_revision || *expected_revision == m_validator.revision) {
-    // A purge or edit must invalidate a pending first fetch even when the old ETag was empty.
+  if (validator.revision == m_validator.revision) {
+    m_validator = validator;
     ++m_validator.revision;
-    m_validator.value = etag;
-    m_validator.contentHash = content_hash;
   }
 }
 
-void StandardFeed::setLastEtag(const QString& etag, std::optional<quint64> expected_revision) {
-  setHttpValidator(etag, {}, expected_revision);
+void StandardFeed::resetHttpValidator() {
+  QMutexLocker lock(&m_validatorMutex);
+
+  // A purge or edit must invalidate a pending first fetch even when nothing was saved yet.
+  const quint64 next_revision = m_validator.revision + 1;
+
+  m_validator = {};
+  m_validator.revision = next_revision;
 }
 
 StandardFeed::Type StandardFeed::type() const {

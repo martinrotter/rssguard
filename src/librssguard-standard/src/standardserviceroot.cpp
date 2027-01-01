@@ -58,6 +58,7 @@
 
 #include <QAction>
 #include <QCryptographicHash>
+#include <QDataStream>
 #include <QDeadlineTimer>
 #include <QElapsedTimer>
 #include <QPointer>
@@ -79,26 +80,53 @@ namespace {
     return false;
   }
 
-  // Hash which changes when the same feed data could give different articles than the last time.
-  //
   // NOTE: This runs for every downloaded feed and only has to tell changed data from unchanged data,
   // it guards nothing. SHA-1 is several times faster here than SHA-256.
-  QByteArray feedDataHash(const StandardFeed* feed, const QByteArray& feed_data) {
-    QCryptographicHash hash(QCryptographicHash::Algorithm::Sha1);
+  QByteArray quickHash(const QByteArray& data) {
+    return QCryptographicHash::hash(data, QCryptographicHash::Algorithm::Sha1);
+  }
 
-    hash.addData(feed_data);
+  // Fingerprint of everything outside of the feed which decides what gets stored from its data.
+  // Once it changes, the same feed data could give different articles than the last time.
+  //
+  // NOTE: Properties of the feed itself are not here, changing them resets the validator of the feed.
+  QByteArray processingSetupOfFeed(const StandardFeed* feed) {
+    QByteArray setup;
+    QDataStream stream(&setup, QIODevice::OpenModeFlag::WriteOnly);
+    Settings* settings = qApp->settings();
 
     // Article filters see every article of the feed, so changed filters have to see the same articles again.
     for (const QPointer<MessageFilter>& filter : feed->messageFilters()) {
-      if (filter.isNull() || !filter->enabled()) {
-        continue;
+      if (!filter.isNull() && filter->enabled()) {
+        stream << filter->id() << filter->sortOrder() << filter->script();
       }
-
-      hash.addData(QSL("\nfilter %1 %2\n").arg(filter->id()).arg(filter->sortOrder()).toUtf8());
-      hash.addData(filter->script().toUtf8());
     }
 
-    return hash.result();
+    // These keep old articles away from the database.
+    const bool avoid_old_articles = settings->value(GROUP(Messages), SETTING(Messages::AvoidOldArticles)).toBool();
+
+    stream << avoid_old_articles;
+
+    if (avoid_old_articles) {
+      stream << settings->value(GROUP(Messages), SETTING(Messages::DateTimeToAvoidArticle)).toDateTime()
+             << settings->value(GROUP(Messages), SETTING(Messages::HoursToAvoidArticle)).toInt();
+    }
+
+    // These remove articles over the limit right after they are stored.
+    const int articles_to_keep = settings->value(GROUP(Messages), SETTING(Messages::LimitCountOfArticles)).toInt();
+
+    stream << articles_to_keep;
+
+    if (articles_to_keep > 0) {
+      stream << settings->value(GROUP(Messages), SETTING(Messages::LimitDoNotRemoveStarred)).toBool()
+             << settings->value(GROUP(Messages), SETTING(Messages::LimitDoNotRemoveUnread)).toBool();
+    }
+
+    // These change how the articles are stored and whether their changes are stored too.
+    stream << settings->value(GROUP(Messages), SETTING(Messages::FixupFutureArticleDateTimes)).toBool()
+           << settings->value(GROUP(Messages), SETTING(Messages::IgnoreContentsChanges)).toBool();
+
+    return quickHash(setup);
   }
 } // namespace
 
@@ -125,13 +153,13 @@ QNetworkProxy StandardServiceRoot::networkProxyForItem(RootItem* item) const {
 
 void StandardServiceRoot::onDatabaseCleanup() {
   for (Feed* fd : getSubTreeFeeds()) {
-    qobject_cast<StandardFeed*>(fd)->setLastEtag({});
+    qobject_cast<StandardFeed*>(fd)->resetHttpValidator();
   }
 }
 
 void StandardServiceRoot::onAfterFeedsPurged(const QList<Feed*>& feeds) {
   for (Feed* fd : feeds) {
-    static_cast<StandardFeed*>(fd)->setLastEtag(QString());
+    static_cast<StandardFeed*>(fd)->resetHttpValidator();
   }
 
   ServiceRoot::onAfterFeedsPurged(feeds);
@@ -425,27 +453,40 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
   const QString requested_source = f->source();
   const auto requested_source_type = f->sourceType();
   const auto requested_type = f->type();
-  const auto validator = f->httpValidator();
+  auto validator = f->httpValidator();
+  const QByteArray processing_setup = processingSetupOfFeed(f);
+  const bool processing_setup_changed = processing_setup != validator.processingSetup;
   QString etag;
+
+  if (processing_setup_changed) {
+    // All articles have to be processed again, so the server must not skip sending them
+    // and the same feed data must not be recognized.
+    validator.value.clear();
+    validator.contentHash.clear();
+    validator.processingSetup = processing_setup;
+  }
 
   // The validator is saved only after the articles are stored.
   // A failed parse or write must retry the last successfully stored version.
   const auto stage_validator = [&](const QByteArray& content_hash) {
     if (after_messages_stored == nullptr || requested_type == StandardFeed::Type::MediaWiki ||
-        (etag == validator.value && content_hash == validator.contentHash)) {
+        (!processing_setup_changed && etag == validator.value && content_hash == validator.contentHash)) {
       return;
     }
+
+    auto new_validator = validator;
+
+    new_validator.value = etag;
+    new_validator.contentHash = content_hash;
 
     *after_messages_stored = [feed = QPointer<StandardFeed>(f),
                               requested_source,
                               requested_source_type,
                               requested_type,
-                              revision = validator.revision,
-                              etag,
-                              content_hash]() {
+                              new_validator]() {
       if (feed && feed->source() == requested_source && feed->type() == requested_type &&
           feed->sourceType() == requested_source_type) {
-        feed->setHttpValidator(etag, content_hash, revision);
+        feed->setHttpValidator(new_validator);
       }
     };
   };
@@ -580,7 +621,7 @@ QList<Message> StandardServiceRoot::obtainNewMessagesImpl(Feed* feed, std::funct
   const bool articles_come_from_feed_data_only =
     f->type() != StandardFeed::Type::MediaWiki && !f->fetchCommentsEnabled() &&
     !(f->articleFetchFormat() && f->articleDownloadTiming() == StandardFeed::ArticleDownloadTiming::DuringRefresh);
-  const QByteArray content_hash = articles_come_from_feed_data_only ? feedDataHash(f, feed_contents) : QByteArray();
+  const QByteArray content_hash = articles_come_from_feed_data_only ? quickHash(feed_contents) : QByteArray();
 
   if (!content_hash.isEmpty() && content_hash == validator.contentHash) {
     qDebugNN << LOGSEC_STANDARD << "Feed data of" << QUOTE_W_SPACE(feed->source())

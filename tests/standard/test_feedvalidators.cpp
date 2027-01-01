@@ -13,6 +13,7 @@
 #include <librssguard-standard/src/standardfeed.h>
 
 #include <algorithm>
+#include <functional>
 
 #include <QAction>
 #include <QDialog>
@@ -52,6 +53,9 @@ class TestFeedValidators : public QObject {
     void commitOnlyAfterSuccessfulStorage();
     void unchangedFeedDataAreNotProcessedAgain();
     void unchangedFeedDataAreNotStoredAgain();
+    void changedProcessingSetupIsUsedForUnchangedFeed_data();
+    void changedProcessingSetupIsUsedForUnchangedFeed();
+    void changedProcessingSetupChangesStoredArticles();
     void unchangedLocalFileIsNotProcessedAgain();
     void calendarEventsPopulateArticles_data();
     void calendarEventsPopulateArticles();
@@ -519,6 +523,196 @@ void TestFeedValidators::unchangedFeedDataAreNotStoredAgain() {
   QCOMPARE(stored(), 2);
   QVERIFY(refresh());
   QCOMPARE(stored(), 2);
+}
+
+void TestFeedValidators::changedProcessingSetupIsUsedForUnchangedFeed_data() {
+  QTest::addColumn<QByteArray>("etag");
+  QTest::addColumn<bool>("fetch_comments");
+
+  QTest::newRow("no ETag") << QByteArray() << false;
+  QTest::newRow("ETag") << QByteArray("\"one\"") << false;
+  QTest::newRow("ETag and comments") << QByteArray("\"one\"") << true;
+}
+
+void TestFeedValidators::changedProcessingSetupIsUsedForUnchangedFeed() {
+  QFETCH(QByteArray, etag);
+  QFETCH(bool, fetch_comments);
+
+  QTcpServer server;
+  QVERIFY(server.listen(QHostAddress::LocalHost));
+  QByteArray body = s_feedBody;
+  QList<QByteArray> requests;
+  serveFeed(server, body, etag, requests);
+
+  auto account = openAccountWithFeed(QSL("Changed setup account %1").arg(QString::fromUtf8(QTest::currentDataTag())),
+                                     QSL("http://127.0.0.1:%1/feed").arg(server.serverPort()),
+                                     {{QSL("fetch_comments"), fetch_comments}});
+  QVERIFY(account);
+  Feed* feed = account->getSubTreeFeeds().first();
+  Settings* settings = qApp->settings();
+  const QStringList keys = {Messages::AvoidOldArticles,
+                            Messages::DateTimeToAvoidArticle,
+                            Messages::HoursToAvoidArticle,
+                            Messages::LimitCountOfArticles,
+                            Messages::LimitDoNotRemoveStarred,
+                            Messages::LimitDoNotRemoveUnread,
+                            Messages::FixupFutureArticleDateTimes,
+                            Messages::IgnoreContentsChanges};
+  const auto restore_settings = qScopeGuard([&]() {
+    for (const QString& key : keys) {
+      settings->remove(GROUP(Messages), key);
+    }
+  });
+  const auto set = [&](const QString& key, const QVariant& value) {
+    return [settings, key, value]() {
+      settings->setValue(GROUP(Messages), key, value);
+    };
+  };
+
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+
+  MessageFilter filter(7);
+
+  filter.setScript(QSL("function filterMessage() { return Msg.Accept; }"));
+
+  struct Change {
+    const char* name;
+    std::function<void()> apply;
+    bool matters;
+  };
+
+  const QList<Change> changes = {
+    {"filter added", [&]() {
+        feed->appendMessageFilter(&filter);
+      }, true},
+    {"filter script", [&]() {
+        filter.setScript(QSL("function filterMessage() { return Msg.Ignore; }"));
+      }, true},
+    {"filter order", [&]() {
+        filter.setSortOrder(3);
+      }, true},
+    {"filter name", [&]() {
+        filter.setName(QSL("Renamed"));
+      }, false},
+    {"filter disabled", [&]() {
+        filter.setEnabled(false);
+      }, true},
+    {"disabled filter removed", [&]() {
+        feed->removeMessageFilter(&filter);
+      }, false},
+    {"hours while old articles are allowed", set(Messages::HoursToAvoidArticle, 5), false},
+    {"old articles avoided", set(Messages::AvoidOldArticles, true), true},
+    {"hours", set(Messages::HoursToAvoidArticle, 6), true},
+    {"date", set(Messages::DateTimeToAvoidArticle, QDateTime::fromSecsSinceEpoch(1000000000)), true},
+    {"old articles allowed", set(Messages::AvoidOldArticles, false), true},
+    {"starred while there is no limit", set(Messages::LimitDoNotRemoveStarred, false), false},
+    {"limit", set(Messages::LimitCountOfArticles, 10), true},
+    {"limit raised", set(Messages::LimitCountOfArticles, 20), true},
+    {"limit and starred", set(Messages::LimitDoNotRemoveStarred, true), true},
+    {"limit and unread", set(Messages::LimitDoNotRemoveUnread, false), true},
+    {"future dates", set(Messages::FixupFutureArticleDateTimes, true), true},
+    {"content changes", set(Messages::IgnoreContentsChanges, false), true},
+  };
+
+  for (const Change& change : changes) {
+    requests.clear();
+    change.apply();
+
+    const int first = fetchedArticles(account.get(), feed, true);
+    const int second = fetchedArticles(account.get(), feed, true);
+
+    // The server must not be asked whether the feed changed when everything has to be processed again.
+    QVERIFY2(first == (change.matters ? 1 : 0), change.name);
+    QVERIFY2(second == 0, change.name);
+    QVERIFY2(requests == QList<QByteArray>({change.matters ? QByteArray() : etag, etag}), change.name);
+  }
+
+  // Articles which were not stored are processed again, with the changed setup too.
+  filter.setEnabled(true);
+  feed->appendMessageFilter(&filter);
+  QCOMPARE(fetchedArticles(account.get(), feed, false), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+
+  // A change which comes during the fetch is used by the next one.
+  filter.setSortOrder(4);
+
+  const auto pending = account->obtainNewMessagesForUpdate(feed, {}, {});
+
+  QCOMPARE(pending.messages.size(), 1);
+  QVERIFY(pending.afterMessagesStored);
+  filter.setSortOrder(5);
+  pending.afterMessagesStored();
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 1);
+  QCOMPARE(fetchedArticles(account.get(), feed, true), 0);
+  feed->removeMessageFilter(&filter);
+}
+
+void TestFeedValidators::changedProcessingSetupChangesStoredArticles() {
+  QTcpServer server;
+  QVERIFY(server.listen(QHostAddress::LocalHost));
+  QByteArray body = s_feedBody;
+  QByteArray etag = "\"one\"";
+  QList<QByteArray> requests;
+
+  body.replace("</guid>", "</guid><pubDate>Sun, 09 Sep 2001 01:46:40 GMT</pubDate>");
+  serveFeed(server, body, etag, requests);
+
+  auto account = openAccountWithFeed(QSL("Changed setup storage account"),
+                                     QSL("http://127.0.0.1:%1/feed").arg(server.serverPort()),
+                                     {});
+  QVERIFY(account);
+  Feed* feed = account->getSubTreeFeeds().first();
+  Settings* settings = qApp->settings();
+  const auto restore_settings = qScopeGuard([&]() {
+    settings->remove(GROUP(Messages), Messages::AvoidOldArticles);
+    settings->remove(GROUP(Messages), Messages::DateTimeToAvoidArticle);
+  });
+  const auto refresh = [&]() {
+    QSignalSpy finished(qApp->feedReader(), &FeedReader::feedUpdatesFinished);
+    QSignalSpy unlocked(qApp->feedUpdateLock(), &Mutex::unlocked);
+    qApp->feedReader()->updateFeeds({feed}, true);
+    return (!finished.isEmpty() || finished.wait(10000)) && (!unlocked.isEmpty() || unlocked.wait(10000)) &&
+           feed->status() == Feed::Status::Normal;
+  };
+  const auto stored = [&]() {
+    return qApp->database()->worker()->read<int>([&](const QSqlDatabase& db) {
+      SqlQuery query(db);
+      query.exec(QSL("SELECT COUNT(*) FROM Messages WHERE feed = %1;").arg(feed->id()));
+      return query.next() ? query.value(0).toInt() : -1;
+    });
+  };
+
+  // The article is too old, and then a filter does not want it.
+  settings->setValue(GROUP(Messages), Messages::AvoidOldArticles, true);
+  settings->setValue(GROUP(Messages),
+                     Messages::DateTimeToAvoidArticle,
+                     QDateTime::fromSecsSinceEpoch(1500000000, Qt::TimeSpec::UTC));
+  QVERIFY(refresh());
+  QCOMPARE(stored(), 0);
+
+  MessageFilter filter(7);
+
+  filter.setScript(QSL("function filterMessage() { return Msg.Ignore; }"));
+  feed->appendMessageFilter(&filter);
+  settings->setValue(GROUP(Messages), Messages::AvoidOldArticles, false);
+  QVERIFY(refresh());
+  QCOMPARE(stored(), 0);
+
+  // Nothing changed, the server says the same.
+  QVERIFY(refresh());
+  QCOMPARE(stored(), 0);
+  QCOMPARE(requests, QList<QByteArray>({{}, {}, etag}));
+
+  // The changed filter wants the article, even though the feed on the server is still the same.
+  filter.setScript(QSL("function filterMessage() { return Msg.Accept; }"));
+  QVERIFY(refresh());
+  QCOMPARE(stored(), 1);
+  QVERIFY(refresh());
+  QCOMPARE(stored(), 1);
+  QCOMPARE(requests.mid(3), QList<QByteArray>({{}, etag}));
+  feed->removeMessageFilter(&filter);
 }
 
 void TestFeedValidators::unchangedLocalFileIsNotProcessedAgain() {
