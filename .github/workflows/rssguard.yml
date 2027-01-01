@@ -149,6 +149,7 @@ jobs:
     name: "${{ matrix.os }}; qt5 = ${{ matrix.use_qt5 }}; webengine_viewer = ${{ matrix.webengine_viewer }}"
     runs-on: "${{ matrix.os }}"
     container: ${{ matrix.cont }}
+    continue-on-error: ${{ matrix.os == 'windows-11-arm' }}
     permissions:
       actions: read
       contents: read
@@ -175,6 +176,11 @@ jobs:
             cont: null
             architecture: x86_64
             package_suffix: mac64intel
+          - os: windows-11-arm
+            use_qt5: "OFF"
+            webengine_viewer: "ON"
+            script_name: .\resources\scripts\github-actions\build-windows.ps1
+            cont: null
         exclude:
           - os: macos-15
             use_qt5: "ON"
@@ -226,6 +232,7 @@ jobs:
           cache-dependency-path: resources/scripts/standalone/article-extractor/go.sum
 
       - name: Prepare environment and compile application
+        timeout-minutes: ${{ matrix.os == 'windows-11-arm' && 90 || 360 }}
         run: ${{ matrix.script_name }} "${{ matrix.os }}" "${{ matrix.use_qt5 }}" "${{ matrix.webengine_viewer }}"
         env:
           MACOS_ARCHITECTURE: ${{ matrix.architecture }}
@@ -284,7 +291,7 @@ jobs:
           }
 
       - name: Package Windows application
-        if: matrix.os == 'windows-2022'
+        if: runner.os == 'Windows'
         run: .\resources\scripts\github-actions\package-windows.ps1 "${{ matrix.os }}" "${{ matrix.use_qt5 }}" "${{ matrix.webengine_viewer }}"
 
       - name: Upload unsigned Windows installer
@@ -344,7 +351,7 @@ jobs:
         run: ctest --test-dir ./rssguard-build --label-regex benchmark --verbose --no-tests=error
 
       - name: Validate Windows packages
-        if: matrix.os == 'windows-2022'
+        if: runner.os == 'Windows'
         shell: pwsh
         run: |
           foreach ($pattern in @("rssguard-*win*.exe", "rssguard-*win*.7z")) {
@@ -397,11 +404,29 @@ jobs:
     needs:
       - build-rssguard
       - source-tarball
+    # A cancelled Arm64 build doesn't stop the release.
+    if: >-
+      ${{ !cancelled() && needs.source-tarball.result == 'success'
+      && (needs.build-rssguard.result == 'success' || needs.build-rssguard.result == 'cancelled') }}
     runs-on: ubuntu-24.04
     permissions:
+      actions: read
       contents: write
 
     steps:
+      - name: Check that only the Arm64 build did not succeed
+        if: needs.build-rssguard.result == 'cancelled'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jobs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" \
+            --jq '.jobs[] | select(.conclusion != "success" and .name != "distribute-binaries") | .name')
+          echo "Jobs that did not succeed: $jobs"
+          if echo "$jobs" | grep -qv '^windows-11-arm'; then
+            echo "::error::Packages other than the Arm64 ones are missing."
+            exit 1
+          fi
+
       - name: Download binaries
         uses: actions/download-artifact@v8
         with:

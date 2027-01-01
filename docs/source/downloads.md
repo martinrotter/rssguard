@@ -25,6 +25,7 @@ Choose `web` for the most complete rendering, or `text` for a lighter package. S
 Windows package names also identify the supported system:
 * `win7` - the Qt 5 build for Windows 7 SP1 and later. On Windows 7, 8 and 8.1, install all applicable Windows updates, including the [Universal CRT update](https://support.microsoft.com/en-us/servicing/os/windows/2020/06/update-for-universal-c-runtime-in-windows). Full-article fetching requires Windows 10 or later.
 * `win10` - intended for modern Windows systems. It includes the newer Qt 6-based build.
+* `arm64-win` - the Qt 6 build for Windows 11 on Arm. It is available as `web` only and supports only the SQLite database backend. If you use MariaDB, stay on the `win10` package: this one doesn't start with a MariaDB setup.
 
 If you are unsure which one to choose, start with the `web` + `win10` package on Windows 10 or newer. Use `text` if you prefer a lighter build or you have RSS Guard crashing, and use `win7` when compatibility with older Windows matters more. See more [here](features/article-display).
 ```
