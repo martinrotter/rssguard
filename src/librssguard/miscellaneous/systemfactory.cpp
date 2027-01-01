@@ -159,7 +159,9 @@ SystemFactory::SystemFactory(Application* application)
 SystemFactory::~SystemFactory() = default;
 
 QRegularExpression SystemFactory::supportedUpdateFiles() {
-#if defined(Q_OS_WIN)
+#if defined(Q_OS_WIN) && defined(Q_PROCESSOR_ARM_64)
+  return QRegularExpression(QSL(".+arm64-win\\.(exe|7z)"));
+#elif defined(Q_OS_WIN)
   return QRegularExpression(QSL(".+win.+\\.(exe|7z)"));
 #elif defined(Q_OS_MACOS)
   return QRegularExpression(QSL(".dmg"));

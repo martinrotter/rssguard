@@ -14,6 +14,9 @@ $devbuild_opt = if ($is_devbuild) { "ON" } else { "OFF" }
 
 $7za = "$old_pwd\resources\scripts\7za\7za.exe"
 
+$is_arm64 = $os -eq "windows-11-arm"
+$msvc_arch = if ($is_arm64) { "arm64" } else { "x64" }
+
 # Functions.
 function Fetch-Latest-Release([string]$OrgRepo, [string]$NameRegex) {
   $releases_url = "https://api.github.com/repos/" + $OrgRepo + "/releases"
@@ -91,26 +94,40 @@ function Test-MsvcRuntimeImports([string]$Stage, [string[]]$RuntimeFiles) {
 # Prepare environment.
 Install-Module Pscx -Scope CurrentUser -AllowClobber -Force
 Install-Module VSSetup -Scope CurrentUser -AllowClobber -Force
-$vs2022 = Get-VSSetupInstance | Select-VSSetupInstance -Version '[17.0,18.0)' -Latest -Product '*' `
-  -Require 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
-if (!$vs2022) {
-  throw 'Visual Studio 2022 with the x64 C++ tools is required.'
+if ($is_arm64) {
+  # GitHub's Windows Arm64 image has a newer Visual Studio.
+  $vs_version = '[17.0,)'
+  $vs_tools = 'Microsoft.VisualStudio.Component.VC.Tools.ARM64'
+  $vcvars = 'vcvarsarm64.bat'
 }
-Invoke-BatchFile -Path (Join-Path $vs2022.InstallationPath 'VC\Auxiliary\Build\vcvars64.bat')
-if (!$env:VCToolsVersion -or $env:VSCMD_ARG_TGT_ARCH -ne 'x64') {
-  throw "Expected an x64 MSVC toolset, found '$env:VCToolsVersion' for '$env:VSCMD_ARG_TGT_ARCH'."
+else {
+  $vs_version = '[17.0,18.0)'
+  $vs_tools = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+  $vcvars = 'vcvars64.bat'
+}
+$vs = Get-VSSetupInstance | Select-VSSetupInstance -Version $vs_version -Latest -Product '*' -Require $vs_tools
+if (!$vs) {
+  throw "Visual Studio $vs_version with the $msvc_arch C++ tools is required."
+}
+Invoke-BatchFile -Path (Join-Path $vs.InstallationPath "VC\Auxiliary\Build\$vcvars")
+if (!$env:VCToolsVersion -or $env:VSCMD_ARG_TGT_ARCH -ne $msvc_arch) {
+  throw "Expected an $msvc_arch MSVC toolset, found '$env:VCToolsVersion' for '$env:VSCMD_ARG_TGT_ARCH'."
 }
 if (!$env:VCToolsRedistDir) {
   throw 'The selected Visual Studio toolset did not provide VCToolsRedistDir.'
 }
 $msvc_toolset = [version]$env:VCToolsVersion.TrimEnd('\')
-$msvc_redist_x64 = Join-Path $env:VCToolsRedistDir 'x64'
-$msvc_crt_dirs = @(Get-ChildItem -LiteralPath $msvc_redist_x64 -Directory -Filter 'Microsoft.VC*.CRT')
+$msvc_redist = Join-Path $env:VCToolsRedistDir $msvc_arch
+$msvc_crt_dirs = @(Get-ChildItem -LiteralPath $msvc_redist -Directory -Filter 'Microsoft.VC*.CRT')
 if ($msvc_crt_dirs.Count -ne 1) {
-  throw "Expected one release MSVC CRT directory in '$msvc_redist_x64', found $($msvc_crt_dirs.Count)."
+  throw "Expected one release MSVC CRT directory in '$msvc_redist', found $($msvc_crt_dirs.Count)."
 }
 $msvc_crt_dir = $msvc_crt_dirs[0].FullName
-$msvc_runtime_files = @('msvcp140.dll', 'msvcp140_1.dll', 'msvcp140_2.dll', 'vcruntime140.dll', 'vcruntime140_1.dll')
+$msvc_runtime_files = @('msvcp140.dll', 'msvcp140_1.dll', 'msvcp140_2.dll', 'vcruntime140.dll')
+if (!$is_arm64) {
+  # Arm64 code does not use this one.
+  $msvc_runtime_files += 'vcruntime140_1.dll'
+}
 Write-Host "MSVC toolset: $msvc_toolset. MSVC runtime source: $msvc_crt_dir"
 
 $AllProtocols = [System.Net.SecurityProtocolType]'Tls11,Tls12'
@@ -126,21 +143,25 @@ if ($use_qt5 -eq "ON") {
   $use_libmpv = "OFF"
   $use_qtmultimedia = "ON"
   $use_xmpp = "OFF"
+  $use_mariadb = "ON"
 
   $with_qt6 = "OFF"
 }
 else {
   $qt_version = "6.11.2"
 
+  # Arm64 packages use the same media player and database as macOS ones.
   $use_icu = "ON"
-  $use_libmpv = "ON"
-  $use_qtmultimedia = "OFF"
+  $use_libmpv = if ($is_arm64) { "OFF" } else { "ON" }
+  $use_qtmultimedia = if ($is_arm64) { "ON" } else { "OFF" }
   $use_xmpp = "ON"
+  $use_mariadb = if ($is_arm64) { "OFF" } else { "ON" }
 
   $with_qt6 = "ON"
 }
 
-$qt_arch_base = "msvc2022_64"
+$qt_host = if ($is_arm64) { "windows_arm64" } else { "windows" }
+$qt_arch_base = if ($is_arm64) { "msvc2022_arm64" } else { "msvc2022_64" }
 $is_qt_6 = $qt_version.StartsWith("6")
 $qt_arch = "win64_" + $qt_arch_base
 
@@ -148,7 +169,8 @@ $maria_version = "11.8.8"
 $maria_link = "https://archive.mariadb.org/mariadb-$maria_version/winx64-packages/mariadb-$maria_version-winx64.zip"
 $maria_output = "maria.zip"
 
-$cmake_asset = Fetch-Latest-Release -OrgRepo "Kitware/CMake" -NameRegex "cmake-.+-windows-x86_64\.zip"
+$cmake_arch = if ($is_arm64) { "arm64" } else { "x86_64" }
+$cmake_asset = Fetch-Latest-Release -OrgRepo "Kitware/CMake" -NameRegex "cmake-.+-windows-$cmake_arch\.zip"
 $cmake_version = $cmake_asset.tag_name
 $cmake_link = $cmake_asset.browser_download_url
 $cmake_output = "cmake.zip"
@@ -158,8 +180,10 @@ $zlib_version = $zlib_asset.tag_name
 $zlib_link = $zlib_asset.browser_download_url
 $zlib_output = "zlib.zip"
 
-Invoke-WebRequest -Uri "$maria_link" -OutFile "$maria_output"
-& "$7za" x "$maria_output"
+if ($use_mariadb -eq "ON") {
+  Invoke-WebRequest -Uri "$maria_link" -OutFile "$maria_output"
+  & "$7za" x "$maria_output"
+}
 
 Invoke-WebRequest -Uri "$cmake_link" -OutFile "$cmake_output"
 & "$7za" x "$cmake_output"
@@ -180,12 +204,27 @@ if ($use_libmpv -eq "ON") {
   Invoke-WebRequest -Uri "$ytdlp_link" -OutFile "$ytdlp_output"
 }
 
-$cmake_path = "$old_pwd\cmake-$cmake_version-windows-x86_64\bin\cmake.exe"
+$cmake_path = "$old_pwd\cmake-$cmake_version-windows-$cmake_arch\bin\cmake.exe"
 $zlib_path = "$old_pwd\zlib-$zlib_version"
 $icu_path = "$old_pwd\resources\scripts\icu"
 $vulkan_path = "$old_pwd\resources\scripts\vulkan"
 $libmpv_path = "$old_pwd\mpv"
 $ytdlp_path = "$old_pwd\$ytdlp_output"
+
+if ($is_arm64) {
+  # Same ICU version as the x64 one in the repository.
+  $icu_link = "https://github.com/unicode-org/icu/releases/download/release-77-1/icu4c-77_1-WinARM64-MSVC2022.zip"
+  $icu_output = "icu.zip"
+  $icu_path = "$old_pwd\icu"
+
+  Invoke-WebRequest -Uri "$icu_link" -OutFile "$icu_output"
+  if ((Get-FileHash "$icu_output").Hash -ne "72E7A1BCF4396C193393D11C2F56EC703C68415D88366F30300DB38873F7C8E0") {
+    throw "Unexpected checksum of '$icu_link'."
+  }
+  & "$7za" x "$icu_output" -oicu
+  Rename-Item -Path "$icu_path\binARM64" -NewName "bin64"
+  Rename-Item -Path "$icu_path\libARM64" -NewName "lib64"
+}
 
 # Download Qt itself.
 $qt_path = "$old_pwd\qt"
@@ -195,7 +234,7 @@ python -m pip install -U pip
 python -m pip install -I git+https://github.com/miurahr/aqtinstall
 
 if ($is_qt_6) {
-  aqt install-qt -O "$qt_path" windows desktop $qt_version $qt_arch -m qtimageformats qtmultimedia qt5compat qtwebengine qtwebchannel qtpositioning qtserialport
+  aqt install-qt -O "$qt_path" $qt_host desktop $qt_version $qt_arch -m qtimageformats qtmultimedia qt5compat qtwebengine qtwebchannel qtpositioning qtserialport
   aqt install-src -O "$qt_path" windows desktop $qt_version --archives qtbase
 }
 else {
@@ -230,8 +269,14 @@ $qt_qmake = "$qt_path\$qt_version\$qt_arch_base\bin\qmake.exe"
 $env:PATH = "$qt_path\$qt_version\$qt_arch_base\bin\;" + $env:PATH
 
 # Download openssl 3.x.
-aqt install-tool -O "$qt_path" windows desktop tools_opensslv3_x64 qt.tools.opensslv3.win_x64
-$openssl_base_path = "$qt_path\Tools\OpenSSLv3\Win_x64"
+if ($is_arm64) {
+  # Qt has no Arm64 package of OpenSSL, use the one from the GitHub image.
+  $openssl_base_path = "$env:ProgramFiles\OpenSSL"
+}
+else {
+  aqt install-tool -O "$qt_path" windows desktop tools_opensslv3_x64 qt.tools.opensslv3.win_x64
+  $openssl_base_path = "$qt_path\Tools\OpenSSLv3\Win_x64"
+}
 
 # Build dependencies.
 
@@ -239,15 +284,17 @@ $openssl_base_path = "$qt_path\Tools\OpenSSLv3\Win_x64"
 $maria_path = "$old_pwd\mariadb-$maria_version-winx64"
 $qt_sqldrivers_path = "$qt_path\$qt_version\Src\qtbase\src\plugins\sqldrivers"
 
-cd "$qt_sqldrivers_path"
+if ($use_mariadb -eq "ON") {
+  cd "$qt_sqldrivers_path"
 
-if ($is_qt_6) {
-  & $cmake_path -G Ninja -DCMAKE_BUILD_TYPE="Release" -DMySQL_INCLUDE_DIR="$maria_path\include\mysql" -DMySQL_LIBRARY="$maria_path\lib\libmariadb.lib"
-  & $cmake_path --build .
-}
-else {
-  & $qt_qmake -- MYSQL_INCDIR="$maria_path\include\mysql" MYSQL_LIBDIR="$maria_path\lib"
-  nmake.exe sub-mysql
+  if ($is_qt_6) {
+    & $cmake_path -G Ninja -DCMAKE_BUILD_TYPE="Release" -DMySQL_INCLUDE_DIR="$maria_path\include\mysql" -DMySQL_LIBRARY="$maria_path\lib\libmariadb.lib"
+    & $cmake_path --build .
+  }
+  else {
+    & $qt_qmake -- MYSQL_INCDIR="$maria_path\include\mysql" MYSQL_LIBDIR="$maria_path\lib"
+    nmake.exe sub-mysql
+  }
 }
 
 # zlib
@@ -280,8 +327,8 @@ foreach ($file in $msvc_runtime_files) {
   $runtime = Get-Item -LiteralPath (Join-Path $msvc_crt_dir $file)
   $version = $runtime.VersionInfo
   if ($version.FileMajorPart -ne $msvc_toolset.Major -or $version.FileMinorPart -ne $msvc_toolset.Minor -or
-      !(& dumpbin.exe /nologo /headers $runtime.FullName | Select-String '8664 machine \(x64\)' -Quiet)) {
-    throw "Expected an x64 MSVC runtime for toolset $msvc_toolset at '$($runtime.FullName)', found '$($version.FileVersion)'."
+      !(& dumpbin.exe /nologo /headers $runtime.FullName | Select-String "machine \($msvc_arch\)" -Quiet)) {
+    throw "Expected an $msvc_arch MSVC runtime for toolset $msvc_toolset at '$($runtime.FullName)', found '$($version.FileVersion)'."
   }
   Copy-Item -LiteralPath $runtime.FullName -Destination '.\app\'
   Write-Host "Staged $file $($version.FileVersion)"
@@ -308,9 +355,11 @@ else {
 }
 
 
-# Copy MySQL.
-Copy-Item -Path "$maria_path\lib\libmariadb.dll" -Destination ".\app\" -Verbose
-Copy-Item -Path "$qt_sqldrivers_path\plugins\sqldrivers\qsqlmysql.dll" -Destination ".\app\sqldrivers\" -Force -Verbose
+if ($use_mariadb -eq "ON") {
+  # Copy MySQL.
+  Copy-Item -Path "$maria_path\lib\libmariadb.dll" -Destination ".\app\" -Verbose
+  Copy-Item -Path "$qt_sqldrivers_path\plugins\sqldrivers\qsqlmysql.dll" -Destination ".\app\sqldrivers\" -Force -Verbose
+}
 
 # Copy zlib.
 Copy-Item -Path "$zlib_path\zlib1.dll" -Destination ".\app\" -Verbose

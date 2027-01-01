@@ -27,7 +27,7 @@ Official CI binaries include the selected viewer type in their file names:
 * `web` means the Qt WebEngine viewer is used.
 * `text` means the QTextBrowser viewer is used.
 
-For example, a Windows package name can contain `web-qt6-win10` or `text-qt6-win10`, and a Linux AppImage can contain `web-qt6-linux64` or `text-qt6-linux64`.
+For example, a Windows package name can contain `web-qt6-win10`, `text-qt6-win10` or `web-qt6-arm64-win`, and a Linux AppImage can contain `web-qt6-linux64` or `text-qt6-linux64`.
 
 ## Official macOS Packages
 CI builds both Qt 6 viewers natively on `macos-15-intel` (`x86_64`, suffix `mac64intel`) and `macos-15` (`arm64`, suffix `mac64arm`). The shared build script takes `MACOS_ARCHITECTURE` and `MACOS_PACKAGE_SUFFIX` from the matrix and rejects mismatched runners. It sets the CMake architecture and the Go helper's `GOARCH` separately.

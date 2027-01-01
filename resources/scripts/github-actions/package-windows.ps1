@@ -39,6 +39,10 @@ else {
 if ($use_qt5 -eq "ON") {
   $packagebase += "-qt5-win7"
 }
+elseif ($os -eq "windows-11-arm") {
+  # x64 versions offer files with text between "win" and the extension (win10, win7). This name has none.
+  $packagebase += "-qt6-arm64-win"
+}
 else {
   $packagebase += "-qt6-win10"
 }
