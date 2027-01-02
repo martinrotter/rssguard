@@ -358,17 +358,17 @@ version en cliquant sur cette info‐bulle.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.ui" line="19"/>
       <source>New event</source>
-      <translation type="unfinished">New event</translation>
+      <translation>Nouveau événement</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.ui" line="26"/>
       <source>Edit event</source>
-      <translation type="unfinished">Edit event</translation>
+      <translation>Modifier l'événement</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.ui" line="46"/>
       <source>Open in Google Calendar</source>
-      <translation type="unfinished">Open in Google Calendar</translation>
+      <translation>Ouvrir dans Google Calendar</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.ui" line="53"/>
@@ -378,7 +378,7 @@ version en cliquant sur cette info‐bulle.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.cpp" line="130"/>
       <source>This event is cancelled.</source>
-      <translation type="unfinished">This event is cancelled.</translation>
+      <translation>Cet événement est annulé</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.cpp" line="133"/>
@@ -477,12 +477,12 @@ Nombre de flux désactivés : %3</translation>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="58"/>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="614"/>
       <source>Accounts</source>
-      <translation type="unfinished">Accounts</translation>
+      <translation>Comptes</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="61"/>
       <source>View</source>
-      <translation type="unfinished">View</translation>
+      <translation>Vue</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="64"/>
@@ -492,18 +492,18 @@ Nombre de flux désactivés : %3</translation>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="67"/>
       <source>Browser</source>
-      <translation type="unfinished">Browser</translation>
+      <translation>Navigateur</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="70"/>
       <source>Tools</source>
-      <translation type="unfinished">Tools</translation>
+      <translation>Outils</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="73"/>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="627"/>
       <source>RSS Guard</source>
-      <translation type="unfinished">RSS Guard</translation>
+      <translation>RSS Guard</translation>
     </message>
     <message numerus="yes">
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="210"/>
@@ -517,12 +517,12 @@ Nombre de flux désactivés : %3</translation>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="225"/>
       <source>Search commands…</source>
-      <translation type="unfinished">Search commands…</translation>
+      <translation>Rechercher des commandes…</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="473"/>
       <source>%1 (account %2)</source>
-      <translation type="unfinished">%1 (account %2)</translation>
+      <translation>%1 (compte %2)</translation>
     </message>
     <message numerus="yes">
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="480"/>
@@ -535,32 +535,32 @@ Nombre de flux désactivés : %3</translation>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="500"/>
       <source>Feed update in progress</source>
-      <translation type="unfinished">Feed update in progress</translation>
+      <translation>Mise à jour du flux en cours</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="503"/>
       <source>No feed update running</source>
-      <translation type="unfinished">No feed update running</translation>
+      <translation>Aucune mise à jour de flux en cours</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="507"/>
       <source>Switch to the Feeds tab</source>
-      <translation type="unfinished">Switch to the Feeds tab</translation>
+      <translation>Basculer vers l'onglet Flux</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="510"/>
       <source>Unavailable in this context</source>
-      <translation type="unfinished">Unavailable in this context</translation>
+      <translation>Non disponible dans ce contexte</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="567"/>
       <source>Pinned</source>
-      <translation type="unfinished">Pinned</translation>
+      <translation>Épinglé</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="584"/>
       <source>Recently used</source>
-      <translation type="unfinished">Recently used</translation>
+      <translation>Utilisé récemment</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/commandpalette.cpp" line="598"/>
@@ -1003,7 +1003,7 @@ Identifiant d’élément: %5</translation>
     <message>
       <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="259"/>
       <source>Full-article fetching requires Windows 10 or later.</source>
-      <translation type="unfinished">Full-article fetching requires Windows 10 or later.</translation>
+      <translation>La récupération de l'article complet nécessite Windows 10 ou supérieur.</translation>
     </message>
     <message>
       <location filename="../src/librssguard/miscellaneous/feedreader.cpp" line="303"/>
@@ -2476,27 +2476,27 @@ Dossier mère des icônes de thèmes -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="14"/>
       <source>Calendar event</source>
-      <translation type="unfinished">Calendar event</translation>
+      <translation>Événement de l'agenda</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="28"/>
       <source>Calendar</source>
-      <translation type="unfinished">Calendar</translation>
+      <translation>Calendrier</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="41"/>
       <source>Edit</source>
-      <translation type="unfinished">Edit</translation>
+      <translation>Modifier</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="52"/>
       <source>This occurrence</source>
-      <translation type="unfinished">This occurrence</translation>
+      <translation>Cette occurrence</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="57"/>
       <source>The whole series</source>
-      <translation type="unfinished">The whole series</translation>
+      <translation>Toute la série</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="65"/>
@@ -2506,23 +2506,23 @@ Dossier mère des icônes de thèmes -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="78"/>
       <source>Location</source>
-      <translation type="unfinished">Location</translation>
+      <translation>Localisation</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="91"/>
       <source>All-day event</source>
-      <translation type="unfinished">All-day event</translation>
+      <translation>Événement de toute la journée</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="98"/>
       <source>Starts</source>
-      <translation type="unfinished">Starts</translation>
+      <translation>Début</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="127"/>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="165"/>
       <source>This local time occurs twice. Choose which occurrence to use.</source>
-      <translation type="unfinished">This local time occurs twice. Choose which occurrence to use.</translation>
+      <translation>Cette heure locale se produit deux fois. Choisissez quelle occurrence utiliser.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="136"/>
@@ -2532,52 +2532,52 @@ Dossier mère des icônes de thèmes -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="174"/>
       <source>Time zone</source>
-      <translation type="unfinished">Time zone</translation>
+      <translation>Fuseau horaire</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="194"/>
       <source>Repeat</source>
-      <translation type="unfinished">Repeat</translation>
+      <translation>Répéter</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="205"/>
       <source>Do not repeat</source>
-      <translation type="unfinished">Do not repeat</translation>
+      <translation>Ne pas répéter</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="210"/>
       <source>Daily</source>
-      <translation type="unfinished">Daily</translation>
+      <translation>Quotidien</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="215"/>
       <source>Weekly</source>
-      <translation type="unfinished">Weekly</translation>
+      <translation>Hebdomadaire</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="220"/>
       <source>Monthly</source>
-      <translation type="unfinished">Monthly</translation>
+      <translation>Mensuel</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="225"/>
       <source>Yearly</source>
-      <translation type="unfinished">Yearly</translation>
+      <translation>Annuel</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="230"/>
       <source>Keep existing recurrence</source>
-      <translation type="unfinished">Keep existing recurrence</translation>
+      <translation>Garder la récurrence existante</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="238"/>
       <source>Number of occurrences</source>
-      <translation type="unfinished">Number of occurrences</translation>
+      <translation>Nombre d'occurrences</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="251"/>
       <source>No end date</source>
-      <translation type="unfinished">No end date</translation>
+      <translation>Aucune date de fin</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="258"/>
@@ -2592,7 +2592,7 @@ Dossier mère des icônes de thèmes -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="290"/>
       <source>Notify attendees about changes</source>
-      <translation type="unfinished">Notify attendees about changes</translation>
+      <translation>Informer les participants des modifications</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="302"/>
@@ -2607,12 +2607,12 @@ Dossier mère des icônes de thèmes -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="36"/>
       <source>New event</source>
-      <translation type="unfinished">New event</translation>
+      <translation>Nouveau événement</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="36"/>
       <source>Edit event</source>
-      <translation type="unfinished">Edit event</translation>
+      <translation>Modifier l'événement</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="56"/>
@@ -5670,7 +5670,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="222"/>
       <source>Do not repeat</source>
-      <translation type="unfinished">Do not repeat</translation>
+      <translation>Ne pas répéter</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/gcalendarremindersettings.ui" line="235"/>
@@ -5845,7 +5845,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1281"/>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1322"/>
       <source>New event</source>
-      <translation type="unfinished">New event</translation>
+      <translation>Nouveau événement</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1285"/>
@@ -5893,7 +5893,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1362"/>
       <source>Edit event</source>
-      <translation type="unfinished">Edit event</translation>
+      <translation>Modifier l'événement</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1366"/>
@@ -10070,7 +10070,7 @@ stack: %3</translation>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="119"/>
       <source>Pinned</source>
-      <translation type="unfinished">Pinned</translation>
+      <translation>Épinglé</translation>
     </message>
     <message>
       <location filename="../src/librssguard/gui/reusable/searchlistpopup.cpp" line="127"/>
