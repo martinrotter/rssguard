@@ -373,7 +373,7 @@ version en cliquant sur cette info‐bulle.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.ui" line="53"/>
       <source>Join meeting</source>
-      <translation type="unfinished">Join meeting</translation>
+      <translation>Rejoindre la réunion</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.cpp" line="130"/>
@@ -383,7 +383,7 @@ version en cliquant sur cette info‐bulle.</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/calendareventpreviewer.cpp" line="133"/>
       <source>This event is read-only.</source>
-      <translation type="unfinished">This event is read-only.</translation>
+      <translation>Cet événement est en lecture seule.</translation>
     </message>
   </context>
   <context>
@@ -2622,7 +2622,7 @@ Dossier mère des icônes de thèmes -&gt; &quot;%6&quot;</translation>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="78"/>
       <source>This event is read-only.</source>
-      <translation type="unfinished">This event is read-only.</translation>
+      <translation>Cet événement est en lecture seule.</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="238"/>
@@ -4193,37 +4193,37 @@ nouveau flux</translation>
       <translation>Arrêt de la récupération de flux en cours</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="671"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="669"/>
       <source>Play in media player</source>
       <translation>Lire dans le lecteur multimédia</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="672"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="670"/>
       <source>(not supported)</source>
       <translation>(non supporté)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="748"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="745"/>
       <source>Close opened modal dialogs first.</source>
       <translation>Fermer en premier les fenêtres modales ouvertes.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1092"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1089"/>
       <source>Cookies deleted</source>
       <translation>Cookies supprimés</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1092"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1089"/>
       <source>Stored cookies were deleted.</source>
       <translation>Les cookies enregistrés ont été supprimés.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1098"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1095"/>
       <source>Skin reloaded</source>
       <translation>Skin rechargé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1099"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="1096"/>
       <source>Note that this feature is only for skin debugging. Restart the application to have everything loaded correctly.</source>
       <translation>Notez que cette fonctionnalité est uniquement pour le débugging des skins. Redémarrez le logiciel pour que tout soit chargé correctement.</translation>
     </message>
@@ -4233,7 +4233,7 @@ nouveau flux</translation>
       <translation>Obtention de données communes en cours</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="747"/>
+      <location filename="../src/librssguard/gui/dialogs/formmain.cpp" line="744"/>
       <source>Close dialogs</source>
       <translation>Fermer les boîtes de dialogue</translation>
     </message>
@@ -7651,319 +7651,319 @@ Prédiction par rapport à la base de données actuelle. Les changements ultéri
   <context>
     <name>MessagesModel</name>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="748"/>
       <source>Id</source>
       <translation>Identifiant d&apos;article</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="748"/>
       <source>Read</source>
       <translation>Lu/Icône</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="748"/>
       <source>Deleted</source>
       <translation>Supprimé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="748"/>
       <source>Important</source>
       <translation>Important</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="751"/>
       <source>Feed</source>
       <translation>Flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="749"/>
       <source>Title</source>
       <translation>Titre</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="749"/>
       <source>Author</source>
       <translation>Auteur</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="750"/>
       <source>Contents</source>
       <translation>Contenus</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="639"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="748"/>
       <source>Permanently deleted</source>
       <translation>Supprimé définitivement</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="750"/>
       <source>Account ID</source>
       <translation>Identifiant du compte</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="750"/>
       <source>Custom ID</source>
       <translation>Identifiant personnalisé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="749"/>
       <source>Feed ID</source>
       <translation>Identifiant du flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="750"/>
       <source>Score</source>
       <translation>Score</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="150"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="151"/>
       <source>dot</source>
       <translation>Point</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="153"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="154"/>
       <source>envelope</source>
       <translation>Enveloppe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="156"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="157"/>
       <source>feed icon</source>
       <translation>Icône du flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="226"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="227"/>
       <source>Loaded extra %1 articles in %2 miliseconds</source>
       <translation>Articles supplémentaires %1 chargés en %2 milisecondes</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="185"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="186"/>
       <source>Error in query</source>
       <translation>Erreur dans la requête</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="186"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="187"/>
       <source>There is something wrong with your query: %1</source>
       <translation>Votre requête est erronée : %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="189"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="190"/>
       <source>Edit query…</source>
       <translation type="unfinished">Edit query…</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="289"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="398"/>
       <source>Loaded %1 articles in %2 ms (%3 ms to clear cache, %4 ms for DB data transfer, %5 ms to fill dynamic data)</source>
       <translation>%1 articles chargés en %2 ms (%3 ms pour vider le cache, %4 ms pour le transfert de données DB, %5 ms pour remplir les données dynamiques)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="345"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="454"/>
       <source>cannot set model data for column %1</source>
       <translation>impossible de définir les données du modèle pour la colonne %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="413"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="522"/>
       <source>Loading of articles failed, maybe articles could not be downloaded.</source>
       <translation>Le chargement d&apos;articles a échoué, peut être qu'ils n&apos;ont pas pu être téléchargés.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="458"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="567"/>
       <source>Feed not found</source>
       <translation>Flux non trouvé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="459"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="568"/>
       <source>Feed cannot be edited because it was not found, this is weird.</source>
       <translation>Le flux ne peut pas être modifié car il n’a pas été trouvé, c’est bizarre.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="465"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="474"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="574"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="583"/>
       <source>Cannot edit feed</source>
       <translation>Impossible de modifier le flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="466"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="575"/>
       <source>The feed cannot be edited because this particular feed (or account) does not support it.</source>
       <translation>Le flux ne peut pas être modifié car ce flux en particulier (ou ce compte) ne le supporte pas.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="475"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="584"/>
       <source>The feed cannot be edited because another critical operation is ongoing.</source>
       <translation>Le flux ne peut pas être modifié car une autre opération critique est en cours.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="600"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="634"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="709"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="743"/>
       <source>article with row %1 not found</source>
       <translation>article avec la ligne %1 introuvable</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="749"/>
       <source>URL</source>
       <translation>Lien</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="749"/>
       <source>Published</source>
       <translation>Publié</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="640"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="749"/>
       <source>Received</source>
       <translation>Reçu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="641"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="750"/>
       <source>Custom data</source>
       <translation>Données personnalisées</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="751"/>
       <source>Assigned labels</source>
       <translation>Étiquettes attribuées</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="751"/>
       <source>Has attachments</source>
       <translation>Contient des pièces jointes</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="642"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="751"/>
       <source>Content kind</source>
       <translation type="unfinished">Content kind</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="753"/>
       <source>ID of the article.</source>
       <translation>ID de l&apos;article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="753"/>
       <source>Is article read?</source>
       <translation>Est‐ce un article lu ?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="644"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="753"/>
       <source>Is article important?</source>
       <translation>Est‐ce un article important ?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="754"/>
       <source>Is article deleted?</source>
       <translation>Est‐ce un article supprimé ?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="645"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="754"/>
       <source>Is article permanently deleted from recycle bin?</source>
       <translation>Est‐ce un article définitivement supprimé de la corbeille ?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="755"/>
       <source>ID of feed which this article belongs to.</source>
       <translation>Identifiant du flux auquel cet article appartient.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="646"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="755"/>
       <source>Title of the article.</source>
       <translation>Titre de l&apos;article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="756"/>
       <source>Url of the article.</source>
       <translation>Lien de l&apos;article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="756"/>
       <source>Author of the article.</source>
       <translation>Auteur de l&apos;article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="647"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="756"/>
       <source>Creation date of the article.</source>
       <translation>Date de création de l&apos;article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="757"/>
       <source>Contents of the article.</source>
       <translation>Contenus de l&apos;article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="648"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="757"/>
       <source>Date and time when the article was received.</source>
       <translation>Date et heure de la réception de l’article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="649"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="758"/>
       <source>Score of the article.</source>
       <translation>Score de l&apos;article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="649"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="758"/>
       <source>Account ID of the article.</source>
       <translation>ID du compte de l&apos;article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="649"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="758"/>
       <source>Custom ID of the article.</source>
       <translation>ID personnalisé de l&apos;article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="650"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="759"/>
       <source>Custom account-specific data of the article.</source>
       <translation>Données spécifiques à un compte personnalisé de l’article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="650"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="759"/>
       <source>Name of feed of the article.</source>
       <translation>Nom de flux de l&apos;article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="651"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="760"/>
       <source>Indication of attachments presence within the article.</source>
       <translation>Indication de la présence de pièces jointes dans les articles</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="652"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="761"/>
       <source>Labels assigned to the article.</source>
       <translation>Étiquettes attribuées à l&apos;article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="652"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="761"/>
       <source>Kind of content saved for the article.</source>
       <translation type="unfinished">Kind of content saved for the article.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="658"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="767"/>
       <source>Adjusted</source>
       <translation type="unfinished">Adjusted</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="661"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="770"/>
       <source>Readable HTML</source>
       <translation type="unfinished">Readable HTML</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="664"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="773"/>
       <source>Plain text</source>
       <translation type="unfinished">Plain text</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="667"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="776"/>
       <source>Full page HTML</source>
       <translation type="unfinished">Full page HTML</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="671"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="780"/>
       <source>Original</source>
       <translation type="unfinished">Original</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="824"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="933"/>
       <source>article model column %1 is out of range</source>
       <translation>la colonne de modèle d’article %1 est en dehors des limites</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="848"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="957"/>
       <source>%n months ago</source>
       <translation>
         <numerusform>il y a %n mois</numerusform>
@@ -7971,7 +7971,7 @@ Prédiction par rapport à la base de données actuelle. Les changements ultéri
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="852"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="961"/>
       <source>%n weeks ago</source>
       <translation>
         <numerusform>il y a %n semaine</numerusform>
@@ -7979,7 +7979,7 @@ Prédiction par rapport à la base de données actuelle. Les changements ultéri
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="856"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="965"/>
       <source>%n days ago</source>
       <translation>
         <numerusform>il y a %n jour</numerusform>
@@ -7987,12 +7987,12 @@ Prédiction par rapport à la base de données actuelle. Les changements ultéri
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="860"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="969"/>
       <source>yesterday</source>
       <translation>hier</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="864"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="973"/>
       <source>%n hours ago</source>
       <translation>
         <numerusform>il y a %n heure</numerusform>
@@ -8000,7 +8000,7 @@ Prédiction par rapport à la base de données actuelle. Les changements ultéri
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="868"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="977"/>
       <source>%n minutes ago</source>
       <translation>
         <numerusform>il y a %n minute</numerusform>
@@ -8008,18 +8008,18 @@ Prédiction par rapport à la base de données actuelle. Les changements ultéri
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="871"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="980"/>
       <source>just now</source>
       <translation>il y a quelques instants</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1379"/>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1394"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1488"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1503"/>
       <source>Fetch full article contents</source>
       <translation>Récupérer le contenu complet de l’article</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1410"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="1519"/>
       <source>Fetched %n article(s)...</source>
       <translation>
         <numerusform>%n articles obtenus…</numerusform>
@@ -8027,7 +8027,7 @@ Prédiction par rapport à la base de données actuelle. Les changements ultéri
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/core/messagesmodel.cpp" line="412"/>
+      <location filename="../src/librssguard/core/messagesmodel.cpp" line="521"/>
       <source>Loading of articles from item &apos;%1&apos; failed</source>
       <translation>Le chargement d’articles du flux « %1 » a échoué</translation>
     </message>
@@ -8180,12 +8180,12 @@ supplémentaire</translation>
   <context>
     <name>MessagesView</name>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1093"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1092"/>
       <source>Problem with starting external e-mail client</source>
       <translation>Problème avec le démarrage du client de courriel externe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1094"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1093"/>
       <source>External e-mail client could not be started.</source>
       <translation>Le client de courriel externe n’a pas pu démarrer.</translation>
     </message>
@@ -8214,14 +8214,14 @@ supplémentaire</translation>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1027"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1391"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1026"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1466"/>
       <source>Filtering changed</source>
       <translation>Filtrage modifié</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1028"/>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1392"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1027"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1467"/>
       <source>%n article(s) left after filtering change</source>
       <translation>
         <numerusform>%n article restant après la modification de filtrage</numerusform>
@@ -8229,27 +8229,27 @@ supplémentaire</translation>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1059"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1058"/>
       <source>No URL</source>
       <translation>Aucun URL</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1060"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1059"/>
       <source>Article cannot be played in media player as it has no URL</source>
       <translation>L’article ne peut pas être lu dans le lecteur multimédia car il n’a pas d’URL</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1426"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1501"/>
       <source>Open external tools settings…</source>
       <translation type="unfinished">Open external tools settings…</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1433"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1508"/>
       <source>Cannot run external tool</source>
       <translation>Impossible de lancer l&apos;outil externe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/gui/messagesview.cpp" line="1434"/>
+      <location filename="../src/librssguard/gui/messagesview.cpp" line="1509"/>
       <source>External tool &apos;%1&apos; could not be started.</source>
       <translation>L&apos;outil externe &apos;%1&apos; n&apos;a pas pu démarrer.</translation>
     </message>
@@ -8805,19 +8805,19 @@ Feedly est un espace sécurisé où vous pouvez organiser et rechercher les suje
       <translation>Le flux n’existe plus dans la base de données.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1157"/>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="1168"/>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="2148"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1162"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="1173"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="2153"/>
       <source>Could not obtain the inserted article ID.</source>
       <translation>Impossible d’obtenir l’ID de l’article inséré.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="2879"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="2884"/>
       <source>cannot move item of kind %1</source>
       <translation>impossible de déplacer l’élément de type %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/database/databasequeries.cpp" line="3020"/>
+      <location filename="../src/librssguard/database/databasequeries.cpp" line="3025"/>
       <source>Cannot insert article filter, because current database cannot return last inserted row ID.</source>
       <translation>Impossible d&apos;insérer le filtre d&apos;article, parce que la base de données actuelle ne peut pas retourner l&apos;identifiant du rang qui a été inséré en dernier.</translation>
     </message>
@@ -8874,8 +8874,8 @@ Feedly est un espace sécurisé où vous pouvez organiser et rechercher les suje
       <translation>Problème JSON: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/parsers/feedparser.cpp" line="663"/>
-      <location filename="../src/librssguard-xmpp/src/parsers/feedparser.cpp" line="460"/>
+      <location filename="../src/librssguard-standard/src/parsers/feedparser.cpp" line="679"/>
+      <location filename="../src/librssguard-xmpp/src/parsers/feedparser.cpp" line="464"/>
       <source>Comments</source>
       <translation>Commentaires</translation>
     </message>
@@ -12003,72 +12003,72 @@ Si c'est le cas, alors vous devez définir des intervalles de temps lors de la r
       <translation>Fichier local</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="636"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="637"/>
       <source>Open application log</source>
       <translation type="unfinished">Open application log</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="637"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="638"/>
       <source>Cannot move feed: %1</source>
       <translation type="unfinished">Cannot move feed: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="688"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="689"/>
       <source>uses application setting</source>
       <translation>utilise le paramètre du logiciel</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="691"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="692"/>
       <source>enabled</source>
       <translation>activé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="694"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="695"/>
       <source>disabled</source>
       <translation>désactivé</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="697"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="698"/>
       <source>unknown state</source>
       <translation>état inconnu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="728"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="729"/>
       <source>Readable HTML</source>
       <translation type="unfinished">Readable HTML</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="728"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="729"/>
       <source>readable HTML</source>
       <translation type="unfinished">readable HTML</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="731"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="732"/>
       <source>Full page HTML</source>
       <translation type="unfinished">Full page HTML</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="731"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="732"/>
       <source>full page HTML</source>
       <translation type="unfinished">full page HTML</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="734"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="735"/>
       <source>Plain text</source>
       <translation type="unfinished">Plain text</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="734"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="735"/>
       <source>plain text</source>
       <translation type="unfinished">plain text</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="738"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="739"/>
       <source>Original</source>
       <translation type="unfinished">Original</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="738"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="739"/>
       <source>original</source>
       <translation type="unfinished">original</translation>
     </message>
@@ -12101,17 +12101,17 @@ Feed timeout: %9
 Content format: %10</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="631"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="632"/>
       <source>Cannot move feed, detailed information was logged via debug log.</source>
       <translation>Impossible de déplacer le flux, des infos détaillées ont été enregistrées via le log débug.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="582"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="583"/>
       <source>feed format not recognized</source>
       <translation>format de flux non reconnu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="630"/>
+      <location filename="../src/librssguard-standard/src/standardfeed.cpp" line="631"/>
       <source>Cannot move feed</source>
       <translation>Impossible de déplacer le flux</translation>
     </message>
@@ -12526,27 +12526,27 @@ Cette fonctionnalité marche que sur la version « web » de RSS Guard, parc
   <context>
     <name>StandardServiceRoot</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1000"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1068"/>
       <source>Error when loading initial feeds</source>
       <translation>Erreur lors du chargement des flux initiaux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="717"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="785"/>
       <source>Fetch metadata</source>
       <translation>Obtenir les métadonnées</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="125"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="148"/>
       <source>First steps</source>
       <translation>Premiers pas</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="126"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="149"/>
       <source>This new profile does not include any feeds. What do you want to do?</source>
       <translation>Ce nouveau profil n’inclut aucun flux. Que voulez‐vous faire ?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="128"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="151"/>
       <source>Import from RSS Guard 4.x: Only standard RSS/ATOM feeds, folders, articles, labels and queries are imported. Article filters are imported too but with old syntax. You have to double check and fix them after the migration. Article filters assignments are NOT migrated. Make sure to assign them again after the migration. Only latest database file version from newest RSS Guard 4.x is supported.
 
 Import from QuiteRSS: All feeds, folders, articles and labels are imported. Only latest database file version from newest available QuiteRSS is supported.
@@ -12563,130 +12563,130 @@ Chargement à partir du fichier OPML : Import de fichier normalisé OPML 2.0 .
 Charger les flux par défaut : Un petit ensemble de différents flux intéressants sera chargé.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="141"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="164"/>
       <source>Import from &amp;RSS Guard 4.x</source>
       <translation>Importer depuis &amp;RSS Guard 4.x</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="146"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="169"/>
       <source>Import from &amp;QuiteRSS</source>
       <translation>Importer depuis &amp;QuiteRSS</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="151"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="174"/>
       <source>Load from &amp;OPML file</source>
       <translation>Charger depuis un fichier &amp;OPML</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="156"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="179"/>
       <source>Load &amp;default feeds</source>
       <translation>Charger les flux par &amp;défaut</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="281"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="297"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="304"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="320"/>
       <source>waiting for the host was cancelled</source>
       <translation type="unfinished">waiting for the host was cancelled</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="468"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="508"/>
       <source>MediaWiki API returned HTTP 304 without the required JSON catalog.</source>
       <translation>L’API MediaWiki a renvoyé HTTP 304 sans le catalogue JSON requis.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="580"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="642"/>
       <source>Unsupported feed type.</source>
       <translation>Type de flux non pris en charge.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="628"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="693"/>
       <source>feed is working, but is empty</source>
       <translation>le flux fonctionne, mais est vide</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="689"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="757"/>
       <source>Clone this</source>
       <translation type="unfinished">Clone this</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="693"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="761"/>
       <source>Clone feed</source>
       <translation type="unfinished">Clone feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="694"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="762"/>
       <source>duplicate feed</source>
       <translation type="unfinished">duplicate feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="694"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="762"/>
       <source>copy feed</source>
       <translation type="unfinished">copy feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="722"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="790"/>
       <source>refresh</source>
       <translation type="unfinished">refresh</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="722"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="790"/>
       <source>update feed details</source>
       <translation type="unfinished">update feed details</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="744"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="794"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="812"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="862"/>
       <source>Cannot clone feed</source>
       <translation type="unfinished">Cannot clone feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="745"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="813"/>
       <source>Cannot clone feed because another critical operation is ongoing.</source>
       <translation type="unfinished">Cannot clone feed because another critical operation is ongoing.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="756"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="824"/>
       <source>%1 (copy)</source>
       <translation type="unfinished">%1 (copy)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="795"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="863"/>
       <source>Cannot save feed: %1</source>
       <translation>Impossible d’enregistrer le flux : %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="937"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1005"/>
       <source>Some feeds/folders were not imported due to error, check debug log for more details.</source>
       <translation>Certains flux ou catégories n’ont pas pu être importés à cause d’une erreur ; veuillez consulter le log debug pour plus de détails.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="960"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1028"/>
       <source>Cannot add folder</source>
       <translation>Impossible d’ajouter le dossier</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="961"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1029"/>
       <source>Cannot add folder because another critical operation is ongoing.</source>
       <translation>Impossible d&apos;ajouter le dossier car une autre opération critique est en cours.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1016"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1025"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1084"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1093"/>
       <source>Error during file import</source>
       <translation>Erreur lors de l'importation du fichier</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1039"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1107"/>
       <source>Cannot fetch feed metadata</source>
       <translation type="unfinished">Cannot fetch feed metadata</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1040"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1108"/>
       <source>Feed metadata cannot be fetched because another critical operation is ongoing.</source>
       <translation type="unfinished">Feed metadata cannot be fetched because another critical operation is ongoing.</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1106"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1174"/>
       <source>Fetching metadata for %n feeds</source>
       <translation>
         <numerusform>Récupération des métadonnées de %n flux </numerusform>
@@ -12694,7 +12694,7 @@ Charger les flux par défaut : Un petit ensemble de différents flux intéressan
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1121"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1189"/>
       <source>Fetched %n feeds...</source>
       <translation>
         <numerusform>%n flux récupéré…</numerusform>
@@ -12702,42 +12702,42 @@ Charger les flux par défaut : Un petit ensemble de différents flux intéressan
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1164"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1232"/>
       <source>Export feeds</source>
       <translation>Exporter les flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1165"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1233"/>
       <source>Import feeds</source>
       <translation>Importer des flux</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1171"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1239"/>
       <source>Import from QuiteRSS</source>
       <translation>Importer depuis QuiteRSS</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1173"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1241"/>
       <source>Import from RSS Guard 4.x</source>
       <translation>Importer depuis RSS Guard 4.x</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="85"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="108"/>
       <source>This is the obligatory service account for standard RSS/RDF/ATOM feeds.</source>
       <translation>Ceci est le compte de base obligatoire pour les flux RSS / RDF / ATOM normalisés.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="234"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="257"/>
       <source>Cannot add item</source>
       <translation>Impossible d’ajouter l’élément</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="235"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="258"/>
       <source>Cannot add feed because another critical operation is ongoing.</source>
       <translation>Impossible d&apos;ajouter un flux car une autre opération critique est en cours.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="940"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1008"/>
       <source>Import was completely successful.</source>
       <translation>L&apos;import a réussi.</translation>
     </message>
