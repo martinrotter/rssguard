@@ -924,7 +924,7 @@ Item custom ID: %5</source>
   <context>
     <name>FeedDownloader</name>
     <message>
-      <location filename="../src/librssguard/core/feeddownloader.cpp" line="275"/>
+      <location filename="../src/librssguard/core/feeddownloader.cpp" line="368"/>
       <source>feed is in network cooldown mode due to making too many network requests</source>
       <translation>由于做了过多网络请求订阅源处于网络”降温“模式下</translation>
     </message>
@@ -1254,17 +1254,17 @@ Item custom ID: %5</source>
   <context>
     <name>FeedsImportExportModel</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="375"/>
+      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="385"/>
       <source>OPML document contains errors</source>
       <translation>OPML 文档包含错误</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="380"/>
+      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="390"/>
       <source>this is likely not OPML document</source>
       <translation>这可能不是 OPML 文档</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="469"/>
+      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="479"/>
       <source>Folder </source>
       <translation>文件夹 </translation>
     </message>
@@ -2574,7 +2574,7 @@ Icon themes base folder -&gt; &quot;%6&quot;</source>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="258"/>
       <source>Custom recurrence is retained until you explicitly replace it. To change recurrence for an occurrence, edit the whole series.</source>
-      <translation>保留自定义重现，直到您明确替换它。要更改出现的重现，请编辑整个序列。</translation>
+      <translation>保留自定义重现，直到您明确替换它。要更改活动发生的重现，请编辑整个序列。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.ui" line="268"/>
@@ -2619,7 +2619,7 @@ Icon themes base folder -&gt; &quot;%6&quot;</source>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="238"/>
       <source>Choose occurrence</source>
-      <translation>选择发生</translation>
+      <translation>选择出现</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gui/formcalendarevent.cpp" line="242"/>
@@ -5806,7 +5806,7 @@ For all-day events, offsets count back from the all-day time on the first day, i
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1044"/>
       <source>Duplicate event occurrence in calendar response.</source>
-      <translation>日历响应中出现重复的活动。</translation>
+      <translation>日历响应中重复的活动发生。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/gcalendarserviceroot.cpp" line="1131"/>
@@ -8703,7 +8703,7 @@ Prediction against the current database. Later changes, script side effects and 
   <context>
     <name>QObject</name>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/feeddownloader.cpp" line="820"/>
+      <location filename="../src/librssguard/core/feeddownloader.cpp" line="913"/>
       <source>
 
 + %n other feeds.</source>
@@ -9576,7 +9576,7 @@ stack: %3</source>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="21"/>
       <source>Choose which occurrence of the ambiguous local time to use.</source>
-      <translation>选择要使用哪个模糊的本地时间。</translation>
+      <translation>选择使用哪次出现的这个模糊本地时间。</translation>
     </message>
     <message>
       <location filename="../src/librssguard-gcalendar/src/calendareventdraft.cpp" line="67"/>
@@ -10193,27 +10193,27 @@ Number of disabled feeds: %3</source>
 停用的订阅源数： %3</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="767"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="772"/>
       <source>unknown synchronization error</source>
       <translation>未知同步错误</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="789"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="794"/>
       <source>no feed tree obtained</source>
       <translation>没有获得订阅源树</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="870"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="875"/>
       <source>unknown data returned from sync-in</source>
       <translation>sync-in 返回了未知数据</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="877"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="882"/>
       <source>Error when fetching list of feeds</source>
       <translation>获取Feeds列表时出错</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="878"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="883"/>
       <source>Feeds &amp; folders for account &apos;%1&apos; were not fetched, error: %2</source>
       <translation>账户&apos;%1&apos; 的Feeds和文件夹没有被获取，错误：%2</translation>
     </message>
@@ -12478,27 +12478,27 @@ This feature only works on &quot;web&quot; version of the app, because on &quot;
   <context>
     <name>StandardServiceRoot</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="940"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1000"/>
       <source>Error when loading initial feeds</source>
       <translation>载入预设 Feeds 时出错</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="657"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="717"/>
       <source>Fetch metadata</source>
       <translation>获取元数据</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="124"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="125"/>
       <source>First steps</source>
       <translation>开始上手</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="125"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="126"/>
       <source>This new profile does not include any feeds. What do you want to do?</source>
       <translation>此新配置文件不包含任何源。您想要做什么？</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="127"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="128"/>
       <source>Import from RSS Guard 4.x: Only standard RSS/ATOM feeds, folders, articles, labels and queries are imported. Article filters are imported too but with old syntax. You have to double check and fix them after the migration. Article filters assignments are NOT migrated. Make sure to assign them again after the migration. Only latest database file version from newest RSS Guard 4.x is supported.
 
 Import from QuiteRSS: All feeds, folders, articles and labels are imported. Only latest database file version from newest available QuiteRSS is supported.
@@ -12515,173 +12515,179 @@ Load default feeds: Will load small set of various interesting feeds.</source>
 加载默认源: 会加载一小组各种有趣的源。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="140"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="141"/>
       <source>Import from &amp;RSS Guard 4.x</source>
       <translation>从 &amp;RSS Guard 4.x 导入</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="145"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="146"/>
       <source>Import from &amp;QuiteRSS</source>
       <translation>从 &amp;QuiteRSS 导入</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="150"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="151"/>
       <source>Load from &amp;OPML file</source>
       <translation>从 &amp;OPML 文件加载</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="155"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="156"/>
       <source>Load &amp;default feeds</source>
       <translation>加载默认源(&amp;D)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="408"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="281"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="297"/>
+      <source>waiting for the host was cancelled</source>
+      <translation>已取消等待该主机</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="468"/>
       <source>MediaWiki API returned HTTP 304 without the required JSON catalog.</source>
       <translation>MediaWiki API 返回 HTTP 304，没有必需的 JSON 目录。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="520"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="580"/>
       <source>Unsupported feed type.</source>
       <translation>不支持的订阅源类型</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="568"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="628"/>
       <source>feed is working, but is empty</source>
       <translation>订阅源正常工作，但为空</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="629"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="689"/>
       <source>Clone this</source>
       <translation>克隆这个</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="633"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="693"/>
       <source>Clone feed</source>
       <translation>克隆源</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="634"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="694"/>
       <source>duplicate feed</source>
       <translation>重复源</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="634"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="694"/>
       <source>copy feed</source>
       <translation>复制源</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="662"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="722"/>
       <source>refresh</source>
       <translation>刷新</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="662"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="722"/>
       <source>update feed details</source>
       <translation>更新源详情</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="684"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="734"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="744"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="794"/>
       <source>Cannot clone feed</source>
       <translation>无法克隆源</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="685"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="745"/>
       <source>Cannot clone feed because another critical operation is ongoing.</source>
       <translation>正进行另一项关键操作，无法克隆源。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="696"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="756"/>
       <source>%1 (copy)</source>
       <translation>%1 (副本)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="735"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="795"/>
       <source>Cannot save feed: %1</source>
       <translation>无法保存订阅源: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="877"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="937"/>
       <source>Some feeds/folders were not imported due to error, check debug log for more details.</source>
       <translation>由于错误，一些Feeds/文件夹没有被导入，查看调试日志了解更多细节。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="900"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="960"/>
       <source>Cannot add folder</source>
       <translation>无法添加文件夹</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="901"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="961"/>
       <source>Cannot add folder because another critical operation is ongoing.</source>
       <translation>另一项关键操作正在进行中，无法添加文件夹。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="956"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="965"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1016"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1025"/>
       <source>Error during file import</source>
       <translation>导入文件期间出错</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="979"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1039"/>
       <source>Cannot fetch feed metadata</source>
       <translation>无法获取源的元数据</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="980"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1040"/>
       <source>Feed metadata cannot be fetched because another critical operation is ongoing.</source>
       <translation>另一项关键操作正在进行，无法获取源的元数据。</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1031"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1106"/>
       <source>Fetching metadata for %n feeds</source>
       <translation>
         <numerusform>正在获取 %n 个源的元数据</numerusform>
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1043"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1121"/>
       <source>Fetched %n feeds...</source>
       <translation>
         <numerusform>获取了 %n 个源……</numerusform>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1086"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1164"/>
       <source>Export feeds</source>
       <translation>导出 Feeds</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1087"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1165"/>
       <source>Import feeds</source>
       <translation>导入 Feeds</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1093"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1171"/>
       <source>Import from QuiteRSS</source>
       <translation>从 QuiteRSS 导入</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1095"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1173"/>
       <source>Import from RSS Guard 4.x</source>
       <translation>从 RSS Guard 4.x 导入</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="84"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="85"/>
       <source>This is the obligatory service account for standard RSS/RDF/ATOM feeds.</source>
       <translation>这是标准 RSS/RDF/ATOM 源的必备服务账户。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="233"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="234"/>
       <source>Cannot add item</source>
       <translation>无法添加项目</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="234"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="235"/>
       <source>Cannot add feed because another critical operation is ongoing.</source>
       <translation>另一项关键操作正在执行，无法添加 Feed。</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="880"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="940"/>
       <source>Import was completely successful.</source>
       <translation>导入成功。</translation>
     </message>

@@ -931,7 +931,7 @@ Kohteen mukautettu tunnus: %5</translation>
   <context>
     <name>FeedDownloader</name>
     <message>
-      <location filename="../src/librssguard/core/feeddownloader.cpp" line="275"/>
+      <location filename="../src/librssguard/core/feeddownloader.cpp" line="368"/>
       <source>feed is in network cooldown mode due to making too many network requests</source>
       <translation>syöte on verkon jäähdytystilassa, koska verkkopyyntöjä on liikaa</translation>
     </message>
@@ -1262,17 +1262,17 @@ Kohteen mukautettu tunnus: %5</translation>
   <context>
     <name>FeedsImportExportModel</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="375"/>
+      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="385"/>
       <source>OPML document contains errors</source>
       <translation>OPML-asiakirjassa on virheitä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="380"/>
+      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="390"/>
       <source>this is likely not OPML document</source>
       <translation>tämä ei todennäköisesti ole OPML-asiakirja</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="469"/>
+      <location filename="../src/librssguard-standard/src/standardfeedsimportexportmodel.cpp" line="479"/>
       <source>Folder </source>
       <translation>Kansio </translation>
     </message>
@@ -8734,7 +8734,7 @@ Prediction against the current database. Later changes, script side effects and 
   <context>
     <name>QObject</name>
     <message numerus="yes">
-      <location filename="../src/librssguard/core/feeddownloader.cpp" line="820"/>
+      <location filename="../src/librssguard/core/feeddownloader.cpp" line="913"/>
       <source>
 
 + %n other feeds.</source>
@@ -10229,27 +10229,27 @@ Kansioiden määrä: %2
 Käytöstä poistettujen syötteiden määrä: %3</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="767"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="772"/>
       <source>unknown synchronization error</source>
       <translation>tuntematon synkronointivirhe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="789"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="794"/>
       <source>no feed tree obtained</source>
       <translation>syötteen hakemistorakennetta ei saatu</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="870"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="875"/>
       <source>unknown data returned from sync-in</source>
       <translation>synkronointi tuotti tuntematonta dataa</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="877"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="882"/>
       <source>Error when fetching list of feeds</source>
       <translation>Syöteluetteloa noudettaessa tapahtui virhe</translation>
     </message>
     <message>
-      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="878"/>
+      <location filename="../src/librssguard/services/abstract/serviceroot.cpp" line="883"/>
       <source>Feeds &amp; folders for account &apos;%1&apos; were not fetched, error: %2</source>
       <translation>Tilin &apos;%1&apos; syötteitä ja kansioita ei noudettu; virhe: %2</translation>
     </message>
@@ -12516,27 +12516,27 @@ Tämä toiminto toimii vain sovelluksen verkkoversiossa, koska tekstiversiota ei
   <context>
     <name>StandardServiceRoot</name>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="940"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1000"/>
       <source>Error when loading initial feeds</source>
       <translation>Virhe ladattaessa alkusyötteitä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="657"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="717"/>
       <source>Fetch metadata</source>
       <translation>Hae metatiedot</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="124"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="125"/>
       <source>First steps</source>
       <translation>Ensimmäiset vaiheet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="125"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="126"/>
       <source>This new profile does not include any feeds. What do you want to do?</source>
       <translation>Tässä uudessa profiilissa ei ole syötteitä. Mitä haluat tehdä?</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="127"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="128"/>
       <source>Import from RSS Guard 4.x: Only standard RSS/ATOM feeds, folders, articles, labels and queries are imported. Article filters are imported too but with old syntax. You have to double check and fix them after the migration. Article filters assignments are NOT migrated. Make sure to assign them again after the migration. Only latest database file version from newest RSS Guard 4.x is supported.
 
 Import from QuiteRSS: All feeds, folders, articles and labels are imported. Only latest database file version from newest available QuiteRSS is supported.
@@ -12553,124 +12553,130 @@ Lataa OPML-tiedostosta: vakiomuotoisten OPML 2.0 -tiedostojen tuonti.
 Lataa oletussyötteet: lataa joitakin kiinnostavia syötteitä.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="140"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="141"/>
       <source>Import from &amp;RSS Guard 4.x</source>
       <translation>Tuo &amp;RSS Guard 4.x -versiosta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="145"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="146"/>
       <source>Import from &amp;QuiteRSS</source>
       <translation>Tuo &amp;QuiteRSS-sovelluksesta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="150"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="151"/>
       <source>Load from &amp;OPML file</source>
       <translation>Lataa &amp;OPML-tiedostosta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="155"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="156"/>
       <source>Load &amp;default feeds</source>
       <translation>Lataa &amp;oletussyötteet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="408"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="281"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="297"/>
+      <source>waiting for the host was cancelled</source>
+      <translation type="unfinished">waiting for the host was cancelled</translation>
+    </message>
+    <message>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="468"/>
       <source>MediaWiki API returned HTTP 304 without the required JSON catalog.</source>
       <translation type="unfinished">MediaWiki API returned HTTP 304 without the required JSON catalog.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="520"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="580"/>
       <source>Unsupported feed type.</source>
       <translation type="unfinished">Unsupported feed type.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="568"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="628"/>
       <source>feed is working, but is empty</source>
       <translation>syöte toimii, mutta se on tyhjä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="629"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="689"/>
       <source>Clone this</source>
       <translation type="unfinished">Clone this</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="633"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="693"/>
       <source>Clone feed</source>
       <translation type="unfinished">Clone feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="634"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="694"/>
       <source>duplicate feed</source>
       <translation type="unfinished">duplicate feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="634"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="694"/>
       <source>copy feed</source>
       <translation type="unfinished">copy feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="662"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="722"/>
       <source>refresh</source>
       <translation type="unfinished">refresh</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="662"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="722"/>
       <source>update feed details</source>
       <translation type="unfinished">update feed details</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="684"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="734"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="744"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="794"/>
       <source>Cannot clone feed</source>
       <translation type="unfinished">Cannot clone feed</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="685"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="745"/>
       <source>Cannot clone feed because another critical operation is ongoing.</source>
       <translation type="unfinished">Cannot clone feed because another critical operation is ongoing.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="696"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="756"/>
       <source>%1 (copy)</source>
       <translation type="unfinished">%1 (copy)</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="735"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="795"/>
       <source>Cannot save feed: %1</source>
       <translation>Seuraavaa syötettä ei voi tallentaa: %1</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="877"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="937"/>
       <source>Some feeds/folders were not imported due to error, check debug log for more details.</source>
       <translation>Joitakin syötteitä/kansioita ei tuotu virheen vuoksi. Tarkista tiedot virhelokista.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="900"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="960"/>
       <source>Cannot add folder</source>
       <translation>Kansiota ei voi lisätä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="901"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="961"/>
       <source>Cannot add folder because another critical operation is ongoing.</source>
       <translation>Kansiota ei voi lisätä, koska toinen tärkeä toiminto on kesken.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="956"/>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="965"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1016"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1025"/>
       <source>Error during file import</source>
       <translation>Virhe tiedoston tuonnin yhteydessä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="979"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1039"/>
       <source>Cannot fetch feed metadata</source>
       <translation type="unfinished">Cannot fetch feed metadata</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="980"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1040"/>
       <source>Feed metadata cannot be fetched because another critical operation is ongoing.</source>
       <translation type="unfinished">Feed metadata cannot be fetched because another critical operation is ongoing.</translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1031"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1106"/>
       <source>Fetching metadata for %n feeds</source>
       <translation>
         <numerusform>Haetaan %n syötteen metatietoja</numerusform>
@@ -12678,7 +12684,7 @@ Lataa oletussyötteet: lataa joitakin kiinnostavia syötteitä.</translation>
       </translation>
     </message>
     <message numerus="yes">
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1043"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1121"/>
       <source>Fetched %n feeds...</source>
       <translation>
         <numerusform>%n syöte noudettiin...</numerusform>
@@ -12686,42 +12692,42 @@ Lataa oletussyötteet: lataa joitakin kiinnostavia syötteitä.</translation>
       </translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1086"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1164"/>
       <source>Export feeds</source>
       <translation>Vie syötteet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1087"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1165"/>
       <source>Import feeds</source>
       <translation>Tuo syötteet</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1093"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1171"/>
       <source>Import from QuiteRSS</source>
       <translation>Tuo QuiteRSS:stä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1095"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="1173"/>
       <source>Import from RSS Guard 4.x</source>
       <translation>Tuo RSS Guard 4.x -versiosta</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="84"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="85"/>
       <source>This is the obligatory service account for standard RSS/RDF/ATOM feeds.</source>
       <translation>Tämä on pakollinen palvelutili tavallisille RSS-/RDF-/ATOM-syötteille.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="233"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="234"/>
       <source>Cannot add item</source>
       <translation>Tietuetta ei voi lisätä</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="234"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="235"/>
       <source>Cannot add feed because another critical operation is ongoing.</source>
       <translation>Syötettä ei voi lisätä, koska toinen tärkeä toiminto on kesken.</translation>
     </message>
     <message>
-      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="880"/>
+      <location filename="../src/librssguard-standard/src/standardserviceroot.cpp" line="940"/>
       <source>Import was completely successful.</source>
       <translation>Tuonti onnistui täysin.</translation>
     </message>
