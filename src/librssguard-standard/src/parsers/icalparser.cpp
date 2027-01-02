@@ -11,6 +11,17 @@
 #include <librssguard/miscellaneous/settings.h>
 #include <librssguard/miscellaneous/textfactory.h>
 
+namespace {
+  // Finds time zone among parameters of a property, for example "VALUE=DATE-TIME;TZID=Europe/Prague".
+  QString timeZoneId(const QString& parameters) {
+    static const QRegularExpression tzid(QSL("(?:^|;)TZID=(?:\"([^\"]*)\"|([^;]*))"),
+                                         QRegularExpression::PatternOption::CaseInsensitiveOption);
+    const auto match = tzid.match(parameters);
+
+    return match.captured(1) + match.captured(2);
+  }
+} // namespace
+
 IcalParser::IcalParser(const QString& data)
   : FeedParser(data, DataType::Other), m_iCalendar(Icalendar(m_data.toUtf8())) {
 }
@@ -222,27 +233,37 @@ void Icalendar::processComponentTimezone(const QString& body) {
   QString tz_id = tokenized.value(QSL("TZID")).toString();
 
   if (!tz_id.isEmpty()) {
-    m_tzs.insert(tz_id, QTimeZone(tz_id.toLocal8Bit()));
+    QTimeZone tz(tz_id.toUtf8());
+
+    if (!tz.isValid()) {
+      // Calendars from Microsoft products use Windows names, for example "W. Europe Standard Time".
+      tz = QTimeZone(QTimeZone::windowsIdToDefaultIanaId(tz_id.toUtf8()));
+    }
+
+    if (tz.isValid()) {
+      m_tzs.insert(tz_id, tz);
+    }
   }
 }
 
 QVariantMap Icalendar::tokenizeBody(const QString& body) const {
-  static QRegularExpression regex("^(?=[A-Z-]+(?:;[A-Z-]+=[A-Z0-9_+./-]+)?:)",
-                                  QRegularExpression::PatternOption::MultilineOption |
-                                  QRegularExpression::PatternOption::CaseInsensitiveOption);
+  // Property name with any number of parameters, whose values can be quoted and contain spaces.
+  static const QRegularExpression property_start(QSL("^([A-Z-]+(?:;[A-Z-]+=(?:\"[^\"\\r\\n]*\"|[^\":;\\r\\n])*)*):"),
+                                                 QRegularExpression::PatternOption::MultilineOption |
+                                                 QRegularExpression::PatternOption::CaseInsensitiveOption);
+  static const QRegularExpression folded_line(QSL("\\r?\\n[ \\t]"));
   static const QRegularExpression line_break(QSL("\\r?\\n\\s?"));
-  auto all_matches = body.split(regex);
+
+  // Long lines can be folded anywhere, also in the middle of parameters.
+  const QString unfolded_body = QString(body).remove(folded_line);
+  auto all_matches = property_start.globalMatch(unfolded_body);
   QVariantMap res;
 
-  for (const QString& match : all_matches) {
-    int sep = match.indexOf(':');
-    QString property = match.left(sep).simplified();
-
-    if (property.isEmpty()) {
-      continue;
-    }
-
-    QString value = match.mid(sep + 1);
+  while (all_matches.hasNext()) {
+    const auto match = all_matches.next();
+    const auto value_end = all_matches.hasNext() ? all_matches.peekNext().capturedStart() : unfolded_body.size();
+    const QString property = match.captured(1).simplified();
+    QString value = unfolded_body.mid(match.capturedEnd(), value_end - match.capturedEnd());
 
     value = value.replace(line_break, QString());
     value = value.replace(QSL("\\n"), QSL("<br/>"));
@@ -256,7 +277,7 @@ QVariantMap Icalendar::tokenizeBody(const QString& body) const {
 }
 
 QString IcalendarComponent::uid() const {
-  return m_properties.value(QSL("UID")).toString();
+  return getPropertyValue(QSL("UID")).toString();
 }
 
 QVariantMap IcalendarComponent::properties() const {
@@ -299,8 +320,7 @@ QDateTime IcalendarComponent::dateTimeProperty(const QString& property_name,
                                                QString* dt_format) const {
   QString modifiers;
   const QString value = getPropertyValue(property_name, modifiers).toString();
-  const QStringList parts = modifiers.split(QL1C('='));
-  const auto zone = parts.size() == 2 ? time_zones.constFind(parts.at(1)) : time_zones.cend();
+  const auto zone = time_zones.constFind(timeZoneId(modifiers));
   QString unused_format;
 
   if (dt_format == nullptr) {
@@ -308,8 +328,7 @@ QDateTime IcalendarComponent::dateTimeProperty(const QString& property_name,
   }
 
   // Interpret the calendar's clock time directly in its declared zone.
-  if (zone != time_zones.cend() && zone.value().isValid() &&
-      parts.first().compare(QSL("TZID"), Qt::CaseInsensitive) == 0 && value.size() == 15 && value.at(8) == QL1C('T')) {
+  if (zone != time_zones.cend() && value.size() == 15 && value.at(8) == QL1C('T')) {
     const QDate date = QDate::fromString(value.left(8), QSL("yyyyMMdd"));
     const QTime time = QTime::fromString(value.mid(9), QSL("HHmmss"));
 
